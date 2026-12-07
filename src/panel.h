@@ -785,6 +785,7 @@ menu_style zyperos_menu_style(app *a, int screen);
 int sysmenu_build(void *ctx, menu_row *rows, int max,
                   const char **heading);
 void album_art_screen(app *a);
+void quick_overlay(app *a);
 
 /* ---- what src/ingame_screen.c calls of the launcher's; each is described where it
  * is defined ---- */

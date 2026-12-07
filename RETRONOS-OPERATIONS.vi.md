@@ -13,11 +13,12 @@
 
    ```bash
    cd /home/jack/dev/hardware/trimuismartpros/retrox/reference
-   sha256sum retronos-tg5050-probe.img retronos-tg5050-probe-2g.img
+   sha256sum retronos-tg5050-probe-blink.img retronos-tg5050-probe-blink-2g.img
    ```
 
-   - `retronos-tg5050-probe.img`: `5c5b0fa219cda3985bc4f34bd1a8af999b3773645821d6f19747d4b6434f7ecf`
-   - `retronos-tg5050-probe-2g.img`: `f791ddd50641adbb6abb198b60901fa6eb141973d51c28f7c72b52899083afe2`
+   - `retronos-tg5050-probe-blink.img` (layout tham chiếu ~6 GB, có nháy backlight 3 lần): `8a32775b74491312312d7e7952deea3abfccb36b35d79e3065650b2635c50b5a`
+   - `retronos-tg5050-probe-blink-2g.img` (bản 2 GiB, có nháy backlight 3 lần): `01c7539411178e9652c7dc8b5ed91e5764d81ea15b4497adaf7530f07228b4b9`
+   - Bản probe cũ không nháy: `retronos-tg5050-probe.img` (`5c5b0fa219cda3985bc4f34bd1a8af999b3773645821d6f19747d4b6434f7ecf`), `retronos-tg5050-probe-2g.img` (`f791ddd50641adbb6abb198b60901fa6eb141973d51c28f7c72b52899083afe2`)
 
 3. Dùng trình ghi ảnh đĩa có bước xác minh (ví dụ balenaEtcher): chọn file `.img`, chọn **đúng cả thẻ**, không chọn một phân vùng, xác nhận dung lượng và đầu đọc, rồi ghi. Trên Linux đối chiếu bằng `lsblk -b -o NAME,PATH,TYPE,SIZE,RM,RO,TRAN,MODEL,MOUNTPOINTS`. Không mặc định `/dev/sda` hay `/dev/sdb` vì tên có thể đổi. Không cần format trước và không kéo thả `.img` vào phân vùng FAT. Chờ bước xác minh hoàn tất, unmount/eject thẻ trước khi tháo. Nếu báo lỗi I/O hoặc checksum sai, **không boot thẻ**; kiểm tra lại đầu đọc/cổng/thẻ.
 4. Tắt hẳn TrimUI, lắp thẻ phụ, rồi bật và thu log UART trên console BSP (`115200 8N1`). Dùng adapter UART logic 3,3 V, chỉ nối GND và TX/RX chéo sau khi xác minh pinout, **không nối VCC**. Kết quả cần thấy: marker `Retronos TG5050 probe: RAM only; no storage mounted`, `/proc/cmdline` đúng probe, và `/proc/mounts` không có mount từ SD/eMMC. Màn hình đen hoặc logo đứng không đủ để kết luận; dùng log serial. Không chạy recovery stock hay lệnh ghi lưu trữ trong bài test.

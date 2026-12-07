@@ -1,0 +1,19 @@
+config BR2_PACKAGE_RETRONOS_TG5050_UI
+	bool "retronos-tg5050-ui"
+	depends on BR2_aarch64
+	depends on BR2_TOOLCHAIN_USES_GLIBC
+	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_SDL2_KMSDRM
+	select BR2_PACKAGE_SDL2_OPENGLES
+	select BR2_PACKAGE_SDL2_IMAGE
+	select BR2_PACKAGE_LIBPNG
+	select BR2_PACKAGE_JPEG
+	select BR2_PACKAGE_SDL2_TTF
+	select BR2_PACKAGE_SQLITE
+	select BR2_PACKAGE_ZLIB
+	select BR2_PACKAGE_XZ
+	select BR2_PACKAGE_ALSA_LIB
+	help
+	  Cross-compiles the Retronos/ZyperOS launcher UI (zyperos.elf) for
+	  TrimUI Smart Pro S (TG5050) using src/device/tg5050.c (KMSDRM/GBM/
+	  GLES2) and stages its UI assets into /usr/share/retronos/ZyperOS.

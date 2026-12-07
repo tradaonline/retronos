@@ -69,6 +69,24 @@
 #ifndef RK_LEVELS_H
 #define RK_LEVELS_H      "pixel2_levels.h"
 #endif
+#ifndef RK_BACKLIGHT_PATH
+#define RK_BACKLIGHT_PATH "/sys/class/backlight/backlight"
+#endif
+#ifndef RK_BL_SKIP_POWER
+#define RK_BL_SKIP_POWER  0
+#endif
+#ifndef RK_AUTO_GAIN_SCALE
+#define RK_AUTO_GAIN_SCALE 0
+#endif
+#ifndef RK_BATT_DIR
+#define RK_BATT_DIR       "/sys/class/power_supply/battery"
+#endif
+#ifndef RK_BATT_VOLT_FILE
+#define RK_BATT_VOLT_FILE RK_BATT_DIR "/voltage_avg"
+#endif
+#ifndef RK_CHARGER_ONLINE
+#define RK_CHARGER_ONLINE "/sys/class/power_supply/rk817-charger/online"
+#endif
 
 #include <dirent.h>
 #include <errno.h>
@@ -378,15 +396,25 @@ void plat_video_under(SDL_Texture *tex, const SDL_Rect *src, const SDL_Rect *dst
 /* The video picture at the panel's own size: its rectangle on the 1024x768
  * screen scaled to the 640x480 one, and turned with it about the panel's
  * middle - so it lands exactly where the screen's own scaled picture puts it. */
+static SDL_Rect panel_dest(void)
+{
+	int dw = panel_turn ? panel_h : panel_w;
+	int dh = panel_turn ? panel_w : panel_h;
+
+	return (SDL_Rect){ (panel_w - dw) / 2, (panel_h - dh) / 2, dw, dh };
+}
+
 static void show_under(void)
 {
-	float s = 640.0f / ZYPEROS_SCREEN_W;
-	float w = under.dst.w * s, h = under.dst.h * s;
+	SDL_Rect dest = panel_dest();
+	float sx = (float)dest.w / ZYPEROS_SCREEN_W;
+	float sy = (float)dest.h / ZYPEROS_SCREEN_H;
+	float w = under.dst.w * sx, h = under.dst.h * sy;
 	/* Its middle from the landscape picture's middle, then the panel's turn:
-	 * a quarter turn counter-clockwise on the Pixel 2, (dx, dy) going to
+	 * a quarter turn counter-clockwise on a portrait panel, (dx, dy) going to
 	 * (dy, -dx); none on a landscape display (QEMU's). */
-	float dx = (under.dst.x + under.dst.w / 2.0f) * s - 320.0f;
-	float dy = (under.dst.y + under.dst.h / 2.0f) * s - 240.0f;
+	float dx = (under.dst.x + under.dst.w / 2.0f) * sx - dest.w / 2.0f;
+	float dy = (under.dst.y + under.dst.h / 2.0f) * sy - dest.h / 2.0f;
 	float cx = panel_w / 2.0f + (panel_turn ? dy : dx);
 	float cy = panel_h / 2.0f + (panel_turn ? -dx : dy);
 	SDL_FRect r = { cx - w / 2, cy - h / 2, w, h };
@@ -427,7 +455,7 @@ bool plat_screen_kept(void) { return true; }
  * not SRC_ALPHA, or every soft edge over the picture would come out dark. */
 static void show_screen(void)
 {
-	SDL_Rect dest = { (panel_w - 640) / 2, (panel_h - 480) / 2, 640, 480 };
+	SDL_Rect dest = panel_dest();
 
 	SDL_SetRenderTarget(ren, NULL);
 	if (under.on) {
@@ -521,7 +549,7 @@ SDL_Texture *plat_shown(void) { return screen_tex; }
  * the panel before "One moment"). */
 bool plat_save_screen_hidden(const char *path)
 {
-	SDL_Rect dest = { (panel_w - 640) / 2, (panel_h - 480) / 2, 640, 480 };
+	SDL_Rect dest = panel_dest();
 	size_t n = (size_t)panel_w * (size_t)panel_h * 4;
 	SDL_Texture *t = SDL_CreateTexture(ren, PLAT_TARGET_FORMAT, SDL_TEXTUREACCESS_TARGET, panel_w, panel_h);
 	void *px = malloc(n);
@@ -549,7 +577,7 @@ bool plat_save_screen_hidden(const char *path)
  * on a landscape display). */
 bool plat_save_screen(const char *path)
 {
-	SDL_Rect dest = { (panel_w - 640) / 2, (panel_h - 480) / 2, 640, 480 };
+	SDL_Rect dest = panel_dest();
 	size_t n = (size_t)panel_w * (size_t)panel_h * 4;
 	void *px = malloc(n);
 	FILE *f;
@@ -995,10 +1023,25 @@ static void ask_gauge(void) { signal_gauge(SIGUSR1); }
 static void poll_fd(int fd, in_state *st)
 {
 	struct input_event ev;
+	static int hat_x, hat_y;
 
 	while (fd >= 0 && read(fd, &ev, sizeof ev) == (ssize_t)sizeof ev) {
 		if (ev.type == EV_ABS && fd == fd_pad) {
-			plat_in_abs(ev.code, ev.value);
+			if (ev.code == ABS_HAT0X) {
+				if (ev.value < 0 && hat_x >= 0) plat_in_key(st, BTN_DPAD_LEFT, 1);
+				else if (ev.value >= 0 && hat_x < 0) plat_in_key(st, BTN_DPAD_LEFT, 0);
+				if (ev.value > 0 && hat_x <= 0) plat_in_key(st, BTN_DPAD_RIGHT, 1);
+				else if (ev.value <= 0 && hat_x > 0) plat_in_key(st, BTN_DPAD_RIGHT, 0);
+				hat_x = ev.value;
+			} else if (ev.code == ABS_HAT0Y) {
+				if (ev.value < 0 && hat_y >= 0) plat_in_key(st, BTN_DPAD_UP, 1);
+				else if (ev.value >= 0 && hat_y < 0) plat_in_key(st, BTN_DPAD_UP, 0);
+				if (ev.value > 0 && hat_y <= 0) plat_in_key(st, BTN_DPAD_DOWN, 1);
+				else if (ev.value <= 0 && hat_y > 0) plat_in_key(st, BTN_DPAD_DOWN, 0);
+				hat_y = ev.value;
+			} else {
+				plat_in_abs(ev.code, ev.value);
+			}
 		} else if (ev.type == EV_SYN && ev.code == SYN_REPORT) {
 			plat_in_sync(st);
 		} else if (ev.type == EV_KEY) {
@@ -1133,7 +1176,7 @@ _Static_assert(BRIGHT_MAX == PLAT_BRIGHT_MAX, "bright_ladder vs PLAT_BRIGHT_MAX"
 
 /* The backlight's files, its level kept while off, and the lock the
  * watchdog's thread shares (plat_backlight, below) */
-static px2bl           backlight = PX2BL_INIT("/sys/class/backlight/backlight");
+static px2bl           backlight = PX2BL_INIT(RK_BACKLIGHT_PATH);
 static pthread_mutex_t backlight_mx = PTHREAD_MUTEX_INITIALIZER;
 
 static unsigned backlight_ms(void)
@@ -1223,10 +1266,40 @@ static void ctl_write(const char *name, long raw)
 		fprintf(stderr, "settings: mixer rejected '%s' = %ld\n", name, raw);
 }
 
+#if RK_AUTO_GAIN_SCALE
+static long ctl_scale_vol(const char *name, int v)
+{
+	static long cached_min = -1, cached_max = -1;
+	struct px_ctl_elem_info info;
+
+	if (cached_max < 0 && mixer_fd >= 0) {
+		memset(&info, 0, sizeof info);
+		info.id.iface = 2;
+		snprintf((char *)info.id.name, sizeof info.id.name, "%s", name);
+		if (ioctl(mixer_fd, PX_CTL_ELEM_INFO, &info) == 0 && info.value.integer.max > info.value.integer.min) {
+			cached_min = info.value.integer.min;
+			cached_max = info.value.integer.max;
+			fprintf(stderr, "settings: '%s' range %ld..%ld\n", name, cached_min, cached_max);
+		}
+	}
+	if (v <= 0) return cached_min >= 0 ? cached_min : 0;
+	if (cached_max > cached_min) {
+		long span = cached_max - cached_min;
+		/* 1..20 spans 50%..100% of DAC range so low steps are audible and 0 is silent */
+		return cached_min + (span * (long)(50 + v * 5 / 2)) / 100;
+	}
+	return (long)(v * 8);
+}
+#endif
+
 static void apply_volume(int v)
 {
 	int hp = jack_present();
+#if RK_AUTO_GAIN_SCALE
+	long raw = ctl_scale_vol(GAIN_CTL, v);
+#else
 	long raw = px2_gain_raw(v, hp);
+#endif
 
 	jack_was = hp;
 	cur_vol = v;
@@ -1509,7 +1582,7 @@ void plat_settings_init(void)
 	}
 #endif
 	/* 0 is a launcher stopped with the light off (plat_backlight), no rung */
-	if (b < 0 && (raw = read_int(BACKLIGHT)) > 0) {
+	if (b < 0 && (raw = read_int(RK_BACKLIGHT_PATH "/brightness")) > 0) {
 		int i;
 
 		b = 0;
@@ -1602,8 +1675,25 @@ void plat_backlight(bool on, const char *why)
 	    video_thread_known && pthread_equal(pthread_self(), video_thread))
 		show_black();
 	pthread_mutex_lock(&backlight_mx);
+#if RK_BL_SKIP_POWER
+	if (on) {
+		int level = backlight.kept > 0 ? backlight.kept : bright_ladder[cur_bright >= 0 ? cur_bright : 10];
+		px2bl_write(backlight.brightness, level);
+		backlight.kept = -1;
+		backlight.lit = 1;
+	} else {
+		int raw = px2bl_read(backlight.brightness);
+		if (backlight.lit != 0 && raw > 0) backlight.kept = raw;
+		px2bl_write(backlight.brightness, 0);
+		backlight.lit = 0;
+	}
+#else
 	px2bl_set(&backlight, on, why, backlight_ms(), stderr);
+#endif
 	pthread_mutex_unlock(&backlight_mx);
+	if (on && !lit && ren && video_shown && display_held && !display_lost &&
+	    video_thread_known && pthread_equal(pthread_self(), video_thread))
+		show_screen();
 	if (on != lit) clocks_line(!on);
 }
 
@@ -1700,8 +1790,17 @@ bool plat_usb_audio_present(void)
 #define CABLE_ADDR (plat_cable_id()->addr)
 #define USB_ROLE   "/sys/class/usb_role/ff300000.usb-role-switch/role"
 
+#ifndef RK_CABLE_LINK
+#define RK_CABLE_LINK 1
+#endif
+
 bool plat_cable_link(char *addr, size_t n)
 {
+#if !RK_CABLE_LINK
+	(void)addr;
+	(void)n;
+	return false;
+#else
 	char role[16] = "";
 	int fd = open(USB_ROLE, O_RDONLY | O_CLOEXEC);
 
@@ -1714,6 +1813,7 @@ bool plat_cable_link(char *addr, size_t n)
 	if (!strncmp(role, "host", 4) && !(plat_usb_port()->host_default && usbport_free())) return false;
 	if (addr && n) snprintf(addr, n, "%s", CABLE_ADDR);
 	return true;
+#endif
 }
 
 const char *plat_cable_addr(void) { return CABLE_ADDR; }
@@ -1744,7 +1844,7 @@ usb_peer plat_usb_peer(void)
 	 * the PHY's detection runs on a timer and could keep a quick replug's
 	 * old answer, so a cable out and in again within a second looked like
 	 * one plug (2026-11-05) */
-	if ((fd = open("/sys/class/power_supply/rk817-charger/online", O_RDONLY | O_CLOEXEC)) >= 0) {
+	if ((fd = open(RK_CHARGER_ONLINE, O_RDONLY | O_CLOEXEC)) >= 0) {
 		if (read(fd, in, sizeof in - 1) < 0) in[0] = '\0';
 		close(fd);
 		if (in[0] == '0') return USB_PEER_NONE;
@@ -2745,7 +2845,7 @@ bool plat_chip_temp(int *mc)
 
 /* ---- charging ---- */
 
-#define RK817_ONLINE "/sys/class/power_supply/rk817-charger/online"
+#define RK817_ONLINE RK_CHARGER_ONLINE
 
 /* The cable: 1 in, 0 out, -1 unreadable. The RK817's input, or the board's
  * own charger input where it has one (RK_DC_ONLINE): in when either says so. */
@@ -2796,20 +2896,20 @@ bool plat_charge_read(ch_reading *r)
 		if (ch_fake_parse(line, r)) return true;
 	}
 	memset(r, 0, sizeof *r);
-	if ((v = read_int("/sys/class/power_supply/battery/capacity")) < 0) return false;
+	if ((v = read_int(RK_BATT_DIR "/capacity")) < 0) return false;
 	r->pct = v;
 	/* Into the battery positive: rk817_charger says Discharging below 0 */
-	v = read_int("/sys/class/power_supply/battery/current_avg");
+	v = read_int(RK_BATT_DIR "/current_avg");
 	/* -1 is read_int's no answer, and a current of -1 uA is none either */
 	r->ma_known = v != -1;
 	r->ma = r->ma_known ? v / 1000 : 0;
-	r->mv = read_int("/sys/class/power_supply/battery/voltage_avg") / 1000;
-	v = read_int("/sys/class/power_supply/battery/charge_now");
+	r->mv = read_int(RK_BATT_VOLT_FILE) / 1000;
+	v = read_int(RK_BATT_DIR "/charge_now");
 	r->now_mah = v >= 0 ? v / 1000 : -1;
-	v = read_int("/sys/class/power_supply/battery/charge_full");
+	v = read_int(RK_BATT_DIR "/charge_full");
 	r->full_mah = v > 0 ? v / 1000 : -1;
 	r->online = charger_online() == 1;
-	if ((fd = open("/sys/class/power_supply/battery/status", O_RDONLY | O_CLOEXEC)) >= 0) {
+	if ((fd = open(RK_BATT_DIR "/status", O_RDONLY | O_CLOEXEC)) >= 0) {
 		n = read(fd, st, sizeof st - 1);
 		close(fd);
 		st[n > 0 ? n : 0] = '\0';
@@ -2831,8 +2931,8 @@ bool plat_charge_read(ch_reading *r)
  * battery), but a system from before that puts it 5 under, 75 to 80%, so
  * the launcher writes the start too. plastron's `make charge-limit-check`
  * holds the two numbers equal. */
-#define CHARGE_LIMIT      "/sys/class/power_supply/battery/charge_control_end_threshold"
-#define CHARGE_START      "/sys/class/power_supply/battery/charge_control_start_threshold"
+#define CHARGE_LIMIT      RK_BATT_DIR "/charge_control_end_threshold"
+#define CHARGE_START      RK_BATT_DIR "/charge_control_start_threshold"
 #define CHARGE_LIMIT_GAP  2
 #define CHARGE_LIMIT_FAKE "/tmp/zyperos_fake_charge_limit"
 
@@ -2878,7 +2978,7 @@ const char *plat_battery_info_path(void)
 	 * About with a battery in it (tools/i18n-shots.py's BATTERY_DIRS) */
 	const char *dir = getenv("ZYPEROS_BATTERY_DIR");
 
-	return dir && *dir ? dir : "/sys/class/power_supply/battery";
+	return dir && *dir ? dir : RK_BATT_DIR;
 }
 
 bool plat_battery(int *pct, bool *charging)
@@ -2894,7 +2994,7 @@ bool plat_battery(int *pct, bool *charging)
 		return true;
 	}
 	if (pct) {
-		if ((v = read_int("/sys/class/power_supply/battery/capacity")) < 0) return false;
+		if ((v = read_int(RK_BATT_DIR "/capacity")) < 0) return false;
 		*pct = v;
 	}
 	if (charging) {
@@ -2909,7 +3009,7 @@ bool plat_battery(int *pct, bool *charging)
 		}
 		/* The status is read only where online gives no answer: an
 		 * explicit zero wins over one that still says Charging or Full. */
-		if ((s = fopen("/sys/class/power_supply/battery/status", "r"))) {
+		if ((s = fopen(RK_BATT_DIR "/status", "r"))) {
 			bool read = fgets(st, sizeof st, s) != NULL;
 			if (read) *charging = charging_from(v, st);
 			fclose(s);

@@ -1,0 +1,49 @@
+# TrimUI Smart Pro S (TG5050 — Allwinner A523/T527, 8x Cortex-A55):
+# Stage-1 Plastron base rootfs for UART/SD bring-up.
+#
+# Built against Linux 5.15 headers to match the TG5050 Vendor BSP kernel
+# (5.15.147): glibc refuses to start on a kernel older than the headers it was
+# compiled with. No kernel or bootloader is built here; TG5050 keeps its
+# matched vendor boot chain (boot0 + sunxi-package + Android boot image) until
+# hardware bring-up is proven.
+#
+# No ZyperOS launcher, Diatom, GPU blobs or hardware daemons yet: those join
+# once live hardware audit (vermagic, libmali ABI/backend, evtest, thermal/fan,
+# AXP PMIC) is recorded on a real TG5050 unit (RETRONOS-PLASTRON.md).
+
+# CPU and toolchain: aarch64 Cortex-A55 + glibc (for libmali and libretro cores)
+BR2_aarch64=y
+BR2_cortex_a55=y
+BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
+BR2_TOOLCHAIN_BUILDROOT_CXX=y
+BR2_GCC_VERSION_15_X=y
+BR2_KERNEL_HEADERS_5_15=y
+
+# System: BusyBox init, devtmpfs, minimal bring-up console (no eMMC mounts)
+BR2_TARGET_GENERIC_HOSTNAME="retronos-tg5050"
+BR2_TARGET_GENERIC_ISSUE="Retronos TG5050 Plastron Base (bring-up)"
+BR2_INIT_BUSYBOX=y
+BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_DEVTMPFS=y
+# BR2_TARGET_GENERIC_GETTY is not set
+BR2_TARGET_TZ_INFO=y
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_PX2_PATH)/board/tg5050/rootfs-overlay"
+BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_PX2_PATH)/board/tg5050/post-build.sh"
+
+# Bring-up diagnostics: input discovery, audio inspection, storage inspection, SSH
+BR2_PACKAGE_EVTEST=y
+BR2_PACKAGE_ALSA_LIB=y
+BR2_PACKAGE_ALSA_UTILS=y
+BR2_PACKAGE_ALSA_UTILS_AMIXER=y
+BR2_PACKAGE_ALSA_UTILS_APLAY=y
+BR2_PACKAGE_ALSA_UTILS_ALSACTL=y
+BR2_PACKAGE_UTIL_LINUX=y
+BR2_PACKAGE_UTIL_LINUX_BINARIES=y
+BR2_PACKAGE_UTIL_LINUX_PARTX=y
+BR2_PACKAGE_UTIL_LINUX_LSBLK=y
+BR2_PACKAGE_EXFATPROGS=y
+BR2_PACKAGE_DROPBEAR=y
+
+# Read-only SquashFS LZ4 rootfs (matches ZyperOS A/B slot architecture)
+BR2_TARGET_ROOTFS_SQUASHFS=y
+BR2_TARGET_ROOTFS_SQUASHFS4_LZ4=y
+# BR2_TARGET_ROOTFS_TAR is not set

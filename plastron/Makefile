@@ -50,7 +50,7 @@ STAMP += -e PLASTRON_CLEAN=$(CLEAN) -e PLASTRON_DEV=$(filter 0 1,$(DEV))
 # on, and the build goes on with nothing waiting for it
 DOCKER_RUN := docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) -v $(VOLUME):/work $(IMAGE)
 
-.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
+.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
 
 all: image
 
@@ -133,6 +133,29 @@ smartpro: builder volume brick-inputs cores
 		{ echo "no Smart Pro kernel modules yet: make smartpro-kernel first" >&2; exit 1; }
 	$(BRICK_RUN) env FLAVOR=smartpro sh /src/scripts/build.sh $(SMARTPRO_TARGET)
 	$(if $(SMARTPRO_TARGET),,$(MAKE) copy-out OUTPUT=output-smartpro CARD=smartpro-sdcard.img)
+
+# Retronos TG5050 (TrimUI Smart Pro S — Allwinner T527/A523) Stage-1 Plastron
+# base rootfs (configs/tg5050_base_defconfig), in output-tg5050-base. Produces
+# out/tg5050-base-rootfs.squashfs for SD bring-up with the matched vendor boot
+# chain; no ZyperOS profile or unverified blobs yet (RETRONOS-PLASTRON.md).
+tg5050-base: builder volume
+	$(DOCKER_RUN) env FLAVOR=tg5050-base sh /src/scripts/build.sh $(TG5050_TARGET)
+	$(if $(TG5050_TARGET),,mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \
+		sh -c 'cp /work/output-tg5050-base/images/rootfs.squashfs /out/tg5050-base-rootfs.squashfs && \
+		chown $(shell id -u):$(shell id -g) /out/tg5050-base-rootfs.squashfs' && ls -lh out/tg5050-base-rootfs.squashfs)
+
+# Retronos TG5050 Stage-2 UI bring-up rootfs (configs/tg5050_ui_defconfig):
+# Mali-G57 GBM/EGL/GLES2 + SDL2 KMSDRM + trimui_inputd + Retronos/ZyperOS UI.
+# External vendor blobs are mounted read-only from TG5050_BLOBS.
+TG5050_BLOBS ?= $(abspath $(CURDIR)/../../retrox/tg5050-blobs)
+tg5050-ui: builder volume
+	@[ -f "$(TG5050_BLOBS)/lib64/libmali.so.0.32.0" ] || { echo "no TG5050 blobs in $(TG5050_BLOBS)" >&2; exit 1; }
+	docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) \
+		-v $(TG5050_BLOBS):/tg5050-blobs:ro -v $(VOLUME):/work $(IMAGE) \
+		env FLAVOR=tg5050-ui sh /src/scripts/build.sh $(TG5050_TARGET)
+	$(if $(TG5050_TARGET),,mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \
+		sh -c 'cp /work/output-tg5050-ui/images/rootfs.squashfs /out/tg5050-ui-rootfs.squashfs && \
+		chown $(shell id -u):$(shell id -g) /out/tg5050-ui-rootfs.squashfs' && ls -lh out/tg5050-ui-rootfs.squashfs)
 
 # ZyperOS on the R36S, a test card (ZyperOS's docs/devices/r36s.md): the
 # Pixel 2's system with the R36S's kernel, device trees, card and launcher

@@ -1,0 +1,8 @@
+# FLAVOR=tg5050-ui (make tg5050-ui): TrimUI Smart Pro S (TG5050 / Allwinner
+# A523/T527 + Mali-G57 MC1) Stage-2 Plastron UI bring-up image.
+# Builds SDL2 KMSDRM + Mali-G57 GLES2 + trimui_inputd + Retronos/ZyperOS
+# launcher UI (zyperos.elf). No DEVICE= yet until UI and controls are verified
+# on real hardware (docs/porting.md).
+DEFCONFIG=tg5050_ui_defconfig
+FRAGMENTS=
+OUTPUT=/work/output-tg5050-ui

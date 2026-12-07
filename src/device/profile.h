@@ -128,6 +128,9 @@ typedef struct device_profile {
 	 * bar's muted speaker and the volume bar's Muted follow it. The Smart
 	 * Pro has none, though the pin is exported on its system too */
 	bool mute_switch;
+	/* A configurable FN toggle switch (e.g. TrimUI Smart Pro S GPIO 363):
+	 * shows MENU > System > FN Switch (Mute / Performance / Wi-Fi Off / Off) */
+	bool fn_switch;
 	/* A rumble motor the launcher and Diatom run (Diatom's caps.rumble):
 	 * MENU > Sound > Rumble and the in-game Controls tab's row are here
 	 * alone, and the step's buzz (plat_rumble_buzz) */
@@ -281,6 +284,7 @@ int plat_boost_vol_cells(void);
 /* Whether the handheld has a mute switch (the profile's mute_switch): the
  * Brick's side switch. Where it has none the switch is never read. */
 bool plat_has_mute_switch(void);
+bool plat_has_fn_switch(void);
 /* Whether the handheld has a rumble motor ZyperOS runs (the profile's
  * rumble): the Pixel 2's, on PWM0 through the joypad's force feedback, and
  * the Brick's and the Smart Pro's, GPIO 227 on the bldo3 rail run as a duty

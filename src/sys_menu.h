@@ -158,7 +158,7 @@ typedef enum {
 	/* Connections: USB Device first, while a plug waits for its answer */
 	PM_USB_WAIT, PM_WIFI, PM_BT, PM_XFER, PM_USB, PM_DEVELOPER,
 	/* System */
-	PM_CLOCK, PM_HOURS, PM_LANGUAGE, PM_HOTKEYS, PM_STICKS, PM_POWER, PM_SLEEP, PM_CHARGE,
+	PM_CLOCK, PM_HOURS, PM_LANGUAGE, PM_HOTKEYS, PM_STICKS, PM_FN_SWITCH, PM_POWER, PM_SLEEP, PM_CHARGE,
 	PM_LIGHTS,
 	PM_STORAGE, PM_UPDATE, PM_CHANNEL,
 	/* About */
@@ -423,6 +423,8 @@ typedef struct {
 	bool        no_usb_wait;   /* no plug waits: no USB Device row (every
 	                            * row shows with the struct zeroed, as the
 	                            * checks build it) */
+	bool        has_fn_switch; /* device has a configurable FN toggle switch */
+	const char *fn_switch;     /* current FN mode label (Mute, Performance, ...) */
 
 	wifi_state  wifi;        /* already cached by the caller; see menu_wifi */
 	const char *ssid;        /* the network's name when connected, else NULL */

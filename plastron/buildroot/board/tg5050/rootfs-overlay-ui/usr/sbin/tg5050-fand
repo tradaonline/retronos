@@ -1,0 +1,219 @@
+#!/bin/sh
+# Retronos TG5050 hardware daemon: active PWM fan + FN toggle switch (GPIO 363).
+# Paths proven from PLAST1.LOG (2026-12-07) & live TG5050 GPIO probe:
+#   /sys/class/thermal/thermal_zone0/temp (cpul_thermal_zone)
+#   /sys/class/thermal/thermal_zone1/temp (cpub_thermal_zone)
+#   /sys/class/thermal/thermal_zone2/temp (gpu_thermal_zone)
+#   /sys/class/hwmon/hwmon0/pwm1          (pwmfan, 0..255)
+#   /sys/class/gpio/gpio363/value         (FN toggle switch: 1=on, 0=off)
+
+FAN=/sys/class/hwmon/hwmon0/pwm1
+FN_GPIO=363
+FN_VAL="/sys/class/gpio/gpio${FN_GPIO}/value"
+FN_MODE_FILE="/mnt/SDCARD/.userdata/tg5050/fn_mode"
+PERF_MODE_FILE="/mnt/SDCARD/.userdata/tg5050/perf_mode"
+FAN_MODE_FILE="/mnt/SDCARD/.userdata/tg5050/fan_mode"
+
+if [ ! -d "/sys/class/gpio/gpio${FN_GPIO}" ]; then
+	echo "$FN_GPIO" > /sys/class/gpio/export 2>/dev/null || true
+fi
+
+read_fan_mode() {
+	m=""
+	[ -r "$FAN_MODE_FILE" ] && read -r m < "$FAN_MODE_FILE" 2>/dev/null || true
+	case "$m" in
+		auto|0|1|2|3|4) echo "$m" ;;
+		*) echo "auto" ;;
+	esac
+}
+
+read_perf_mode() {
+	m=""
+	[ -r "$PERF_MODE_FILE" ] && read -r m < "$PERF_MODE_FILE" 2>/dev/null || true
+	case "$m" in
+		quiet|balanced|performance) echo "$m" ;;
+		*) echo "balanced" ;;
+	esac
+}
+
+read_fn_mode() {
+	m=""
+	[ -r "$FN_MODE_FILE" ] && read -r m < "$FN_MODE_FILE" 2>/dev/null || true
+	case "$m" in
+		mute|performance|wifi|off) echo "$m" ;;
+		*) echo "mute" ;;
+	esac
+}
+
+set_gov() {
+	for g in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do
+		[ -w "$g" ] && printf '%s\n' "$1" > "$g" 2>/dev/null || true
+	done
+}
+
+set_gpu_gov() {
+	[ -w /sys/class/devfreq/1800000.gpu/governor ] && \
+		printf '%s\n' "$1" > /sys/class/devfreq/1800000.gpu/governor 2>/dev/null || true
+}
+
+get_dac_vol() {
+	amixer -c 0 cget name='DAC Volume' 2>/dev/null | sed -n 's/.*: values=\([0-9]*\).*/\1/p' | head -n 1
+}
+
+fn_active_mode=""
+saved_vol=45
+saved_gov="schedutil"
+perf_on=0
+
+apply_fn_off() {
+	case "$fn_active_mode" in
+		mute)
+			amixer -c 0 cset name='SPK Switch' on >/dev/null 2>&1 || true
+			[ -n "$saved_vol" ] && amixer -c 0 cset name='DAC Volume' "$saved_vol" >/dev/null 2>&1 || true
+			;;
+		performance)
+			perf_on=0
+			;;
+		wifi)
+			rfkill unblock wifi >/dev/null 2>&1 || true
+			ifconfig wlan0 up >/dev/null 2>&1 || true
+			;;
+	esac
+	fn_active_mode=""
+}
+
+apply_fn_on() {
+	case "$1" in
+		mute)
+			v=$(get_dac_vol)
+			[ -n "$v" ] && [ "$v" -gt 0 ] 2>/dev/null && saved_vol=$v
+			amixer -c 0 cset name='DAC Volume' 0 >/dev/null 2>&1 || true
+			amixer -c 0 cset name='SPK Switch' off >/dev/null 2>&1 || true
+			fn_active_mode="mute"
+			;;
+		performance)
+			perf_on=1
+			fn_active_mode="performance"
+			;;
+		wifi)
+			ifconfig wlan0 down >/dev/null 2>&1 || true
+			rfkill block wifi >/dev/null 2>&1 || true
+			fn_active_mode="wifi"
+			;;
+		off)
+			fn_active_mode=""
+			;;
+	esac
+}
+
+cur=0
+tick=0
+while true; do
+	# 1. Poll FN switch every 1s (GPIO 363 is active-LOW: 0=ON, 1=OFF)
+	if [ -r "$FN_VAL" ]; then
+		sw=1
+		read -r sw < "$FN_VAL" 2>/dev/null || sw=1
+		mode=$(read_fn_mode)
+		if [ "$sw" = "0" ]; then
+			if [ "$fn_active_mode" != "$mode" ]; then
+				[ -n "$fn_active_mode" ] && apply_fn_off
+				apply_fn_on "$mode"
+			elif [ "$fn_active_mode" = "mute" ]; then
+				# Keep volume muted even if a game/launcher writes DAC Volume
+				v=$(get_dac_vol)
+				if [ -n "$v" ] && [ "$v" -gt 0 ] 2>/dev/null; then
+					saved_vol=$v
+					amixer -c 0 cset name='DAC Volume' 0 >/dev/null 2>&1 || true
+					amixer -c 0 cset name='SPK Switch' off >/dev/null 2>&1 || true
+				fi
+			fi
+		else
+			[ -n "$fn_active_mode" ] && apply_fn_off
+		fi
+	fi
+
+	# 2. Apply Quick Controls Performance mode + PWM fan curve every 3s
+	if [ $((tick % 3)) -eq 0 ]; then
+		pmode=$(read_perf_mode)
+		eff_mode=$pmode
+		[ "$perf_on" = "1" ] && eff_mode="performance"
+		if [ "$eff_mode" != "${cur_eff_mode:-}" ]; then
+			case "$eff_mode" in
+				performance)
+					set_gov "performance"
+					set_gpu_gov "performance"
+					;;
+				quiet)
+					set_gov "powersave"
+					set_gpu_gov "simple_ondemand"
+					;;
+				*)
+					set_gov "schedutil"
+					set_gpu_gov "simple_ondemand"
+					;;
+			esac
+			cur_eff_mode=$eff_mode
+		fi
+	fi
+	if [ -w "$FAN" ] && [ $((tick % 3)) -eq 0 ]; then
+		fmode=$(read_fan_mode)
+		case "$fmode" in
+			0) target=0 ;;
+			1) target=75 ;;
+			2) target=135 ;;
+			3) target=195 ;;
+			4) target=255 ;;
+			*)
+				max=0
+				for z in /sys/class/thermal/thermal_zone0/temp \
+				         /sys/class/thermal/thermal_zone1/temp \
+				         /sys/class/thermal/thermal_zone2/temp; do
+					[ -r "$z" ] || continue
+					read -r t < "$z" 2>/dev/null || continue
+					[ "$t" -gt "$max" ] 2>/dev/null && max=$t
+				done
+				if [ "${cur_eff_mode:-balanced}" = "performance" ]; then
+					if [ "$max" -ge 65000 ]; then
+						target=255
+					elif [ "$max" -ge 54000 ]; then
+						target=185
+					elif [ "$max" -ge 44000 ]; then
+						target=120
+					elif [ "$max" -le 40000 ]; then
+						target=0
+					else
+						target=$cur
+					fi
+				elif [ "${cur_eff_mode:-balanced}" = "quiet" ]; then
+					if [ "$max" -ge 75000 ]; then
+						target=200
+					elif [ "$max" -ge 64000 ]; then
+						target=90
+					elif [ "$max" -le 58000 ]; then
+						target=0
+					else
+						target=$cur
+					fi
+				else
+					if [ "$max" -ge 72000 ]; then
+						target=255
+					elif [ "$max" -ge 62000 ]; then
+						target=170
+					elif [ "$max" -ge 54000 ]; then
+						target=100
+					elif [ "$max" -le 48000 ]; then
+						target=0
+					else
+						target=$cur
+					fi
+				fi
+				;;
+		esac
+		if [ "$target" != "$cur" ]; then
+			printf '%s\n' "$target" > "$FAN" 2>/dev/null || true
+			cur=$target
+		fi
+	fi
+	tick=$((tick + 1))
+	sleep 1
+done

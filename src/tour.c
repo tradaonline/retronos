@@ -416,6 +416,7 @@ tour_key tour_key_of(in_button b)
 	case IN_RS_RIGHT: return TK_RS_RIGHT;
 	case IN_RS_UP:    return TK_RS_UP;
 	case IN_RS_DOWN:  return TK_RS_DOWN;
+	case IN_HOME:     return TK_MENU;
 	case IN_COUNT:
 	case IN_NONE:     break;
 	}
@@ -577,6 +578,7 @@ tour_part tour_part_of(in_button b)
 	case IN_RS_RIGHT:
 	case IN_RS_UP:
 	case IN_RS_DOWN:
+	case IN_HOME:
 	case IN_COUNT:
 	case IN_NONE:     break;
 	}

@@ -12,6 +12,7 @@
 #define EVC_KEY_VOLUMEDOWN     114
 #define EVC_KEY_VOLUMEUP       115
 #define EVC_KEY_POWER          116
+#define EVC_KEY_HOMEPAGE       172
 #define EVC_BTN_SOUTH          0x130
 #define EVC_BTN_EAST           0x131
 #define EVC_BTN_NORTH          0x133

@@ -788,6 +788,64 @@ void plat_overlay_present(SDL_Renderer *r)
 	osd_drawn = false;
 }
 
+static void fn_osd_tick_and_draw(SDL_Renderer *r, Uint32 now)
+{
+	static int fn_fd = -2;
+	static int last_sw = -1;
+	static Uint32 last_poll = 0, show_until = 0;
+	static char msg[48] = "";
+
+	if (!plat_has_fn_switch()) return;
+	if (now - last_poll >= 150) {
+		char c = '1';
+
+		last_poll = now;
+		if (fn_fd == -2) fn_fd = open("/sys/class/gpio/gpio363/value", O_RDONLY | O_CLOEXEC);
+		if (fn_fd >= 0 && pread(fn_fd, &c, 1, 0) == 1) {
+			int sw = (c == '0') ? 1 : 0; /* active-LOW: 0=ON, 1=OFF */
+
+			if (last_sw >= 0 && sw != last_sw) {
+				char path[256], mode[32] = "mute";
+				FILE *f;
+
+				snprintf(path, sizeof path, "%s/fn_mode", P_USERDATA);
+				f = fopen(path, "r");
+				if (f) {
+					if (!fgets(mode, sizeof mode, f)) mode[0] = '\0';
+					fclose(f);
+				}
+				if (!strncmp(mode, "off", 3)) {
+					msg[0] = '\0';
+				} else if (!strncmp(mode, "performance", 11)) {
+					snprintf(msg, sizeof msg, "%s", sw ? "FN: Performance" : "FN: Balanced");
+					show_until = now + 1800;
+				} else if (!strncmp(mode, "wifi", 4)) {
+					snprintf(msg, sizeof msg, "%s", sw ? "FN: Wi-Fi Off" : "FN: Wi-Fi On");
+					show_until = now + 1800;
+				} else {
+					snprintf(msg, sizeof msg, "%s", sw ? "FN: Muted" : "FN: Unmuted");
+					show_until = now + 1800;
+				}
+			}
+			last_sw = sw;
+		}
+	}
+	if (!msg[0] || (Sint32)(show_until - now) <= 0) return;
+
+	const ds_theme *thm = theme();
+	TTF_Font *f = ui_font(UI_F_MENU);
+	int tw = ui_text_width(f, msg);
+	int lh = ui_font_line(UI_F_MENU);
+	int pw = tw + 48, ph = lh + 22;
+	SDL_Rect pill = { (ZYPEROS_SCREEN_W - pw) / 2, 28, pw, ph };
+
+	SDL_Rect inner_pill = { pill.x + 2, pill.y + 2, pill.w - 4, pill.h - 4 };
+	SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+	ui_round_rect(r, &pill, ph / 2, ui_col(thm->accent, 255));
+	ui_round_rect(r, &inner_pill, (ph - 4) / 2, ui_col(thm->surface, 242));
+	ui_text(r, f, msg, pill.x + pill.w / 2, ui_line_y(UI_F_MENU, pill.y + 11), 0, UI_TEXT);
+}
+
 void plat_draw_osd(SDL_Renderer *r)
 {
 	if (g_overlay) g_overlay(r);
@@ -798,6 +856,7 @@ void plat_draw_osd(SDL_Renderer *r)
 	osdbar_look look;
 	float a, rise;
 
+	fn_osd_tick_and_draw(r, now);
 	if (!osd_kind) return;
 	if (!osdbar_envelope(now - osd_shown_at, now - osd_changed_at, &a, &rise)) {
 		osd_kind = 0;

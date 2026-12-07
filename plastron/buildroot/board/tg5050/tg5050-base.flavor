@@ -1,0 +1,8 @@
+# FLAVOR=tg5050-base (make tg5050-base): TrimUI Smart Pro S (TG5050 / Allwinner
+# T527 / A523) Stage-1 Plastron base rootfs for hardware bring-up.
+# No ZyperOS device profile yet, so no DEVICE (same pattern as base.flavor and
+# qemu.flavor). Promote to DEVICE=tg5050 only after UART/SD boot, input, display
+# and thermal facts are measured on real hardware (docs/porting.md).
+DEFCONFIG=tg5050_base_defconfig
+FRAGMENTS=
+OUTPUT=/work/output-tg5050-base
