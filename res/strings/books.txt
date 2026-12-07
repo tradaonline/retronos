@@ -10,3 +10,4 @@ fr = Terminé
 de = Zu Ende gehört
 ja = 再生完了
 it = Terminato
+vi = Đã nghe xong

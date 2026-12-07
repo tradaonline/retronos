@@ -11,6 +11,7 @@ fr = Favoris
 de = Favoriten
 ja = お気に入り
 it = Preferiti
+vi = Yêu thích
 
 [library.recents]
 note = The name of the shelf of the 10 games played last, where a system's name goes on the home and over the shelf (beside Favorites)
@@ -22,6 +23,7 @@ fr = Récents
 de = Zuletzt
 ja = 最近
 it = Recenti
+vi = Gần đây
 
 [library.collections]
 note = The name of the group of the player's own collections (Collections/<name>.txt on the card), where a system's name goes on the home and over the shelf (after Favorites and Recents); the heading inside one is "Collections / <its name>"
@@ -33,6 +35,7 @@ fr = Collections
 de = Sammlungen
 ja = コレクション
 it = Raccolte
+vi = Bộ sưu tập
 
 [library.screenshots]
 note = The name of the group of the Screenshot hotkey's pictures (Screenshots/<System>/ on the card), where a system's name goes over the shelf and on MENU > Display > Home Systems (after Collections). tight: as short as a system's name
@@ -44,6 +47,7 @@ fr = Captures
 de = Screenshots
 ja = スクショ
 it = Screenshot
+vi = Ảnh chụp
 
 [library.scanning]
 note = A wait panel under a system's name (or "MP4") while its folder is read again (Rescan Folder)
@@ -55,3 +59,4 @@ fr = Analyse…
 de = Wird eingelesen ...
 ja = スキャン中…
 it = Scansione...
+vi = Đang quét...

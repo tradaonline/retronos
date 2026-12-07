@@ -18,6 +18,7 @@ fr = En attente d'un navigateur
 de = Wartet auf einen Browser
 ja = ブラウザの接続待ち
 it = In attesa di un browser
+vi = Đang chờ trình duyệt
 
 [hare.signed_in]
 note = A phone or a computer typed the right PIN
@@ -29,6 +30,7 @@ fr = Un navigateur s'est connecté
 de = Ein Browser hat sich angemeldet
 ja = ブラウザがサインインしました
 it = Accesso da un browser
+vi = Trình duyệt đã đăng nhập
 
 [hare.wrong_pin]
 note = A wrong PIN: how many wrong of how many before a 30-second wait
@@ -40,6 +42,7 @@ fr = PIN incorrect (%d / %d)
 de = Falsche PIN (%d / %d)
 ja = PIN が違います（%d / %d）
 it = PIN errato (%d / %d)
+vi = Sai mã PIN (%d / %d)
 
 [hare.locked]
 note = Too many wrong PINs: the page waits 30 seconds
@@ -51,6 +54,7 @@ fr = PIN bloqué
 de = PIN gesperrt
 ja = PIN がロックされました
 it = PIN bloccato
+vi = Đã khóa PIN
 
 [hare.receiving]
 note = A file coming from the phone or computer onto the card
@@ -62,6 +66,7 @@ fr = Réception de %s
 de = Empfange %s
 ja = %s を受信中
 it = Ricezione di %s
+vi = Đang nhận %s
 
 [hare.received]
 en = Received %s
@@ -72,6 +77,7 @@ fr = Reçu : %s
 de = Empfangen: %s
 ja = %s を受信しました
 it = Ricevuto: %s
+vi = Đã nhận %s
 
 [hare.sending]
 note = A file going from the card to the phone or computer
@@ -83,6 +89,7 @@ fr = Envoi de %s
 de = Sende %s
 ja = %s を送信中
 it = Invio di %s
+vi = Đang gửi %s
 
 [hare.sent]
 en = Sent %s
@@ -93,6 +100,7 @@ fr = Envoyé : %s
 de = Gesendet: %s
 ja = %s を送信しました
 it = Inviato: %s
+vi = Đã gửi %s
 
 [hare.failed]
 note = A file that did not arrive or did not go
@@ -104,6 +112,7 @@ fr = Échec : %s
 de = Fehler: %s
 ja = 失敗：%s
 it = Non riuscito: %s
+vi = Thất bại: %s
 
 [hare.paused]
 note = An upload whose connection broke, its part kept on the card for the page to go on from when it can reach the handheld again
@@ -115,6 +124,7 @@ fr = En pause\u00a0: %s
 de = Pausiert: %s
 ja = 一時停止中：%s
 it = In pausa: %s
+vi = Tạm dừng: %s
 
 [hare.have]
 note = The answer to an upload that asked to go on from a byte the handheld does not have: how many it has (a number of bytes), for the page to go on from there
@@ -126,6 +136,7 @@ fr = la console a %s octets de ce fichier
 de = die Konsole hat %s Bytes dieser Datei
 ja = 本体にはこのファイルの %s バイトがあります
 it = la console ha %s byte di questo file
+vi = máy đang có %s byte của tệp này
 
 [hare.made]
 note = A new folder
@@ -137,6 +148,7 @@ fr = Créé : %s
 de = Erstellt: %s
 ja = %s を作成しました
 it = Creata: %s
+vi = Đã tạo %s
 
 [hare.renamed]
 note = %s is the new name
@@ -148,6 +160,7 @@ fr = Renommé : %s
 de = Umbenannt: %s
 ja = %s に名前を変更しました
 it = Rinominato: %s
+vi = Đã đổi tên %s
 
 [hare.tidied]
 note = The page's Tidy names: how many names, in which folder
@@ -165,6 +178,7 @@ de.other = %d Namen in %s bereinigt
 ja = %2$s で %1$d 件の名前を整理しました
 it.one = %d nome sistemato in %s
 it.other = %d nomi sistemati in %s
+vi = Đã dọn %d tên trong %s
 
 [hare.deleted]
 en = Deleted %s
@@ -175,6 +189,7 @@ fr = Supprimé : %s
 de = Gelöscht: %s
 ja = %s を削除しました
 it = Eliminato: %s
+vi = Đã xóa %s
 
 [hare.box_art]
 note = The page is getting covers for a system's games; %s is the system's folder
@@ -186,6 +201,7 @@ fr = Jaquettes de %s
 de = Cover für %s
 ja = %s のパッケージ画像を取得中
 it = Copertine per %s
+vi = Ảnh bìa cho %s
 
 [hare.sgdb_checking]
 en = Checking a SteamGridDB key
@@ -196,6 +212,7 @@ fr = Vérification d'une clé SteamGridDB
 de = Prüfe einen SteamGridDB-Schlüssel
 ja = SteamGridDB のキーを確認中
 it = Verifica di una chiave SteamGridDB
+vi = Đang kiểm tra khóa SteamGridDB
 
 [hare.sgdb_removed]
 en = SteamGridDB key removed
@@ -206,6 +223,7 @@ fr = Clé SteamGridDB supprimée
 de = SteamGridDB-Schlüssel entfernt
 ja = SteamGridDB のキーを削除しました
 it = Chiave SteamGridDB rimossa
+vi = Đã gỡ khóa SteamGridDB
 
 [hare.logs]
 note = The page is downloading the handheld's logs
@@ -217,6 +235,7 @@ fr = Envoi des journaux
 de = Sende die Protokolle
 ja = ログを送信中
 it = Invio dei log
+vi = Đang gửi nhật ký
 
 [hare.closing]
 note = Asked to stop after the file on its way
@@ -228,6 +247,7 @@ fr = Fermeture après ce fichier
 de = Schließt nach dieser Datei
 ja = このファイルの後に終了します
 it = Chiusura dopo questo file
+vi = Sẽ đóng sau tệp này
 
 # ---- the reasons the page shows ---------------------------------------------------
 
@@ -240,6 +260,7 @@ fr = mémoire insuffisante
 de = zu wenig Speicher
 ja = メモリ不足
 it = memoria esaurita
+vi = hết bộ nhớ
 
 [hare.not_path]
 note = A folder's address the server could not read
@@ -251,6 +272,7 @@ fr = ce n'est pas un chemin
 de = das ist kein Pfad
 ja = 有効なパスではありません
 it = non è un percorso
+vi = đó không phải là đường dẫn
 
 [hare.listing_over]
 note = The card's folders did not fit in one answer
@@ -262,6 +284,7 @@ fr = la liste ne tenait pas
 de = die Liste passte nicht
 ja = 一覧が大きすぎます
 it = elenco troppo lungo
+vi = danh sách quá dài
 
 [hare.cannot_look]
 note = A place outside the card's folders
@@ -273,6 +296,7 @@ fr = ce n'est pas un endroit consultable
 de = hier kannst du nicht nachsehen
 ja = 表示できない場所です
 it = qui non puoi guardare
+vi = không thể xem vị trí này
 
 [hare.no_folder]
 en = no such folder
@@ -283,6 +307,7 @@ fr = ce dossier n'existe pas
 de = diesen Ordner gibt es nicht
 ja = フォルダがありません
 it = cartella inesistente
+vi = không có thư mục đó
 
 [hare.folder_over]
 note = A folder with more in it than one answer holds
@@ -294,6 +319,7 @@ fr = ce dossier contient plus que ce qui tient
 de = der Ordner enthält mehr, als passt
 ja = フォルダの中身が多すぎます
 it = la cartella contiene troppi elementi
+vi = thư mục đó chứa quá nhiều mục
 
 [hare.closing_reply]
 note = A file refused because the handheld is closing File Transfer
@@ -305,6 +331,7 @@ fr = Transfert de fichiers se ferme sur la console
 de = die Dateiübertragung wird auf der Konsole beendet
 ja = 本体のファイル転送を終了しています
 it = Trasferimento file si sta chiudendo sulla console
+vi = Truyền tệp đang đóng trên máy
 
 [hare.not_update_file]
 note = A file sent for the update over the cable that is not one of its files
@@ -316,6 +343,7 @@ fr = ce n'est pas un des fichiers de la mise à jour
 de = das ist keine Datei des Updates
 ja = アップデートのファイルではありません
 it = non è uno dei file dell'aggiornamento
+vi = đó không phải là tệp của bản cập nhật
 
 [hare.no_room]
 note = A file's status in the page's list of uploads
@@ -327,6 +355,7 @@ fr = pas assez d'espace sur la carte
 de = nicht genug Platz auf der Karte
 ja = カードの空き容量が足りません
 it = spazio insufficiente sulla scheda
+vi = không đủ dung lượng trên thẻ
 
 [hare.not_placed]
 note = A file arrived whole but could not take its name on the card
@@ -338,6 +367,7 @@ fr = impossible de le mettre en place
 de = konnte nicht abgelegt werden
 ja = 配置できませんでした
 it = impossibile metterlo al suo posto
+vi = không thể lưu vào đúng vị trí
 
 [hare.not_as_sent]
 note = A file's status in the page's list of uploads: its end was not the one the page puts on it, so it is not stored, and a file of the same name on the card is as it was. Send it again
@@ -349,6 +379,7 @@ fr = pas arrivé tel qu'envoyé, rien n'a été enregistré
 de = nicht wie gesendet angekommen, nichts gespeichert
 ja = 送信したとおりに届かなかったため、保存していません
 it = non è arrivato come inviato, non è stato salvato nulla
+vi = tệp đến không khớp bản gốc, chưa lưu gì
 
 [hare.could_not]
 note = When the handheld gives no reason of its own
@@ -360,6 +391,7 @@ fr = échec
 de = fehlgeschlagen
 ja = できませんでした
 it = impossibile
+vi = không thể thực hiện
 
 [hare.could_not_look]
 note = Box art: the handheld could not say which games want covers
@@ -371,6 +403,7 @@ fr = impossible de vérifier
 de = konnte nicht nachsehen
 ja = 確認できませんでした
 it = impossibile controllare
+vi = không thể kiểm tra
 
 [hare.not_names]
 note = Box art: what the page sent is not libretro's list of names
@@ -382,6 +415,7 @@ fr = ce n'est pas une liste de noms
 de = das ist keine Namensliste
 ja = 名前の一覧ではありません
 it = non è un elenco di nomi
+vi = đó không phải là danh sách tên
 
 [hare.which_shelf]
 en = which shelf?
@@ -392,6 +426,7 @@ fr = quelle liste des jeux ?
 de = welche Spieleliste?
 ja = どのゲーム一覧ですか？
 it = quale elenco giochi?
+vi = kệ nào?
 
 [hare.names_lost]
 en = the names did not arrive
@@ -402,6 +437,7 @@ fr = les noms ne sont pas arrivés
 de = die Namen kamen nicht an
 ja = 名前が届きませんでした
 it = i nomi non sono arrivati
+vi = không nhận được danh sách tên
 
 [hare.could_not_match]
 en = could not match
@@ -412,6 +448,7 @@ fr = impossible d'associer
 de = keine Zuordnung möglich
 ja = 照合できませんでした
 it = impossibile abbinare
+vi = không thể khớp
 
 [hare.not_search]
 note = Album covers: what the page sent is not MusicBrainz's answer
@@ -423,6 +460,7 @@ fr = ce n'est pas une réponse de recherche
 de = das ist keine Suchantwort
 ja = 検索結果ではありません
 it = non è una risposta di ricerca
+vi = đó không phải là kết quả tìm kiếm
 
 [hare.which_album]
 en = which album?
@@ -433,6 +471,7 @@ fr = quel album ?
 de = welches Album?
 ja = どのアルバムですか？
 it = quale album?
+vi = album nào?
 
 [hare.could_not_pick]
 en = could not pick
@@ -443,6 +482,7 @@ fr = impossible de choisir
 de = keine Auswahl möglich
 ja = 選べませんでした
 it = impossibile scegliere
+vi = không thể chọn
 
 [hare.not_key]
 note = Something pasted that is far too long for a key
@@ -454,6 +494,7 @@ fr = ce n'est pas une clé SteamGridDB
 de = das ist kein SteamGridDB-Schlüssel
 ja = SteamGridDB のキーではありません
 it = non è una chiave SteamGridDB
+vi = đó không phải là khóa SteamGridDB
 
 [hare.logs_failed]
 en = the logs could not be packed
@@ -464,6 +505,7 @@ fr = impossible d'empaqueter les journaux
 de = die Protokolle ließen sich nicht packen
 ja = ログをまとめられませんでした
 it = impossibile comprimere i log
+vi = không thể nén nhật ký
 
 [hare.cannot_write]
 note = A place outside the card's folders, or one the page may not change
@@ -475,6 +517,7 @@ fr = ce n'est pas un endroit modifiable
 de = hier kannst du nicht schreiben
 ja = 書き込めない場所です
 it = qui non puoi scrivere
+vi = không thể ghi vào vị trí này
 
 [hare.bad_name]
 note = A new name with a slash in it, or one that is only dots
@@ -486,6 +529,7 @@ fr = ce nom n'est pas utilisable
 de = dieser Name ist nicht nutzbar
 ja = 使えない名前です
 it = nome non utilizzabile
+vi = tên đó không hợp lệ
 
 [hare.long_name]
 en = that name is too long
@@ -496,6 +540,7 @@ fr = ce nom est trop long
 de = dieser Name ist zu lang
 ja = 名前が長すぎます
 it = nome troppo lungo
+vi = tên đó quá dài
 
 [hare.cannot_rename]
 note = One of the card's own folders (ROMs, Music...)
@@ -507,6 +552,7 @@ fr = impossible de renommer cela
 de = das lässt sich nicht umbenennen
 ja = 名前を変更できません
 it = non si può rinominare
+vi = không thể đổi tên mục đó
 
 [hare.not_folder]
 en = not a folder
@@ -517,6 +563,7 @@ fr = ce n'est pas un dossier
 de = kein Ordner
 ja = フォルダではありません
 it = non è una cartella
+vi = không phải là thư mục
 
 [hare.tidy_where]
 note = Tidy names works only there. Music and Audiobooks are the card's folders, by name
@@ -528,6 +575,7 @@ fr = uniquement un dossier de Music ou Audiobooks
 de = nur ein Ordner in Music oder Audiobooks
 ja = Music か Audiobooks の中のフォルダのみ
 it = solo una cartella in Music o Audiobooks
+vi = chỉ áp dụng cho thư mục trong Music hoặc Audiobooks
 
 [hare.reply_long]
 en = reply too long
@@ -538,6 +586,7 @@ fr = réponse trop longue
 de = Antwort zu lang
 ja = 応答が長すぎます
 it = risposta troppo lunga
+vi = phản hồi quá dài
 
 [hare.not_there]
 note = A file or folder deleted by someone else first
@@ -549,6 +598,7 @@ fr = introuvable
 de = nicht mehr da
 ja = すでにありません
 it = non c'è più
+vi = không còn ở đó
 
 [hare.not_empty]
 en = that folder is not empty
@@ -559,6 +609,7 @@ fr = ce dossier n'est pas vide
 de = der Ordner ist nicht leer
 ja = フォルダが空ではありません
 it = la cartella non è vuota
+vi = thư mục đó không trống
 
 [hare.too_much]
 en = too much in one go; delete it in parts
@@ -569,6 +620,7 @@ fr = trop d'un coup ; supprimez-le en plusieurs fois
 de = zu viel auf einmal; lösche es in Teilen
 ja = 一度に削除するには多すぎます。分けて削除してください
 it = troppo in una volta; eliminalo un po' alla volta
+vi = quá nhiều mục cùng lúc; hãy xóa từng phần
 
 [hare.partly_deleted]
 en = some of it could not be deleted
@@ -579,6 +631,7 @@ fr = une partie n'a pas pu être supprimée
 de = einiges ließ sich nicht löschen
 ja = 一部を削除できませんでした
 it = una parte non è stata eliminata
+vi = một phần không thể xóa
 
 [hare.no_shelves]
 note = Box art, from src/hareart.c: the handheld has no systems' lists of games yet
@@ -590,6 +643,7 @@ fr = aucune liste des jeux
 de = keine Spielelisten
 ja = ゲーム一覧がありません
 it = nessun elenco giochi
+vi = chưa có kệ game nào
 
 [hare.no_shelf]
 en = no such shelf
@@ -600,6 +654,7 @@ fr = cette liste des jeux n'existe pas
 de = diese Spieleliste gibt es nicht
 ja = そのゲーム一覧はありません
 it = elenco giochi inesistente
+vi = không có kệ đó
 
 [hare.match_first]
 note = The page must match by name before it matches loosely
@@ -611,6 +666,7 @@ fr = associez d'abord cette liste des jeux par nom
 de = ordne diese Spieleliste zuerst nach Namen zu
 ja = 先にこのゲーム一覧を名前で照合してください
 it = prima abbina questo elenco giochi per nome
+vi = hãy khớp kệ này theo tên trước
 
 [hare.moved]
 note = On the handheld's File Transfer screen: a file or folder dragged into another folder on the page; %s is its name
@@ -622,6 +678,7 @@ fr = Déplacé : %s
 de = Verschoben: %s
 ja = %s を移動しました
 it = Spostato: %s
+vi = Đã chuyển %s
 
 [hare.cannot_move]
 note = The page's message when an entry cannot be moved: a top folder (ROMs, Music...), a folder that is not there, or another card
@@ -633,6 +690,7 @@ fr = Impossible de le déplacer là
 de = Kann nicht dorthin verschoben werden
 ja = そこへは移動できません
 it = Non si può spostare lì
+vi = Không thể chuyển mục này vào đó
 
 [hare.move_into_itself]
 note = The page's message when a folder is dropped onto itself or onto a folder inside it
@@ -644,6 +702,7 @@ fr = Un dossier ne peut pas aller dans lui-même
 de = Ein Ordner kann nicht in sich selbst
 ja = フォルダをそれ自身の中には移動できません
 it = Una cartella non può andare dentro sé stessa
+vi = Không thể chuyển thư mục vào chính nó
 
 [hare.move_exists]
 note = The page's message when a move is refused because the target folder has an entry of that name: first %s the name, second %s the folder
@@ -655,3 +714,4 @@ fr = %s est déjà dans %s
 de = %s ist schon in %s
 ja = %2$s にはすでに %1$s があります
 it = %s è già in %s
+vi = %s đã có trong %s

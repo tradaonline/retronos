@@ -12,6 +12,7 @@ fr = Maj
 de = Groß
 ja = 大文字
 it = Maiusc
+vi = Chữ hoa
 
 [keyboard.unshift]
 note = The X key's name on the capitals: small letters next. tight: about 124 units beside the X glyph
@@ -23,6 +24,7 @@ fr = Min
 de = Klein
 ja = 小文字
 it = Minusc
+vi = Thường
 
 [keyboard.delete]
 note = The B key's name: delete the letter before the cursor. tight: about 124 units beside the B glyph
@@ -34,6 +36,7 @@ fr = Suppr.
 de = Entf.
 ja = 削除
 it = Canc.
+vi = Xóa
 
 [keyboard.done]
 note = The START key's name: the text is done. tight: about 90 units beside the START pill, so OK where done is long
@@ -45,6 +48,7 @@ fr = OK
 de = OK
 ja = 完了
 it = Fatto
+vi = Xong
 
 [keyboard.cursor]
 note = The line under the keyboard: L1/R1 move the cursor
@@ -56,6 +60,7 @@ fr = Curseur
 de = Cursor
 ja = カーソル
 it = Cursore
+vi = Con trỏ
 
 [keyboard.cancel]
 note = The line under the keyboard: MENU closes it without the text
@@ -67,3 +72,4 @@ fr = Annuler
 de = Abbrechen
 ja = キャンセル
 it = Annulla
+vi = Hủy

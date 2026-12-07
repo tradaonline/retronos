@@ -40,6 +40,7 @@ static const struct { lang l; const char *code, *want; } TABLE[] = {
 	{ LANG_DE,      "de",      "german"   },
 	{ LANG_JA,      "ja",      "japanese" },
 	{ LANG_IT,      "it",      "italian"  },
+	{ LANG_VI,      "vi",      "english"  },   /* no Vietnamese on the DS */
 };
 
 static char *slurp(const char *path)

@@ -13,3 +13,4 @@ fr = Autre bouton : retour
 de = Andere Taste: zurück
 ja = 他のボタンで戻る
 it = Altro tasto: indietro
+vi = Nhấn nút khác để quay lại

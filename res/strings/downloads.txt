@@ -14,6 +14,7 @@ fr = Téléchargements
 de = Downloads
 ja = ダウンロード
 it = Download
+vi = Tải xuống
 
 [downloads.running]
 note = A row's value while a download goes on, on its page or behind the screens, and how far it has got: %d is a percent ("41"). Short: it shares the row.
@@ -25,6 +26,7 @@ fr = En cours · %d%%
 de = Lädt · %d%%
 ja = 取得中 · %d%%
 it = In corso · %d%%
+vi = Đang tải · %d%%
 
 [downloads.nothing]
 note = The Download row's value when everything that is in it is on the card already. A value, begun with a capital.
@@ -36,6 +38,7 @@ fr = Rien à télécharger
 de = Nichts zu laden
 ja = すべて取得済み
 it = Niente da scaricare
+vi = Không có gì cần tải
 
 [downloads.to_fetch_n]
 note = The Videos and Achievements rows' value: how many video snaps, or how many games' achievements, a download would get. %d is the count. Short: it shares the row.
@@ -53,6 +56,7 @@ de.other = %d zu laden
 ja = 取得予定 %d
 it.one = %d da scaricare
 it.other = %d da scaricare
+vi = Cần tải %d
 
 [downloads.ready]
 note = The Achievements row's value when every game's achievements are on the card already, so they work with no network. A value, begun with a capital.
@@ -64,6 +68,7 @@ fr = Prêts hors ligne
 de = Offline bereit
 ja = オフライン可
 it = Pronti offline
+vi = Sẵn sàng ngoại tuyến
 
 [downloads.missing_n]
 note = The Covers row's value: how many games have no cover yet. %d is the count. A value, begun with a capital (the Scraper's own, scraper.missing_n, is a fact inside a line).
@@ -81,6 +86,7 @@ de.other = %d fehlen
 ja = %d 件不足
 it.one = %d mancante
 it.other = %d mancanti
+vi = Thiếu %d
 
 [downloads.needs_ss]
 note = The Videos and Names and Details rows' value when no ScreenScraper account is linked: both come only from ScreenScraper. A value, begun with a capital.
@@ -92,6 +98,7 @@ fr = ScreenScraper requis
 de = ScreenScraper fehlt
 ja = ScreenScraper が必要
 it = Richiede ScreenScraper
+vi = Cần ScreenScraper
 
 [downloads.counting]
 note = The page's second line and its rows' values while the page counts what the card has, a system at a time, before it can say what is missing (the page draws at once and fills in). A value, begun with a capital.
@@ -103,6 +110,7 @@ fr = Comptage…
 de = Zählt…
 ja = 数えています…
 it = Conteggio…
+vi = Đang đếm…
 
 [downloads.everything_here]
 note = The page's second line when nothing is missing: every kind that is on is on the card. Also a game's second line in a system's games list when it lacks nothing.
@@ -114,6 +122,7 @@ fr = Tout est là
 de = Alles ist da
 ja = すべてそろっています
 it = C'è tutto
+vi = Đã đủ mọi thứ
 
 [downloads.to_look_up_n]
 note = The Names and Details row's value: how many games' names, years and synopses a download would ask ScreenScraper for. %d is the count. A value, begun with a capital. Short: it shares the row.
@@ -131,6 +140,7 @@ de.other = %d zu suchen
 ja = 照会予定 %d
 it.one = %d da cercare
 it.other = %d da cercare
+vi = Cần tra cứu %d
 
 [downloads.to_download_n]
 note = The Achievements row's value: how many games' achievement sets a download would get. %d is the count. A value, begun with a capital. Short: it shares the row.
@@ -148,6 +158,7 @@ de.other = %d zu laden
 ja = 取得予定 %d
 it.one = %d da scaricare
 it.other = %d da scaricare
+vi = Cần tải về %d
 
 [downloads.sign_in_first]
 note = The Achievements row's value when nobody is signed in to RetroAchievements: A on the row opens the Achievements page, whose A signs in. A value, begun with a capital.
@@ -159,6 +170,7 @@ fr = Connectez-vous d'abord
 de = Erst anmelden
 ja = 先にサインイン
 it = Prima accedi
+vi = Đăng nhập trước
 
 [downloads.add_games]
 note = The line over the keys when the card has no games yet (the page's second line says No games yet): what to do before anything can be downloaded. A message, a full sentence.
@@ -170,6 +182,7 @@ fr = Ajoutez d'abord des jeux sur la carte.
 de = Füge zuerst Spiele zur Karte hinzu.
 ja = 先にカードにゲームを追加してください。
 it = Prima aggiungi dei giochi alla scheda.
+vi = Hãy thêm game vào thẻ nhớ trước.
 
 [downloads.offline_now]
 note = The line over the keys when nothing is left to download, and at the end of a download that went well: covers, videos, names and achievements are on the card and need no network.
@@ -181,6 +194,7 @@ fr = Tout marche hors ligne maintenant
 de = Jetzt geht alles offline
 ja = これでオフラインでも使えます
 it = Ora funziona tutto offline
+vi = Giờ mọi thứ đã dùng được ngoại tuyến
 
 [downloads.on_card]
 note = A fact in the line over the keys: how much room a kind takes on the card. %s is a size ("150 MB").
@@ -192,6 +206,7 @@ fr = %s sur la carte
 de = %s auf der Karte
 ja = カードに %s
 it = %s sulla scheda
+vi = %s trên thẻ nhớ
 
 [downloads.libretro_first]
 note = A fact after a dot in the line over the keys, on Covers: covers are asked of libretro's catalog first, then ScreenScraper and SteamGridDB. libretro is a name, never translated or capitalized.
@@ -203,6 +218,7 @@ fr = libretro d'abord
 de = zuerst libretro
 ja = libretro を優先
 it = prima libretro
+vi = ưu tiên libretro
 
 [downloads.for_on_n]
 note = A fact in the line over the keys, on Videos: whose videos a download gets and on how many systems. %s is Videos for's choice (library.favorites, scraper.all_games, scraper.played: "Favorites"), %d the systems.
@@ -220,6 +236,7 @@ de.other = %s auf %d Systemen
 ja = %s・%d 機種
 it.one = %s su %d sistema
 it.other = %s su %d sistemi
+vi = %s trên %d hệ máy
 
 [downloads.one_request]
 note = The line over the keys on Names and Details: each game's names cost one ScreenScraper request, of the account's requests for the day.
@@ -231,6 +248,7 @@ fr = Une requête ScreenScraper par jeu
 de = Eine ScreenScraper-Anfrage pro Spiel
 ja = 1 ゲームにつき ScreenScraper へ 1 回
 it = Una richiesta a ScreenScraper per gioco
+vi = Mỗi game một yêu cầu ScreenScraper
 
 [downloads.from_ra]
 note = A fact in the line over the keys, on Achievements: where the sets come from.
@@ -242,6 +260,7 @@ fr = De RetroAchievements
 de = Von RetroAchievements
 ja = RetroAchievements から
 it = Da RetroAchievements
+vi = Từ RetroAchievements
 
 [downloads.no_net_adapter]
 note = The line over the keys with no network, on a handheld with no Wi-Fi inside (the Pixel 2): its internet comes from a USB Wi-Fi adapter or a phone's USB tethering.
@@ -253,6 +272,7 @@ fr = Un adaptateur Wi-Fi ou un mobile en USB suffit.
 de = Ein WLAN-Adapter oder Handy per USB geht auch.
 ja = Wi-Fi アダプターや USB でつないだスマホでも使えます。
 it = Basta un adattatore Wi-Fi o un telefono via USB.
+vi = Có thể dùng USB Wi-Fi hoặc chia sẻ mạng từ điện thoại qua USB.
 
 [downloads.no_net_builtin]
 note = The line over the keys with no network, on a handheld with Wi-Fi inside (the Brick): where to connect. MENU is the button's name; Connections is MENU's tab (sysmenu.tab_connections), Wi-Fi its row.
@@ -264,6 +284,7 @@ fr = Connectez-vous dans MENU > Connexions > Wi-Fi.
 de = Verbinde dich unter MENU > Verbindungen > WLAN.
 ja = MENU > 接続 > Wi-Fi で接続してください。
 it = Connettiti in MENU > Connessioni > Wi-Fi.
+vi = Kết nối trong MENU > Kết nối > Wi-Fi.
 
 [downloads.key_open]
 note = The hint by A on a kind's row, a game's row, and Download while a download goes on: it opens that page.
@@ -275,6 +296,7 @@ fr = Ouvrir
 de = Öffnen
 ja = 開く
 it = Apri
+vi = Mở
 
 [downloads.key_on_off]
 note = The hint by LEFT and RIGHT on a kind's row (in or out of Download), and by A on a cell of Systems (this kind on this system). Short: a key's word.
@@ -286,6 +308,7 @@ fr = Oui/Non
 de = An/Aus
 ja = オン/オフ
 it = Sì/No
+vi = Bật/Tắt
 
 [downloads.key_systems]
 note = The hint by Y: the table of every system and kind. Also that page's heading.
@@ -297,6 +320,7 @@ fr = Systèmes
 de = Systeme
 ja = システム
 it = Sistemi
+vi = Hệ máy
 
 [downloads.key_back]
 note = The hint by B on a page opened from another page of Downloads: back to it.
@@ -308,6 +332,7 @@ fr = Retour
 de = Zurück
 ja = 戻る
 it = Indietro
+vi = Quay lại
 
 [downloads.key_delete]
 note = The hint by X on a cell of Systems whose files can be deleted, and the yes of the questions that delete them.
@@ -319,6 +344,7 @@ fr = Supprimer
 de = Löschen
 ja = 削除
 it = Elimina
+vi = Xóa
 
 [downloads.key_games]
 note = The hint by Y on a cell of Systems: that system's games, each with what it has.
@@ -330,6 +356,7 @@ fr = Jeux
 de = Spiele
 ja = ゲーム
 it = Giochi
+vi = Game
 
 [downloads.tile_on_card]
 note = A kind page's left tile, over the count the card has (covers, video snaps), and Settings' row of each kind's room (its page's heading). Title Case in English, sentence case elsewhere.
@@ -341,6 +368,7 @@ fr = Sur la carte
 de = Auf der Karte
 ja = カードにあり
 it = Sulla scheda
+vi = Trên thẻ nhớ
 
 [downloads.tile_missing]
 note = The Covers page's right tile, over how many games have no cover.
@@ -352,6 +380,7 @@ fr = Manquantes
 de = Fehlen
 ja = 不足
 it = Mancanti
+vi = Còn thiếu
 
 [downloads.tile_named]
 note = The Names and Details page's left tile, over how many games have their names and details.
@@ -363,6 +392,7 @@ fr = Nommés
 de = Mit Namen
 ja = 名前あり
 it = Con nome
+vi = Đã có tên
 
 [downloads.tile_to_look_up]
 note = The Names and Details page's right tile, over how many games a download would look up.
@@ -374,6 +404,7 @@ fr = À rechercher
 de = Zu suchen
 ja = 照会予定
 it = Da cercare
+vi = Cần tra cứu
 
 [downloads.none_yet]
 note = A tile's quiet line under its count when the card has none of the kind yet. A fact, lower case as radl.never_checked.
@@ -385,6 +416,7 @@ fr = aucun pour l'instant
 de = noch keine
 ja = まだありません
 it = nessuno per ora
+vi = chưa có
 
 [downloads.all_off]
 note = A tile's quiet line when every system's switch of the kind is off. A fact, lower case.
@@ -396,6 +428,7 @@ fr = tout désactivé
 de = alles aus
 ja = すべてオフ
 it = tutto spento
+vi = đang tắt hết
 
 [downloads.complete_low]
 note = A tile's quiet line when nothing of the kind is missing. A fact, lower case.
@@ -407,6 +440,7 @@ fr = complet
 de = vollständig
 ja = そろっています
 it = completo
+vi = đã đủ
 
 [downloads.names_requests]
 note = The line over the keys on Names and Details: how many names a download asks for, each one ScreenScraper request. %d is the count.
@@ -424,6 +458,7 @@ de.other = %d Namen · je eine ScreenScraper-Anfrage
 ja = %d 件の名前・各 ScreenScraper へ 1 回
 it.one = %d nome · una richiesta a ScreenScraper
 it.other = %d nomi · una richiesta a ScreenScraper ciascuno
+vi = %d tên · mỗi tên một yêu cầu ScreenScraper
 
 [downloads.n_games]
 note = A system's games page's second line: how many games it has. %d is the count.
@@ -441,6 +476,7 @@ de.other = %d Spiele
 ja = %d 本のゲーム
 it.one = %d gioco
 it.other = %d giochi
+vi = %d game
 
 [downloads.has_cover]
 note = What a game has, in a list with dots between under a system's games ("Cover · Video · Names"), and a game's panel's row. The game's box art.
@@ -452,6 +488,7 @@ fr = Jaquette
 de = Cover
 ja = パッケージ画像
 it = Copertina
+vi = Ảnh bìa
 
 [downloads.has_video]
 note = What a game has, in the list under a system's games, and a game's panel's row: its video snap.
@@ -463,6 +500,7 @@ fr = Vidéo
 de = Video
 ja = 動画
 it = Video
+vi = Video
 
 [downloads.has_names]
 note = What a game has, in the list under a system's games: its names and details.
@@ -474,6 +512,7 @@ fr = Noms
 de = Namen
 ja = 名前
 it = Nomi
+vi = Tên
 
 [downloads.has_achievements]
 note = What a game has, in the list under a system's games: its achievement set, ready offline.
@@ -485,6 +524,7 @@ fr = Succès
 de = Erfolge
 ja = 実績
 it = Obiettivi
+vi = Thành tựu
 
 [downloads.w_cover]
 note = One of what a game lacks, in "Missing: cover, names" (downloads.missing_list). Lower case where the language writes it so mid-sentence.
@@ -496,6 +536,7 @@ fr = jaquette
 de = Cover
 ja = パッケージ画像
 it = copertina
+vi = ảnh bìa
 
 [downloads.w_video]
 note = One of what a game lacks, in "Missing: video" (downloads.missing_list).
@@ -507,6 +548,7 @@ fr = vidéo
 de = Video
 ja = 動画
 it = video
+vi = video
 
 [downloads.w_names]
 note = One of what a game lacks, in "Missing: names" (downloads.missing_list).
@@ -518,6 +560,7 @@ fr = noms
 de = Namen
 ja = 名前
 it = nomi
+vi = tên
 
 [downloads.w_achievements]
 note = One of what a game lacks, in "Missing: achievements" (downloads.missing_list).
@@ -529,6 +572,7 @@ fr = succès
 de = Erfolge
 ja = 実績
 it = obiettivi
+vi = thành tựu
 
 [downloads.missing_list]
 note = Under a system's games: what the game under the cursor lacks. %s is a list with commas ("cover, names").
@@ -540,6 +584,7 @@ fr = Manque : %s
 de = Fehlt: %s
 ja = 不足：%s
 it = Manca: %s
+vi = Thiếu: %s
 
 [downloads.nothing_yet]
 note = Under a system's games: the game under the cursor has nothing on the card yet.
@@ -551,6 +596,7 @@ fr = Rien sur la carte pour l'instant
 de = Noch nichts auf der Karte
 ja = まだカードに何もありません
 it = Ancora niente sulla scheda
+vi = Chưa có gì trên thẻ nhớ
 
 [downloads.no_achievements]
 note = Under a system's games: RetroAchievements has no set for the game under the cursor.
@@ -562,6 +608,7 @@ fr = Il n'a pas de succès
 de = Es hat keine Erfolge
 ja = 実績はありません
 it = Non ha obiettivi
+vi = Game này chưa có bộ thành tựu
 
 [downloads.missing]
 note = A game's panel's value: the card has no cover, video or names for it. A value, begun with a capital.
@@ -573,6 +620,7 @@ fr = Manquant
 de = Fehlt
 ja = 不足
 it = Manca
+vi = Thiếu
 
 [downloads.none]
 note = A game's panel's value: RetroAchievements has no set for it. A value, begun with a capital.
@@ -584,6 +632,7 @@ fr = Aucun
 de = Keine
 ja = なし
 it = Nessuno
+vi = Không có
 
 [downloads.not_checked]
 note = A game's panel's value on Achievements: nobody has asked RetroAchievements for its set yet. A value, begun with a capital.
@@ -595,6 +644,7 @@ fr = Pas vérifié
 de = Nicht geprüft
 ja = 未確認
 it = Non controllato
+vi = Chưa kiểm tra
 
 [downloads.on_card_short]
 note = A game's panel's value: its cover, video or names are on the card. A value, begun with a capital.
@@ -606,6 +656,7 @@ fr = Sur la carte
 de = Auf der Karte
 ja = カードにあり
 it = Sulla scheda
+vi = Trên thẻ nhớ
 
 [downloads.signed_in_as]
 note = RetroAchievements' panel, its first line, not a button: who is signed in. %s is the account's name.
@@ -617,6 +668,7 @@ fr = Connecté en tant que %s
 de = Angemeldet als %s
 ja = %s でサインイン中
 it = Accesso come %s
+vi = Đã đăng nhập: %s
 
 [downloads.sign_in_again]
 note = RetroAchievements' panel's row: sign in again, the same or another account.
@@ -628,6 +680,7 @@ fr = Se reconnecter
 de = Neu anmelden
 ja = もう一度サインイン
 it = Accedi di nuovo
+vi = Đăng nhập lại
 
 [downloads.sign_out]
 note = RetroAchievements' panel's row, the yes of its question and the question's heading: the account and its token go from the handheld.
@@ -639,6 +692,7 @@ fr = Se déconnecter
 de = Abmelden
 ja = サインアウト
 it = Esci
+vi = Đăng xuất
 
 [downloads.sign_out_ask]
 note = The question before Sign Out, under downloads.sign_out as the heading; downloads.sign_out_body follows it (panel.join).
@@ -650,6 +704,7 @@ fr = Se déconnecter de RetroAchievements ?
 de = Von RetroAchievements abmelden?
 ja = RetroAchievements からサインアウトしますか？
 it = Uscire da RetroAchievements?
+vi = Đăng xuất khỏi RetroAchievements?
 
 [downloads.sign_out_body]
 note = After the question before Sign Out: nothing earned is lost; unlocks earned offline and not sent yet wait for the next sign-in.
@@ -661,6 +716,7 @@ fr = Vos succès restent sur votre compte. Les déblocages en attente attendent 
 de = Deine Erfolge bleiben in deinem Konto. Wartende Freischaltungen warten auf deine nächste Anmeldung.
 ja = 実績はアカウントに残ります。送信待ちの解除は次のサインインまで待ちます。
 it = I tuoi obiettivi restano sul tuo account. Gli sblocchi in attesa aspettano il prossimo accesso.
+vi = Thành tựu vẫn được giữ trên tài khoản. Các thành tựu mở khóa chờ gửi sẽ được đồng bộ ở lần đăng nhập tới.
 
 [downloads.under_1mb]
 note = On the Card's value for Names and Details: names and synopses take less than a megabyte. A value, begun with a capital.
@@ -672,6 +728,7 @@ fr = Moins de 1 Mo
 de = Unter 1 MB
 ja = 1 MB 未満
 it = Meno di 1 MB
+vi = Dưới 1 MB
 
 [downloads.storage_too]
 note = On the Card's note under its rows: MENU > Storage (storage.title) counts the same files.
@@ -683,6 +740,7 @@ fr = Le stockage les compte aussi.
 de = Speicher zählt sie auch.
 ja = ストレージでも数えています。
 it = Anche Archiviazione li conta.
+vi = Mục Bộ nhớ cũng tính phần này.
 
 [downloads.cover_where]
 note = A message on A on On the Card's Covers: covers are not deleted all at once; one cover is changed on its game's Cover and Video page (media.row).
@@ -694,6 +752,7 @@ fr = Une jaquette se change sur la page Jaquette et vidéo du jeu.
 de = Ein Cover änderst du auf der Seite „Cover und Video“ des Spiels.
 ja = パッケージ画像はゲームの「パッケージ画像と動画」で変えます。
 it = Una copertina si cambia nella pagina Copertina e video del gioco.
+vi = Ảnh bìa được đổi ở trang Ảnh bìa và Video của từng game.
 
 [downloads.names_stay]
 note = A message on A on On the Card's Names and Details: names are not deleted.
@@ -705,6 +764,7 @@ fr = Les noms restent avec les jeux.
 de = Die Namen bleiben bei den Spielen.
 ja = 名前はゲームに残ります。
 it = I nomi restano con i giochi.
+vi = Tên được giữ lại cùng game.
 
 [downloads.delete_videos_ask]
 note = The question on A on On the Card's Videos, and on Delete on the Video Snaps page, under storage.delete_snaps as the heading; downloads.delete_videos_body follows it (panel.join).
@@ -716,6 +776,7 @@ fr = Supprimer tous les aperçus vidéo ?
 de = Alle Videovorschauen löschen?
 ja = すべての動画プレビューを削除しますか？
 it = Eliminare tutte le anteprime video?
+vi = Xóa toàn bộ video xem trước?
 
 [downloads.delete_videos_body]
 note = Under a question that deletes video snaps: %s is the room that comes back ("525 MB").
@@ -727,6 +788,7 @@ fr = %s libérés. Un téléchargement peut les récupérer.
 de = %s werden frei. Ein Download holt sie wieder.
 ja = %s 空きます。ダウンロードでまた取得できます。
 it = Si liberano %s. Un download può riprenderli.
+vi = Sẽ giải phóng %s. Bạn có thể tải lại sau.
 
 [downloads.delete_sys_videos_ask]
 note = The question on X on a Videos cell of Systems, and on a system's page of Storage, Delete Video Snaps: %s is the system's name ("SNES"). Under storage.delete_snaps as the heading; downloads.delete_videos_body follows it (panel.join).
@@ -738,6 +800,7 @@ fr = Supprimer les aperçus vidéo de %s ?
 de = Die Videovorschauen von %s löschen?
 ja = %s の動画プレビューを削除しますか？
 it = Eliminare le anteprime video di %s?
+vi = Xóa video xem trước của %s?
 
 [downloads.delete_sets_ask]
 note = The question on A on On the Card's Achievements: every downloaded achievement set. Under downloads.delete_sets_heading; downloads.delete_sets_body follows it (panel.join).
@@ -749,6 +812,7 @@ fr = Supprimer toutes les listes de succès ?
 de = Alle Erfolgslisten löschen?
 ja = すべての実績セットを削除しますか？
 it = Eliminare tutti i set di obiettivi?
+vi = Xóa toàn bộ bộ thành tựu?
 
 [downloads.delete_sys_sets_ask]
 note = The question on X on an Achievements cell of Systems: %s is the system's name. Under downloads.delete_sets_heading; downloads.delete_sets_body follows it (panel.join).
@@ -760,6 +824,7 @@ fr = Supprimer les listes de succès de %s ?
 de = Die Erfolgslisten von %s löschen?
 ja = %s の実績セットを削除しますか？
 it = Eliminare i set di obiettivi di %s?
+vi = Xóa các bộ thành tựu của %s?
 
 [downloads.delete_sets_body]
 note = Under a question that deletes achievement sets: %s is the room that comes back. What was earned stays on the RetroAchievements account.
@@ -771,6 +836,7 @@ fr = %s libérés. Ce que vous avez gagné reste sur votre compte.
 de = %s werden frei. Was du erreicht hast, bleibt in deinem Konto.
 ja = %s 空きます。獲得した実績はアカウントに残ります。
 it = Si liberano %s. Ciò che hai ottenuto resta sul tuo account.
+vi = Sẽ giải phóng %s. Thành tựu bạn đã đạt vẫn còn trên tài khoản.
 
 [downloads.delete_sets_heading]
 note = The heading of the questions that delete achievement sets (downloads.delete_sets_ask, downloads.delete_sys_sets_ask). A heading, the action.
@@ -782,6 +848,7 @@ fr = Supprimer les listes de succès
 de = Erfolgslisten löschen
 ja = 実績セットを削除
 it = Elimina set di obiettivi
+vi = Xóa bộ thành tựu
 
 [downloads.you_stopped]
 note = The second line of a download's end page after Y stopped it.
@@ -793,6 +860,7 @@ fr = Vous l'avez arrêté.
 de = Du hast ihn gestoppt.
 ja = 停止しました。
 it = L'hai fermato.
+vi = Bạn đã dừng tải.
 
 [downloads.next_from_missing]
 note = The line over the keys at the end of a download that stopped: nothing is lost, the next one starts from what is still missing.
@@ -804,6 +872,7 @@ fr = Le prochain téléchargement reprend ce qui manque
 de = Der nächste Download beginnt mit dem, was fehlt
 ja = 次のダウンロードは足りない分から始まります
 it = Il prossimo download parte da ciò che manca
+vi = Lần tải tiếp theo sẽ bắt đầu từ phần còn thiếu
 
 [downloads.done_news]
 note = Zyper's bubble on the shelf, its first line, when a download that went on behind the screens has ended well.
@@ -815,6 +884,7 @@ fr = Téléchargements terminés
 de = Downloads fertig
 ja = ダウンロード完了
 it = Download completati
+vi = Tải xuống hoàn tất
 
 [downloads.n_covers]
 note = Zyper's bubble's second line after a download: covers that came. %d is the count; two such facts with a dot between.
@@ -832,6 +902,7 @@ de.other = %d Cover
 ja = パッケージ画像 %d 件
 it.one = %d copertina
 it.other = %d copertine
+vi = %d ảnh bìa
 
 [downloads.n_sets]
 note = Zyper's bubble's second line after a download: achievement sets that came. %d is the count.
@@ -849,6 +920,7 @@ de.other = %d Erfolgslisten
 ja = 実績セット %d 件
 it.one = %d set di obiettivi
 it.other = %d set di obiettivi
+vi = %d bộ thành tựu
 
 [downloads.n_videos]
 note = Zyper's bubble's second line after a download: video snaps that came. %d is the count.
@@ -866,6 +938,7 @@ de.other = %d Videos
 ja = 動画 %d 件
 it.one = %d video
 it.other = %d video
+vi = %d video
 
 [downloads.n_names]
 note = Zyper's bubble's second line after a download: games whose names and details came. %d is the count.
@@ -883,6 +956,7 @@ de.other = %d Namen
 ja = 名前 %d 件
 it.one = %d nome
 it.other = %d nomi
+vi = %d tên
 
 [downloads.get_missing]
 note = A game's panel's last row: get everything the game lacks, its names, cover, video and achievements, one after another, in the panel.
@@ -894,6 +968,7 @@ fr = Récupérer ce qui manque
 de = Fehlendes holen
 ja = 足りないものを取得
 it = Prendi ciò che manca
+vi = Tải phần còn thiếu
 
 [downloads.getting]
 note = A game's panel's value while its file is on the way. A value, begun with a capital.
@@ -905,6 +980,7 @@ fr = Récupération…
 de = Wird geholt…
 ja = 取得中…
 it = Download…
+vi = Đang tải…
 
 [downloads.kind_cheats]
 note = The Cheats kind: its row on the page (codes for games, from libretro's cheat list), its page's heading, a game's panel's row, and what a game has under a system's games.
@@ -916,6 +992,7 @@ fr = Codes de triche
 de = Cheats
 ja = チート
 it = Trucchi
+vi = Cheat
 
 [downloads.to_check_n]
 note = The Cheats row's value: how many games a download would look up in libretro's cheat list. %d is the count. A value, begun with a capital. Short: it shares the row.
@@ -933,6 +1010,7 @@ de.other = %d zu prüfen
 ja = 確認予定 %d
 it.one = %d da controllare
 it.other = %d da controllare
+vi = %d cần tra
 
 [downloads.from_libretro_db]
 note = The line over the keys on Cheats: where the cheats come from and their license. libretro-database is a name; CC BY-SA 4.0 is a license's name: neither is translated.
@@ -944,6 +1022,7 @@ fr = De libretro-database · CC BY-SA 4.0
 de = Von libretro-database · CC BY-SA 4.0
 ja = libretro-database から · CC BY-SA 4.0
 it = Da libretro-database · CC BY-SA 4.0
+vi = Từ libretro-database · CC BY-SA 4.0
 
 [downloads.w_cheats]
 note = One of what a game lacks, in "Missing: cheats" (downloads.missing_list).
@@ -955,6 +1034,7 @@ fr = codes de triche
 de = Cheats
 ja = チート
 it = trucchi
+vi = cheat
 
 [downloads.no_cheats]
 note = Under a system's games: libretro's cheat list has nothing for the game under the cursor.
@@ -966,6 +1046,7 @@ fr = libretro n'a pas de codes pour lui
 de = libretro hat keine Cheats dafür
 ja = libretro にはこのゲームのチートがありません
 it = libretro non ha trucchi per questo gioco
+vi = libretro không có cheat cho game này
 
 [downloads.libretro_no_answer]
 note = The second line of a download's end page when libretro's cheat list did not come (no answer, or not a list it can read); the other kinds still came.
@@ -977,6 +1058,7 @@ fr = La liste de codes de libretro n'a pas répondu.
 de = Die Cheat-Liste von libretro hat nicht geantwortet.
 ja = libretro のチート一覧から応答がありません。
 it = L'elenco dei trucchi di libretro non ha risposto.
+vi = Danh sách cheat của libretro không phản hồi.
 
 [downloads.delete_cheats_ask]
 note = The question on A on On the Card's Cheats: every cheat file the download brought. Under downloads.delete_cheats_heading; downloads.delete_cheats_body follows it (panel.join).
@@ -988,6 +1070,7 @@ fr = Supprimer les codes téléchargés ?
 de = Die geladenen Cheats löschen?
 ja = ダウンロードしたチートを削除しますか？
 it = Eliminare i trucchi scaricati?
+vi = Xóa các cheat đã tải?
 
 [downloads.delete_sys_cheats_ask]
 note = The question on X on a Cheats cell of Systems: %s is the system's name. Under downloads.delete_cheats_heading; downloads.delete_cheats_body follows it (panel.join).
@@ -999,6 +1082,7 @@ fr = Supprimer les codes de %s ?
 de = Die Cheats von %s löschen?
 ja = %s のチートを削除しますか？
 it = Eliminare i trucchi di %s?
+vi = Xóa các cheat của %s?
 
 [downloads.delete_cheats_body]
 note = Under a question that deletes downloaded cheats: your own .cht files stay; a cheat that was on turns off.
@@ -1010,6 +1094,7 @@ fr = Vos propres fichiers restent. Les codes actifs se désactivent.
 de = Deine eigenen Dateien bleiben. Aktive Cheats gehen aus.
 ja = 自分のファイルは残ります。オンのチートはオフになります。
 it = I tuoi file restano. I trucchi attivi si spengono.
+vi = File của bạn vẫn được giữ lại. Các cheat đang bật sẽ tắt.
 
 [downloads.delete_cheats_heading]
 note = The heading of the questions that delete downloaded cheats (downloads.delete_cheats_ask, downloads.delete_sys_cheats_ask). A heading, the action.
@@ -1021,6 +1106,7 @@ fr = Supprimer les codes
 de = Cheats löschen
 ja = チートを削除
 it = Elimina trucchi
+vi = Xóa cheat
 
 [downloads.n_cheats]
 note = Zyper's bubble's second line after a download: games whose cheats came. %d is the count.
@@ -1038,3 +1124,4 @@ de.other = Cheats für %d Spiele
 ja = チート %d 本分
 it.one = trucchi per %d gioco
 it.other = trucchi per %d giochi
+vi = cheat của %d game

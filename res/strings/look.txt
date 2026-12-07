@@ -12,6 +12,7 @@ fr = Couleur d'accent
 de = Akzentfarbe
 ja = アクセント
 it = Colore d'accento
+vi = Màu nhấn
 
 [look.bg_light]
 note = A row of the Theme page: the light theme's background tone
@@ -23,6 +24,7 @@ fr = Fond clair
 de = Heller Hintergrund
 ja = ライトの背景
 it = Sfondo chiaro
+vi = Nền sáng
 
 [look.bg_dark]
 note = A row of the Theme page: the dark theme's background tone
@@ -34,6 +36,7 @@ fr = Fond sombre
 de = Dunkler Hintergrund
 ja = ダークの背景
 it = Sfondo scuro
+vi = Nền tối
 
 [look.folders]
 note = A row of the Theme page: the color of every folder of games on the shelves and of the consoles' folders on the File Transfer page, each system's own (System Colors) or one accent for all
@@ -45,6 +48,7 @@ fr = Couleur des dossiers
 de = Ordnerfarbe
 ja = フォルダの色
 it = Colore cartelle
+vi = Màu thư mục
 
 [look.folders_system]
 note = Folder Color's first value, as it ships: each folder in its own system's color (systems.cfg's), as before this row. Short: it stands beside a mark in Folder Color's row, and "per system" reads as well
@@ -56,6 +60,7 @@ fr = Par système
 de = Systemfarben
 ja = システムごとの色
 it = Per sistema
+vi = Theo từng hệ máy
 
 [look.corners]
 note = A row of the Theme page: panels and highlights rounded or square
@@ -67,6 +72,7 @@ fr = Coins
 de = Ecken
 ja = 角
 it = Angoli
+vi = Góc bo
 
 [look.rounded]
 note = Corners' value
@@ -78,6 +84,7 @@ fr = Arrondis
 de = Abgerundet
 ja = 丸
 it = Arrotondati
+vi = Bo tròn
 
 [look.square]
 note = Corners' value
@@ -89,6 +96,7 @@ fr = Droits
 de = Eckig
 ja = 四角
 it = Squadrati
+vi = Vuông
 
 [look.highlight]
 note = A row of the Theme page (the focus lab, 2026-11-19): how the item in focus is marked on the home and the shelves; its values are Bar, Border, Lift and None
@@ -100,6 +108,7 @@ fr = Surbrillance
 de = Hervorhebung
 ja = ハイライト
 it = Evidenziazione
+vi = Kiểu chọn
 
 [look.focus_bar]
 note = Highlight's value: the item in focus grows a little, a short bar under it (as it ships)
@@ -111,6 +120,7 @@ fr = Barre
 de = Balken
 ja = バー
 it = Barra
+vi = Thanh gạch
 
 [look.focus_border]
 note = Highlight's value: a ring in the accent color round the item in focus
@@ -122,6 +132,7 @@ fr = Contour
 de = Rahmen
 ja = 枠
 it = Bordo
+vi = Viền
 
 [look.focus_lift]
 note = Highlight's value: the item in focus rises on a soft shadow
@@ -133,6 +144,7 @@ fr = Relief
 de = Anheben
 ja = 浮き上がり
 it = Rilievo
+vi = Nổi lên
 
 [look.focus_none]
 note = Highlight's value: no mark (agrees with Highlight's own word where a language has genders)
@@ -144,6 +156,7 @@ fr = Aucune
 de = Keine
 ja = なし
 it = Nessuna
+vi = Không
 
 [look.focus_bar_note]
 note = Under Highlight's list, beside its picture, for Bar: what it does, one sentence
@@ -155,6 +168,7 @@ fr = L'élément sélectionné grandit un peu, avec une petite barre dessous.
 de = Das ausgewählte Element wird größer, mit kurzem Balken darunter.
 ja = 選択中の項目が少し大きくなり、下に短いバーが付きます。
 it = L'elemento selezionato si ingrandisce un po', con una barretta sotto.
+vi = Mục đang chọn phóng to nhẹ và có thanh ngắn bên dưới.
 
 [look.focus_border_note]
 note = Under Highlight's list, beside its picture, for Border: what it does, one sentence
@@ -166,6 +180,7 @@ fr = Un contour de la couleur d'accent entoure l'élément sélectionné.
 de = Ein Rahmen in der Akzentfarbe umgibt das ausgewählte Element.
 ja = 選択中の項目をアクセントの色の枠が囲みます。
 it = Un bordo del colore d'accento circonda l'elemento selezionato.
+vi = Một viền màu nhấn bao quanh mục đang chọn.
 
 [look.focus_lift_note]
 note = Under Highlight's list, beside its picture, for Lift: what it does, one sentence
@@ -177,6 +192,7 @@ fr = L'élément sélectionné s'élève sur une ombre douce.
 de = Das ausgewählte Element hebt sich auf einem weichen Schatten ab.
 ja = 選択中の項目がやわらかい影の上に浮き上がります。
 it = L'elemento selezionato si solleva su un'ombra morbida.
+vi = Mục đang chọn nhô lên trên lớp bóng mờ.
 
 [look.focus_none_note]
 note = Under Highlight's list, beside its picture, for None: what it does, one sentence
@@ -188,6 +204,7 @@ fr = Sans repère : l'élément sélectionné grandit et les autres s'estompent.
 de = Keine Markierung: Das Element wächst, die anderen treten zurück.
 ja = 印なし：選択中の項目が大きくなり、ほかの項目は控えめになります。
 it = Nessun segno: l'elemento selezionato si ingrandisce e gli altri si attenuano.
+vi = Không đánh dấu: mục đang chọn phóng to và các mục khác lùi lại.
 
 [look.zyper]
 note = A row of the Theme page: Zyper in the menus' corner, the song pop-up and the achievement notice, On or Off
@@ -199,6 +216,7 @@ fr = Zyper
 de = Zyper
 ja = Zyper
 it = Zyper
+vi = Zyper
 
 [look.reset]
 note = The Theme page's last row: the accent, tones, folders' color, corners, Highlight and Zyper as ZyperOS ships them
@@ -210,6 +228,7 @@ fr = Réinitialiser
 de = Zurücksetzen
 ja = 初期設定に戻す
 it = Ripristina
+vi = Khôi phục mặc định
 
 [look.accent_lime]
 note = An accent's name, Accent's value
@@ -221,6 +240,7 @@ fr = Citron vert
 de = Limette
 ja = ライム
 it = Lime
+vi = Xanh chanh
 
 [look.accent_green]
 note = An accent's name, Accent's value
@@ -232,6 +252,7 @@ fr = Vert
 de = Grün
 ja = グリーン
 it = Verde
+vi = Xanh lá
 
 [look.accent_teal]
 note = An accent's name, Accent's value
@@ -243,6 +264,7 @@ fr = Turquoise
 de = Petrol
 ja = ティール
 it = Verde acqua
+vi = Xanh ngọc
 
 [look.accent_blue]
 note = An accent's name, Accent's value
@@ -254,6 +276,7 @@ fr = Bleu
 de = Blau
 ja = ブルー
 it = Blu
+vi = Xanh dương
 
 [look.accent_purple]
 note = An accent's name, Accent's value
@@ -265,6 +288,7 @@ fr = Violet
 de = Lila
 ja = パープル
 it = Viola
+vi = Tím
 
 [look.accent_pink]
 note = An accent's name, Accent's value
@@ -276,6 +300,7 @@ fr = Rose
 de = Rosa
 ja = ピンク
 it = Rosa
+vi = Hồng
 
 [look.accent_red]
 note = An accent's name, Accent's value
@@ -287,6 +312,7 @@ fr = Rouge
 de = Rot
 ja = レッド
 it = Rosso
+vi = Đỏ
 
 [look.accent_orange]
 note = An accent's name, Accent's value
@@ -298,6 +324,7 @@ fr = Orange
 de = Orange
 ja = オレンジ
 it = Arancione
+vi = Cam
 
 [look.accent_yellow]
 note = An accent's name, Accent's value
@@ -309,6 +336,7 @@ fr = Jaune
 de = Gelb
 ja = イエロー
 it = Giallo
+vi = Vàng
 
 [look.accent_silver]
 note = An accent's name, Accent's value
@@ -320,6 +348,7 @@ fr = Argent
 de = Silber
 ja = シルバー
 it = Argento
+vi = Bạc
 
 [look.tone_warm]
 note = The light background as it ships, Beard: a warm grey
@@ -331,6 +360,7 @@ fr = Chaud
 de = Warm
 ja = ウォーム
 it = Caldo
+vi = Ấm
 
 [look.tone_neutral]
 note = A light background: a neutral grey
@@ -342,6 +372,7 @@ fr = Neutre
 de = Neutral
 ja = ニュートラル
 it = Neutro
+vi = Trung tính
 
 [look.tone_cool]
 note = A light background: a cool grey
@@ -353,6 +384,7 @@ fr = Froid
 de = Kühl
 ja = クール
 it = Freddo
+vi = Lạnh
 
 [look.tone_black]
 note = The dark background as it ships, Salt & Pepper: black
@@ -364,6 +396,7 @@ fr = Noir
 de = Schwarz
 ja = ブラック
 it = Nero
+vi = Đen
 
 [look.tone_deepblue]
 note = A dark background: a deep blue
@@ -375,6 +408,7 @@ fr = Bleu nuit
 de = Tiefblau
 ja = ディープブルー
 it = Blu notte
+vi = Xanh đậm
 
 [look.tone_darkgrey]
 note = A dark background: a dark grey
@@ -386,6 +420,7 @@ fr = Gris foncé
 de = Dunkelgrau
 ja = ダークグレー
 it = Grigio scuro
+vi = Xám đậm
 
 [look.night_from]
 note = A row of Night Mode's page, quiet unless Night Mode is By Hours or Appearance is Auto: the time Night Mode turns on, and Appearance's Auto turns dark (its value a time, 9:00 PM)
@@ -397,6 +432,7 @@ fr = Nuit dès
 de = Nacht ab
 ja = 開始
 it = Notte dalle
+vi = Ban đêm từ
 
 [look.night_until]
 note = A row of Night Mode's page, under Night From, quiet unless Night Mode is By Hours or Appearance is Auto: the time Night Mode turns off, and Appearance's Auto turns light (its value a time, 7:00 AM)
@@ -408,6 +444,7 @@ fr = Jusqu'à
 de = Bis
 ja = 終了
 it = Fino alle
+vi = Đến
 
 [look.time_12h]
 note = A time of day in 12-hour time on Auto Hours: %1$d:%2$02d the time, %3$s AM or PM (7:00 AM)
@@ -419,3 +456,4 @@ fr = %1$d:%2$02d %3$s
 de = %1$d:%2$02d %3$s
 ja = %3$s%1$d:%2$02d
 it = %1$d:%2$02d %3$s
+vi = %d:%02d %s

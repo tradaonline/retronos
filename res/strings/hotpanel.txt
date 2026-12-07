@@ -12,6 +12,7 @@ fr = Scannez le code\u00a0: la page s'ouvre sur le téléphone.
 de = Scanne den Code. Die Seite öffnet sich am Handy.
 ja = スキャンして接続。スマホでページが開きます。
 it = Inquadra il codice: la pagina si apre sul telefono.
+vi = Quét để kết nối. Trang sẽ mở trên điện thoại.
 
 [hotpanel.network]
 note = Beside the QR code, above the network's name.
@@ -23,6 +24,7 @@ fr = Réseau
 de = Netzwerk
 ja = ネットワーク
 it = Rete
+vi = Mạng
 
 [hotpanel.phones]
 note = Under the code: a row label; its value is how many phones joined the network.
@@ -34,6 +36,7 @@ fr = Téléphones
 de = Handys
 ja = スマホ
 it = Telefoni
+vi = Điện thoại
 
 [hotpanel.starting]
 note = The Phones row's value while the network starts. A value, begun with a capital.
@@ -45,6 +48,7 @@ fr = Démarrage
 de = Startet
 ja = 起動中
 it = Avvio
+vi = Đang bật
 
 [hotpanel.joined]
 note = The Phones row's value: how many phones joined the handheld's network.
@@ -62,3 +66,4 @@ de.other = %d verbunden
 ja = %d 台接続済み
 it.one = %d connesso
 it.other = %d connessi
+vi = %d đã kết nối

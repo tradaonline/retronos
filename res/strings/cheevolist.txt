@@ -11,6 +11,7 @@ fr = %s\n%d / %d · %d / %d points
 de = %s\n%d / %d · %d / %d Punkte
 ja = %s\n%d / %d · %d / %d ポイント
 it = %s\n%d / %d · %d / %d punti
+vi = %s\n%d / %d · %d / %d điểm
 
 [cheevolist.no_description]
 note = One achievement opened with A, when the set gives it no description
@@ -22,6 +23,7 @@ fr = Ce succès n'a pas de description.
 de = Keine Beschreibung vorhanden.
 ja = この実績には説明がありません。
 it = Questo obiettivo non ha una descrizione.
+vi = Bộ thành tựu này không có mô tả.
 
 [cheevolist.points]
 note = A row under one achievement's description: the points it is worth
@@ -33,6 +35,7 @@ fr = Points
 de = Punkte
 ja = ポイント
 it = Punti
+vi = Điểm
 
 [cheevolist.status]
 note = A row under one achievement's description: whether it is earned (its value cheevolist.earned or cheevolist.not_earned)
@@ -44,6 +47,7 @@ fr = Statut
 de = Status
 ja = 状態
 it = Stato
+vi = Trạng thái
 
 [cheevolist.earned]
 note = The Status row's value: the achievement is earned (pt-BR: a conquista, feminine)
@@ -55,6 +59,7 @@ fr = Obtenu
 de = Erhalten
 ja = 解除済み
 it = Ottenuto
+vi = Đã đạt
 
 [cheevolist.not_earned]
 note = The Status row's value: not earned yet
@@ -66,6 +71,7 @@ fr = Non obtenu
 de = Nicht erhalten
 ja = 未解除
 it = Non ottenuto
+vi = Chưa đạt
 
 [cheevolist.unlocked]
 note = The small line of the notice over a game as it starts: earned of all the game's achievements; the game's name is the large line
@@ -77,6 +83,7 @@ fr = %d sur %d débloqués
 de = %d von %d freigeschaltet
 ja = %d / %d 解除済み
 it = %d di %d sbloccati
+vi = Đã mở khóa %d / %d
 
 [cheevolist.heading_waiting]
 note = The list's heading as cheevolist.heading, when some of this game's achievements were earned offline and wait to be sent: %s the game's name, then earned of all achievements, then how many wait. The points are left out so the line fits; each row still shows its points.
@@ -94,6 +101,7 @@ de.other = %s\n%d / %d · %d noch zu senden
 ja = %s\n%d / %d · 送信待ち %d
 it.one = %s\n%d / %d · %d da inviare
 it.other = %s\n%d / %d · %d da inviare
+vi = %s\n%d / %d · %d chờ gửi
 
 [cheevolist.earned_waiting]
 note = The Status row's value: earned, offline, and not on the RetroAchievements account yet (pt-BR: a conquista, feminine)
@@ -105,3 +113,4 @@ fr = Obtenu, à envoyer
 de = Erhalten, noch zu senden
 ja = 解除済み・送信待ち
 it = Ottenuto, da inviare
+vi = Đã đạt, chưa gửi

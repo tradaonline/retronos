@@ -15,6 +15,7 @@ fr = %d min
 de = %d min
 ja = %d 分
 it = %d min
+vi = %d phút
 
 [corner.time_h]
 note = The corner's time left, a whole number of hours: %d is the hours
@@ -26,6 +27,7 @@ fr = %d h
 de = %d h
 ja = %d 時間
 it = %d h
+vi = %d giờ
 
 [corner.time_h_min]
 note = The corner's time left in hours and minutes: the hours, then the minutes
@@ -37,6 +39,7 @@ fr = %d h %d min
 de = %d h %d min
 ja = %d 時間 %d 分
 it = %d h %d min
+vi = %d giờ %d phút
 
 [corner.held]
 note = The corner's battery, Time Left, on the cable and held at the Charge Limit: replaces the time, beside the plug mark
@@ -48,6 +51,7 @@ fr = En pause
 de = Gehalten
 ja = 保持中
 it = In pausa
+vi = Đang giữ
 
 [corner.full]
 note = The corner's battery, Time Left, on the cable and full: replaces the time
@@ -59,3 +63,4 @@ fr = Chargé
 de = Geladen
 ja = 充電完了
 it = Carica
+vi = Đã đầy

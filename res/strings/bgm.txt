@@ -11,3 +11,4 @@ fr = Lecture en cours
 de = Jetzt läuft
 ja = 再生中
 it = In riproduzione
+vi = Đang phát

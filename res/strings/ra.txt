@@ -11,6 +11,7 @@ fr = l'identifiant et le mot de passe sont requis
 de = Benutzername und Passwort sind nötig
 ja = ユーザー名とパスワードが必要です
 it = servono utente e password
+vi = cần nhập cả tên người dùng và mật khẩu
 
 [ra.sign_in_no_network]
 en = not on a network
@@ -21,6 +22,7 @@ fr = pas connecté à un réseau
 de = kein Netzwerk
 ja = ネットワーク未接続
 it = nessuna rete
+vi = chưa kết nối mạng
 
 [ra.sign_in_no_reach]
 en = could not reach retroachievements.org
@@ -31,6 +33,7 @@ fr = impossible de joindre retroachievements.org
 de = retroachievements.org nicht erreichbar
 ja = retroachievements.org に接続できません
 it = impossibile raggiungere retroachievements.org
+vi = không thể kết nối retroachievements.org
 
 [ra.sign_in_wrong]
 note = The site answered that the user name or the password is wrong (its HTTP 401)
@@ -42,6 +45,7 @@ fr = identifiant ou mot de passe incorrect
 de = Benutzername oder Passwort falsch
 ja = ユーザー名またはパスワードが違います
 it = utente o password errati
+vi = sai tên người dùng hoặc mật khẩu
 
 [ra.sign_in_http_answer]
 note = The site answered, but with an HTTP error or a redirect rather than a sign-in, for a reason other than a wrong password. %d is the HTTP status it answered with (403, 503, ...), a number a person can look up or pass on; keep "HTTP" and the number as they are
@@ -53,6 +57,7 @@ fr = retroachievements.org n'a pas permis la connexion (HTTP %d)
 de = retroachievements.org lässt die Anmeldung nicht zu (HTTP %d)
 ja = retroachievements.org にサインインできませんでした（HTTP %d）
 it = retroachievements.org non ha permesso l'accesso (HTTP %d)
+vi = retroachievements.org từ chối đăng nhập (HTTP %d)
 
 [ra.sign_in_refused]
 note = The site said no and gave no reason
@@ -64,6 +69,7 @@ fr = refusé
 de = abgelehnt
 ja = 拒否されました
 it = rifiutato
+vi = bị từ chối
 
 [ra.sign_in_no_token]
 note = The site said yes but sent no token, the key the handheld keeps instead of the password
@@ -75,3 +81,4 @@ fr = pas de jeton dans la réponse
 de = kein Token in der Antwort
 ja = 応答にトークンがありません
 it = nessun token nella risposta
+vi = không có token trong phản hồi

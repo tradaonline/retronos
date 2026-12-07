@@ -12,6 +12,7 @@ fr = Musique
 de = Musik
 ja = 音楽
 it = Musica
+vi = Nhạc nền
 
 [music.volume]
 note = Menu Music's row: how loud, under the system's volume
@@ -23,6 +24,7 @@ fr = Volume
 de = Lautstärke
 ja = 音量
 it = Volume
+vi = Âm lượng
 
 [music.builtin]
 note = Menu Music's row: whether ZyperOS's own tracks play along with yours. On or Off.
@@ -34,6 +36,7 @@ fr = Pistes ZyperOS
 de = ZyperOS-Titel
 ja = ZyperOS の曲
 it = Tracce di ZyperOS
+vi = Nhạc của ZyperOS
 
 [music.track]
 note = Menu Music's row: Shuffle, or one track over and over
@@ -45,6 +48,7 @@ fr = Piste
 de = Titel
 ja = 曲
 it = Traccia
+vi = Bài nhạc
 
 [music.popup]
 note = review: Menu Music's row: whether Zyper says each new song's name on the shelf
@@ -56,6 +60,7 @@ fr = Titre du morceau
 de = Titelanzeige
 ja = 曲名ポップアップ
 it = Avviso brano
+vi = Hiện tên bài
 
 [music.playing]
 note = Menu Music's row: what plays now; A on it is the next track
@@ -67,6 +72,7 @@ fr = En cours
 de = Jetzt läuft
 ja = 再生中
 it = In riproduzione
+vi = Đang phát
 
 [music.shuffle]
 note = Track's value: every track, in a random order
@@ -78,6 +84,7 @@ fr = Aléatoire
 de = Zufall
 ja = シャッフル
 it = Casuale
+vi = Ngẫu nhiên
 
 [music.nothing]
 note = Playing's value when nothing plays. Begun with a capital.
@@ -89,6 +96,7 @@ fr = Rien
 de = Nichts
 ja = なし
 it = Niente
+vi = Không có
 
 [music.no_tracks]
 note = MENU > Menu Music's value when the folder has no tracks. Begun with a capital.
@@ -100,6 +108,7 @@ fr = Aucune piste
 de = Keine Titel
 ja = 曲なし
 it = Nessuna traccia
+vi = Chưa có bài nào
 
 [music.mine_and_builtin]
 note = A note under the rows: how many of the card's own tracks play (those in its Menu Music folder), then how many of ZyperOS's. Plural by the first number.
@@ -117,6 +126,7 @@ de.other = %d eigene, %d von ZyperOS
 ja = 自分の曲 %d 曲、ZyperOS %d 曲
 it.one = %d tua, %d di ZyperOS
 it.other = %d tue, %d di ZyperOS
+vi = %d bài của bạn, %d của ZyperOS
 
 [music.mine_count]
 note = A note under the rows: how many of the card's own tracks play, ZyperOS's left out
@@ -134,6 +144,7 @@ de.other = %d eigene Titel
 ja = 自分の曲 %d 曲
 it.one = %d traccia tua
 it.other = %d tracce tue
+vi = %d bài của bạn
 
 [music.put_files]
 note = The note under the rows while none of the card's own tracks play: what to put where. %s is Menu Music, the folder at the top of the card: its name on the card, never translated. Short: the note sits in one line of the panel.
@@ -145,3 +156,4 @@ fr = MP3 ou OGG dans %s
 de = MP3 oder OGG nach %s
 ja = MP3 か OGG を %s へ
 it = Metti MP3 o OGG in %s
+vi = Chép MP3 hoặc OGG vào %s

@@ -12,6 +12,7 @@ fr = Fort
 de = Stark
 ja = 強い
 it = Forte
+vi = Mạnh
 
 [wifimenu.good]
 note = A network's signal. Begun with a capital.
@@ -23,6 +24,7 @@ fr = Bon
 de = Gut
 ja = 良好
 it = Buono
+vi = Tốt
 
 [wifimenu.weak]
 note = A network's signal. Begun with a capital.
@@ -34,6 +36,7 @@ fr = Faible
 de = Schwach
 ja = 弱い
 it = Debole
+vi = Yếu
 
 [wifimenu.signal_connected]
 note = A network's value: %s is its signal (strong), and it is the one joined. es and pt-BR: la red, a rede
@@ -45,6 +48,7 @@ fr = %s - connecté
 de = %s - verbunden
 ja = %s - 接続済み
 it = %s - connessa
+vi = %s - đã kết nối
 
 [wifimenu.signal_saved]
 note = A network's value: its signal, and its password is saved
@@ -56,6 +60,7 @@ fr = %s - enregistré
 de = %s - gespeichert
 ja = %s - 保存済み
 it = %s - salvata
+vi = %s - đã lưu
 
 [wifimenu.signal_open]
 note = A network's value: its signal, and it has no password
@@ -67,6 +72,7 @@ fr = %s - ouvert
 de = %s - offen
 ja = %s - 保護なし
 it = %s - aperta
+vi = %s - mở
 
 [wifimenu.saved]
 note = A saved network's value before the scan has heard it. Begun with a capital.
@@ -78,6 +84,7 @@ fr = Enregistré
 de = Gespeichert
 ja = 保存済み
 it = Salvata
+vi = Đã lưu
 
 [wifimenu.turn_on]
 note = The note under the switch with the radio off
@@ -89,6 +96,7 @@ fr = Activez le Wi-Fi pour rechercher
 de = Schalte WLAN ein, um zu suchen
 ja = Wi-Fi をオンにしてスキャン
 it = Attiva il Wi-Fi per cercare reti
+vi = Bật Wi-Fi để quét
 
 [wifimenu.none_found]
 note = The note when a scan found nothing
@@ -100,6 +108,7 @@ fr = Aucun réseau trouvé
 de = Keine Netzwerke gefunden
 ja = ネットワークが見つかりません
 it = Nessuna rete trovata
+vi = Không tìm thấy mạng nào
 
 [wifimenu.scanning]
 note = The note while it scans
@@ -111,4 +120,5 @@ fr = Recherche...
 de = Suche ...
 ja = スキャン中…
 it = Ricerca...
+vi = Đang quét...
 

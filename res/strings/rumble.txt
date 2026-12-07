@@ -14,6 +14,7 @@ fr = Faible
 de = Schwach
 ja = 弱
 it = Bassa
+vi = Nhẹ
 
 [rumble.medium]
 note = Rumble's value: the motor at about two thirds of what a game asks. As a console's vibration setting says its middle step.
@@ -25,6 +26,7 @@ fr = Moyenne
 de = Mittel
 ja = 中
 it = Media
+vi = Vừa
 
 [rumble.full]
 note = Rumble's value: the motor as strong as each game asks, as ZyperOS always ran it, and the default. As a console's vibration setting says its strongest step.
@@ -36,6 +38,7 @@ fr = Forte
 de = Stark
 ja = 強
 it = Forte
+vi = Tối đa
 
 [rumble.note_off]
 note = Under Rumble's list of levels, for Off: the motor never runs in a game. A sentence.
@@ -47,6 +50,7 @@ fr = Aucune vibration.
 de = Keine Vibration.
 ja = 振動しません。
 it = Nessuna vibrazione.
+vi = Tắt hoàn toàn độ rung.
 
 [rumble.note_share]
 note = Under Rumble's list of levels, for Low and Medium: %d is the share in percent (35, 65) of how hard a game asks the motor to run. One short sentence: the list's note has two lines.
@@ -58,6 +62,7 @@ fr = %d\u00a0%% de ce que demande le jeu.
 de = %d\u00a0%% dessen, was ein Spiel verlangt.
 ja = ゲームが求める強さの %d%% です。
 it = Il %d%% di quanto chiede il gioco.
+vi = Bằng %d%% mức game yêu cầu.
 
 [rumble.note_full]
 note = Under Rumble's list of levels, for Full: the motor runs as hard as each game asks. One short sentence: the list's note has two lines.
@@ -69,6 +74,7 @@ fr = Aussi fort que le demande chaque jeu.
 de = So stark, wie jedes Spiel es verlangt.
 ja = 各ゲームが求める強さです。
 it = Forte quanto chiede ogni gioco.
+vi = Mạnh đúng theo mức game yêu cầu.
 
 [rumble.pick_heading]
 note = The heading of the Rumble row's list of levels in a game's Controls tab (A on the row): %s is This Game (gamemenu.this_game) or the system's name (Nintendo 64), as Applies To says. Title size, over a 860-unit panel.
@@ -80,3 +86,4 @@ fr = Vibration : %s
 de = Vibration: %s
 ja = 振動：%s
 it = Vibrazione: %s
+vi = Độ rung: %s

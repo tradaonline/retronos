@@ -13,6 +13,7 @@ fr = Recherche
 de = Wird gesucht
 ja = 検索中
 it = Ricerca in corso
+vi = Đang tra cứu
 
 [ss.where_by_name]
 note = The Box Art row's value: the checksum answer was the wrong game, so it asks by the file's name
@@ -24,6 +25,7 @@ fr = Recherche par nom
 de = Suche nach Name
 ja = 名前で検索中
 it = Ricerca per nome
+vi = Đang tìm theo tên
 
 [ss.where_cover]
 note = The Box Art row's value while the cover downloads
@@ -35,6 +37,7 @@ fr = Téléchargement de la jaquette
 de = Lädt Cover
 ja = 画像を取得中
 it = Download copertina
+vi = Đang tải ảnh bìa
 
 [ss.where_snap]
 note = The Box Art row's value while the video snap (a short clip of the game) downloads
@@ -46,6 +49,7 @@ fr = Téléchargement de l'aperçu vidéo
 de = Lädt Videovorschau
 ja = 動画を取得中
 it = Download anteprima video
+vi = Đang tải video xem trước
 
 [ss.sign_in_no_key]
 note = Sign-in refused before asking: this build was made without ScreenScraper's developer key
@@ -57,6 +61,7 @@ fr = cette version n'a pas de clé ScreenScraper
 de = diese Version hat keinen ScreenScraper-Schlüssel
 ja = ScreenScraper のキーがないビルドです
 it = questa versione non ha la chiave di ScreenScraper
+vi = bản dựng này chưa có key ScreenScraper
 
 [ss.sign_in_need_both]
 en = user and password are both needed
@@ -67,6 +72,7 @@ fr = l'identifiant et le mot de passe sont requis
 de = Benutzername und Passwort sind nötig
 ja = ユーザー名とパスワードが必要です
 it = servono utente e password
+vi = cần nhập cả tên đăng nhập và mật khẩu
 
 [ss.sign_in_too_long]
 en = that user or password is too long
@@ -77,6 +83,7 @@ fr = cet identifiant ou ce mot de passe est trop long
 de = Benutzername oder Passwort zu lang
 ja = ユーザー名かパスワードが長すぎます
 it = utente o password troppo lunghi
+vi = tên đăng nhập hoặc mật khẩu quá dài
 
 [ss.sign_in_no_network]
 en = not on a network
@@ -87,6 +94,7 @@ fr = pas connecté à un réseau
 de = kein Netzwerk
 ja = ネットワーク未接続
 it = nessuna rete
+vi = chưa kết nối mạng
 
 [ss.sign_in_failed]
 note = A wrong password and a site that is down look the same from here, so it says both
@@ -98,6 +106,7 @@ fr = connexion impossible - vérifiez le compte ou réessayez plus tard
 de = Anmeldung fehlgeschlagen - prüfe das Konto oder versuche es später
 ja = サインインできません - アカウントを確認するか、後でお試しください
 it = accesso non riuscito - controlla l'account o riprova più tardi
+vi = không thể đăng nhập - hãy kiểm tra tài khoản hoặc thử lại sau
 
 [ss.sign_in_unknown]
 en = that account was not recognized
@@ -108,6 +117,7 @@ fr = ce compte n'a pas été reconnu
 de = dieses Konto ist unbekannt
 ja = アカウントを認識できませんでした
 it = account non riconosciuto
+vi = không nhận diện được tài khoản này
 
 [ss.sign_in_not_saved]
 en = signed in, but the account could not be saved
@@ -118,3 +128,4 @@ fr = connecté, mais le compte n'a pas pu être enregistré
 de = angemeldet, aber das Konto wurde nicht gespeichert
 ja = サインインしましたが、保存できませんでした
 it = accesso eseguito, ma impossibile salvare l'account
+vi = đã đăng nhập, nhưng không lưu được tài khoản

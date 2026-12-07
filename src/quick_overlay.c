@@ -22,12 +22,24 @@
 
 #define QO_FAN_PWM "/sys/class/hwmon/hwmon0/pwm1"
 
-static const char *const PERF_KEYS[]   = { "quiet", "balanced", "performance" };
-static const char *const PERF_LABELS[] = { "Quiet", "Balanced", "Performance" };
+static const char *const PERF_KEYS[] = { "quiet", "balanced", "performance" };
+static const char *const FAN_KEYS[]  = { "auto", "0", "1", "2", "3", "4" };
+static const int         FAN_PWMS[]  = { -1,     0,   75,  135, 195, 255 };
 
-static const char *const FAN_KEYS[]    = { "auto", "0", "1", "2", "3", "4" };
-static const char *const FAN_LABELS[]  = { "Auto", "Off (0)", "Level 1", "Level 2", "Level 3", "Max (4)" };
-static const int         FAN_PWMS[]    = { -1,     0,         75,        135,       195,       255 };
+static const char *perf_label(int i)
+{
+	if (i == 0) return T(S_QUICK_PERF_QUIET);
+	if (i == 2) return T(S_QUICK_PERF_HIGH);
+	return T(S_QUICK_PERF_BALANCED);
+}
+
+static void fan_label(int i, char *out, size_t n)
+{
+	if (i <= 0) snprintf(out, n, "%s", T(S_QUICK_FAN_AUTO));
+	else if (i == 1) snprintf(out, n, "%s", T(S_QUICK_FAN_OFF));
+	else if (i >= 5) snprintf(out, n, "%s", T(S_QUICK_FAN_MAX));
+	else snprintf(out, n, T(S_QUICK_FAN_LEVEL), i - 1);
+}
 
 static int read_key_index(const char *file, const char *const *keys, int n, int def)
 {
@@ -221,10 +233,10 @@ static bool wifi_is_up(char *sub, size_t n)
 		return true;
 	}
 	if (st != WIFI_OFF) {
-		snprintf(sub, n, "On");
+		snprintf(sub, n, "%s", T(S_QUICK_ON));
 		return true;
 	}
-	snprintf(sub, n, "Off");
+	snprintf(sub, n, "%s", T(S_QUICK_OFF));
 	return false;
 }
 
@@ -250,7 +262,7 @@ static void draw_quick_panel(SDL_Renderer *r, const menu_row *rows, const int *m
 	SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
 
 	y = panel.y + 22;
-	ui_text(r, fh, "Quick Controls", panel.x + panel.w / 2, ui_line_y(UI_F_MENU, y), 0, UI_TEXT_SOFT);
+	ui_text(r, fh, T(S_QUICK_TITLE), panel.x + panel.w / 2, ui_line_y(UI_F_MENU, y), 0, UI_TEXT_SOFT);
 	y += lh + 14;
 	ds_panel_rule(r, panel.x + pad, y, inner, ui_col(thm->edge, 255));
 	gy = y + DS_RULE + 22;
@@ -293,7 +305,7 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 		UI_GLYPH_HEART,
 	};
 	static const char *const ONOFF_KEYS[] = { "on", "off" };
-	char wifi_sub[64], bt_sub[32], legend[160];
+	char wifi_sub[64], bt_sub[48], fan_sub[48], legend[192];
 	menu_row rows[QO_N];
 	int sel = 0, lv, open_settings = 0; /* 1 = wifi, 2 = bt */
 	bool wifi_on = false, bt_on = false, leds_on = false, vib_on = true, dirty = true;
@@ -311,35 +323,36 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 			int fan_i  = read_key_index("fan_mode",  FAN_KEYS,  6, 0);
 			bool fn_perf = fn_perf_active();
 
+			fan_label(fan_i, fan_sub, sizeof fan_sub);
 			leds_on = read_key_index("stick_leds",  ONOFF_KEYS, 2, 1) == 0;
 			vib_on  = read_key_index("rumble_mode", ONOFF_KEYS, 2, 0) == 0;
 			if (g_wifi_busy > 0) {
-				snprintf(wifi_sub, sizeof wifi_sub, "Turning on...");
+				snprintf(wifi_sub, sizeof wifi_sub, "%s", T(S_QUICK_TURNING_ON));
 				wifi_on = true;
 			} else if (g_wifi_busy < 0) {
-				snprintf(wifi_sub, sizeof wifi_sub, "Turning off...");
+				snprintf(wifi_sub, sizeof wifi_sub, "%s", T(S_QUICK_TURNING_OFF));
 				wifi_on = false;
 			} else {
 				wifi_on = wifi_is_up(wifi_sub, sizeof wifi_sub);
 			}
 			if (g_bt_busy > 0) {
-				snprintf(bt_sub, sizeof bt_sub, "Turning on...");
+				snprintf(bt_sub, sizeof bt_sub, "%s", T(S_QUICK_TURNING_ON));
 				bt_on = true;
 			} else if (g_bt_busy < 0) {
-				snprintf(bt_sub, sizeof bt_sub, "Turning off...");
+				snprintf(bt_sub, sizeof bt_sub, "%s", T(S_QUICK_TURNING_OFF));
 				bt_on = false;
 			} else {
 				bt_on = bt_is_up();
 				snprintf(bt_sub, sizeof bt_sub, "%s",
-				         !plat_has_bluetooth() ? "Off" : (bt_on ? "On" : "Off"));
+				         !plat_has_bluetooth() ? T(S_QUICK_OFF) : (bt_on ? T(S_QUICK_ON) : T(S_QUICK_OFF)));
 			}
 
-			rows[QO_PERF] = (menu_row){ "Performance", fn_perf ? "Performance (FN)" : PERF_LABELS[perf_i], true };
-			rows[QO_FAN]  = (menu_row){ "Fan",         FAN_LABELS[fan_i],     true };
-			rows[QO_WIFI] = (menu_row){ "Wi-Fi",       wifi_sub,              true };
-			rows[QO_BT]   = (menu_row){ "Bluetooth",   bt_sub,                plat_has_bluetooth() };
-			rows[QO_LEDS] = (menu_row){ "Stick LEDs",  leds_on ? "On" : "Off", true };
-			rows[QO_VIB]  = (menu_row){ "Vibration",   vib_on ? "On" : "Off", true };
+			rows[QO_PERF] = (menu_row){ T(S_QUICK_PERF), fn_perf ? T(S_QUICK_PERF_FN) : perf_label(perf_i), true };
+			rows[QO_FAN]  = (menu_row){ T(S_QUICK_FAN),  fan_sub,                                            true };
+			rows[QO_WIFI] = (menu_row){ T(S_QUICK_WIFI), wifi_sub,                                           true };
+			rows[QO_BT]   = (menu_row){ T(S_QUICK_BT),   bt_sub,                                             plat_has_bluetooth() };
+			rows[QO_LEDS] = (menu_row){ T(S_QUICK_LEDS), leds_on ? T(S_QUICK_ON) : T(S_QUICK_OFF),           true };
+			rows[QO_VIB]  = (menu_row){ T(S_QUICK_VIB),  vib_on  ? T(S_QUICK_ON) : T(S_QUICK_OFF),           true };
 			dirty = false;
 			last_poll = now;
 		}
@@ -347,14 +360,14 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 		if (sel != prev_sel) {
 			if (sel == QO_WIFI || sel == QO_BT) {
 				keyhints_pack((const key_hint[]){
-				                  { "A",      "Toggle"   },
-				                  { "HOLD A", "Settings" },
-				                  { "B",      "Close"    },
+				                  { "A",                 T(S_QUICK_HINT_TOGGLE)   },
+				                  { T(S_QUICK_HINT_HOLD_A), T(S_QUICK_HINT_SETTINGS) },
+				                  { "B",                 T(S_QUICK_HINT_CLOSE)    },
 				              }, 3, legend, sizeof legend);
 			} else {
 				keyhints_pack((const key_hint[]){
-				                  { "A", "Toggle" },
-				                  { "B", "Close"  },
+				                  { "A", T(S_QUICK_HINT_TOGGLE) },
+				                  { "B", T(S_QUICK_HINT_CLOSE)  },
 				              }, 2, legend, sizeof legend);
 			}
 			prev_sel = sel;

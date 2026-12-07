@@ -11,6 +11,7 @@ fr = Verrouillé
 de = Gesperrt
 ja = ロック中
 it = Bloccato
+vi = Đã khóa
 
 [mp4.hold_unlock]
 note = The lock screen's panel, under mp4.locked: %s is the pair SELECT + START, drawn as two button glyphs with a + between
@@ -22,6 +23,7 @@ fr = Maintenez %s pour déverrouiller
 de = Halte %s zum Entsperren
 ja = %s 長押しでロック解除
 it = Tieni premuto %s per sbloccare
+vi = Giữ %s để mở khóa
 
 [mp4.hint_lock]
 note = The word by the X hint on a video: X locks the screen
@@ -33,6 +35,7 @@ fr = Verrouiller
 de = Sperren
 ja = ロック
 it = Blocca
+vi = Khóa
 
 [mp4.hint_video]
 note = The word by a hint on a video, when the folder has more than one: L1/R1 go to the video before or after
@@ -44,6 +47,7 @@ fr = Vidéo
 de = Video
 ja = 動画
 it = Video
+vi = Video
 
 [mp4.too_big]
 note = A notice over a video (DESIGN.md 11.14), when this handheld's CPU drops more than a quarter of the video's pictures: the video is too big (its size and frame rate, in the line above: "AV1 · 1920x1080 · 60 fps") to play smoothly. The sound plays on. Up to two lines, balanced; Chinese and Japanese set their own break (a line break) where the two lines part.
@@ -55,6 +59,7 @@ fr = Trop grande pour une lecture fluide ici.
 de = Zu groß, um hier flüssig zu laufen.
 ja = 大きすぎて、ここでは\nなめらかに再生できません。
 it = Troppo grande per una riproduzione fluida qui.
+vi = Quá nặng để phát mượt trên máy này.
 
 [mp4.no_picture]
 note = A notice over a video's black picture box (DESIGN.md 11.14), when nothing on this handheld decodes its picture's format (in the line above: "ProRes · 1920x1080"). The sound plays on. Up to two lines, balanced; Chinese and Japanese set their own break (a line break) where the two lines part.
@@ -66,6 +71,7 @@ fr = L'image de cette vidéo ne peut pas être lue ici.
 de = Das Bild dieses Videos kann hier nicht abgespielt werden.
 ja = この動画の映像は、\nここでは再生できません。
 it = L'immagine di questo video non si può riprodurre qui.
+vi = Không phát được hình ảnh của video này ở đây.
 
 # MP4's music and books (src/main.c): Now Playing, an album's tracks and Album
 # Art. MP4 is the player's name and is never translated. A key legend is
@@ -81,6 +87,7 @@ fr = Chapitre %d / %d
 de = Kapitel %d / %d
 ja = 第 %d 章 / 全 %d 章
 it = Capitolo %d / %d
+vi = Chương %d / %d
 
 [mp4.chapter]
 note = A chapter's name when the book gives it only a number or none: %d is its number
@@ -92,6 +99,7 @@ fr = Chapitre %d
 de = Kapitel %d
 ja = 第 %d 章
 it = Capitolo %d
+vi = Chương %d
 
 [mp4.paused]
 note = Now Playing, between the two times under the bar, in the accent color: playing is paused
@@ -103,6 +111,7 @@ fr = En pause
 de = Pausiert
 ja = 一時停止中
 it = In pausa
+vi = Tạm dừng
 
 [mp4.playing]
 note = Now Playing in the Classic look, beside the play mark over the large clock: music is playing (paused and stopped say mp4.paused and mp4.stopped there)
@@ -114,6 +123,7 @@ fr = Lecture
 de = Wiedergabe
 ja = 再生中
 it = In riproduzione
+vi = Đang phát
 
 [mp4.stopped]
 note = Now Playing, between the two times under the bar: nothing is playing
@@ -125,6 +135,7 @@ fr = Arrêté
 de = Gestoppt
 ja = 停止中
 it = Interrotto
+vi = Đã dừng
 
 [mp4.finished]
 note = Now Playing, between the two times under the bar: a book was played to its end
@@ -136,6 +147,7 @@ fr = Terminé
 de = Zu Ende
 ja = 再生完了
 it = Terminato
+vi = Đã xong
 
 [mp4.next]
 note = Now Playing, the last line beside the cover: %s is what plays next (a song, a chapter or a file)
@@ -147,6 +159,7 @@ fr = À suivre\u00a0: %s
 de = Danach: %s
 ja = 次：%s
 it = A seguire: %s
+vi = Tiếp theo: %s
 
 [mp4.hint_play]
 note = The word by the A hint on Now Playing, while paused or stopped: A plays
@@ -158,6 +171,7 @@ fr = Lecture
 de = Abspielen
 ja = 再生
 it = Riproduci
+vi = Phát
 
 [mp4.hint_pause]
 note = The word by the A hint on Now Playing, while playing: A pauses
@@ -169,6 +183,7 @@ fr = Pause
 de = Pausieren
 ja = 一時停止
 it = Pausa
+vi = Tạm dừng
 
 [mp4.hint_track]
 note = The word by a hint on Now Playing, for music: L1/R1 go to the track before or after
@@ -180,6 +195,7 @@ fr = Piste
 de = Titel
 ja = 曲
 it = Traccia
+vi = Bài
 
 [mp4.hint_chapter]
 note = The word by a hint on Now Playing, for a book with chapters: L1/R1 go to the chapter before or after
@@ -191,6 +207,7 @@ fr = Chapitre
 de = Kapitel
 ja = 章
 it = Capitolo
+vi = Chương
 
 [mp4.hint_file]
 note = The word by a hint on Now Playing, for a book in several files: L1/R1 go to the file before or after
@@ -202,6 +219,7 @@ fr = Fichier
 de = Datei
 ja = ファイル
 it = File
+vi = Tệp
 
 [mp4.hint_seek]
 note = The word by the Left/Right hint on Now Playing: the d-pad's Left and Right move back and forward in what plays. review: the verb for seeking
@@ -213,6 +231,7 @@ fr = Avancer
 de = Spulen
 ja = 巻き戻し/早送り
 it = Scorri
+vi = Tua
 
 [mp4.hint_speed]
 note = The word by a hint on Now Playing, for a book: Y changes the playing speed
@@ -224,6 +243,7 @@ fr = Vitesse
 de = Tempo
 ja = 速度
 it = Velocità
+vi = Tốc độ
 
 [mp4.hint_mode]
 note = The word by a hint on Now Playing, for music: Y changes the play mode (in order, repeat, shuffle)
@@ -235,6 +255,7 @@ fr = Mode
 de = Modus
 ja = モード
 it = Modalità
+vi = Chế độ
 
 [mp4.row_playing]
 note = An album's tracks: the value beside the track that is playing (a status, begun with a capital)
@@ -246,6 +267,7 @@ fr = En lecture
 de = Läuft
 ja = 再生中
 it = In riproduzione
+vi = Đang phát
 
 [mp4.row_paused]
 note = An album's tracks: the value beside the track that is paused (a status, begun with a capital)
@@ -257,6 +279,7 @@ fr = En pause
 de = Pausiert
 ja = 一時停止中
 it = In pausa
+vi = Tạm dừng
 
 [mp4.paused_note]
 note = An album's tracks, the note under the list while what plays is paused: %s is the title, artist and times ("Song · Artist · 1:26 / 3:40")
@@ -268,6 +291,7 @@ fr = En pause\u00a0: %s
 de = Pausiert: %s
 ja = 一時停止中：%s
 it = In pausa: %s
+vi = Tạm dừng: %s
 
 [mp4.art_title]
 note = Album Art (MENU on the music shelf): the heading of its panel, and of the message when there is no network. Covers for albums, from MusicBrainz.
@@ -279,6 +303,7 @@ fr = Pochettes d'albums
 de = Albumcover
 ja = アルバムアート
 it = Copertine album
+vi = Ảnh bìa album
 
 [mp4.art_starting]
 note = Album Art: the line under the heading before the first album is asked about
@@ -290,6 +315,7 @@ fr = démarrage
 de = startet
 ja = 開始中
 it = avvio
+vi = đang bắt đầu
 
 [mp4.art_all_crisp]
 note = Album Art: the line under the heading when no album needs a cover (every one has a sharp, large one already)
@@ -301,6 +327,7 @@ fr = Tous les albums ont une pochette nette
 de = Jedes Album hat ein scharfes Cover
 ja = 全アルバムのアートが鮮明です
 it = Ogni album ha una copertina nitida
+vi = Mọi album đều đã có ảnh bìa nét
 
 [mp4.art_done]
 note = Album Art: the line under the heading when it has finished
@@ -312,6 +339,7 @@ fr = Terminé
 de = Fertig
 ja = 完了
 it = Fatto
+vi = Xong
 
 [mp4.art_albums]
 note = Album Art: a row, its value how many albums of how many were asked about ("4 / 10")
@@ -323,6 +351,7 @@ fr = Albums
 de = Alben
 ja = アルバム
 it = Album
+vi = Album
 
 [mp4.art_covers]
 note = Album Art: a row, its value the covers found and not found (mp4.art_counts)
@@ -334,6 +363,7 @@ fr = Pochettes
 de = Cover
 ja = アート
 it = Copertine
+vi = Ảnh bìa
 
 [mp4.art_counts]
 note = Album Art: the Covers row's value: covers found, and albums with none found
@@ -345,6 +375,7 @@ fr = %d trouvées · %d introuvables
 de = %d gefunden · %d nicht gefunden
 ja = %d 件取得 · %d 件なし
 it = %d trovate · %d non trovate
+vi = %d tìm thấy · %d không thấy
 
 [mp4.art_counts_failed]
 note = Album Art: the Covers row's value with failures: covers found, not found, and asks that failed
@@ -356,4 +387,5 @@ fr = %d trouvées · %d introuvables · %d en échec
 de = %d gefunden · %d nicht gefunden · %d fehlgeschlagen
 ja = %d 件取得 · %d 件なし · %d 件失敗
 it = %d trovate · %d non trovate · %d errori
+vi = %d tìm thấy · %d không thấy · %d lỗi
 

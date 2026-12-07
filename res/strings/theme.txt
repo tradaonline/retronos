@@ -11,6 +11,7 @@ fr = Clair
 de = Hell
 ja = ライト
 it = Chiaro
+vi = Sáng
 
 [theme.dark]
 note = Appearance's value
@@ -22,6 +23,7 @@ fr = Sombre
 de = Dunkel
 ja = ダーク
 it = Scuro
+vi = Tối
 
 [theme.auto]
 note = Appearance's value, back in 1.1.0: dark in Night Mode's hours (Night From to Until, 9:00 PM to 7:00 AM as it ships), light the rest of the day
@@ -33,6 +35,7 @@ fr = Auto
 de = Automatisch
 ja = 自動
 it = Automatico
+vi = Tự động
 
 [theme.light_note]
 note = Under Appearance's list, for Light: what it does. One short line
@@ -44,6 +47,7 @@ fr = Clair de jour comme de nuit.
 de = Hell, Tag und Nacht.
 ja = 昼も夜もライトです。
 it = Chiaro di giorno e di notte.
+vi = Sáng cả ngày lẫn đêm.
 
 [theme.dark_note]
 note = Under Appearance's list, for Dark: what it does. One short line
@@ -55,6 +59,7 @@ fr = Sombre de jour comme de nuit.
 de = Dunkel, Tag und Nacht.
 ja = 昼も夜もダークです。
 it = Scuro di giorno e di notte.
+vi = Tối cả ngày lẫn đêm.
 
 [theme.auto_note]
 note = Under Appearance's list, for Auto: dark in Night Mode's hours (its page's Night From to Until, sysmenu.night_mode's words), light the rest of the day. Two short lines at most; Chinese and Japanese one line
@@ -66,3 +71,4 @@ fr = Sombre aux heures du Mode nuit, clair le jour.
 de = Dunkel zu den Zeiten des Nachtmodus, sonst hell.
 ja = ナイトモードの時間だけダーク。
 it = Scuro nelle ore della Modalità notte, chiaro di giorno.
+vi = Tối vào giờ Chế độ ban đêm, sáng phần thời gian còn lại.

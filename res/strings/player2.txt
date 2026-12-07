@@ -16,6 +16,7 @@ fr = Joueur 2
 de = Spieler 2
 ja = プレイヤー 2
 it = Giocatore 2
+vi = Người chơi 2
 
 [player2.waiting]
 note = A value, begun with a capital: the Player 2 row's, and the page's beside a player, while Player 2 is on and that player has not joined yet. As xfer.waiting.
@@ -27,6 +28,7 @@ fr = En attente
 de = Wartet
 ja = 待機中
 it = In attesa
+vi = Đang chờ
 
 [player2.connected]
 note = A value, begun with a capital: the Player 2 row's, and the page's beside a player, while that player's browser plays the game.
@@ -38,6 +40,7 @@ fr = Connecté
 de = Verbunden
 ja = 接続済み
 it = Connesso
+vi = Đã kết nối
 
 [player2.player]
 note = On the Player 2 page, a row's label for each player a friend can be, %d their number (2, and on a system with more players 3 and 4); its value is starting, waiting or connected. As play.state.player.
@@ -49,6 +52,7 @@ fr = Joueur %d
 de = Spieler %d
 ja = プレイヤー %d
 it = Giocatore %d
+vi = Người chơi %d
 
 [player2.notice]
 note = The small line of the notice over the game when a friend's browser joins or leaves (player2.joined, player2.left under it): friends playing a game on the handheld from their phones. As play.name.
@@ -60,6 +64,7 @@ fr = Multijoueur
 de = Mehrspieler
 ja = マルチプレイ
 it = Multigiocatore
+vi = Chơi nhiều người
 
 [player2.joined]
 note = The notice over the game when a friend's browser starts to play: %d is the player's number, 2 to 4.
@@ -71,6 +76,7 @@ fr = Joueur %d a rejoint la partie
 de = Spieler %d ist dabei
 ja = プレイヤー %d が参加しました
 it = Giocatore %d si è unito
+vi = Người chơi %d đã tham gia
 
 [player2.left]
 note = The notice over the game when a friend's browser stops playing (closed, or the phone went out of range): %d is the player's number.
@@ -82,6 +88,7 @@ fr = Joueur %d a quitté la partie
 de = Spieler %d ist raus
 ja = プレイヤー %d が退出しました
 it = Giocatore %d è uscito
+vi = Người chơi %d đã rời đi
 
 [player2.scan]
 note = On the Player 2 page beside the QR code, over the network's name and password (or its PIN): the friend's phone camera reads the code, joins the handheld's Wi-Fi or opens the page on the network both are on, and the play page opens on the phone by itself. Wrapped onto two lines at most.
@@ -93,6 +100,7 @@ fr = Scannez avec l'appareil photo du téléphone : le jeu s'ouvre.
 de = Scanne mit der Handykamera, dann öffnet sich das Spiel.
 ja = スマホのカメラでスキャンすると、ゲームが開きます。
 it = Inquadra con la fotocamera del telefono: il gioco si apre.
+vi = Quét bằng camera điện thoại để mở game.
 
 [player2.cable]
 note = On the Player 2 page with a computer on the USB cable: %s is the address to type in its browser, zyperos.local/play. Wrapped onto two lines at most.
@@ -104,6 +112,7 @@ fr = Ouvrez %s sur l'ordinateur.
 de = Öffne %s am Computer.
 ja = パソコンで %s を開いてください。
 it = Apri %s sul computer.
+vi = Mở %s trên máy tính.
 
 [player2.no_link]
 note = On the Player 2 page with neither a Wi-Fi adapter in nor a computer on the USB cable: a friend's phone needs the handheld's own Wi-Fi (an adapter makes it), or the friend plays on a computer on the cable.
@@ -115,6 +124,7 @@ fr = Branchez un adaptateur Wi-Fi ou un ordinateur.
 de = Schließe einen WLAN-Adapter oder einen Computer an.
 ja = Wi-Fi アダプターかパソコンを接続してください。
 it = Collega un adattatore Wi-Fi o un computer.
+vi = Cắm bộ thu Wi-Fi hoặc nối với máy tính.
 
 [player2.intro_wifi]
 note = On the Player 2 page before A starts it, with a Wi-Fi adapter in: A makes a Wi-Fi network of the handheld's own for the game, which the friend's phone joins.
@@ -126,6 +136,7 @@ fr = Un ami joue sur son téléphone, sur un réseau Wi-Fi rien que pour ce jeu.
 de = Ein Freund spielt am Handy, in einem WLAN nur für dieses Spiel.
 ja = 友だちがスマホで参加できます。このゲーム専用の Wi-Fi を使います。
 it = Un amico gioca sul telefono, su una rete Wi-Fi solo per questo gioco.
+vi = Bạn bè chơi trên điện thoại qua mạng Wi-Fi riêng cho game này.
 
 [player2.intro_network]
 note = On the Player 2 page before A starts it, with the handheld on a Wi-Fi network (a home network): %s is the network's name, MyHome. The friend's phone or computer is on the same network and opens the page there; Y offers the handheld's own Wi-Fi instead.
@@ -137,6 +148,7 @@ fr = Un ami sur %s joue sur son téléphone ou son ordinateur.
 de = Ein Freund in %s spielt am Handy oder Computer.
 ja = %s につないだ友だちが、スマホかパソコンで参加できます。
 it = Un amico su %s gioca sul telefono o sul computer.
+vi = Bạn bè cùng mạng %s có thể chơi trên điện thoại hoặc máy tính.
 
 [player2.joining]
 note = On the Player 2 page after Y left the handheld's own Wi-Fi for the network it was on: %s is the network's name, MyHome, which the handheld joins again before a friend can open the page there (a few seconds).
@@ -148,6 +160,7 @@ fr = Connexion à %s...
 de = Verbinde mit %s ...
 ja = %s に参加しています…
 it = Connessione a %s...
+vi = Đang kết nối %s...
 
 [player2.intro_cable]
 note = On the Player 2 page before A starts it, with a computer on the USB cable: the friend plays in that computer's browser.
@@ -159,6 +172,7 @@ fr = Un ami joue sur l'ordinateur, par le câble USB.
 de = Ein Freund spielt am Computer, über das USB-Kabel.
 ja = 友だちが USB ケーブルでつないだパソコンで参加できます。
 it = Un amico gioca sul computer, tramite il cavo USB.
+vi = Bạn bè chơi trên máy tính qua cáp USB.
 
 [player2.failed]
 note = On the Player 2 page when it could not start, or stopped by itself during the game (its server ended, the Wi-Fi it made went away, or the network it was on did, or did not come back after the handheld's own Wi-Fi); A starts it again.
@@ -170,6 +184,7 @@ fr = Joueur 2 a rencontré un problème et s'est arrêté.
 de = Spieler 2 hatte ein Problem und wurde beendet.
 ja = プレイヤー 2 で問題が起きたため、停止しました。
 it = Giocatore 2 ha avuto un problema e si è fermato.
+vi = Người chơi 2 gặp sự cố và đã dừng.
 
 [player2.stopped]
 note = The notice over the game, under player2.notice, when Player 2 stopped by itself during the game (its server ended, or the Wi-Fi it made or was on went away): the friend can no longer play, and MENU's Player 2 row starts it again. Short: a notice's large line.
@@ -181,6 +196,7 @@ fr = Joueur 2 s'est arrêté
 de = Spieler 2 wurde beendet
 ja = プレイヤー 2 が停止しました
 it = Giocatore 2 si è fermato
+vi = Người chơi 2 đã dừng
 
 [player2.or_open]
 note = On the Player 2 page under the network's password, beside the QR code: for a phone whose sign-in page does not open by itself once it joined the Wi-Fi, the address to open in its browser, %s being 10.42.1.1/play; on the handheld's home network, under its PIN, the address there, 192.168.1.73/play, for a computer or a phone that types it. One short line.
@@ -192,6 +208,7 @@ fr = Ou ouvrez %s
 de = Oder öffne %s
 ja = または %s を開く
 it = Oppure apri %s
+vi = Hoặc mở %s
 
 [player2.stopping]
 note = On the Player 2 page with a computer on the USB cable or on a Wi-Fi network the handheld has joined, for the moment A takes to stop Player 2 (on the handheld's own Wi-Fi the page says xfer.closing_hotspot instead).
@@ -203,3 +220,4 @@ fr = Arrêt de Joueur 2...
 de = Spieler 2 wird beendet ...
 ja = プレイヤー 2 を停止しています…
 it = Arresto di Giocatore 2...
+vi = Đang dừng Người chơi 2...

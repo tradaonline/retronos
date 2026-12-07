@@ -14,6 +14,7 @@ fr = Synopsis
 de = Beschreibung
 ja = あらすじ
 it = Trama
+vi = Tóm tắt
 
 [gamemenu.synopsis_none]
 note = Synopsis' value when the scrape found no text. Begun with a capital.
@@ -25,6 +26,7 @@ fr = Aucun
 de = Keine
 ja = なし
 it = Nessuna
+vi = Không có
 
 [gamemenu.year]
 note = The game info screen's row: the year it came out
@@ -36,6 +38,7 @@ fr = Année
 de = Jahr
 ja = 発売年
 it = Anno
+vi = Năm
 
 [gamemenu.genre]
 note = The game info screen's row
@@ -47,6 +50,7 @@ fr = Genre
 de = Genre
 ja = ジャンル
 it = Genere
+vi = Thể loại
 
 [gamemenu.file]
 note = The game info screen's row, the last of its facts: the game's file name on the card, with the brackets the shelf leaves out of the title ("Final Fantasy VII (USA) (Disc 1)"). Short: a long name slides beside it.
@@ -58,6 +62,7 @@ fr = Fichier
 de = Datei
 ja = ファイル
 it = File
+vi = File
 
 [gamemenu.discs]
 note = The game info screen's row under File, for a game on more than one disc (a set in a folder of its own, or an .m3u): how many discs it has, as a number. Short: its value sits beside it.
@@ -69,6 +74,7 @@ fr = Disques
 de = Discs
 ja = ディスク枚数
 it = Dischi
+vi = Số đĩa
 
 [gamemenu.delete]
 note = The game info screen's row under the art action: delete the game, its saves, states, cover and video (DESIGN.md 11.31). Also the heading of its question, wait and messages. tight: a row label beside no value
@@ -80,6 +86,7 @@ fr = Supprimer le jeu
 de = Spiel löschen
 ja = ゲームを削除
 it = Elimina gioco
+vi = Xóa game
 
 [gamemenu.delete_ask]
 note = The question Delete Game asks, wrapped into lines over its two answers; %s is the game's name as the shelf shows it. Says what goes and that it cannot be undone. tight: four lines of about 34 characters with a name of 20
@@ -91,6 +98,7 @@ fr = Supprimer %s\u00a0? Ses sauvegardes, sauvegardes d'état, jaquette et vidé
 de = %s löschen? Spielstände, Speicherstände, Cover und Video werden mitgelöscht. Das lässt sich nicht rückgängig machen.
 ja = %s を削除しますか？セーブデータ、ステートセーブ、パッケージ画像、動画プレビューも削除されます。元に戻せません。
 it = Eliminare %s? Salvataggi, stati salvati, copertina e video se ne vanno con lui. Non si può annullare.
+vi = Xóa %s? File lưu, Save State, ảnh bìa và video cũng bị xóa. Không thể hoàn tác.
 
 [gamemenu.delete_ask_port]
 note = Delete Game's question for a PortMaster port (the Ports shelf); %s is the port's name. A port keeps its saves inside its own folders, which go with it.
@@ -102,6 +110,7 @@ fr = Supprimer %s\u00a0? Ses dossiers partent avec lui, et ses sauvegardes avec 
 de = %s löschen? Seine Ordner werden mitgelöscht, mit den Spielständen darin. Das lässt sich nicht rückgängig machen.
 ja = %s を削除しますか？フォルダーとその中のセーブデータも削除されます。元に戻せません。
 it = Eliminare %s? Le sue cartelle se ne vanno con lui, salvataggi compresi. Non si può annullare.
+vi = Xóa %s? Các thư mục và file lưu của game cũng bị xóa. Không thể hoàn tác.
 
 [gamemenu.delete_yes]
 note = The yes answer to it, above Cancel.
@@ -113,6 +122,7 @@ fr = Supprimer
 de = Löschen
 ja = 削除
 it = Elimina
+vi = Xóa
 
 [gamemenu.deleting]
 note = The one frame while the files go, under Delete Game.
@@ -124,6 +134,7 @@ fr = Suppression…
 de = Wird gelöscht ...
 ja = 削除中…
 it = Eliminazione...
+vi = Đang xóa...
 
 [gamemenu.deleted]
 note = The message after it; %s is the room the card has back ("1.2 GB").
@@ -135,6 +146,7 @@ fr = Supprimé. %s libérés.
 de = Gelöscht. %s freigegeben.
 ja = 削除済み。%s を解放しました。
 it = Eliminato. %s liberati.
+vi = Đã xóa. Giải phóng %s.
 
 [gamemenu.delete_partly]
 note = The message when the game went but some of its other files would not.
@@ -146,6 +158,7 @@ fr = Supprimé, mais certains de ses fichiers sont encore sur la carte.
 de = Gelöscht, aber einige seiner Dateien sind noch auf der Karte.
 ja = 削除しましたが、一部のファイルがカードに残っています。
 it = Eliminato, ma alcuni suoi file sono ancora sulla scheda.
+vi = Đã xóa, nhưng vẫn còn vài file trên thẻ nhớ.
 
 [gamemenu.delete_failed]
 note = The message when the game's own files would not go, so nothing else was touched.
@@ -157,6 +170,7 @@ fr = Rien n'a été supprimé. Vérifiez la carte et réessayez.
 de = Nichts wurde gelöscht. Prüfe die Karte und versuche es erneut.
 ja = 何も削除されませんでした。カードを確認して、もう一度お試しください。
 it = Non è stato eliminato nulla. Controlla la scheda e riprova.
+vi = Chưa xóa được gì. Hãy kiểm tra thẻ nhớ và thử lại.
 
 [gamemenu.delete_outside]
 note = The message when a path of the game would leave its folders (a sheet naming "../"), so it is refused whole.
@@ -168,6 +182,7 @@ fr = Rien n'a été supprimé. Un de ses fichiers est hors de ses dossiers.
 de = Nichts wurde gelöscht. Eine seiner Dateien liegt außerhalb seiner Ordner.
 ja = 何も削除されませんでした。ファイルの一部がフォルダの外にあります。
 it = Non è stato eliminato nulla. Uno dei suoi file è fuori dalle sue cartelle.
+vi = Chưa xóa được gì. Có file nằm ngoài thư mục của game.
 
 [gamemenu.delete_runtime]
 note = The message for PortMaster on the Ports shelf, which is never deleted: every port runs on it.
@@ -179,6 +194,7 @@ fr = PortMaster fait tourner tous les portages. Il reste.
 de = PortMaster lässt jeden Port laufen. Es bleibt.
 ja = PortMaster はすべての移植ゲームの動作に必要です。削除しません。
 it = PortMaster fa funzionare tutti i port. Resta.
+vi = PortMaster chạy mọi port nên được giữ lại.
 
 [gamemenu.delete_port_unknown]
 note = The message for a port whose folders nothing on the card names (no port.json, no GAMEDIR in its script), so it is not deleted; %s is its name.
@@ -190,6 +206,7 @@ fr = Rien n'indique quels dossiers sont à %s. Il reste.
 de = Nichts sagt, welche Ordner zu %s gehören. Es bleibt.
 ja = どのフォルダーが %s のものか分かりません。削除しません。
 it = Niente dice quali cartelle sono di %s. Resta.
+vi = Không rõ thư mục nào là của %s nên được giữ lại.
 
 [gamemenu.delete_bios]
 note = The message for a BIOS set on a shelf (neogeo.zip), which is never deleted; %s is its name ("neogeo").
@@ -201,6 +218,7 @@ fr = %s est un BIOS dont d'autres jeux ont besoin. Il reste.
 de = %s ist ein BIOS, das andere Spiele brauchen. Es bleibt.
 ja = %s は他のゲームが必要とする BIOS です。削除しません。
 it = %s è un BIOS che serve ad altri giochi. Resta.
+vi = %s là BIOS mà các game khác cần nên được giữ lại.
 
 [gamemenu.rename]
 note = The game info screen's row above Delete Game: a new name for the game's file and everything named after it, typed on the keyboard (DESIGN.md 11.41); on an arcade set or a port, the name shown only. Also the keyboard's title and the heading of its messages. tight: a row label beside no value
@@ -212,6 +230,7 @@ fr = Renommer
 de = Umbenennen
 ja = 名前を変更
 it = Rinomina
+vi = Đổi tên
 
 [gamemenu.rename_invalid]
 note = The message when the name typed cannot be a file's name on the card. The characters are the ones a card's file names cannot hold: keep them as they are, with their spaces.
@@ -223,6 +242,7 @@ fr = Ce nom ne peut pas être utilisé. Il ne peut pas être vide, commencer ou 
 de = Dieser Name geht nicht. Er darf nicht leer sein, nicht mit einem Punkt beginnen oder enden und kein / \\ : * ? " < > | enthalten.
 ja = この名前は使えません。空の名前、ピリオドで始まる名前や終わる名前、/ \\ : * ? " < > | を含む名前は使えません。
 it = Questo nome non si può usare. Non può essere vuoto, iniziare o finire con un punto, né contenere / \\ : * ? " < > |
+vi = Không dùng được tên này. Tên không được trống, bắt đầu hoặc kết thúc bằng dấu chấm, hay chứa / \\ : * ? " < > |
 
 [gamemenu.rename_taken]
 note = The message when another game on the shelf, or one of the files the rename would make, already has the name typed. Nothing was renamed.
@@ -234,6 +254,7 @@ fr = Un autre jeu ou fichier de la carte porte déjà ce nom.
 de = Ein anderes Spiel oder eine andere Datei auf der Karte hat schon diesen Namen.
 ja = カードには同じ名前のゲームまたはファイルがすでにあります。
 it = Un altro gioco o file sulla scheda ha già questo nome.
+vi = Đã có game hoặc file khác trên thẻ nhớ dùng tên đó.
 
 [gamemenu.rename_failed]
 note = The message when the game's own file would not take its new name, so nothing else was touched.
@@ -245,6 +266,7 @@ fr = Rien n'a été renommé. Vérifiez la carte et réessayez.
 de = Nichts wurde umbenannt. Prüfe die Karte und versuche es erneut.
 ja = 何も名前を変更しませんでした。カードを確認して、もう一度お試しください。
 it = Non è stato rinominato nulla. Controlla la scheda e riprova.
+vi = Chưa đổi tên được gì. Hãy kiểm tra thẻ nhớ và thử lại.
 
 [gamemenu.rename_partly]
 note = The message when the game took its new name but some of its other files (saves, states, cover) would not.
@@ -256,6 +278,7 @@ fr = Renommé, mais certains de ses fichiers ont gardé l'ancien nom.
 de = Umbenannt, aber einige seiner Dateien haben noch den alten Namen.
 ja = 名前を変更しましたが、一部のファイルは古い名前のままです。
 it = Rinominato, ma alcuni suoi file hanno ancora il vecchio nome.
+vi = Đã đổi tên, nhưng vài file vẫn giữ tên cũ.
 
 [gamemenu.rename_shown]
 note = The keyboard's title for Rename on a game whose file must keep its name (an arcade set, a Neo Geo set, a port): only the name ZyperOS shows changes (DESIGN.md 11.41). Also the heading of its messages. tight: a panel heading
@@ -267,6 +290,7 @@ fr = Renommer le nom affiché
 de = Angezeigten Namen ändern
 ja = 表示名を変更
 it = Rinomina nome mostrato
+vi = Đổi tên hiển thị
 
 [gamemenu.rename_shown_note]
 note = On that keyboard, the words that lead its bottom line, before the cursor and cancel hints and in their style (lower case where the hints are): the game's file is not renamed. The way back (an empty field gives the original name) is shown by the original name dimmed in the empty field, so it needs no words here. tight: beside the two hints on one line, about 220 units in Japanese and 270 in German
@@ -278,6 +302,7 @@ fr = fichier inchangé
 de = Datei bleibt
 ja = ファイル不変
 it = file invariato
+vi = giữ nguyên tên file
 
 # ---- the in-game menu -------------------------------------------------------
 
@@ -291,6 +316,7 @@ fr = Reprendre
 de = Weiter
 ja = 続ける
 it = Continua
+vi = Tiếp tục
 
 [gamemenu.save]
 note = The in-game menu: save a state
@@ -302,6 +328,7 @@ fr = Sauvegarder
 de = Speichern
 ja = セーブ
 it = Salva
+vi = Lưu
 
 [gamemenu.load]
 note = The in-game menu: load a state
@@ -313,6 +340,7 @@ fr = Charger
 de = Laden
 ja = ロード
 it = Carica
+vi = Tải
 
 [gamemenu.undo]
 note = The in-game menu: load the game back as it was just before the last state was loaded into it (a load made by mistake). Shown under Load only after a load. As gamemenu.load's word.
@@ -324,6 +352,7 @@ fr = Annuler le chargement
 de = Laden rückgängig
 ja = ロードを取り消す
 it = Annulla caricamento
+vi = Hoàn tác tải
 
 [gamemenu.quick]
 note = The in-game menu: the slot SELECT+R1 saves to and SELECT+L1 loads from; its value is the slot's number, 1 to 6. As slots.slot's word.
@@ -335,6 +364,7 @@ fr = Emplacement rapide
 de = Schnellplatz
 ja = クイックスロット
 it = Slot rapido
+vi = Ô lưu nhanh
 
 [gamemenu.pak]
 note = The in-game menu of a Nintendo 64 game: what its controller holds, the Rumble Pak or the Controller Pak (the N64's memory card), its value one of those product names, never translated. "Pak" is the N64's own word for both, and Mupen64Plus-Next's. Short: it is also in the C buttons page's note.
@@ -346,6 +376,7 @@ fr = Pak
 de = Pak
 ja = パック
 it = Pak
+vi = Pak
 
 [gamemenu.disc]
 note = The in-game menu of a game on more than one disc (a PlayStation game's .m3u): the disc in the tray; Left, Right and A change it. Short: its value sits beside it.
@@ -357,6 +388,7 @@ fr = Disque
 de = Disc
 ja = ディスク
 it = Disco
+vi = Đĩa
 
 [gamemenu.disc_value]
 note = The Disc row's value when the core's own name for the disc is too long for the row: %d is the disc in the tray, from 1, and %d how many the game has. Keep the order.
@@ -368,6 +400,7 @@ fr = Disque %d sur %d
 de = Disc %d von %d
 ja = ディスク %d / %d
 it = Disco %d di %d
+vi = Đĩa %d / %d
 
 [gamemenu.display]
 note = The in-game menu: the display mode; its value is one of the modes below
@@ -379,6 +412,7 @@ fr = Affichage
 de = Anzeige
 ja = 画面
 it = Schermo
+vi = Hiển thị
 
 [gamemenu.reset]
 note = The in-game menu: start the game over
@@ -390,6 +424,7 @@ fr = Réinitialiser
 de = Neustart
 ja = リセット
 it = Riavvia
+vi = Khởi động lại
 
 [gamemenu.quit]
 note = The in-game menu: back to the shelf
@@ -401,6 +436,7 @@ fr = Quitter
 de = Beenden
 ja = 終了
 it = Esci
+vi = Thoát
 
 [gamemenu.tab_game]
 note = The in-game menu's tab row, beside L1 and R1 (like sysmenu.tab_*): the rows about the running game
@@ -412,6 +448,7 @@ fr = Jeu
 de = Spiel
 ja = ゲーム
 it = Gioco
+vi = Game
 
 [gamemenu.tab_display]
 note = The in-game menu's tab row, beside L1 and R1: how the picture is drawn. The word of its first row, gamemenu.display (the glossary's in-game Display), as English's is
@@ -423,6 +460,7 @@ fr = Affichage
 de = Anzeige
 ja = 画面
 it = Schermo
+vi = Hiển thị
 
 [gamemenu.tab_controls]
 note = The in-game menu's tab row, beside L1 and R1: what the buttons do
@@ -434,6 +472,7 @@ fr = Commandes
 de = Steuerung
 ja = 操作方法
 it = Comandi
+vi = Điều khiển
 
 # ---- the in-game menu's Controls tab (src/ctltab.c, src/ctltab_screen.c) ------
 # Its rows sit beside the handheld, in a column 580 units wide: a row's label
@@ -449,6 +488,7 @@ fr = Pour
 de = Gilt für
 ja = 適用先
 it = Vale per
+vi = Áp dụng cho
 
 [gamemenu.this_game]
 note = Applies To's value: the game being played alone. Its value column, beside the label in the 580-unit column; also the shelf's Buttons row on a game's details.
@@ -460,6 +500,7 @@ fr = Ce jeu
 de = Dieses Spiel
 ja = このゲーム
 it = Questo gioco
+vi = Game này
 
 [gamemenu.buttons]
 note = The game details page's row for a game with its own buttons: a row label beside its value, This Game (gamemenu.this_game). Tight, one word. A opens the Controls list for the game.
@@ -471,6 +512,7 @@ fr = Boutons
 de = Tasten
 ja = ボタン
 it = Pulsanti
+vi = Nút bấm
 
 [gamemenu.own_buttons]
 note = A quiet row under Applies To while it says the system (every game of it) and this game has buttons of its own, which the system's changes do not reach. A sentence, wrapped to the 580-unit column a line a row (src/ctltab_screen.c): keep it to two lines.
@@ -482,6 +524,7 @@ fr = Ce jeu garde ses propres boutons.
 de = Dieses Spiel hat eigene Tasten.
 ja = このゲームは独自のボタン設定を使います。
 it = Questo gioco ha pulsanti propri.
+vi = Game này giữ thiết lập nút riêng.
 
 [gamemenu.reset_buttons]
 note = The Controls tab's row near its end: puts the buttons back as they were before any change, for this game or for every game of the system (Applies To). A row's label in the 580-unit column, and the heading of its question's panel (the confirm panel Delete Game uses).
@@ -493,6 +536,7 @@ fr = Rétablir les boutons
 de = Tasten zurücksetzen
 ja = ボタンをリセット
 it = Ripristina pulsanti
+vi = Đặt lại nút bấm
 
 [gamemenu.reset_buttons_game]
 note = Reset Buttons' question in This Game, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: the first %s is the system's name (PlayStation), the second the game's (Spyro the Dragon). The game goes back to the system's buttons.
@@ -504,6 +548,7 @@ fr = Remettre les boutons de %s dans %s ?
 de = Tasten von %s in %s wiederherstellen?
 ja = %2$s のボタンを %1$s の設定に戻しますか？
 it = Ripristinare i pulsanti di %s in %s?
+vi = Đặt lại nút bấm của %s cho %s?
 
 [gamemenu.reset_buttons_all]
 note = Reset Buttons' question while Applies To says the system, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: %s is the system's name (PlayStation). Every game of it without buttons of its own goes back to ZyperOS's.
@@ -515,6 +560,7 @@ fr = Remettre les boutons de ZyperOS pour tous les jeux %s ?
 de = ZyperOS-Tasten für alle %s-Spiele wiederherstellen?
 ja = すべての %s ゲームのボタンを ZyperOS の設定に戻しますか？
 it = Ripristinare i pulsanti di ZyperOS in tutti i giochi %s?
+vi = Đặt lại nút bấm mặc định của ZyperOS cho mọi game %s?
 
 [gamemenu.reset_buttons_yes]
 note = The yes answer to Reset Buttons' two questions, above Cancel: put the buttons back. Not gamemenu.reset, which starts the game over (a restart in Spanish, Portuguese, German and Italian).
@@ -526,6 +572,7 @@ fr = Rétablir
 de = Zurücksetzen
 ja = リセット
 it = Ripristina
+vi = Đặt lại
 
 [gamemenu.screens]
 note = The in-game menu of a two-screen game (Nintendo DS): how the two are laid out
@@ -537,6 +584,7 @@ fr = Écrans
 de = Bildschirme
 ja = 画面配置
 it = Schermi
+vi = Màn hình
 
 [gamemenu.swap]
 note = The in-game menu of a two-screen game: the bottom screen on top
@@ -548,6 +596,7 @@ fr = Inverser les écrans
 de = Bildschirme tauschen
 ja = 画面を入れ替え
 it = Inverti schermi
+vi = Đổi màn hình
 
 [gamemenu.stylus]
 note = The in-game menu of a two-screen game: a pointer for the touch screen
@@ -559,6 +608,7 @@ fr = Stylet
 de = Touchpen
 ja = タッチペン
 it = Stilo
+vi = Bút cảm ứng
 
 [gamemenu.cheevos_none]
 note = The in-game Achievements row's value for a game with no achievements. Begun with a capital.
@@ -570,6 +620,7 @@ fr = Aucun
 de = Keine
 ja = なし
 it = Nessuno
+vi = Không có
 
 [gamemenu.layout_stacked]
 note = Screens' value: one screen above the other, both the same size
@@ -581,6 +632,7 @@ fr = Empilés
 de = Übereinander
 ja = 縦並び
 it = Impilati
+vi = Xếp dọc
 
 [gamemenu.layout_focus]
 note = review: Screens' value: the top screen big and the other small
@@ -592,6 +644,7 @@ fr = Haut agrandi
 de = Oben groß
 ja = 上画面を大きく
 it = Superiore grande
+vi = Màn trên lớn
 
 [gamemenu.layout_single]
 note = Screens' value: one screen at a time
@@ -603,6 +656,7 @@ fr = Un seul
 de = Einzeln
 ja = 1 画面
 it = Singolo
+vi = Một màn hình
 
 # ---- display modes (MENU > Display Mode, the in-game Display) ---------------
 
@@ -616,6 +670,7 @@ fr = Plein écran
 de = Vollbild
 ja = 全画面
 it = Schermo intero
+vi = Toàn màn hình
 
 [gamemenu.dmode_stretch_note]
 note = Under the Display row: what Full Screen does. One short line.
@@ -627,6 +682,7 @@ fr = Remplit l'écran. La forme change.
 de = Füllt den Bildschirm. Die Form ändert sich.
 ja = 画面を埋めます。形は変わります。
 it = Riempie lo schermo. La forma cambia.
+vi = Phủ kín màn hình. Tỉ lệ ảnh thay đổi.
 
 [gamemenu.dmode_aspect]
 note = a display mode: as big as fits, the game's own shape kept. Was Aspect until 1.0.6.
@@ -638,6 +694,7 @@ fr = Forme d'origine
 de = Originalform
 ja = 元の形
 it = Forma originale
+vi = Tỉ lệ gốc
 
 [gamemenu.dmode_aspect_note]
 note = Under the Display row: what Original Shape does. One short line.
@@ -649,6 +706,7 @@ fr = Aussi grand que possible, à la forme du jeu.
 de = So groß wie möglich, in der Form des Spiels.
 ja = 収まる最大サイズで、ゲーム本来の形。
 it = Il più grande possibile, nella forma del gioco.
+vi = Phóng to vừa khung theo đúng tỉ lệ gốc.
 
 [gamemenu.dmode_square]
 note = a display mode: every pixel square, whatever shape the game asks for, the picture as big as fits (RetroArch's 1:1 PAR). New in 1.1.0.
@@ -660,6 +718,7 @@ fr = Pixels carrés
 de = Quadratische Pixel
 ja = 正方形ピクセル
 it = Pixel quadrati
+vi = Pixel vuông
 
 [gamemenu.dmode_square_note]
 note = Under the Display row: what Square Pixels does: every pixel square, the picture as big as fits (the screen's full height, or its width for a wide game). One short line.
@@ -671,6 +730,7 @@ fr = Pixels carrés, aussi grand que possible.
 de = Quadratische Pixel, so groß wie möglich.
 ja = 正方形のピクセルで、収まる最大サイズ。
 it = Pixel quadrati, il più grande possibile.
+vi = Mỗi pixel đều vuông, phóng to vừa khung.
 
 [gamemenu.dmode_integer]
 note = a display mode: scaled by whole numbers only, so every pixel is the same size. Was Integer until 1.0.6.
@@ -682,6 +742,7 @@ fr = Pixels nets
 de = Scharfe Pixel
 ja = くっきりピクセル
 it = Pixel nitidi
+vi = Pixel sắc nét
 
 [gamemenu.dmode_integer_note]
 note = Under the Display row: what Sharp Pixels does. One short line.
@@ -693,6 +754,7 @@ fr = Pixels de même taille. Peut laisser des bords.
 de = Alle Pixel gleich groß. Ränder möglich.
 ja = ピクセルがすべて同じ大きさ。枠が残ることがあります。
 it = Pixel della stessa misura. Può lasciare bordi.
+vi = Mọi pixel bằng nhau. Có thể còn viền đen.
 
 [gamemenu.dmode_integer_tall]
 note = a display mode: whole numbers up and down only, the game's shape across. Was Integer tall until 1.0.6.
@@ -704,6 +766,7 @@ fr = Pixels nets, vertical
 de = Scharfe Pixel, vertikal
 ja = くっきりピクセル（縦）
 it = Pixel nitidi, verticale
+vi = Pixel sắc nét (dọc)
 
 [gamemenu.dmode_integer_tall_note]
 note = Under the Display row: what Sharp Pixels, Tall does: the game's lines all the same height, the width in the game's shape. One short line.
@@ -715,6 +778,7 @@ fr = Lignes égales de haut en bas, à la forme du jeu.
 de = Gleiche Zeilen von oben nach unten, in Spielform.
 ja = 縦はくっきり、横はゲーム本来の形。
 it = Righe uguali dall'alto in basso, nella forma del gioco.
+vi = Các hàng ngang đều nhau, chiều rộng theo tỉ lệ gốc.
 
 [gamemenu.dmode_overscale]
 note = a display mode: one whole number bigger than fits, the edges cut. Was Overscale until 1.0.6.
@@ -726,6 +790,7 @@ fr = Pixels nets, zoom
 de = Scharfe Pixel, Zoom
 ja = くっきりピクセル（拡大）
 it = Pixel nitidi, zoom
+vi = Pixel sắc nét (phóng)
 
 [gamemenu.dmode_overscale_note]
 note = Under the Display row: what Sharp Pixels, Zoomed does. One short line.
@@ -737,6 +802,7 @@ fr = Une taille au-dessus. Les bords sont coupés.
 de = Eine Stufe größer. Die Ränder fallen weg.
 ja = 一段大きく。端は切れます。
 it = Una misura più grande. I bordi sono tagliati.
+vi = Phóng thêm một bậc. Các cạnh sẽ bị cắt.
 
 [gamemenu.dmode_fill]
 note = a display mode: fills the screen, its shape kept, the edges cut. Was Fill until 1.0.6.
@@ -748,6 +814,7 @@ fr = Remplir, bords coupés
 de = Füllen, Ränder ab
 ja = 画面いっぱい（端カット）
 it = Riempi, bordi tagliati
+vi = Phủ kín, cắt cạnh
 
 [gamemenu.dmode_fill_note]
 note = Under the Display row: what Fill, Edges Cut does. One short line.
@@ -759,6 +826,7 @@ fr = Remplit l'écran à la forme du jeu. Bords coupés.
 de = Füllt den Bildschirm in Spielform. Ränder fallen weg.
 ja = 形を保って画面を埋めます。端は切れます。
 it = Riempie lo schermo nella forma del gioco. Bordi tagliati.
+vi = Phủ kín màn hình theo tỉ lệ gốc. Các cạnh bị cắt.
 
 [gamemenu.dmode_native]
 note = a display mode: one pixel of the game to one of the screen. Was Native 1:1 until 1.0.6.
@@ -770,6 +838,7 @@ fr = Taille réelle
 de = Originalgröße
 ja = 実寸
 it = Dimensione reale
+vi = Kích thước thật
 
 [gamemenu.dmode_native_note]
 note = Under the Display row: what Actual Size does. One short line.
@@ -781,6 +850,7 @@ fr = Un pixel du jeu pour un pixel de l'écran.
 de = Ein Spielpixel pro Bildschirmpixel.
 ja = ゲームの1ピクセルを画面の1ピクセルに。
 it = Un pixel del gioco per un pixel dello schermo.
+vi = Một pixel game bằng đúng một pixel màn hình.
 
 # ---- the shader -------------------------------------------------------------
 # How the game's picture is drawn onto the screen at its last step (src/app.h
@@ -797,6 +867,7 @@ fr = Bordure
 de = Rahmen
 ja = 枠
 it = Cornice
+vi = Khung viền
 
 [gamemenu.border_blur]
 note = Border's value: the game's own picture, blurred and darkened, fills the room around it. A named choice
@@ -808,6 +879,7 @@ fr = Flou
 de = Unschärfe
 ja = ぼかし
 it = Sfocatura
+vi = Làm mờ
 
 [gamemenu.border_own]
 note = Border's value: a picture of the player's own, a PNG they put in the card's Borders folder (or NextUI's Overlays folder), fills the room around the game. A named choice
@@ -819,6 +891,7 @@ fr = Le vôtre
 de = Eigener
 ja = 自分の画像
 it = Tuo
+vi = Ảnh của bạn
 
 [gamemenu.border_off_note]
 note = What Off does, under the picture beside Border's list: the room around the game stays black, as before. Six short lines at most in a narrow column, about 70 letters
@@ -830,6 +903,7 @@ fr = Du noir autour du jeu, comme avant.
 de = Schwarz um das Spiel, wie bisher.
 ja = これまでどおり、ゲームの周りは黒です。
 it = Nero intorno al gioco, come prima.
+vi = Viền đen xung quanh game như mặc định.
 
 [gamemenu.border_blur_note]
 note = What Blur does, under the picture beside Border's list: the game's own picture, blurred and darker, fills the room around it, and follows the game. Six short lines at most in a narrow column, about 70 letters
@@ -841,6 +915,7 @@ fr = L'image du jeu lui-même, floue et plus sombre, autour de lui.
 de = Das Bild des Spiels selbst, unscharf und dunkler, um es herum.
 ja = ゲーム自身の画面を、ぼかして暗くして周りに表示します。
 it = L'immagine del gioco stesso, sfocata e più scura, intorno a lui.
+vi = Lấy hình game làm mờ và tối đi để lấp phần viền xung quanh.
 
 [gamemenu.border_own_note]
 note = What Your Own does, under the picture beside Border's list: the picture from the card's Borders folder for this system fills the room around the game. Borders is the folder's name on the card (never translated). Six short lines at most in a narrow column, about 70 letters
@@ -852,6 +927,7 @@ fr = Votre image de Borders sur la carte, autour du jeu.
 de = Dein Bild aus Borders auf der Karte, um das Spiel.
 ja = カードの Borders にある画像をゲームの周りに表示します。
 it = La tua immagine da Borders sulla scheda, intorno al gioco.
+vi = Dùng ảnh của bạn trong thư mục Borders trên thẻ nhớ làm viền.
 
 [gamemenu.border_handheld]
 note = Border's value: the handheld's own face (ZyperOS's drawing of the real Game Boy) around the game, at the game's own scale, cut where the screen ends. A named choice
@@ -863,6 +939,7 @@ fr = Console
 de = Handheld
 ja = 本体
 it = Console
+vi = Máy cầm tay
 
 [gamemenu.border_whole]
 note = Border's value: the same handheld's face whole, the game one step smaller so all of the screen's surround and some of the body show. A named choice: the handheld, then a word saying all of it
@@ -874,6 +951,7 @@ fr = Console, entière
 de = Handheld, ganz
 ja = 本体（全体）
 it = Console, intera
+vi = Máy cầm tay, toàn bộ
 
 [gamemenu.border_handheld_note]
 note = What Handheld does, under the picture beside Border's list: the real handheld's face drawn around the game at the game's own size, cut where the screen ends; and that choosing it turns the system's Display to Sharp Pixels (gamemenu.dmode_integer's words), the size it is drawn for. Six short lines at most in a narrow column, about 90 letters
@@ -885,6 +963,7 @@ fr = La façade de la console autour du jeu, à l'échelle, coupée au bord. Act
 de = Das Handheld ums Spiel, im Maßstab, am Rand gekappt. Stellt Scharfe Pixel ein.
 ja = 本体の表面をゲームの周りに原寸どおり表示し、画面の端で切れます。くっきりピクセルになります。
 it = Il frontale della console intorno al gioco, in scala, tagliato al bordo. Attiva Pixel nitidi.
+vi = Hiển thị mặt trước máy cầm tay đúng tỉ lệ, cắt ở mép. Tự bật Pixel sắc nét.
 
 [gamemenu.border_whole_note]
 note = What Handheld, Whole does, under the picture beside Border's list: the whole face of the handheld, the whole screen glass and some body, with the game smaller (by as many steps as that takes); and that choosing it turns the system's Display to Sharp Pixels (gamemenu.dmode_integer's words). Six short lines at most in a narrow column, about 90 letters
@@ -896,6 +975,7 @@ fr = Toute la façade de la console ; le jeu réduit pour qu'elle tienne. Active
 de = Die ganze Front des Handhelds; das Spiel kleiner, damit sie passt. Schaltet Scharfe Pixel ein.
 ja = 本体の表面全体を表示し、収まるようにゲームを小さくします。くっきりピクセルになります。
 it = L'intero frontale della console; il gioco più piccolo perché ci stia. Attiva Pixel nitidi.
+vi = Hiển thị trọn mặt máy cầm tay; game thu nhỏ cho vừa. Tự bật Pixel sắc nét.
 
 [gamemenu.border_color]
 note = A row under Border on the Game Boy Color, while Border is a Handheld frame: the color of the handheld's body drawn around the game; its value is a color's plain name (gamemenu.color_*)
@@ -907,6 +987,7 @@ fr = Couleur de la console
 de = Handheld-Farbe
 ja = 本体の色
 it = Colore della console
+vi = Màu máy cầm tay
 
 [gamemenu.color_yellow]
 note = Handheld Color's value: yellow. Plain color words, begun with a capital
@@ -918,6 +999,7 @@ fr = Jaune
 de = Gelb
 ja = イエロー
 it = Giallo
+vi = Vàng
 
 [gamemenu.color_red]
 note = Handheld Color's value: red. Plain color words, begun with a capital
@@ -929,6 +1011,7 @@ fr = Rouge
 de = Rot
 ja = レッド
 it = Rosso
+vi = Đỏ
 
 [gamemenu.color_purple]
 note = Handheld Color's value: purple. Plain color words, begun with a capital
@@ -940,6 +1023,7 @@ fr = Violet
 de = Lila
 ja = パープル
 it = Viola
+vi = Tím
 
 [gamemenu.color_green]
 note = Handheld Color's value: green. Plain color words, begun with a capital
@@ -951,6 +1035,7 @@ fr = Vert
 de = Grün
 ja = グリーン
 it = Verde
+vi = Xanh lá
 
 [gamemenu.color_teal]
 note = Handheld Color's value: teal, a deep blue-green. Plain color words, begun with a capital
@@ -962,6 +1047,7 @@ fr = Bleu canard
 de = Petrol
 ja = ティール
 it = Verde acqua
+vi = Xanh ngọc
 
 [gamemenu.color_clear_purple]
 note = Handheld Color's value: purple, see-through plastic. Plain color words, begun with a capital
@@ -973,6 +1059,7 @@ fr = Violet transparent
 de = Lila transparent
 ja = クリアパープル
 it = Viola trasparente
+vi = Tím trong suốt
 
 [gamemenu.shader]
 note = A row in the in-game menu, the system menu and MENU: the shader the game's picture is drawn with; its value is Off or a shader's name. Shader is the word players know from RetroArch, kept in the Latin languages.
@@ -984,6 +1071,7 @@ fr = Shader
 de = Shader
 ja = シェーダー
 it = Shader
+vi = Shader
 
 [gamemenu.shader_shimmerless]
 note = The Shader row's value: the Sharp-Shimmerless shader, by its author's name for it, never translated. Pixels stay sharp and even while the picture scrolls.
@@ -995,6 +1083,7 @@ fr = Sharp-Shimmerless
 de = Sharp-Shimmerless
 ja = Sharp-Shimmerless
 it = Sharp-Shimmerless
+vi = Sharp-Shimmerless
 
 [gamemenu.shader_crt]
 note = The Shader row's value: an old tube TV's look, its scanlines and the colored dots of its screen. CRT is the word players use; the Pixel 2 only.
@@ -1006,6 +1095,7 @@ fr = CRT
 de = CRT
 ja = CRT
 it = CRT
+vi = CRT
 
 [gamemenu.shader_crt_curved]
 note = The Shader row's value: the same CRT look with its glass curved and its corners round. A named choice: Title Case in English, sentence case in the Latin languages.
@@ -1017,6 +1107,7 @@ fr = CRT incurvé
 de = CRT gewölbt
 ja = CRT 曲面
 it = CRT curvo
+vi = CRT cong
 
 [gamemenu.shader_scanlines]
 note = The Shader row's value: dark lines between the picture's lines, as on an old TV, and nothing more
@@ -1028,6 +1119,7 @@ fr = Lignes de balayage
 de = Scanlines
 ja = 走査線
 it = Scanline
+vi = Scanlines
 
 [gamemenu.shader_lcd]
 note = The Shader row's value: the thin dark grid between the pixels of a handheld's LCD (Game Boy, Game Gear, Game Boy Advance)
@@ -1039,6 +1131,7 @@ fr = Grille LCD
 de = LCD-Raster
 ja = LCD グリッド
 it = Griglia LCD
+vi = Lưới LCD
 
 [gamemenu.shader_lcd_unlit]
 note = The Shader row's value, on the Game Boy, Game Boy Color and Game Boy Advance only: their LCD grid as the screen looked with no light behind it (no backlight), so white shows the screen's own dull grey instead of glowing. Short, like LCD Grid's.
@@ -1050,6 +1143,7 @@ fr = LCD sans éclairage
 de = LCD unbeleuchtet
 ja = 反射型 LCD
 it = LCD senza luce
+vi = LCD không đèn nền
 
 [gamemenu.shader_off_note]
 note = Under the Shader list's picture: what Off does to a game's pixels at a size the screen cannot divide evenly. One short line.
@@ -1061,6 +1155,7 @@ fr = Pixels nets, certains un peu plus larges.
 de = Scharfe Pixel, manche etwas breiter.
 ja = くっきりした画素。一部が少し太くなります。
 it = Pixel nitidi, alcuni un po' più larghi.
+vi = Pixel sắc nét, nhưng có pixel hơi rộng hơn pixel khác.
 
 [gamemenu.shader_shimmerless_note]
 note = Under the Shader list's picture: what Sharp-Shimmerless does. One short line.
@@ -1072,6 +1167,7 @@ fr = Pixels nets, tous de la même taille, sans scintillement.
 de = Scharfe, gleich große Pixel, nichts flimmert.
 ja = くっきりした同じ大きさの画素。ちらつきません。
 it = Pixel nitidi tutti uguali, senza sfarfallio.
+vi = Mọi pixel sắc nét đều nhau, không bị nhấp nháy khi cuộn.
 
 [gamemenu.shader_crt_note]
 note = Under the Shader list's picture: what CRT looks like, an old tube TV. One short line.
@@ -1083,6 +1179,7 @@ fr = Une télé à tube : ses lignes et ses points de couleur.
 de = Ein Röhren-TV: Zeilen und leuchtende Farbpunkte.
 ja = ブラウン管テレビ。走査線と光る色の点。
 it = Una TV a tubo: le righe e i punti colorati.
+vi = Giống TV bóng hình: có đường quét và các điểm màu phát sáng.
 
 [gamemenu.shader_crt_curved_note]
 note = Under the Shader list's picture: CRT Curved, the same tube TV with its glass curved and its corners round. One short line.
@@ -1094,6 +1191,7 @@ fr = La même télé à tube, avec sa vitre bombée.
 de = Derselbe Röhren-TV, mit gewölbtem Glas.
 ja = 同じブラウン管テレビに、丸みのあるガラス。
 it = La stessa TV a tubo, con il vetro curvo.
+vi = Cũng là TV bóng hình đó, nhưng mặt kính cong.
 
 [gamemenu.shader_scanlines_note]
 note = Under the Shader list's picture: what Scanlines does. One short line.
@@ -1105,6 +1203,7 @@ fr = Des lignes sombres entre les rangées du jeu.
 de = Dunkle Linien zwischen den Zeilen des Spiels.
 ja = ゲームの行と行の間に暗い線。
 it = Linee scure tra le righe del gioco.
+vi = Các đường tối nằm giữa từng hàng của game.
 
 [gamemenu.shader_lcd_note]
 note = Under the Shader list's picture: what LCD Grid looks like, a handheld's screen. One short line.
@@ -1116,6 +1215,7 @@ fr = L'écran d'une console portable : une grille autour de chaque pixel.
 de = Wie ein Handheld: ein Raster um jedes Pixel.
 ja = 携帯機の画面。画素ごとに格子。
 it = Lo schermo di una portatile: una griglia attorno a ogni pixel.
+vi = Màn hình máy cầm tay: có lưới bao quanh từng pixel.
 
 [gamemenu.shader_lcd_unlit_note]
 note = Under the Shader list's picture: what LCD No Backlight looks like, the Game Boy's screen with no light behind it, where a white pixel shows the screen itself. One short line.
@@ -1127,6 +1227,7 @@ fr = Sans lumière derrière\u00a0: les pixels blancs montrent l'écran.
 de = Kein Licht dahinter: weiße Pixel zeigen den Bildschirm.
 ja = 背面の光なし。白い画素は画面そのもの。
 it = Senza luce dietro: i pixel bianchi mostrano lo schermo.
+vi = Không có đèn nền: pixel trắng hiện màu màn hình.
 
 [gamemenu.shader_screens_note]
 note = Under MENU's Shader list, the same for every choice: that row is for ZyperOS's own screens (the home, the shelves, the menus) while no game is on; each system chooses its games' shader in its own menu. The choice under the cursor shows on the whole screen. Two short lines at most.
@@ -1138,6 +1239,7 @@ fr = Pour l'accueil et les menus. Chaque système choisit le sien.
 de = Für Start und Menüs. Jedes System wählt seinen eigenen.
 ja = ホームとメニュー用です。
 it = Per la Home e i menu. Ogni sistema sceglie il suo.
+vi = Dùng cho màn hình chính và các menu. Mỗi hệ máy có shader riêng.
 
 [gamemenu.strength_note]
 note = Under the Strength list's picture, the same for every step: what the percentage sets. One short line.
@@ -1149,6 +1251,7 @@ fr = L'intensité des lignes et des points.
 de = Wie stark Linien und Punkte sind.
 ja = 線と点の強さ。
 it = Quanto sono marcate le linee e i punti.
+vi = Độ đậm của các đường và điểm ảnh.
 
 [gamemenu.strength]
 note = A row right under Shader in the in-game menu, the system menu and MENU, shown while the shader is CRT, CRT Curved, Scanlines or LCD Grid: how strongly its lines and grid are drawn over the picture, 10% to 100%. Its value is a percentage, or "per system" in MENU.
@@ -1160,6 +1263,7 @@ fr = Intensité
 de = Stärke
 ja = 強さ
 it = Intensità
+vi = Cường độ
 
 [gamemenu.hud]
 note = The last row of the in-game menu's Display tab, and the heading and first row of the page it opens: a small line in a corner of the screen, over the game, of what the player picked to see ("59.7 fps · 0.96x · 52°C": the frames a second, the speed against the game's own, the chip's temperature, and more). Its value is On or Off (menu.on_title, menu.off_title), and it holds for every game.
@@ -1171,6 +1275,7 @@ fr = Statistiques à l'écran
 de = Werte im Bild
 ja = 画面に情報を表示
 it = Statistiche a schermo
+vi = Thông số màn hình
 
 [gamemenu.hud_shows]
 note = A row of the On-Screen Stats page: which items the line shows. Its value names them (gamemenu.hud_items when there are more than two), and A opens their list, each On or Off
@@ -1182,6 +1287,7 @@ fr = Affiche
 de = Zeigt
 ja = 表示する項目
 it = Mostra
+vi = Hiển thị
 
 [gamemenu.hud_fps]
 note = An item of On-Screen Stats: the frames the game draws a second
@@ -1193,6 +1299,7 @@ fr = FPS
 de = FPS
 ja = FPS
 it = FPS
+vi = FPS
 
 [gamemenu.hud_speed]
 note = An item of On-Screen Stats: how fast the game runs against its own speed ("0.5x")
@@ -1204,6 +1311,7 @@ fr = Vitesse
 de = Geschwindigkeit
 ja = 速度
 it = Velocità
+vi = Tốc độ
 
 [gamemenu.hud_temp]
 note = An item of On-Screen Stats: how warm the handheld's chip is ("52°C")
@@ -1215,6 +1323,7 @@ fr = Température du CPU
 de = CPU-Temperatur
 ja = CPU温度
 it = Temperatura CPU
+vi = Nhiệt độ CPU
 
 [gamemenu.hud_cpu]
 note = An item of On-Screen Stats: how busy the chip is ("CPU 34%")
@@ -1226,6 +1335,7 @@ fr = Charge du CPU
 de = CPU-Auslastung
 ja = CPU使用率
 it = Carico CPU
+vi = Tải CPU
 
 [gamemenu.hud_clock]
 note = An item of On-Screen Stats: the chip's clock speed now ("1.3 GHz")
@@ -1237,6 +1347,7 @@ fr = Fréquence du CPU
 de = CPU-Takt
 ja = CPUクロック
 it = Frequenza CPU
+vi = Xung nhịp CPU
 
 [gamemenu.hud_battery]
 note = An item of On-Screen Stats: the battery's charge ("87%")
@@ -1248,6 +1359,7 @@ fr = Batterie
 de = Akku
 ja = バッテリー
 it = Batteria
+vi = Pin
 
 [gamemenu.hud_time]
 note = An item of On-Screen Stats: the time of day
@@ -1259,6 +1371,7 @@ fr = Heure
 de = Uhrzeit
 ja = 時刻
 it = Ora
+vi = Giờ
 
 [gamemenu.hud_items]
 note = The Shows row's value when more than two items are on: how many
@@ -1276,6 +1389,7 @@ de.other = %d Werte
 ja = %d 項目
 it.one = %d elemento
 it.other = %d elementi
+vi = %d mục
 
 [gamemenu.hud_corner]
 note = A row of the On-Screen Stats page: which corner of the screen the stats line is in
@@ -1287,6 +1401,7 @@ fr = Coin
 de = Ecke
 ja = 位置
 it = Angolo
+vi = Góc
 
 [gamemenu.hud_top_left]
 note = Corner's value
@@ -1298,6 +1413,7 @@ fr = En haut à gauche
 de = Oben links
 ja = 左上
 it = In alto a sinistra
+vi = Trên trái
 
 [gamemenu.hud_top_right]
 note = Corner's value
@@ -1309,6 +1425,7 @@ fr = En haut à droite
 de = Oben rechts
 ja = 右上
 it = In alto a destra
+vi = Trên phải
 
 [gamemenu.hud_bottom_left]
 note = Corner's value
@@ -1320,6 +1437,7 @@ fr = En bas à gauche
 de = Unten links
 ja = 左下
 it = In basso a sinistra
+vi = Dưới trái
 
 [gamemenu.hud_bottom_right]
 note = Corner's value
@@ -1331,6 +1449,7 @@ fr = En bas à droite
 de = Unten rechts
 ja = 右下
 it = In basso a destra
+vi = Dưới phải
 
 [gamemenu.hud_edge]
 note = A row of the On-Screen Stats page: how far the stats line is from the screen's edges
@@ -1342,6 +1461,7 @@ fr = Distance au bord
 de = Randabstand
 ja = 端からの距離
 it = Distanza dal bordo
+vi = Cách lề
 
 [gamemenu.hud_close]
 note = Edge Distance's value: near the edges
@@ -1353,6 +1473,7 @@ fr = Proche
 de = Nah
 ja = 近い
 it = Vicina
+vi = Gần
 
 [gamemenu.hud_normal]
 note = Edge Distance's and Size's value: as it ships
@@ -1364,6 +1485,7 @@ fr = Normale
 de = Normal
 ja = 標準
 it = Normale
+vi = Bình thường
 
 [gamemenu.hud_far]
 note = Edge Distance's value: further in from the edges
@@ -1375,6 +1497,7 @@ fr = Loin
 de = Weit
 ja = 遠い
 it = Lontana
+vi = Xa
 
 [gamemenu.hud_background]
 note = A row of the On-Screen Stats page: what is behind the stats line's text
@@ -1386,6 +1509,7 @@ fr = Fond
 de = Hintergrund
 ja = 背景
 it = Sfondo
+vi = Nền
 
 [gamemenu.hud_pill]
 note = Background's value: a rounded box in the theme's colors (the other is Shadow)
@@ -1397,6 +1521,7 @@ fr = Pastille
 de = Kapsel
 ja = カプセル
 it = Pillola
+vi = Khung bo
 
 [gamemenu.hud_shadow]
 note = Background's value: a shadow around the text alone
@@ -1408,6 +1533,7 @@ fr = Ombre
 de = Schatten
 ja = 影
 it = Ombra
+vi = Đổ bóng
 
 [gamemenu.hud_opacity]
 note = A row of the On-Screen Stats page: how see-through the stats line is, 100%, 75% or 50%
@@ -1419,6 +1545,7 @@ fr = Opacité
 de = Deckkraft
 ja = 不透明度
 it = Opacità
+vi = Độ mờ
 
 [gamemenu.hud_color]
 note = A row of the On-Screen Stats page: the color of the stats line's text. Its values are Theme, White, Green and Yellow (look.accent_green, look.accent_yellow)
@@ -1430,6 +1557,7 @@ fr = Couleur du texte
 de = Textfarbe
 ja = 文字の色
 it = Colore del testo
+vi = Màu chữ
 
 [gamemenu.hud_theme]
 note = Text Color's value: the theme's own text color (as MENU's Theme row, sysmenu.theme)
@@ -1441,6 +1569,7 @@ fr = Thème
 de = Design
 ja = テーマ
 it = Tema
+vi = Giao diện
 
 [gamemenu.hud_white]
 note = Text Color's value
@@ -1452,6 +1581,7 @@ fr = Blanc
 de = Weiß
 ja = ホワイト
 it = Bianco
+vi = Trắng
 
 [gamemenu.hud_size]
 note = A row of the On-Screen Stats page: the size of the stats line's text
@@ -1463,6 +1593,7 @@ fr = Taille
 de = Größe
 ja = サイズ
 it = Dimensione
+vi = Cỡ chữ
 
 [gamemenu.hud_small]
 note = Size's value: smaller than Normal
@@ -1474,6 +1605,7 @@ fr = Petite
 de = Klein
 ja = 小
 it = Piccola
+vi = Nhỏ
 
 [gamemenu.core_shelf]
 note = The value of a game's Core row on its details page (X on a game) when the game has no core of its own and runs on its shelf's (MENU > the shelf's Core row): %s is the core's name ("mgba"), never translated. Left, Right or A on the row gives the game a core of its own (2026-11-27). Short: a row's value.
@@ -1485,3 +1617,4 @@ fr = %s (de l'étagère)
 de = %s (des Regals)
 ja = %s（棚の設定）
 it = %s (dello scaffale)
+vi = %s (Theo kệ)

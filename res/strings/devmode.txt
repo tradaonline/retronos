@@ -12,6 +12,7 @@ fr = Mode développeur activé
 de = Entwicklermodus ist an
 ja = 開発者モードがオンになりました
 it = Modalità sviluppatore attiva
+vi = Đã bật Chế độ nhà phát triển
 
 [devmode.where]
 note = The second line of that message: what to do next. One line, which must fit the message panel: it does not wrap
@@ -23,6 +24,7 @@ fr = Branchez un ordinateur.
 de = Computer anschließen.
 ja = パソコンをつないでください。
 it = Collega un computer.
+vi = Kết nối với máy tính.
 
 [devmode.wifi]
 note = The MENU row under Developer Mode that lets SSH run while Wi-Fi is up, with keys only. On or Off, A switches it
@@ -34,6 +36,7 @@ fr = SSH en Wi-Fi
 de = SSH über WLAN
 ja = Wi-Fi で SSH
 it = SSH via Wi-Fi
+vi = SSH qua Wi-Fi
 
 [devmode.wifi_said]
 note = A message when SSH over Wi-Fi is turned on: only a key signs in over Wi-Fi, and how to get the first key on. Up to four balanced lines
@@ -45,6 +48,7 @@ fr = En Wi-Fi, seule une clé permet d'entrer, jamais le mot de passe. Ajoutez v
 de = Über WLAN meldet nur ein Schlüssel an, nie das Passwort. Füge deinen Schlüssel per Kabel oder im Ordner Developer hinzu.
 ja = Wi-Fi では鍵でのみサインインでき、パスワードは使えません。ケーブル経由か、カードの Developer フォルダに鍵を追加してください。
 it = Via Wi-Fi entra solo una chiave, mai la password. Aggiungi la tua chiave tramite il cavo o nella cartella Developer della scheda.
+vi = Qua Wi-Fi chỉ đăng nhập được bằng khóa, không dùng mật khẩu. Hãy thêm khóa qua cáp, hoặc vào thư mục Developer trên thẻ nhớ.
 
 [devmode.password_is]
 note = A line of the Developer page, over the cable: the password made for this plug, which signs in as root. %s is the password, eight letters and digits
@@ -56,6 +60,7 @@ fr = Mot de passe : %s
 de = Passwort: %s
 ja = パスワード：%s
 it = Password: %s
+vi = Mật khẩu: %s
 
 [devmode.keys_on_card]
 note = A line of the Developer page: how many public keys SSH takes from the card (from the Developer folder or ssh-copy-id). A line of its own, the full width of the panel
@@ -73,6 +78,7 @@ de.other = %d Schlüssel auf der Karte
 ja = カード上に鍵 %d 個
 it.one = %d chiave sulla scheda
 it.other = %d chiavi sulla scheda
+vi = %d khóa trên thẻ nhớ
 
 [devmode.keys_in_folder_none]
 note = A line of the Developer page when SSH takes no key at all: where one goes (the folder's name, Developer, is not translated). A line of its own, the full width of the panel
@@ -84,3 +90,4 @@ fr = 0 clé dans le dossier Developer
 de = Kein Schlüssel im Ordner Developer
 ja = Developer フォルダに鍵 0 個
 it = 0 chiavi nella cartella Developer
+vi = Không có khóa trong thư mục Developer

@@ -18,6 +18,7 @@ fr = Transfert de fichiers Wi-Fi
 de = WLAN-Dateiübertragung
 ja = Wi-Fi ファイル転送
 it = Trasferimento file via Wi-Fi
+vi = Truyền tệp qua Wi-Fi
 
 [web.name.usb]
 note = The same, when File Transfer runs over the USB cable: MENU's row of the same name
@@ -29,6 +30,7 @@ fr = Transfert de fichiers USB
 de = USB-Dateiübertragung
 ja = USB ファイル転送
 it = Trasferimento file via USB
+vi = Truyền tệp qua USB
 
 [web.gate.sub]
 note = Under the name on the PIN screen. The handheld shows a four-digit PIN. review: "handheld" as console
@@ -40,6 +42,7 @@ fr = Saisissez le PIN affiché sur l'écran de la console.
 de = Gib die PIN vom Bildschirm der Konsole ein.
 ja = 本体の画面に表示された PIN を入力してください。
 it = Inserisci il PIN mostrato sullo schermo della console.
+vi = Nhập mã PIN trên màn hình máy chơi game.
 
 [web.gate.digit_first]
 note = Read aloud by a screen reader for the first of the four PIN boxes; %d is 1
@@ -51,6 +54,7 @@ fr = PIN, chiffre %d
 de = PIN, Ziffer %d
 ja = PIN、%d 桁目
 it = PIN, cifra %d
+vi = PIN, chữ số %d
 
 [web.gate.digit]
 note = Read aloud for the second to the fourth PIN box; %d is 2 to 4
@@ -62,6 +66,7 @@ fr = chiffre %d
 de = Ziffer %d
 ja = %d 桁目
 it = cifra %d
+vi = chữ số %d
 
 [web.gate.wrong]
 en = Wrong PIN.
@@ -72,6 +77,7 @@ fr = PIN incorrect.
 de = Falsche PIN.
 ja = PIN が違います。
 it = PIN errato.
+vi = Sai mã PIN.
 
 [web.gate.wrong_left]
 note = After a wrong PIN, how many tries are left before a 30-second wait
@@ -89,6 +95,7 @@ de.other = Falsche PIN. Noch %d Versuche.
 ja = PIN が違います。あと %d 回試せます。
 it.one = PIN errato. Ti resta %d tentativo.
 it.other = PIN errato. Ti restano %d tentativi.
+vi = Sai mã PIN. Còn %d lần thử.
 
 [web.gate.locked]
 en = Too many wrong PINs. Wait 30 seconds, then try again.
@@ -99,6 +106,7 @@ fr = Trop de PIN incorrects. Attendez 30 secondes, puis réessayez.
 de = Zu viele falsche PINs. Warte 30 Sekunden und versuche es dann erneut.
 ja = PIN の誤りが多すぎます。30 秒待ってから、もう一度お試しください。
 it = Troppi PIN errati. Attendi 30 secondi, poi riprova.
+vi = Nhập sai PIN quá nhiều lần. Đợi 30 giây rồi thử lại.
 
 [web.gate.unreachable]
 en = Could not reach the handheld. Check the connection and try again.
@@ -109,6 +117,7 @@ fr = Impossible de joindre la console. Vérifiez la connexion et réessayez.
 de = Die Konsole ist nicht erreichbar. Prüfe die Verbindung und versuche es erneut.
 ja = 本体に接続できませんでした。接続を確認して、もう一度お試しください。
 it = Impossibile raggiungere la console. Controlla la connessione e riprova.
+vi = Không thể kết nối tới máy chơi game. Hãy kiểm tra kết nối và thử lại.
 
 [web.gate.session_ended]
 note = The PIN screen comes back when the handheld forgot this browser
@@ -120,6 +129,7 @@ fr = Session terminée. Saisissez de nouveau le PIN.
 de = Sitzung beendet. Gib die PIN erneut ein.
 ja = セッションが終了しました。もう一度 PIN を入力してください。
 it = Sessione terminata. Inserisci di nuovo il PIN.
+vi = Phiên đã kết thúc. Vui lòng nhập lại mã PIN.
 
 [web.gate.session_ended_sending]
 note = The PIN screen comes back while a file waits to go on: after the PIN, it goes on from what the handheld kept
@@ -131,6 +141,7 @@ fr = Session terminée. Saisissez de nouveau le PIN, et l'envoi reprend là où 
 de = Sitzung beendet. Gib die PIN erneut ein, dann geht das Senden dort weiter, wo es stoppte.
 ja = セッションが終了しました。もう一度 PIN を入力すると、止まったところから送信を続けます。
 it = Sessione terminata. Inserisci di nuovo il PIN e l'invio riprende da dove si era fermato.
+vi = Phiên đã kết thúc. Nhập lại mã PIN để tiếp tục gửi từ chỗ đã dừng.
 
 # ---- the sidebar --------------------------------------------------------------
 
@@ -144,6 +155,7 @@ fr = Dossiers de la carte
 de = Ordner auf der Karte
 ja = カードのフォルダ
 it = Cartelle sulla scheda
+vi = Các thư mục trên thẻ nhớ
 
 [web.room.free]
 note = Under the folders: the card's room. The first %s, in bold, is what is free ("12.3 GB"), the second the card's whole size
@@ -155,6 +167,7 @@ fr = %s libres sur %s
 de = %s von %s frei
 ja = %s 空き（全 %s）
 it = %s liberi su %s
+vi = Trống %s / %s
 
 [web.ssh.note]
 note = USB File Transfer only: SSH over the same cable. ssh-copy-id is a command
@@ -166,6 +179,7 @@ fr = Le mot de passe est le PIN. Ajoutez votre clé avec ssh-copy-id pour ne plu
 de = Das Passwort ist die PIN. Füge deinen Schlüssel mit ssh-copy-id hinzu, dann entfällt sie beim nächsten Mal.
 ja = パスワードは PIN です。ssh-copy-id で鍵を追加すると、次回から入力不要です。
 it = La password è il PIN. Aggiungi la tua chiave con ssh-copy-id per non doverla inserire la prossima volta.
+vi = Mật khẩu là mã PIN. Thêm khóa bằng lệnh ssh-copy-id để bỏ qua bước này lần sau.
 
 [web.ssh.copy]
 note = A button beside the SSH command
@@ -177,6 +191,7 @@ fr = Copier
 de = Kopieren
 ja = コピー
 it = Copia
+vi = Sao chép
 
 [web.settings]
 note = The place at the foot of the sidebar, and its page: the update, covers, the SteamGridDB key, the card, the logs
@@ -188,6 +203,7 @@ fr = Paramètres
 de = Einstellungen
 ja = 設定
 it = Impostazioni
+vi = Cài đặt
 
 # ---- the folder's head ----------------------------------------------------------
 
@@ -201,6 +217,7 @@ fr = Emplacement
 de = Speicherort
 ja = 場所
 it = Percorso
+vi = Vị trí
 
 [web.tool.new_folder]
 en = New folder
@@ -211,6 +228,7 @@ fr = Nouveau dossier
 de = Neuer Ordner
 ja = 新しいフォルダ
 it = Nuova cartella
+vi = Thư mục mới
 
 [web.tool.tidy]
 note = A button in a music or audiobook folder: renames its files to the clean names the music player shows
@@ -222,6 +240,7 @@ fr = Nettoyer les noms
 de = Namen bereinigen
 ja = 名前を整理
 it = Sistema i nomi
+vi = Chuẩn hóa tên
 
 [web.tool.upload_folder]
 en = Upload folder
@@ -232,6 +251,7 @@ fr = Envoyer un dossier
 de = Ordner hochladen
 ja = フォルダをアップロード
 it = Carica cartella
+vi = Tải thư mục lên
 
 [web.tool.upload]
 en = Upload
@@ -242,6 +262,7 @@ fr = Envoyer
 de = Hochladen
 ja = アップロード
 it = Carica
+vi = Tải lên
 
 [web.tool.more]
 note = Read aloud: a phone's ⋯ button, with what the sidebar holds
@@ -253,6 +274,7 @@ fr = Plus
 de = Mehr
 ja = その他
 it = Altro
+vi = Thêm
 
 [web.cancel]
 note = A button: closes a question or a panel without doing anything
@@ -264,6 +286,7 @@ fr = Annuler
 de = Abbrechen
 ja = キャンセル
 it = Annulla
+vi = Hủy
 
 [web.tidy.rename_all]
 note = Tidy names' panel: makes every rename it lists
@@ -275,6 +298,7 @@ fr = Tout renommer
 de = Alle umbenennen
 ja = すべて名前を変更
 it = Rinomina tutto
+vi = Đổi tên tất cả
 
 [web.list.empty]
 note = An empty folder. Upload is the button of that name
@@ -286,6 +310,7 @@ fr = Rien ici pour l'instant. Déposez des fichiers ici ou appuyez sur Envoyer.
 de = Hier ist noch nichts. Zieh Dateien hierher oder wähle Hochladen.
 ja = まだ何もありません。ここにファイルをドロップするか、「アップロード」を押してください。
 it = Ancora niente qui. Trascina qui dei file o premi Carica.
+vi = Chưa có gì ở đây. Kéo thả tệp vào đây, hoặc nhấn Tải lên.
 
 [web.list.drop_hint]
 note = Under the list: where a drop lands. %s is the folder on screen
@@ -297,6 +322,7 @@ fr = Déposez des fichiers n'importe où ici pour les mettre dans %s, ou sur un 
 de = Zieh Dateien irgendwo hierher, um sie in %s abzulegen, oder auf einen Ordner, um sie dort abzulegen.
 ja = ここにドロップすると %s に、フォルダの上にドロップするとそのフォルダに入ります。
 it = Trascina i file in un punto qualsiasi qui per metterli in %s, o su una cartella per metterli lì.
+vi = Thả tệp vào bất kỳ đâu ở đây để lưu vào %s, hoặc thả lên một thư mục để lưu vào đó.
 
 [web.list.more_for]
 note = Read aloud: a row's ⋯ button; %s is the file or folder
@@ -308,6 +334,7 @@ fr = Plus d'options pour %s
 de = Mehr für %s
 ja = %s のその他の操作
 it = Altro per %s
+vi = Tùy chọn cho %s
 
 # ---- sizes ------------------------------------------------------------------------
 
@@ -321,6 +348,7 @@ fr = %d o
 de = %d B
 ja = %d B
 it = %d B
+vi = %d B
 
 [web.size.kb]
 note = A size in kilobytes, decimal (1000); %s is the number, written the language's way
@@ -332,6 +360,7 @@ fr = %s Ko
 de = %s KB
 ja = %s KB
 it = %s KB
+vi = %s KB
 
 [web.size.mb]
 note = In megabytes; %s is the number with one decimal ("1.5", "1,5")
@@ -343,6 +372,7 @@ fr = %s Mo
 de = %s MB
 ja = %s MB
 it = %s MB
+vi = %s MB
 
 [web.size.gb]
 note = In gigabytes; %s is the number with one decimal
@@ -354,6 +384,7 @@ fr = %s Go
 de = %s GB
 ja = %s GB
 it = %s GB
+vi = %s GB
 
 # ---- a row's menu, and its questions -------------------------------------------------
 
@@ -367,6 +398,7 @@ fr = Ouvrir
 de = Öffnen
 ja = 開く
 it = Apri
+vi = Mở
 
 [web.act.download]
 note = A file's menu, and the update's: saves it on this phone or computer
@@ -378,6 +410,7 @@ fr = Télécharger
 de = Herunterladen
 ja = ダウンロード
 it = Scarica
+vi = Tải về
 
 [web.act.rename]
 note = A row's menu, and the button of the rename question
@@ -389,6 +422,7 @@ fr = Renommer
 de = Umbenennen
 ja = 名前を変更
 it = Rinomina
+vi = Đổi tên
 
 [web.act.delete]
 note = A row's menu, and the button of the delete question
@@ -400,6 +434,7 @@ fr = Supprimer
 de = Löschen
 ja = 削除
 it = Elimina
+vi = Xóa
 
 [web.rename.folder]
 note = The rename question's heading, over the name field
@@ -411,6 +446,7 @@ fr = Renommer le dossier
 de = Ordner umbenennen
 ja = フォルダ名を変更
 it = Rinomina cartella
+vi = Đổi tên thư mục
 
 [web.rename.file]
 en = Rename file
@@ -421,6 +457,7 @@ fr = Renommer le fichier
 de = Datei umbenennen
 ja = ファイル名を変更
 it = Rinomina file
+vi = Đổi tên tệp
 
 [web.ops.renamed]
 note = A short note at the foot of the page
@@ -432,6 +469,7 @@ fr = Renommé
 de = Umbenannt
 ja = 名前を変更しました
 it = Rinominato
+vi = Đã đổi tên
 
 [web.del.head]
 note = The delete question's heading; %s is the file or folder
@@ -443,6 +481,7 @@ fr = Supprimer %s ?
 de = %s löschen?
 ja = %s を削除しますか？
 it = Eliminare %s?
+vi = Xóa %s?
 
 [web.del.undone]
 en = This cannot be undone.
@@ -453,6 +492,7 @@ fr = Cette action est irréversible.
 de = Das lässt sich nicht rückgängig machen.
 ja = この操作は取り消せません。
 it = L'operazione non si può annullare.
+vi = Thao tác này không thể hoàn tác.
 
 [web.del.files]
 note = What a folder holds, in the delete question: the files, before web.del.files_in
@@ -470,6 +510,7 @@ de.other = %d Dateien
 ja = %d 個のファイル
 it.one = %d file
 it.other = %d file
+vi = %d tệp
 
 [web.del.files_in]
 note = And in how many folders: %s is web.del.files ("12 files"), %d the folders
@@ -487,6 +528,7 @@ de.other = %s in %d Ordnern
 ja = %2$d 個のフォルダ内の %1$s
 it.one = %s in %d cartella
 it.other = %s in %d cartelle
+vi = %s trong %d thư mục
 
 [web.del.everything]
 note = The delete question for a folder with things in it; %s is web.del.files or web.del.files_in
@@ -498,6 +540,7 @@ fr = Tout son contenu part aussi : %s.
 de = Alles darin wird mitgelöscht: %s.
 ja = 中身もすべて削除されます：%s。
 it = Verrà eliminato anche tutto il contenuto: %s.
+vi = Mọi thứ bên trong cũng sẽ bị xóa: %s.
 
 [web.del.why]
 note = A folder that cannot go: its name, then the handheld's reason
@@ -509,6 +552,7 @@ fr = %s : %s
 de = %s: %s
 ja = %s：%s
 it = %s: %s
+vi = %s: %s
 
 [web.del.too_much]
 note = %s is the folder
@@ -520,6 +564,7 @@ fr = %s contient trop d'éléments pour être supprimé d'un coup. Supprimez-le 
 de = %s enthält zu viel, um es auf einmal zu löschen. Lösche es in Teilen.
 ja = %s は中身が多すぎて一度に削除できません。分けて削除してください。
 it = %s contiene troppo per eliminarla in una volta. Eliminala un po' alla volta.
+vi = %s chứa quá nhiều mục để xóa cùng lúc. Hãy xóa từng phần.
 
 [web.ops.deleted]
 en = Deleted
@@ -530,6 +575,7 @@ fr = Supprimé
 de = Gelöscht
 ja = 削除しました
 it = Eliminato
+vi = Đã xóa
 
 [web.newfolder.head]
 note = The new folder question's heading; %s is the folder it goes in
@@ -541,6 +587,7 @@ fr = Nouveau dossier dans %s
 de = Neuer Ordner in %s
 ja = %s に新しいフォルダ
 it = Nuova cartella in %s
+vi = Thư mục mới trong %s
 
 [web.newfolder.make]
 note = Its button
@@ -552,6 +599,7 @@ fr = Créer le dossier
 de = Ordner erstellen
 ja = フォルダを作成
 it = Crea cartella
+vi = Tạo thư mục
 
 # ---- Tidy names -------------------------------------------------------------------------
 
@@ -564,6 +612,7 @@ fr = Les noms sont déjà propres ici.
 de = Die Namen hier sind schon bereinigt.
 ja = ここの名前はすでに整っています。
 it = I nomi qui sono già in ordine.
+vi = Các tên ở đây đã gọn gàng sẵn rồi.
 
 [web.tidy.head]
 note = Tidy names' panel, every rename it lists can be made
@@ -581,6 +630,7 @@ de.other = Namen bereinigen: %d Umbenennungen
 ja = 名前を整理：%d 件の変更
 it.one = Sistema i nomi: %d modifica
 it.other = Sistema i nomi: %d modifiche
+vi = Chuẩn hóa tên: đổi %d tên
 
 [web.tidy.head_some]
 note = The same when some would take a name a file already has: how many of how many
@@ -592,6 +642,7 @@ fr = Nettoyer les noms : %d sur %d (les autres tomberaient sur un nom déjà pr
 de = Namen bereinigen: %d von %d (die übrigen hätten einen schon vorhandenen Namen)
 ja = 名前を整理：%d / %d 件（残りは既存の名前と重なります）
 it = Sistema i nomi: %d di %d (gli altri finirebbero su un nome già esistente)
+vi = Chuẩn hóa tên: %d / %d (các tên còn lại bị trùng với tên đã có)
 
 [web.tidy.folder]
 note = The folder's own rename, first in the panel's list; %s is its name now
@@ -603,6 +654,7 @@ fr = Dossier : %s
 de = Ordner: %s
 ja = フォルダ：%s
 it = Cartella: %s
+vi = Thư mục: %s
 
 [web.tidy.skipped]
 note = A rename that is not made; %s is the name it would take
@@ -614,6 +666,7 @@ fr = %s (ignoré : existe déjà)
 de = %s (übersprungen: schon vorhanden)
 ja = %s（スキップ：既に存在）
 it = %s (saltato: esiste già)
+vi = %s (bỏ qua: đã tồn tại)
 
 [web.tidy.done]
 note = A short note when it is done: how many were renamed
@@ -625,6 +678,7 @@ fr = Renommés : %d
 de = %d umbenannt
 ja = %d 件の名前を変更しました
 it = Rinominati: %d
+vi = Đã đổi tên %d mục
 
 [web.tidy.done_skipped]
 note = How many were renamed, and how many skipped
@@ -636,6 +690,7 @@ fr = Renommés : %d, ignorés : %d
 de = %d umbenannt, %d übersprungen
 ja = %d 件の名前を変更、%d 件をスキップしました
 it = Rinominati: %d, saltati: %d
+vi = Đã đổi tên %d mục, bỏ qua %d
 
 # ---- SSH in a phone's menu -----------------------------------------------------------------
 
@@ -649,6 +704,7 @@ fr = SSH : le mot de passe est le PIN. Ajoutez votre clé avec ssh-copy-id pour
 de = SSH: Das Passwort ist die PIN. Füge deinen Schlüssel mit ssh-copy-id hinzu, dann entfällt sie beim nächsten Mal.
 ja = SSH：パスワードは PIN です。ssh-copy-id で鍵を追加すると、次回から入力不要です。
 it = SSH: la password è il PIN. Aggiungi la tua chiave con ssh-copy-id per non doverla inserire la prossima volta.
+vi = SSH: mật khẩu là mã PIN. Thêm khóa bằng lệnh ssh-copy-id để bỏ qua bước này lần sau.
 
 [web.ssh.copied]
 en = Copied.
@@ -659,6 +715,7 @@ fr = Copié.
 de = Kopiert.
 ja = コピーしました。
 it = Copiato.
+vi = Đã sao chép.
 
 [web.ssh.selected]
 note = Where the page cannot copy: the command is selected instead
@@ -670,6 +727,7 @@ fr = Sélectionné. Copiez-le avec le clavier.
 de = Markiert. Kopiere es mit der Tastatur.
 ja = 選択しました。キーボードでコピーしてください。
 it = Selezionato. Copialo con la tastiera.
+vi = Đã chọn. Hãy sao chép bằng bàn phím.
 
 # ---- room on the card -----------------------------------------------------------------------
 
@@ -683,6 +741,7 @@ fr = Pas assez d'espace sur la carte
 de = Nicht genug Platz auf der Karte
 ja = カードの空き容量が足りません
 it = Spazio insufficiente sulla scheda
+vi = Không đủ dung lượng trên thẻ nhớ
 
 [web.fit.one]
 note = One file: its size, and the room the card has
@@ -694,6 +753,7 @@ fr = Ce fichier nécessite %s. La carte a %s de libre.
 de = Diese Datei braucht %s. Auf der Karte sind %s frei.
 ja = このファイルには %s 必要です。カードの空きは %s です。
 it = Questo file richiede %s. La scheda ha %s liberi.
+vi = Tệp này cần %s. Thẻ nhớ còn trống %s.
 
 [web.fit.many]
 note = Two or more files: how many, their size, and the room the card has
@@ -705,6 +765,7 @@ fr = Ces %d fichiers nécessitent %s. La carte a %s de libre.
 de = Diese %d Dateien brauchen %s. Auf der Karte sind %s frei.
 ja = これら %d 個のファイルには %s 必要です。カードの空きは %s です。
 it = Questi %d file richiedono %s. La scheda ha %s liberi.
+vi = %d tệp này cần %s. Thẻ nhớ còn trống %s.
 
 [web.fit.none]
 note = When none of them fits: %s is web.fit.one or web.fit.many, then this
@@ -716,6 +777,7 @@ fr = %s Libérez de l'espace ou envoyez moins de fichiers.
 de = %s Schaffe Platz oder sende weniger Dateien.
 ja = %s空きを作るか、送るファイルを減らしてください。
 it = %s Libera spazio o invia meno file.
+vi = %s Hãy giải phóng dung lượng hoặc gửi ít tệp hơn.
 
 [web.act.ok]
 note = A button that closes a note
@@ -727,6 +789,7 @@ fr = OK
 de = OK
 ja = OK
 it = OK
+vi = OK
 
 [web.fit.send_one]
 note = The question's button when one of the files fits
@@ -738,6 +801,7 @@ fr = Envoyer celui qui tient
 de = Die passende Datei senden
 ja = 収まる 1 個を送る
 it = Invia quello che ci sta
+vi = Gửi 1 tệp vừa dung lượng
 
 [web.fit.send_some]
 note = When two or more fit; %d is how many
@@ -749,6 +813,7 @@ fr = Envoyer les %d qui tiennent
 de = Die %d passenden senden
 ja = 収まる %d 個を送る
 it = Invia i %d che ci stanno
+vi = Gửi %d tệp vừa dung lượng
 
 [web.card.room]
 note = Settings, The card: free, the whole card, and what the handheld keeps
@@ -760,6 +825,7 @@ fr = %s libres sur %s. La console garde %s de plus pour les sauvegardes.
 de = %s von %s frei. Die Konsole reserviert zusätzlich %s für Spielstände.
 ja = %s 空き（全 %s）。本体はセーブ用に %s を別に確保します。
 it = %s liberi su %s. La console tiene altri %s per i salvataggi.
+vi = Trống %s / %s. Máy chơi game giữ lại thêm %s cho dữ liệu lưu.
 
 # ---- uploads ---------------------------------------------------------------------------------
 
@@ -772,6 +838,7 @@ fr = Ouvrez d'abord un dossier
 de = Öffne zuerst einen Ordner
 ja = 先にフォルダを開いてください
 it = Prima apri una cartella
+vi = Hãy mở một thư mục trước
 
 [web.ops.folder_made]
 note = A dropped folder with nothing to upload in it: only the folder was made
@@ -783,6 +850,7 @@ fr = Dossier créé
 de = Ordner erstellt
 ja = フォルダを作成しました
 it = Cartella creata
+vi = Đã tạo thư mục
 
 [web.queue.closing]
 note = The uploads' panel, when the handheld said to stop after the file on its way
@@ -794,6 +862,7 @@ fr = La console fermera Transfert de fichiers après le fichier en cours.
 de = Die Konsole beendet die Dateiübertragung nach der laufenden Datei.
 ja = 本体は送信中のファイルの後にファイル転送を終了します。
 it = La console chiuderà Trasferimento file dopo il file in corso.
+vi = Máy chơi game sẽ đóng Truyền tệp sau khi nhận xong tệp đang gửi.
 
 [web.queue.closing_now]
 note = The same, when the handheld refused a file because it is closing
@@ -805,6 +874,7 @@ fr = Transfert de fichiers se ferme sur la console.
 de = Die Dateiübertragung wird auf der Konsole beendet.
 ja = 本体のファイル転送を終了しています。
 it = Trasferimento file si sta chiudendo sulla console.
+vi = Truyền tệp đang đóng trên máy chơi game.
 
 [web.queue.closed]
 en = The handheld closed File Transfer.
@@ -815,6 +885,7 @@ fr = La console a fermé Transfert de fichiers.
 de = Die Konsole hat die Dateiübertragung beendet.
 ja = 本体がファイル転送を終了しました。
 it = La console ha chiuso Trasferimento file.
+vi = Máy chơi game đã đóng Truyền tệp.
 
 [web.queue.lost]
 note = A file's status in the list when the connection went
@@ -826,6 +897,7 @@ fr = connexion perdue
 de = Verbindung verloren
 ja = 接続が切れました
 it = connessione persa
+vi = mất kết nối
 
 [web.eta.s]
 note = The time left for every upload, under a minute (in fives)
@@ -837,6 +909,7 @@ fr = environ %d s
 de = etwa %d s
 ja = 約 %d 秒
 it = circa %d s
+vi = khoảng %d giây
 
 [web.eta.min]
 en = about %d min
@@ -847,6 +920,7 @@ fr = environ %d min
 de = etwa %d min
 ja = 約 %d 分
 it = circa %d min
+vi = khoảng %d phút
 
 [web.eta.h]
 note = Hours and minutes
@@ -858,6 +932,7 @@ fr = environ %d h %d min
 de = etwa %d h %d min
 ja = 約 %d 時間 %d 分
 it = circa %d h %d min
+vi = khoảng %d giờ %d phút
 
 [web.queue.stopped]
 note = The uploads' heading when the handheld closed File Transfer
@@ -869,6 +944,7 @@ fr = Arrêté sur la console
 de = Auf der Konsole gestoppt
 ja = 本体で停止しました
 it = Interrotto sulla console
+vi = Đã dừng trên máy chơi game
 
 [web.queue.stopping]
 note = When it is closing after the file on its way
@@ -880,6 +956,7 @@ fr = La console s'arrête
 de = Die Konsole stoppt
 ja = 本体が停止しています
 it = La console si sta fermando
+vi = Máy chơi game đang dừng
 
 [web.queue.sent]
 note = The uploads' heading once they are over: how many went
@@ -891,6 +968,7 @@ fr = Envoyés : %d
 de = %d gesendet
 ja = %d 個送信済み
 it = Inviati: %d
+vi = Đã gửi %d
 
 [web.queue.sent_failed]
 note = How many went, and how many failed
@@ -902,6 +980,7 @@ fr = Envoyés : %d, en échec : %d
 de = %d gesendet, %d fehlgeschlagen
 ja = %d 個送信済み、%d 個失敗
 it = Inviati: %d, non riusciti: %d
+vi = Đã gửi %d, lỗi %d
 
 [web.queue.sent_kept]
 note = How many went, and how many stayed on the computer
@@ -913,6 +992,7 @@ fr = Envoyés : %d, non envoyés : %d
 de = %d gesendet, %d nicht gesendet
 ja = %d 個送信済み、%d 個未送信
 it = Inviati: %d, non inviati: %d
+vi = Đã gửi %d, chưa gửi %d
 
 [web.queue.sent_failed_kept]
 en = %d sent, %d failed, %d not sent
@@ -923,6 +1003,7 @@ fr = Envoyés : %d, en échec : %d, non envoyés : %d
 de = %d gesendet, %d fehlgeschlagen, %d nicht gesendet
 ja = %d 個送信済み、%d 個失敗、%d 個未送信
 it = Inviati: %d, non riusciti: %d, non inviati: %d
+vi = Đã gửi %d, lỗi %d, chưa gửi %d
 
 [web.queue.sending]
 note = The heading while they go: which file of how many
@@ -934,6 +1015,7 @@ fr = Envoi de %d sur %d
 de = Sende %d von %d
 ja = %d / %d 個目を送信中
 it = Invio %d di %d
+vi = Đang gửi %d / %d
 
 [web.queue.left]
 note = What is still to send ("1.2 GB"); the time left follows after " · "
@@ -945,6 +1027,7 @@ fr = %s restants
 de = %s übrig
 ja = 残り %s
 it = Mancano %s
+vi = còn %s
 
 [web.job.done]
 note = A file's status in the uploads' list
@@ -956,6 +1039,7 @@ fr = terminé
 de = fertig
 ja = 完了
 it = fatto
+vi = xong
 
 [web.job.waiting]
 en = waiting
@@ -966,6 +1050,7 @@ fr = en attente
 de = wartet
 ja = 待機中
 it = in attesa
+vi = đang chờ
 
 [web.job.not_sent]
 note = A file that stayed on the computer when the handheld stopped
@@ -977,6 +1062,7 @@ fr = non envoyé
 de = nicht gesendet
 ja = 未送信
 it = non inviato
+vi = chưa gửi
 
 [web.queue.waiting_head]
 note = The uploads' heading while a file waits for the handheld: the connection broke, and the page asks every two seconds to go on
@@ -988,6 +1074,7 @@ fr = En attente de la console
 de = Warten auf die Konsole
 ja = 本体を待っています
 it = In attesa della console
+vi = Đang chờ máy chơi game
 
 [web.queue.waiting_kept]
 note = Under that heading: how much of the file the handheld keeps ("300.2 MB" of "517.0 MB"), and that the rest goes by itself
@@ -999,6 +1086,7 @@ fr = Connexion perdue. La console garde %s sur %s, et le reste part dès qu'elle
 de = Verbindung verloren. Die Konsole behält %s von %s, der Rest folgt, sobald sie antwortet.
 ja = 接続が切れました。本体に %s / %s が保存されています。本体が応答したら残りを送ります。
 it = Connessione persa. La console conserva %s di %s, e il resto parte quando risponde.
+vi = Mất kết nối. Máy chơi game đã giữ %s / %s, phần còn lại sẽ tiếp tục khi có phản hồi.
 
 [web.queue.waiting_check]
 note = After 30 seconds with no answer: the address the page is open at ("192.168.1.42"), which the handheld's screen shows
@@ -1010,6 +1098,7 @@ fr = Toujours pas de réponse. Vérifiez que Transfert de fichiers est ouvert su
 de = Noch keine Antwort. Prüfe, ob die Dateiübertragung auf der Konsole unter %s geöffnet ist.
 ja = まだ応答がありません。本体のファイル転送が %s で開いているか確認してください。
 it = Ancora nessuna risposta. Controlla che Trasferimento file sia aperto sulla console a %s.
+vi = Vẫn chưa có phản hồi. Hãy kiểm tra xem Truyền tệp có đang mở trên máy chơi game tại %s không.
 
 [web.job.paused]
 note = A file's status in the uploads' list while it waits: how much of it the handheld keeps ("58%")
@@ -1021,6 +1110,7 @@ fr = en pause à %s
 de = pausiert bei %s
 ja = %s で一時停止
 it = in pausa al %s
+vi = tạm dừng ở %s
 
 [web.queue.stop]
 note = A button while a file waits for the handheld: what has not gone stays on this computer
@@ -1032,6 +1122,7 @@ fr = Arrêter l'envoi
 de = Senden stoppen
 ja = 送信を止める
 it = Interrompi l'invio
+vi = Dừng gửi
 
 [web.queue.back]
 note = For a few seconds once the handheld answers again: the file goes on from what it kept ("58%")
@@ -1043,6 +1134,7 @@ fr = Connexion rétablie. Reprise à %s.
 de = Verbindung wieder da. Weiter ab %s.
 ja = 接続が戻りました。%s から続けます。
 it = Connessione tornata. Si riprende dal %s.
+vi = Đã kết nối lại. Tiếp tục từ %s.
 
 [web.queue.back_dock]
 note = The same on a phone's one line of uploads, before "2 of 3"
@@ -1054,6 +1146,7 @@ fr = Connexion rétablie
 de = Verbindung wieder da
 ja = 接続が戻りました
 it = Connessione tornata
+vi = Đã kết nối lại
 
 [web.queue.gave_up]
 note = After 10 minutes with no answer the page stops asking: Try again goes on from what the handheld kept ("58%")
@@ -1065,6 +1158,7 @@ fr = La console n'a pas répondu pendant 10 minutes. Réessayez pour reprendre �
 de = Die Konsole hat 10 Minuten nicht geantwortet. Versuche es erneut, um ab %s weiterzumachen.
 ja = 本体が 10 分間応答しませんでした。もう一度試すと %s から続けます。
 it = La console non ha risposto per 10 minuti. Riprova per continuare dal %s.
+vi = Máy chơi game không phản hồi trong 10 phút. Nhấn Thử lại để tiếp tục từ %s.
 
 [web.queue.gave_up_none]
 note = The same when the handheld kept nothing of the file
@@ -1076,6 +1170,7 @@ fr = La console n'a pas répondu pendant 10 minutes.
 de = Die Konsole hat 10 Minuten nicht geantwortet.
 ja = 本体が 10 分間応答しませんでした。
 it = La console non ha risposto per 10 minuti.
+vi = Máy chơi game không phản hồi trong 10 phút.
 
 [web.queue.retry]
 note = The button that puts the files that did not go back into the uploads
@@ -1087,6 +1182,7 @@ fr = Réessayer
 de = Erneut versuchen
 ja = もう一度試す
 it = Riprova
+vi = Thử lại
 
 [web.job.changed]
 note = A file's status: it changed on the phone or computer while it waited, so it cannot go on
@@ -1098,6 +1194,7 @@ fr = modifié sur cet ordinateur
 de = auf diesem Computer geändert
 ja = このコンピュータで変更されました
 it = modificato su questo computer
+vi = đã thay đổi trên máy tính này
 
 [web.queue.n_of]
 note = A phone's one line of uploads: which file of how many
@@ -1109,6 +1206,7 @@ fr = %d sur %d
 de = %d von %d
 ja = %d / %d 個目
 it = %d di %d
+vi = %d / %d
 
 [web.queue.dock]
 note = Read aloud: that line, the heading and how far ("45%")
@@ -1120,6 +1218,7 @@ fr = %s, %s
 de = %s, %s
 ja = %s、%s
 it = %s, %s
+vi = %s, %s
 
 # ---- Settings: covers ---------------------------------------------------------------------------
 
@@ -1133,6 +1232,7 @@ fr = Jaquettes et pochettes d'album
 de = Spielcover und Albumcover
 ja = パッケージ画像とアルバムアート
 it = Copertine di giochi e album
+vi = Ảnh bìa game và album
 
 [web.art.go]
 en = Get covers
@@ -1143,6 +1243,7 @@ fr = Récupérer les couvertures
 de = Cover holen
 ja = 画像を取得
 it = Scarica copertine
+vi = Tải ảnh bìa
 
 [web.art.games_done]
 en = Every game has a cover.
@@ -1153,6 +1254,7 @@ fr = Chaque jeu a sa jaquette.
 de = Jedes Spiel hat ein Cover.
 ja = すべてのゲームにパッケージ画像があります。
 it = Ogni gioco ha una copertina.
+vi = Mọi game đều đã có ảnh bìa.
 
 [web.art.game_missing]
 note = One game without a cover; %d is 1
@@ -1164,6 +1266,7 @@ fr = %d jeu n'a pas de jaquette.
 de = %d Spiel hat kein Cover.
 ja = パッケージ画像のないゲームが %d 本あります。
 it = %d gioco non ha la copertina.
+vi = %d game chưa có ảnh bìa.
 
 [web.art.games_missing]
 note = Two or more games without a cover, on how many systems (a form by the systems)
@@ -1181,6 +1284,7 @@ de.other = %d Spiele auf %d Konsolen haben kein Cover.
 ja = パッケージ画像のないゲームが %d 本あります（%d システム）。
 it.one = %d giochi su %d console non hanno la copertina.
 it.other = %d giochi su %d console non hanno la copertina.
+vi = %d game trên %d hệ máy chưa có ảnh bìa.
 
 [web.art.albums_done]
 en = Every album has a cover.
@@ -1191,6 +1295,7 @@ fr = Chaque album a sa pochette.
 de = Jedes Album hat ein Cover.
 ja = すべてのアルバムにアートがあります。
 it = Ogni album ha una copertina.
+vi = Mọi album đều đã có ảnh bìa.
 
 [web.art.albums_missing]
 note = Albums with no cover, or one too small to be sharp
@@ -1208,6 +1313,7 @@ de.other = %d Alben haben kein oder nur ein kleines Cover.
 ja = アートがないか小さいアルバムが %d 枚あります。
 it.one = %d album non ha la copertina, o ne ha una piccola.
 it.other = %d album non hanno la copertina, o ne hanno una piccola.
+vi = %d album chưa có ảnh bìa, hoặc ảnh quá nhỏ.
 
 [web.art.last_failed]
 note = After the counts: what failed in the last run, a list of web.art.fail_item joined by web.art.sep
@@ -1225,6 +1331,7 @@ de.other = Letztes Mal sind %d fehlgeschlagen: %s.
 ja = 前回は %d 件失敗：%s。
 it.one = L'ultima volta, %d errore: %s.
 it.other = L'ultima volta, %d errori: %s.
+vi = Lần trước có %d mục lỗi: %s.
 
 [web.art.sep]
 note = Between the failures in that list
@@ -1236,6 +1343,7 @@ fr = " ; "
 de = "; "
 ja = 、
 it = "; "
+vi = "; "
 
 [web.art.fail_item]
 note = One failure: the game or album, and what went wrong
@@ -1247,6 +1355,7 @@ fr = %s (%s)
 de = %s (%s)
 ja = %s（%s）
 it = %s (%s)
+vi = %s (%s)
 
 [web.art.waits]
 note = The games left when GitHub's list could not be read; %s is why (a sentence)
@@ -1264,6 +1373,7 @@ de.other = %d Spiele warten auf die Liste von libretro: %s
 ja = %d 本のゲームが libretro の一覧を待っています：%s
 it.one = %d gioco attende l'elenco di libretro: %s
 it.other = %d giochi attendono l'elenco di libretro: %s
+vi = %d game đang chờ danh sách của libretro: %s
 
 [web.art.last_stopped]
 note = When the last run stopped; %s is why
@@ -1275,6 +1385,7 @@ fr = La dernière fois, arrêt : %s
 de = Letztes Mal gestoppt: %s
 ja = 前回は途中で停止しました：%s
 it = L'ultima volta si è fermato: %s
+vi = Lần dừng trước: %s
 
 [web.gap]
 note = Between two sentences on one line: a space, or none in Chinese
@@ -1286,6 +1397,7 @@ fr = " "
 de = " "
 ja = ""
 it = " "
+vi = " "
 
 [web.gh.limit]
 en = GitHub's hourly limit is used up. Try again in an hour.
@@ -1296,6 +1408,7 @@ fr = La limite horaire de GitHub est atteinte. Réessayez dans une heure.
 de = Das Stundenlimit von GitHub ist erreicht. Versuche es in einer Stunde erneut.
 ja = GitHub の 1 時間あたりの上限に達しました。1 時間後にもう一度お試しください。
 it = Il limite orario di GitHub è esaurito. Riprova tra un'ora.
+vi = Đã hết giới hạn theo giờ của GitHub. Thử lại sau một giờ.
 
 [web.gh.answered]
 note = Why a cover did not come: GitHub's HTTP status (404, 500)
@@ -1307,6 +1420,7 @@ fr = GitHub a répondu %d
 de = GitHub antwortete %d
 ja = GitHub の応答：%d
 it = GitHub ha risposto %d
+vi = GitHub phản hồi %d
 
 [web.art.not_picture]
 note = Why a cover did not come
@@ -1318,6 +1432,7 @@ fr = pas une image
 de = kein Bild
 ja = 画像ではありません
 it = non è un'immagine
+vi = không phải ảnh
 
 [web.art.links_nowhere]
 note = Why a cover did not come: libretro's file was a link to a link to...
@@ -1329,6 +1444,7 @@ fr = les liens ne mènent nulle part
 de = Links führen ins Leere
 ja = リンク先がありません
 it = i link non portano da nessuna parte
+vi = liên kết không dẫn tới đâu
 
 [web.art.by_name]
 note = While covers come: the system, then how, which of how many, and the game
@@ -1340,6 +1456,7 @@ fr = %s : par nom, %d sur %d, %s
 de = %s: nach Name, %d von %d, %s
 ja = %s：名前で照合、%d / %d、%s
 it = %s: per nome, %d di %d, %s
+vi = %s: theo tên, %d/%d, %s
 
 [web.art.looking_checksum]
 en = %s: looking games up by checksum
@@ -1350,6 +1467,7 @@ fr = %s : recherche des jeux par somme de contrôle
 de = %s: suche Spiele per Prüfsumme
 ja = %s：チェックサムでゲームを検索中
 it = %s: ricerca dei giochi per checksum
+vi = %s: đang tìm game theo checksum
 
 [web.art.by_checksum]
 en = %s: by checksum, %d of %d, %s
@@ -1360,6 +1478,7 @@ fr = %s : par somme de contrôle, %d sur %d, %s
 de = %s: per Prüfsumme, %d von %d, %s
 ja = %s：チェックサムで照合、%d / %d、%s
 it = %s: per checksum, %d di %d, %s
+vi = %s: theo checksum, %d/%d, %s
 
 [web.art.looking_list]
 note = %d is how many games are still without a cover
@@ -1371,6 +1490,7 @@ fr = %s : recherche de %d de plus dans la liste de libretro
 de = %s: suche %d weitere in der Liste von libretro
 ja = %s：libretro の一覧から残り %d 本を検索中
 it = %s: ricerca di altri %d nell'elenco di libretro
+vi = %s: đang dò danh sách libretro cho %d game nữa
 
 [web.art.from_list]
 en = %s: from the list, %d of %d, %s
@@ -1381,6 +1501,7 @@ fr = %s : depuis la liste, %d sur %d, %s
 de = %s: aus der Liste, %d von %d, %s
 ja = %s：一覧から、%d / %d、%s
 it = %s: dall'elenco, %d di %d, %s
+vi = %s: từ danh sách, %d/%d, %s
 
 [web.art.loosely]
 note = Matched by a looser rule, last of all
@@ -1392,6 +1513,7 @@ fr = %s : approximativement, %d sur %d, %s
 de = %s: ungefähr, %d von %d, %s
 ja = %s：あいまい照合、%d / %d、%s
 it = %s: per approssimazione, %d di %d, %s
+vi = %s: khớp gần đúng, %d/%d, %s
 
 [web.mb.busy]
 en = MusicBrainz is busy. Try again in a minute.
@@ -1402,6 +1524,7 @@ fr = MusicBrainz est occupé. Réessayez dans une minute.
 de = MusicBrainz ist ausgelastet. Versuche es in einer Minute erneut.
 ja = MusicBrainz が混雑しています。1 分後にもう一度お試しください。
 it = MusicBrainz è occupato. Riprova tra un minuto.
+vi = MusicBrainz đang bận. Thử lại sau một phút.
 
 [web.art.albums_progress]
 note = While album covers come: which of how many, and the album
@@ -1413,6 +1536,7 @@ fr = Albums : %d sur %d, %s
 de = Alben: %d von %d, %s
 ja = アルバム：%d / %d、%s
 it = Album: %d di %d, %s
+vi = Album: %d/%d, %s
 
 [web.art.caa_answered]
 note = Why an album cover did not come: the Cover Art Archive's HTTP status
@@ -1424,6 +1548,7 @@ fr = le Cover Art Archive a répondu %d
 de = das Cover Art Archive antwortete %d
 ja = Cover Art Archive の応答：%d
 it = il Cover Art Archive ha risposto %d
+vi = Cover Art Archive phản hồi %d
 
 [web.art.n_games]
 note = In the note at the end: how many games got a cover
@@ -1441,6 +1566,7 @@ de.other = %d Spiele
 ja = %d 本のゲーム
 it.one = %d gioco
 it.other = %d giochi
+vi = %d game
 
 [web.art.n_albums]
 note = And how many albums
@@ -1458,6 +1584,7 @@ de.other = %d Alben
 ja = %d 枚のアルバム
 it.one = %d album
 it.other = %d album
+vi = %d album
 
 [web.art.covers]
 note = The note at the end: web.art.n_games and web.art.n_albums
@@ -1469,6 +1596,7 @@ fr = Couvertures pour %s et %s
 de = Cover für %s und %s
 ja = %s と %s の画像を取得しました
 it = Copertine per %s e %s
+vi = Ảnh bìa cho %s và %s
 
 [web.art.covers_failed]
 note = The same, and how many failed
@@ -1480,6 +1608,7 @@ fr = Couvertures pour %s et %s, échecs : %d
 de = Cover für %s und %s, %d fehlgeschlagen
 ja = %s と %s の画像を取得、%d 件失敗
 it = Copertine per %s e %s, %d non riuscite
+vi = Ảnh bìa cho %s và %s, %d thất bại
 
 # ---- Settings: the SteamGridDB key ------------------------------------------------------------
 
@@ -1493,6 +1622,7 @@ fr = Ajouter une clé
 de = Schlüssel hinzufügen
 ja = キーを追加
 it = Aggiungi una chiave
+vi = Thêm khóa
 
 [web.act.remove]
 note = A button: takes the key off the handheld
@@ -1504,6 +1634,7 @@ fr = Supprimer
 de = Entfernen
 ja = 削除
 it = Rimuovi
+vi = Gỡ
 
 [web.sgdb.change]
 en = Change key
@@ -1514,6 +1645,7 @@ fr = Changer de clé
 de = Schlüssel ändern
 ja = キーを変更
 it = Cambia chiave
+vi = Đổi khóa
 
 [web.sgdb.key]
 note = The key the handheld has, its last four characters after dots ("••••abcd")
@@ -1525,6 +1657,7 @@ fr = Clé %s.
 de = Schlüssel %s.
 ja = キー %s。
 it = Chiave %s.
+vi = Khóa %s.
 
 [web.sgdb.checking]
 en = Checking the key...
@@ -1535,6 +1668,7 @@ fr = Vérification de la clé...
 de = Schlüssel wird geprüft ...
 ja = キーを確認中…
 it = Verifica della chiave...
+vi = Đang kiểm tra khóa...
 
 [web.sgdb.none]
 note = What the key is for. Box Art is the handheld's own feature (GLOSSARY: Box Art)
@@ -1546,6 +1680,7 @@ fr = Pour Jaquettes sur la console : celles qui manquent à libretro et ScreenS
 de = Für die Cover-Suche auf der Konsole: Cover, die bei libretro und ScreenScraper fehlen.
 ja = 本体の「パッケージ画像」用：libretro と ScreenScraper にない画像を補います。
 it = Per Copertine sulla console: le copertine che mancano a libretro e ScreenScraper.
+vi = Dùng cho Ảnh bìa trên máy: các ảnh mà libretro và ScreenScraper còn thiếu.
 
 [web.sgdb.works]
 en = It works. Box Art asks SteamGridDB last.
@@ -1556,6 +1691,7 @@ fr = Elle fonctionne. Jaquettes interroge SteamGridDB en dernier.
 de = Er funktioniert. Die Cover-Suche fragt SteamGridDB als Letztes.
 ja = 有効です。「パッケージ画像」は最後に SteamGridDB を探します。
 it = Funziona. Copertine chiede a SteamGridDB per ultimo.
+vi = Khóa hoạt động tốt. Ảnh bìa sẽ tìm ở SteamGridDB sau cùng.
 
 [web.sgdb.refused]
 en = SteamGridDB refused it. Paste a new one.
@@ -1566,6 +1702,7 @@ fr = SteamGridDB l'a refusée. Collez-en une nouvelle.
 de = SteamGridDB hat ihn abgelehnt. Füge einen neuen ein.
 ja = SteamGridDB に拒否されました。新しいキーを貼り付けてください。
 it = SteamGridDB l'ha rifiutata. Incollane una nuova.
+vi = SteamGridDB đã từ chối. Hãy dán khóa mới.
 
 [web.sgdb.unchecked]
 en = Not checked yet. The next Box Art run checks it.
@@ -1576,6 +1713,7 @@ fr = Pas encore vérifiée. Le prochain passage de Jaquettes la vérifiera.
 de = Noch nicht geprüft. Die nächste Cover-Suche prüft ihn.
 ja = 未確認です。次回の「パッケージ画像」の実行時に確認します。
 it = Non ancora verificata. La verificherà la prossima ricerca di Copertine.
+vi = Chưa kiểm tra. Lần chạy Ảnh bìa tiếp theo sẽ kiểm tra.
 
 [web.sgdb.key_head]
 note = The question's heading, over a field for the key
@@ -1587,6 +1725,7 @@ fr = Clé SteamGridDB
 de = SteamGridDB-Schlüssel
 ja = SteamGridDB キー
 it = Chiave SteamGridDB
+vi = Khóa SteamGridDB
 
 [web.sgdb.paste]
 note = review: Preferences and API are the site's own labels, in English on steamgriddb.com
@@ -1598,6 +1737,7 @@ fr = Collez votre clé d'API depuis steamgriddb.com, Preferences, API.
 de = Füge deinen API-Schlüssel ein: steamgriddb.com, Preferences, API.
 ja = steamgriddb.com の Preferences、API から API キーを貼り付けてください。
 it = Incolla la tua chiave API da steamgriddb.com, Preferences, API.
+vi = Dán khóa API từ steamgriddb.com, mục Preferences, API.
 
 [web.act.save]
 note = The key question's button
@@ -1609,6 +1749,7 @@ fr = Enregistrer
 de = Speichern
 ja = 保存
 it = Salva
+vi = Lưu
 
 [web.sgdb.remove_head]
 en = Remove the SteamGridDB key?
@@ -1619,6 +1760,7 @@ fr = Supprimer la clé SteamGridDB ?
 de = SteamGridDB-Schlüssel entfernen?
 ja = SteamGridDB キーを削除しますか？
 it = Rimuovere la chiave SteamGridDB?
+vi = Gỡ khóa SteamGridDB?
 
 [web.sgdb.remove_text]
 en = Box Art on the handheld stops asking SteamGridDB.
@@ -1629,6 +1771,7 @@ fr = Jaquettes sur la console n'interrogera plus SteamGridDB.
 de = Die Cover-Suche auf der Konsole fragt SteamGridDB dann nicht mehr.
 ja = 本体の「パッケージ画像」は SteamGridDB を使わなくなります。
 it = Copertine sulla console non chiederà più a SteamGridDB.
+vi = Ảnh bìa trên máy sẽ ngừng tìm từ SteamGridDB.
 
 [web.sgdb.removed]
 en = Key removed.
@@ -1639,6 +1782,7 @@ fr = Clé supprimée.
 de = Schlüssel entfernt.
 ja = キーを削除しました。
 it = Chiave rimossa.
+vi = Đã gỡ khóa.
 
 # ---- Settings: the card and Help ------------------------------------------------------------------
 
@@ -1651,6 +1795,7 @@ fr = La carte
 de = Die Karte
 ja = カード
 it = La scheda
+vi = Thẻ nhớ
 
 [web.card.show_hidden]
 note = A switch. .media is a folder's name, where covers are kept
@@ -1662,6 +1807,7 @@ fr = Afficher les dossiers masqués, comme .media et ses couvertures
 de = Versteckte Ordner zeigen, etwa .media mit den Covern
 ja = 隠しフォルダを表示（画像が入った .media など）
 it = Mostra le cartelle nascoste, come .media con le copertine
+vi = Hiện thư mục ẩn, như .media chứa ảnh bìa
 
 [web.help.head]
 en = Help
@@ -1672,6 +1818,7 @@ fr = Aide
 de = Hilfe
 ja = ヘルプ
 it = Aiuto
+vi = Trợ giúp
 
 [web.help.text]
 en = The handheld's logs in one file, for a bug report. Network, headset and account names are masked.
@@ -1682,6 +1829,7 @@ fr = Les journaux de la console en un seul fichier, pour signaler un bug. Les no
 de = Die Protokolle der Konsole in einer Datei, für einen Fehlerbericht. Namen von Netzwerken, Kopfhörern und Konten werden unkenntlich gemacht.
 ja = 不具合の報告用に、本体のログを 1 つのファイルにまとめます。ネットワーク、ヘッドセット、アカウントの名前は伏せられます。
 it = I log della console in un unico file, per segnalare un bug. I nomi di reti, auricolari e account sono nascosti.
+vi = Nhật ký của máy trong một tệp để báo lỗi. Tên mạng, tai nghe và tài khoản được ẩn đi.
 
 [web.help.download]
 en = Download logs
@@ -1692,6 +1840,7 @@ fr = Télécharger les journaux
 de = Protokolle herunterladen
 ja = ログをダウンロード
 it = Scarica i log
+vi = Tải nhật ký
 
 # ---- Settings: the update over the cable ------------------------------------------------------------
 
@@ -1705,6 +1854,7 @@ fr = Mettre à jour ZyperOS
 de = ZyperOS aktualisieren
 ja = ZyperOS をアップデート
 it = Aggiorna ZyperOS
+vi = Cập nhật ZyperOS
 
 [web.update.have]
 note = %s is a version ("1.0.0")
@@ -1716,6 +1866,7 @@ fr = Vous avez ZyperOS %s.
 de = Du hast ZyperOS %s.
 ja = お使いのバージョンは ZyperOS %s です。
 it = Hai ZyperOS %s.
+vi = Bạn đang dùng ZyperOS %s.
 
 [web.update.off]
 note = %s is the handheld's reason, a sentence or two
@@ -1727,6 +1878,7 @@ fr = Les mises à jour par l'ordinateur sont désactivées sur cette console. %s
 de = Updates über den Computer sind auf dieser Konsole aus. %s
 ja = この本体では、パソコン経由のアップデートがオフになっています。%s
 it = Gli aggiornamenti tramite computer sono disattivati su questa console. %s
+vi = Cập nhật qua máy tính đang tắt trên máy này. %s
 
 [web.update.installing]
 en = Installing ZyperOS %s on the handheld.
@@ -1737,6 +1889,7 @@ fr = Installation de ZyperOS %s sur la console.
 de = ZyperOS %s wird auf der Konsole installiert.
 ja = 本体に ZyperOS %s をインストール中です。
 it = Installazione di ZyperOS %s sulla console.
+vi = Đang cài đặt ZyperOS %s lên máy.
 
 [web.update.work_starting]
 note = The update program's steps, beside its bar
@@ -1748,6 +1901,7 @@ fr = Démarrage
 de = Wird gestartet
 ja = 開始中
 it = Avvio
+vi = Đang bắt đầu
 
 [web.update.work_checking]
 en = Checking the files
@@ -1758,6 +1912,7 @@ fr = Vérification des fichiers
 de = Dateien werden geprüft
 ja = ファイルを確認中
 it = Verifica dei file
+vi = Đang kiểm tra tệp
 
 [web.update.work_copying]
 en = Copying the files that did not change
@@ -1768,6 +1923,7 @@ fr = Copie des fichiers inchangés
 de = Unveränderte Dateien werden kopiert
 ja = 変更のないファイルをコピー中
 it = Copia dei file non modificati
+vi = Đang sao chép các tệp không đổi
 
 [web.update.work_unpacking]
 en = Unpacking the update
@@ -1778,6 +1934,7 @@ fr = Décompression de la mise à jour
 de = Update wird entpackt
 ja = アップデートを展開中
 it = Estrazione dell'aggiornamento
+vi = Đang giải nén bản cập nhật
 
 [web.update.work_verifying]
 en = Checking every file
@@ -1788,6 +1945,7 @@ fr = Vérification de chaque fichier
 de = Jede Datei wird geprüft
 ja = すべてのファイルを確認中
 it = Verifica di ogni file
+vi = Đang kiểm tra từng tệp
 
 [web.update.work_installing]
 en = Writing the system
@@ -1798,6 +1956,7 @@ fr = Écriture du système
 de = System wird geschrieben
 ja = システムを書き込み中
 it = Scrittura del sistema
+vi = Đang ghi hệ thống
 
 [web.update.working]
 note = A step, still going
@@ -1809,6 +1968,7 @@ fr = %s...
 de = %s ...
 ja = %s…
 it = %s...
+vi = %s...
 
 [web.update.working_pct]
 note = A step and how far ("45%")
@@ -1820,6 +1980,7 @@ fr = %s, %s...
 de = %s, %s ...
 ja = %s、%s…
 it = %s, %s...
+vi = %s, %s...
 
 [web.update.keep_cable]
 en = Keep the cable in. You can leave this page; the handheld goes on.
@@ -1830,6 +1991,7 @@ fr = Laissez le câble branché. Vous pouvez quitter cette page ; la console co
 de = Lass das Kabel eingesteckt. Du kannst diese Seite verlassen; die Konsole macht weiter.
 ja = ケーブルは挿したままにしてください。このページを離れても、本体は続行します。
 it = Lascia il cavo collegato. Puoi uscire da questa pagina: la console continua da sola.
+vi = Giữ nguyên cáp cắm. Bạn có thể rời trang này, máy vẫn tiếp tục chạy.
 
 [web.update.ready]
 note = An update is staged; %s is its version
@@ -1841,6 +2003,7 @@ fr = ZyperOS %s est prêt.
 de = ZyperOS %s ist bereit.
 ja = ZyperOS %s の準備ができました。
 it = ZyperOS %s è pronto.
+vi = ZyperOS %s đã sẵn sàng.
 
 [web.update.restart_text]
 en = Restart the handheld to install it. It takes about 10 seconds.
@@ -1851,6 +2014,7 @@ fr = Redémarrez la console pour l'installer. Cela prend environ 10 secondes.
 de = Starte die Konsole neu, um es zu installieren. Das dauert etwa 10 Sekunden.
 ja = 本体を再起動するとインストールされます。約 10 秒かかります。
 it = Riavvia la console per installarlo. Ci vogliono circa 10 secondi.
+vi = Khởi động lại máy để cài đặt. Quá trình mất khoảng 10 giây.
 
 [web.update.restart]
 note = A button
@@ -1862,6 +2026,7 @@ fr = Redémarrer la console
 de = Konsole neu starten
 ja = 本体を再起動
 it = Riavvia la console
+vi = Khởi động lại máy
 
 [web.update.sending]
 en = Sending ZyperOS %s to the handheld.
@@ -1872,6 +2037,7 @@ fr = Envoi de ZyperOS %s vers la console.
 de = ZyperOS %s wird an die Konsole gesendet.
 ja = ZyperOS %s を本体に送信中です。
 it = Invio di ZyperOS %s alla console.
+vi = Đang gửi ZyperOS %s tới máy.
 
 [web.update.next]
 en = Next, the handheld checks the signature and every file, then installs. Keep the cable in.
@@ -1882,6 +2048,7 @@ fr = Ensuite, la console vérifie la signature et chaque fichier, puis installe.
 de = Danach prüft die Konsole die Signatur und jede Datei und installiert dann. Lass das Kabel eingesteckt.
 ja = 次に、本体が署名とすべてのファイルを確認してからインストールします。ケーブルは挿したままにしてください。
 it = Poi la console verifica la firma e ogni file, e infine installa. Lascia il cavo collegato.
+vi = Tiếp theo, máy sẽ kiểm tra chữ ký và từng tệp rồi cài đặt. Giữ nguyên cáp cắm.
 
 [web.update.uptodate]
 note = Why the last try stopped short
@@ -1893,6 +2060,7 @@ fr = La console a déjà cette version.
 de = Die Konsole hat diese Version schon.
 ja = 本体はすでにこのバージョンです。
 it = La console ha già questa versione.
+vi = Máy đã có sẵn phiên bản này.
 
 [web.update.needs_system_send]
 note = review: ZyperOS Installer is the computer app's name, kept as it is
@@ -1904,6 +2072,7 @@ fr = Cette mise à jour nécessite une image système plus récente que celle de
 de = Dieses Update braucht ein neueres Systemimage als das der Konsole. Sende auch die Systemdateien.
 ja = このアップデートには、本体より新しいシステムイメージが必要です。システムファイルも送ってください。
 it = Questo aggiornamento richiede un'immagine di sistema più recente di quella della console. Invia anche i file di sistema.
+vi = Bản cập nhật này cần bản hệ thống mới hơn bản trên máy. Hãy gửi kèm các tệp hệ thống.
 
 [web.update.needs_system_installer]
 en = This update needs a newer system image than the handheld has. Use the ZyperOS Installer.
@@ -1914,6 +2083,7 @@ fr = Cette mise à jour nécessite une image système plus récente que celle de
 de = Dieses Update braucht ein neueres Systemimage als das der Konsole. Nutze den ZyperOS Installer.
 ja = このアップデートには、本体より新しいシステムイメージが必要です。ZyperOS Installer をお使いください。
 it = Questo aggiornamento richiede un'immagine di sistema più recente di quella della console. Usa ZyperOS Installer.
+vi = Bản cập nhật này cần bản hệ thống mới hơn bản trên máy. Hãy dùng ZyperOS Installer.
 
 [web.update.too_big]
 en = The new system does not fit this card's system slots. Use the ZyperOS Installer.
@@ -1924,6 +2094,7 @@ fr = Le nouveau système ne tient pas dans les emplacements système de cette ca
 de = Das neue System passt nicht in die Systemslots dieser Karte. Nutze den ZyperOS Installer.
 ja = 新しいシステムがこのカードのシステム領域に収まりません。ZyperOS Installer をお使いください。
 it = Il nuovo sistema non entra negli slot di sistema di questa scheda. Usa ZyperOS Installer.
+vi = Hệ thống mới không vừa với phân vùng hệ thống của thẻ này. Hãy dùng ZyperOS Installer.
 
 [web.update.battery]
 en = Charge the handheld to 25%% first.
@@ -1934,6 +2105,7 @@ fr = Chargez d'abord la console à 25 %%.
 de = Lade die Konsole zuerst auf 25\u00a0%% auf.
 ja = 先に本体を 25%% まで充電してください。
 it = Prima carica la console fino al 25%%.
+vi = Hãy sạc máy lên 25%% trước.
 
 [web.update.space]
 en = Not enough room on the card for the update. Free up some room.
@@ -1944,6 +2116,7 @@ fr = Pas assez d'espace sur la carte pour la mise à jour. Libérez de l'espace.
 de = Nicht genug Platz auf der Karte für das Update. Schaffe etwas Platz.
 ja = カードにアップデート用の空き容量が足りません。空きを作ってください。
 it = Spazio insufficiente sulla scheda per l'aggiornamento. Libera un po' di spazio.
+vi = Thẻ nhớ không đủ dung lượng cho bản cập nhật. Hãy dọn bớt chỗ trống.
 
 [web.update.refused]
 en = The update was refused.
@@ -1954,6 +2127,7 @@ fr = La mise à jour a été refusée.
 de = Das Update wurde abgelehnt.
 ja = アップデートが拒否されました。
 it = L'aggiornamento è stato rifiutato.
+vi = Bản cập nhật đã bị từ chối.
 
 [web.update.stopped]
 en = The last update stopped before the end. Send the files again.
@@ -1964,6 +2138,7 @@ fr = La dernière mise à jour s'est arrêtée avant la fin. Renvoyez les fichie
 de = Das letzte Update wurde vorzeitig beendet. Sende die Dateien erneut.
 ja = 前回のアップデートは途中で止まりました。ファイルをもう一度送ってください。
 it = L'ultimo aggiornamento si è interrotto prima della fine. Invia di nuovo i file.
+vi = Lần cập nhật trước đã dừng giữa chừng. Hãy gửi lại các tệp.
 
 [web.update.looking]
 en = Looking for the newest release...
@@ -1974,6 +2149,7 @@ fr = Recherche de la dernière version...
 de = Suche die neueste Version ...
 ja = 最新リリースを確認中…
 it = Ricerca della versione più recente...
+vi = Đang tìm bản phát hành mới nhất...
 
 [web.update.no_release]
 en = ZyperOS has no release on GitHub yet.
@@ -1984,6 +2160,7 @@ fr = ZyperOS n'a pas encore de version sur GitHub.
 de = ZyperOS hat noch keine Version auf GitHub.
 ja = ZyperOS はまだ GitHub でリリースされていません。
 it = ZyperOS non ha ancora una versione su GitHub.
+vi = ZyperOS chưa có bản phát hành nào trên GitHub.
 
 [web.gh.answered_stop]
 note = Why the newest release could not be read: GitHub's HTTP status
@@ -1995,6 +2172,7 @@ fr = GitHub a répondu %d.
 de = GitHub antwortete %d.
 ja = GitHub の応答：%d。
 it = GitHub ha risposto %d.
+vi = GitHub phản hồi %d.
 
 [web.update.no_github]
 en = Could not reach GitHub. Check this computer's internet.
@@ -2005,6 +2183,7 @@ fr = Impossible de joindre GitHub. Vérifiez la connexion Internet de cet ordina
 de = GitHub ist nicht erreichbar. Prüfe die Internetverbindung dieses Computers.
 ja = GitHub に接続できませんでした。このパソコンのインターネット接続を確認してください。
 it = Impossibile raggiungere GitHub. Controlla la connessione a Internet di questo computer.
+vi = Không kết nối được GitHub. Hãy kiểm tra mạng của máy tính này.
 
 [web.update.none_for]
 note = %s is the release's version
@@ -2016,6 +2195,7 @@ fr = La dernière version, %s, n'a pas de mise à jour pour cette console.
 de = Die neueste Version, %s, hat kein Update für diese Konsole.
 ja = 最新リリース %s には、この本体用のアップデートがありません。
 it = La versione più recente, %s, non ha un aggiornamento per questa console.
+vi = Bản phát hành mới nhất (%s) chưa có bản cập nhật cho máy này.
 
 [web.update.newest]
 en = ZyperOS %s is the newest.
@@ -2026,6 +2206,7 @@ fr = ZyperOS %s est la dernière version.
 de = ZyperOS %s ist die neueste Version.
 ja = ZyperOS %s が最新です。
 it = ZyperOS %s è la versione più recente.
+vi = ZyperOS %s là bản mới nhất.
 
 [web.update.out]
 note = The newest release's version, then the handheld's
@@ -2037,6 +2218,7 @@ fr = ZyperOS %s est disponible. Vous avez %s.
 de = ZyperOS %s ist da. Du hast %s.
 ja = ZyperOS %s が公開されました。お使いのバージョンは %s です。
 it = È uscito ZyperOS %s. Hai la %s.
+vi = Đã có ZyperOS %s. Bạn đang dùng %s.
 
 [web.update.out_system]
 note = The same when only the handheld's system image is older than the newest release (its ZyperOS folder has it already, on a card with two system slots): the newest release's version, then the system's
@@ -2048,6 +2230,7 @@ fr = ZyperOS %s est disponible. Le système de la console est en version %s.
 de = ZyperOS %s ist da. Das System der Konsole hat Version %s.
 ja = ZyperOS %s が公開されました。本体のシステムは %s です。
 it = È uscito ZyperOS %s. Il sistema della console è alla %s.
+vi = Đã có ZyperOS %s. Hệ thống của máy đang là %s.
 
 [web.update.download_text]
 note = Step 1, over a link for each file (its name): how many files (always two or four) and their size
@@ -2059,6 +2242,7 @@ fr = Téléchargez la mise à jour : %d fichiers, %s, depuis GitHub.
 de = Lade das Update herunter: %d Dateien, %s, von GitHub.
 ja = GitHub からアップデートをダウンロード：%d 個のファイル、%s。
 it = Scarica l'aggiornamento: %d file, %s, da GitHub.
+vi = Tải bản cập nhật: %d tệp (%s) từ GitHub.
 
 [web.update.drop]
 note = Step 2
@@ -2070,6 +2254,7 @@ fr = Déposez-les ici ou choisissez-les. La console les vérifie avant d'install
 de = Zieh sie hierher oder wähle sie aus. Die Konsole prüft sie vor der Installation.
 ja = ここにドロップするか、ファイルを選んでください。本体はインストール前に確認します。
 it = Trascinali qui o sceglili. La console li verifica prima di installare.
+vi = Kéo thả tệp vào đây hoặc chọn tệp. Máy sẽ kiểm tra trước khi cài đặt.
 
 [web.update.files]
 note = Before the newest release is known: %s is a file's name
@@ -2081,6 +2266,7 @@ fr = Les fichiers de la mise à jour : %s et son .zpk.
 de = Die Dateien des Updates: %s und die zugehörige .zpk.
 ja = アップデートのファイル：%s とその .zpk。
 it = I file dell'aggiornamento: %s e il suo .zpk.
+vi = Các tệp cập nhật: %s và tệp .zpk đi kèm.
 
 [web.update.choose]
 note = A button: the computer's file picker
@@ -2092,6 +2278,7 @@ fr = Choisir des fichiers
 de = Dateien auswählen
 ja = ファイルを選択
 it = Scegli file
+vi = Chọn tệp
 
 [web.update.odd]
 note = %s is the files' names, joined by web.sep.list
@@ -2103,6 +2290,7 @@ fr = Pas un fichier de mise à jour pour cette console : %s
 de = Keine Updatedatei für diese Konsole: %s
 ja = この本体のアップデートファイルではありません：%s
 it = Non è un file di aggiornamento per questa console: %s
+vi = Không phải tệp cập nhật cho máy này: %s
 
 [web.sep.list]
 note = Between names in a list
@@ -2114,6 +2302,7 @@ fr = ", "
 de = ", "
 ja = 、
 it = ", "
+vi = ", "
 
 [web.update.no_room]
 note = The update's size, and the room the card has
@@ -2125,6 +2314,7 @@ fr = Pas assez d'espace sur la carte : la mise à jour nécessite %s, la carte 
 de = Nicht genug Platz auf der Karte: Das Update braucht %s, auf der Karte sind %s frei.
 ja = カードの空き容量が足りません：アップデートには %s 必要ですが、空きは %s です。
 it = Spazio insufficiente sulla scheda: l'aggiornamento richiede %s, la scheda ha %s liberi.
+vi = Thẻ nhớ không đủ dung lượng: bản cập nhật cần %s, thẻ còn trống %s.
 
 [web.update.no_answer]
 en = the handheld stopped answering
@@ -2135,6 +2325,7 @@ fr = la console ne répond plus
 de = die Konsole antwortet nicht mehr
 ja = 本体が応答しなくなりました
 it = la console ha smesso di rispondere
+vi = máy đã ngừng phản hồi
 
 [web.update.not_started]
 en = The update did not start on the handheld. Try again.
@@ -2145,6 +2336,7 @@ fr = La mise à jour n'a pas démarré sur la console. Réessayez.
 de = Das Update ist auf der Konsole nicht gestartet. Versuche es erneut.
 ja = 本体でアップデートが始まりませんでした。もう一度お試しください。
 it = L'aggiornamento non è partito sulla console. Riprova.
+vi = Bản cập nhật chưa bắt đầu trên máy. Hãy thử lại.
 
 [web.update.restarting]
 en = The handheld is restarting to install the update.
@@ -2155,6 +2347,7 @@ fr = La console redémarre pour installer la mise à jour.
 de = Die Konsole startet neu, um das Update zu installieren.
 ja = アップデートをインストールするため、本体を再起動しています。
 it = La console si sta riavviando per installare l'aggiornamento.
+vi = Máy đang khởi động lại để cài bản cập nhật.
 
 [web.update.page_stops]
 en = This page stops with it. Open File Transfer again on the handheld to come back.
@@ -2165,6 +2358,7 @@ fr = Cette page s'arrête avec elle. Rouvrez Transfert de fichiers sur la consol
 de = Diese Seite endet damit. Öffne die Dateiübertragung auf der Konsole erneut, um zurückzukehren.
 ja = このページも一緒に停止します。戻るには、本体でもう一度ファイル転送を開いてください。
 it = Questa pagina si ferma con lei. Riapri Trasferimento file sulla console per tornare.
+vi = Trang này cũng sẽ đóng theo. Mở lại Truyền tệp trên máy để quay lại.
 
 # ---- a phone's sign-in sheet, on the handheld's own network (res/web/captive.js) ---------------------
 
@@ -2178,6 +2372,7 @@ fr = Les téléchargements nécessitent Safari.
 de = Downloads brauchen Safari.
 ja = ダウンロードには Safari が必要です。
 it = Per scaricare serve Safari.
+vi = Tải xuống cần dùng Safari.
 
 [web.captive.ios_text]
 note = Cancel and Use Without Internet are the iPhone's own buttons: the words iOS shows in this language. %s is the handheld's address, in bold. review: iOS's labels
@@ -2189,6 +2384,7 @@ fr = Touchez Annuler, puis Utiliser sans Internet. Ouvrez ensuite %s dans Safari
 de = Tippe auf „Abbrechen“ und dann auf „Ohne Internet verwenden“. Öffne dann %s in Safari.
 ja = 「キャンセル」をタップし、「インターネットなしで使用」をタップします。次に Safari で %s を開いてください。
 it = Tocca Annulla, poi Usa senza Internet. Quindi apri %s in Safari.
+vi = Chạm Hủy, rồi chọn Sử dụng không có Internet. Sau đó mở %s trong Safari.
 
 [web.captive.android_head]
 note = The same on Android, whose sheet cannot pick a file
@@ -2200,6 +2396,7 @@ fr = Les envois nécessitent Chrome.
 de = Uploads brauchen Chrome.
 ja = アップロードには Chrome が必要です。
 it = Per caricare serve Chrome.
+vi = Tải lên cần dùng Chrome.
 
 [web.captive.android_text]
 note = %1$s is the sheet's ⋮ menu; Use this network as is is Android's own item, in its words in this language. %2$s is the address. review: Android's label
@@ -2211,6 +2408,7 @@ fr = Touchez %1$s, puis Utiliser ce réseau tel quel. Ouvrez ensuite %2$s dans C
 de = Tippe auf %1$s und dann auf „Netzwerk im Istzustand verwenden“. Öffne dann %2$s in Chrome.
 ja = %1$s をタップし、「このネットワークをそのまま使用」をタップします。次に Chrome で %2$s を開いてください。
 it = Tocca %1$s, poi Usa questa rete così com'è. Quindi apri %2$s in Chrome.
+vi = Chạm %1$s, rồi chọn Sử dụng mạng này nguyên trạng. Sau đó mở %2$s trong Chrome.
 
 [web.act.select]
 note = A row's menu: picks the file or folder; once one is picked a press on a row picks it too, and a bar at the foot moves or deletes all the rows picked (or they are dragged onto a folder together)
@@ -2222,6 +2420,7 @@ fr = Sélectionner
 de = Auswählen
 ja = 選択
 it = Seleziona
+vi = Chọn
 
 [web.act.deselect]
 note = A row's menu on a picked row: unpicks it
@@ -2233,6 +2432,7 @@ fr = Désélectionner
 de = Abwählen
 ja = 選択を解除
 it = Deseleziona
+vi = Bỏ chọn
 
 [web.move.count]
 note = The chip that follows the pointer while several picked files and folders are dragged
@@ -2250,6 +2450,7 @@ de.other = %d Elemente
 ja = %d 項目
 it.one = %d elemento
 it.other = %d elementi
+vi = %d mục
 
 [web.move.done_named]
 note = A toast after one file or folder was moved (dragged onto a folder, or Move to folder), with Undo after it; %1$s is its name, %2$s the folder's
@@ -2261,6 +2462,7 @@ fr = %1$s déplacé dans %2$s
 de = %1$s nach %2$s verschoben
 ja = %1$s を %2$s に移動しました
 it = %1$s spostato in %2$s
+vi = Đã chuyển %1$s vào %2$s
 
 [web.move.done_n]
 note = A toast after several picked files and folders were moved, with Undo after it; %1$d is how many, %2$s the folder's name
@@ -2278,6 +2480,7 @@ de.other = %1$d Elemente nach %2$s verschoben
 ja = %1$d 件を %2$s に移動しました
 it.one = %1$d elemento spostato in %2$s
 it.other = %1$d elementi spostati in %2$s
+vi = Đã chuyển %1$d mục vào %2$s
 
 [web.act.undo]
 note = The button in the toast after a move: moves each back to the folder it came from
@@ -2289,6 +2492,7 @@ fr = Annuler
 de = Rückgängig
 ja = 元に戻す
 it = Annulla
+vi = Hoàn tác
 
 [web.move.undone]
 note = A toast after Undo moved them back where they were
@@ -2300,6 +2504,7 @@ fr = Déplacement annulé.
 de = Zurückverschoben.
 ja = 元の場所に戻しました。
 it = Spostamento annullato.
+vi = Đã chuyển về vị trí cũ.
 
 [web.console.kept]
 note = A line on a console's own folder (GBA, NES... at the top of ROMs or Save States): in its row's menu, which has no Rename, Move or Delete, and as a toast when someone tries to drag or pick it
@@ -2311,6 +2516,7 @@ fr = Les dossiers des consoles restent en place pour que ZyperOS trouve leurs je
 de = Konsolenordner bleiben, wo sie sind, damit ZyperOS ihre Spiele findet.
 ja = システムのフォルダは、ZyperOS がゲームを見つけられるようにそのまま残ります。
 it = Le cartelle delle console restano dove sono, così ZyperOS trova i loro giochi.
+vi = Thư mục hệ máy giữ nguyên vị trí để ZyperOS tìm được game.
 
 [web.sel.count]
 note = The bar at the foot of the list while rows are picked: how many files and folders are picked (followed by their size when they are all files)
@@ -2328,6 +2534,7 @@ de.other = %d ausgewählt
 ja = %d 件を選択中
 it.one = %d selezionato
 it.other = %d selezionati
+vi = Đã chọn %d
 
 [web.sel.all]
 note = The bar's button that picks every file and folder in the folder shown
@@ -2339,6 +2546,7 @@ fr = Tout sélectionner
 de = Alle auswählen
 ja = すべて選択
 it = Seleziona tutto
+vi = Chọn tất cả
 
 [web.sel.clear]
 note = The bar's ✕, for a screen reader: puts down every pick
@@ -2350,6 +2558,7 @@ fr = Effacer la sélection
 de = Auswahl aufheben
 ja = 選択を解除
 it = Annulla selezione
+vi = Bỏ chọn tất cả
 
 [web.act.move_to]
 note = A row's menu and the bar's button: opens a panel to pick the folder the file or folder (or every one picked) moves to, on the card
@@ -2361,6 +2570,7 @@ fr = Déplacer vers un dossier
 de = In Ordner verschieben
 ja = フォルダへ移動
 it = Sposta in cartella
+vi = Chuyển vào thư mục
 
 [web.moveto.head]
 note = Move to folder's panel heading for one file or folder; %s is its name. The folder it goes to is picked below
@@ -2372,6 +2582,7 @@ fr = Déplacer %s vers
 de = %s verschieben nach
 ja = %s の移動先
 it = Sposta %s in
+vi = Chuyển %s đến
 
 [web.moveto.head_n]
 note = Move to folder's panel heading for several picked files and folders; %d is how many
@@ -2389,6 +2600,7 @@ de.other = %d Elemente verschieben nach
 ja = %d 件の移動先
 it.one = Sposta %d elemento in
 it.other = Sposta %d elementi in
+vi = Chuyển %d mục đến
 
 [web.moveto.go]
 note = Move to folder's main button; %s is the name of the folder the panel shows, where they go
@@ -2400,6 +2612,7 @@ fr = Déplacer dans %s
 de = Nach %s verschieben
 ja = %s に移動
 it = Sposta in %s
+vi = Chuyển vào %s
 
 [web.moveto.this_folder]
 note = Move to folder's panel: beside the folder the files are in now, in its list of folders
@@ -2411,6 +2624,7 @@ fr = dossier actuel
 de = aktueller Ordner
 ja = 現在のフォルダ
 it = cartella attuale
+vi = thư mục hiện tại
 
 [web.moveto.already]
 note = Move to folder's panel, under the folders, when it shows the folder the files are in now: the button is off
@@ -2422,6 +2636,7 @@ fr = Ils sont déjà dans ce dossier.
 de = Sie sind bereits in diesem Ordner.
 ja = すでにこのフォルダにあります。
 it = Sono già in questa cartella.
+vi = Các mục đã nằm trong thư mục này.
 
 [web.moveto.inside]
 note = Move to folder's panel, when it shows a folder inside one of the folders being moved: the button is off
@@ -2433,6 +2648,7 @@ fr = Un dossier ne peut pas aller dans lui-même.
 de = Ein Ordner kann nicht in sich selbst verschoben werden.
 ja = フォルダをそれ自体の中には移動できません。
 it = Una cartella non può andare dentro se stessa.
+vi = Không thể chuyển thư mục vào chính nó.
 
 [web.moveto.pick_console]
 note = Move to folder's panel, when it shows ROMs itself: the button is off, because a game there is on no console's shelf
@@ -2444,6 +2660,7 @@ fr = Les jeux vont dans le dossier d'une console.
 de = Spiele gehören in den Ordner einer Konsole.
 ja = ゲームは各機種のフォルダに入れます。
 it = I giochi vanno nella cartella di una console.
+vi = Game phải đặt trong thư mục của một hệ máy.
 
 [web.moveto.no_folders]
 note = Move to folder's panel, where the folder shown has no folders in it
@@ -2455,6 +2672,7 @@ fr = Aucun dossier ici.
 de = Hier gibt es keine Ordner.
 ja = ここにはフォルダがありません。
 it = Nessuna cartella qui.
+vi = Không có thư mục nào ở đây.
 
 [web.del.many_head]
 note = The question before several picked files and folders are deleted; %d is how many
@@ -2472,6 +2690,7 @@ de.other = %d Elemente löschen?
 ja = %d 件を削除しますか？
 it.one = Eliminare %d elemento?
 it.other = Eliminare %d elementi?
+vi = Xóa %d mục?
 
 [web.del.many_in]
 note = The question before several are deleted, when folders among them hold files; %s is web.del.files ("48 files")
@@ -2483,3 +2702,4 @@ fr = Tout le contenu des dossiers est aussi supprimé : %s.
 de = Alles in den Ordnern wird ebenfalls gelöscht: %s.
 ja = フォルダの中身もすべて削除されます：%s。
 it = Viene eliminato anche tutto il contenuto delle cartelle: %s.
+vi = Mọi thứ trong các thư mục cũng sẽ bị xóa: %s.

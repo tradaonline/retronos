@@ -13,6 +13,7 @@ fr = Cette carte n'a pas de programme de mise à jour. Utilisez ZyperOS Installe
 de = Diese Karte hat kein Updateprogramm. Nutze den ZyperOS Installer.
 ja = このカードには更新プログラムがありません。ZyperOS Installer をお使いください。
 it = Questa scheda non ha un programma di aggiornamento. Usa ZyperOS Installer.
+vi = Thẻ này không có trình cập nhật. Hãy dùng ZyperOS Installer.
 
 [sysupdate.no_system_update]
 note = The page: the system on this card cannot update itself. "System Update" is the feature's name (the glossary's). tight: 160 bytes.
@@ -24,6 +25,7 @@ fr = Cette image système n'a pas de Mise à jour du système. Utilisez ZyperOS 
 de = Dieses Systemimage hat kein Systemupdate. Nutze den ZyperOS Installer.
 ja = このシステムイメージはシステムアップデートに対応していません。ZyperOS Installer をお使いください。
 it = Questa immagine di sistema non ha Aggiornamento di sistema. Usa ZyperOS Installer.
+vi = Bản hệ thống này không có Cập nhật hệ thống. Hãy dùng ZyperOS Installer.
 
 [sysupdate.no_release_key]
 note = The page: the system has no key to check an update's signature with. tight: 160 bytes, accents count two.
@@ -35,6 +37,7 @@ fr = Cette image n'a pas encore de clé de version et ne peut pas vérifier une 
 de = Dieses Systemimage hat noch keinen Release-Schlüssel und kann Updates nicht prüfen. Nutze den ZyperOS Installer.
 ja = まだリリースキーがないため、アップデートを検証できません。ZyperOS Installer をお使いください。
 it = Questa immagine non ha ancora una chiave di rilascio e non può verificare gli aggiornamenti. Usa ZyperOS Installer.
+vi = Bản hệ thống này chưa có khóa phát hành nên không xác minh được bản cập nhật. Hãy dùng ZyperOS Installer.
 
 [sysupdate.busy]
 note = The page: an update is running; a file sent now would get in its way.
@@ -46,6 +49,7 @@ fr = Une mise à jour est en cours. Attendez qu'elle se termine.
 de = Ein Update läuft. Warte, bis es fertig ist.
 ja = アップデートを実行中です。完了までお待ちください。
 it = Un aggiornamento è in corso. Attendi che finisca.
+vi = Đang cập nhật. Vui lòng đợi hoàn tất.
 
 [sysupdate.not_update_file]
 note = The page: a file sent that is not one of this handheld's update files.
@@ -57,6 +61,7 @@ fr = Ce n'est pas un fichier de mise à jour de cette console.
 de = Das ist keine Updatedatei dieser Konsole.
 ja = この本体のアップデートファイルではありません。
 it = Non è uno dei file di aggiornamento di questa console.
+vi = Đây không phải file cập nhật của máy này.
 
 [sysupdate.name_too_long]
 note = The page: a file's name too long for the card. Lowercase, as English.
@@ -68,6 +73,7 @@ fr = ce nom est trop long
 de = dieser Name ist zu lang
 ja = 名前が長すぎます
 it = nome troppo lungo
+vi = tên đó quá dài
 
 [sysupdate.busy_already]
 note = The page: Check or Install while an update is already running.
@@ -79,6 +85,7 @@ fr = Une mise à jour est déjà en cours.
 de = Es läuft bereits ein Update.
 ja = すでにアップデートを実行中です。
 it = Un aggiornamento è già in corso.
+vi = Đang có bản cập nhật chạy sẵn rồi.
 
 [sysupdate.send_files_first]
 note = The page: Check or Install before the update's files were sent.
@@ -90,6 +97,7 @@ fr = Envoyez d'abord les fichiers de la mise à jour.
 de = Sende zuerst die Dateien des Updates.
 ja = 先にアップデートのファイルを送ってください。
 it = Prima invia i file dell'aggiornamento.
+vi = Hãy gửi các file cập nhật trước.
 
 [sysupdate.none_ready]
 note = The page: Restart to install with no update ready.
@@ -101,3 +109,4 @@ fr = Aucune mise à jour n'est prête à être installée.
 de = Kein Update ist zur Installation bereit.
 ja = インストールできるアップデートがありません。
 it = Nessun aggiornamento pronto da installare.
+vi = Chưa có bản cập nhật nào sẵn sàng cài.

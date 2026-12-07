@@ -17,6 +17,7 @@ de.other = %d Spiele
 ja = %d 本のゲーム
 it.one = %d gioco
 it.other = %d giochi
+vi = %d game
 
 [shelf.screenshots]
 note = The home: under the Screenshots group's name, how many pictures it has.
@@ -34,6 +35,7 @@ de.other = %d Screenshots
 ja = %d 枚のスクショ
 it.one = %d screenshot
 it.other = %d screenshot
+vi = %d ảnh chụp
 
 [shelf.no_games]
 note = The home: under a system with no games (Favorites, when empty); and a shelf's title line when it has none; and MENU's Downloads row's value on a card with no games.
@@ -45,6 +47,7 @@ fr = Aucun jeu
 de = Keine Spiele
 ja = ゲームがありません
 it = Nessun gioco
+vi = Không có game
 
 [shelf.albums]
 note = The home, under MP4: how many music albums. Joined with shelf.books and shelf.videos by shelf.list_sep: "3 albums, 2 books, 1 video".
@@ -62,6 +65,7 @@ de.other = %d Alben
 ja = アルバム %d 枚
 it.one = %d album
 it.other = %d album
+vi = %d album
 
 [shelf.books]
 note = The home, under MP4: how many audiobooks (MP4 plays books aloud). review: es/pt-BR/fr say "book" as English does; audiolibro, audiolivro or livre audio if that reads better.
@@ -79,6 +83,7 @@ de.other = %d Hörbücher
 ja = 本 %d 冊
 it.one = %d libro
 it.other = %d libri
+vi = %d sách nói
 
 [shelf.videos]
 note = The home, under MP4: how many videos.
@@ -96,6 +101,7 @@ de.other = %d Videos
 ja = 動画 %d 本
 it.one = %d video
 it.other = %d video
+vi = %d video
 
 [shelf.list_sep]
 note = Between MP4's counts on the home: "3 albums, 2 books, 1 video".
@@ -107,6 +113,7 @@ fr = ", "
 de = ", "
 ja = 、
 it = ", "
+vi = ", "
 
 [shelf.open_games]
 note = The home's hint beside the A button: A opens the system's games.
@@ -118,6 +125,7 @@ fr = Ouvrir les jeux
 de = Spiele öffnen
 ja = ゲームを見る
 it = Apri giochi
+vi = Mở game
 
 [shelf.open_mp4]
 note = The same hint on MP4, the music, books and video player (its name is not translated).
@@ -129,3 +137,4 @@ fr = Ouvrir MP4
 de = MP4 öffnen
 ja = MP4 を開く
 it = Apri MP4
+vi = Mở MP4

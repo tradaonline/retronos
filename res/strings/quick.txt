@@ -1,0 +1,277 @@
+# Quick Controls Overlay (HOME button, src/quick_overlay.c).
+
+[quick.title]
+note = Heading of the Quick Controls overlay opened with HOME.
+en = Quick Controls
+zh-Hans = 快捷控制
+es = Controles rápidos
+pt-BR = Controles rápidos
+fr = Contrôles rapides
+de = Schnellsteuerung
+ja = クイック設定
+it = Controlli rapidi
+vi = Điều khiển nhanh
+
+[quick.perf]
+note = Quick Controls tile label: CPU/GPU performance profile.
+en = Performance
+zh-Hans = 性能
+es = Rendimiento
+pt-BR = Desempenho
+fr = Performances
+de = Leistung
+ja = パフォーマンス
+it = Prestazioni
+vi = Hiệu năng
+
+[quick.perf.quiet]
+note = Quick Controls Performance value: quiet / power-saving mode.
+en = Quiet
+zh-Hans = 静音
+es = Silencioso
+pt-BR = Silencioso
+fr = Silencieux
+de = Leise
+ja = 静音
+it = Silenzioso
+vi = Êm ái
+
+[quick.perf.balanced]
+note = Quick Controls Performance value: balanced mode.
+en = Balanced
+zh-Hans = 均衡
+es = Equilibrado
+pt-BR = Equilibrado
+fr = Équilibré
+de = Ausgewogen
+ja = バランス
+it = Bilanciato
+vi = Cân bằng
+
+[quick.perf.high]
+note = Quick Controls Performance value: high performance mode.
+en = Performance
+zh-Hans = 高性能
+es = Rendimiento
+pt-BR = Desempenho
+fr = Performances
+de = Leistung
+ja = 高性能
+it = Prestazioni
+vi = Hiệu năng cao
+
+[quick.perf.fn]
+note = Quick Controls Performance value when forced by the physical FN switch.
+en = Performance (FN)
+zh-Hans = 高性能 (FN)
+es = Rendimiento (FN)
+pt-BR = Desempenho (FN)
+fr = Performances (FN)
+de = Leistung (FN)
+ja = 高性能 (FN)
+it = Prestazioni (FN)
+vi = Hiệu năng (FN)
+
+[quick.fan]
+note = Quick Controls tile label: active cooling fan speed.
+en = Fan
+zh-Hans = 风扇
+es = Ventilador
+pt-BR = Ventoinha
+fr = Ventilateur
+de = Lüfter
+ja = ファン
+it = Ventola
+vi = Quạt
+
+[quick.fan.auto]
+note = Quick Controls Fan value: automatic speed curve.
+en = Auto
+zh-Hans = 自动
+es = Automático
+pt-BR = Automático
+fr = Auto
+de = Auto
+ja = 自動
+it = Auto
+vi = Tự động
+
+[quick.fan.off]
+note = Quick Controls Fan value: fan off (level 0).
+en = Off (0)
+zh-Hans = 关闭 (0)
+es = Apagado (0)
+pt-BR = Desligado (0)
+fr = Arrêt (0)
+de = Aus (0)
+ja = オフ (0)
+it = Spento (0)
+vi = Tắt (0)
+
+[quick.fan.level]
+note = Quick Controls Fan value: manual speed level 1..3; %d is the level number.
+en = Level %d
+zh-Hans = %d 档
+es = Nivel %d
+pt-BR = Nível %d
+fr = Niveau %d
+de = Stufe %d
+ja = レベル %d
+it = Livello %d
+vi = Mức %d
+
+[quick.fan.max]
+note = Quick Controls Fan value: maximum speed (level 4).
+en = Max (4)
+zh-Hans = 最大 (4)
+es = Máx. (4)
+pt-BR = Máx. (4)
+fr = Max (4)
+de = Max (4)
+ja = 最大 (4)
+it = Max (4)
+vi = Tối đa (4)
+
+[quick.wifi]
+note = Quick Controls tile label: Wi-Fi radio.
+en = Wi-Fi
+zh-Hans = Wi-Fi
+es = Wi-Fi
+pt-BR = Wi-Fi
+fr = Wi-Fi
+de = WLAN
+ja = Wi-Fi
+it = Wi-Fi
+vi = Wi-Fi
+
+[quick.bt]
+note = Quick Controls tile label: Bluetooth radio.
+en = Bluetooth
+zh-Hans = 蓝牙
+es = Bluetooth
+pt-BR = Bluetooth
+fr = Bluetooth
+de = Bluetooth
+ja = Bluetooth
+it = Bluetooth
+vi = Bluetooth
+
+[quick.leds]
+note = Quick Controls tile label: analog stick RGB LED rings.
+en = Stick LEDs
+zh-Hans = 摇杆灯效
+es = LEDs de sticks
+pt-BR = LEDs dos analógicos
+fr = LEDs des sticks
+de = Stick-LEDs
+ja = スティックLED
+it = LED stick
+vi = Đèn cần gạt
+
+[quick.vib]
+note = Quick Controls tile label: haptic vibration motor.
+en = Vibration
+zh-Hans = 震动
+es = Vibración
+pt-BR = Vibração
+fr = Vibration
+de = Vibration
+ja = バイブ
+it = Vibrazione
+vi = Rung
+
+[quick.on]
+note = Quick Controls value: enabled.
+en = On
+zh-Hans = 开
+es = Activado
+pt-BR = Ligado
+fr = Activé
+de = Ein
+ja = オン
+it = Attivo
+vi = Bật
+
+[quick.off]
+note = Quick Controls value: disabled.
+en = Off
+zh-Hans = 关
+es = Desactivado
+pt-BR = Desligado
+fr = Désactivé
+de = Aus
+ja = オフ
+it = Spento
+vi = Tắt
+
+[quick.turning_on]
+note = Quick Controls value while Wi-Fi or Bluetooth is starting.
+en = Turning on...
+zh-Hans = 正在开启...
+es = Activando...
+pt-BR = Ligando...
+fr = Activation...
+de = Wird eingeschaltet...
+ja = オンにしています...
+it = Attivazione...
+vi = Đang bật...
+
+[quick.turning_off]
+note = Quick Controls value while Wi-Fi or Bluetooth is stopping.
+en = Turning off...
+zh-Hans = 正在关闭...
+es = Desactivando...
+pt-BR = Desligando...
+fr = Désactivation...
+de = Wird ausgeschaltet...
+ja = オフにしています...
+it = Disattivazione...
+vi = Đang tắt...
+
+[quick.hint.toggle]
+note = Quick Controls footer hint for A button: toggle or cycle tile.
+en = Toggle
+zh-Hans = 切换
+es = Cambiar
+pt-BR = Alternar
+fr = Basculer
+de = Umschalten
+ja = 切替
+it = Cambia
+vi = Bật/Tắt
+
+[quick.hint.hold_a]
+note = Quick Controls footer key cap for holding the A button.
+en = HOLD A
+zh-Hans = 长按 A
+es = MANTÉN A
+pt-BR = SEGURE A
+fr = MAINT. A
+de = A HALTEN
+ja = A 長押し
+it = TIENI A
+vi = GIỮ A
+
+[quick.hint.settings]
+note = Quick Controls footer hint for holding A: open full Wi-Fi or Bluetooth settings.
+en = Settings
+zh-Hans = 设置
+es = Ajustes
+pt-BR = Configurações
+fr = Paramètres
+de = Einstellungen
+ja = 設定
+it = Impostazioni
+vi = Cài đặt
+
+[quick.hint.close]
+note = Quick Controls footer hint for B button: close overlay.
+en = Close
+zh-Hans = 关闭
+es = Cerrar
+pt-BR = Fechar
+fr = Fermer
+de = Schließen
+ja = 閉じる
+it = Chiudi
+vi = Đóng

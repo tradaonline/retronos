@@ -11,6 +11,7 @@ fr = Pas encore de jeux
 de = Noch keine Spiele
 ja = まだゲームがありません
 it = Ancora nessun gioco
+vi = Chưa có game nào
 
 [emptyhome.add_them]
 note = Under the heading: the two cards below are the ways.
@@ -22,6 +23,7 @@ fr = Ajoutez-en depuis un ordinateur ou un téléphone.
 de = Füge sie per Computer oder Handy hinzu.
 ja = パソコンかスマホから追加できます。
 it = Aggiungili da un computer o da un telefono.
+vi = Thêm game từ máy tính hoặc điện thoại.
 
 [emptyhome.plug_computer]
 note = USB File Transfer's card, step 1. Steps are short commands with no full stop. tight: a card's step has about 380 units.
@@ -33,6 +35,7 @@ fr = Branchez un ordinateur
 de = Computer anschließen
 ja = パソコンに接続
 it = Collega un computer
+vi = Cắm vào máy tính
 
 [emptyhome.choose_xfer]
 note = Step 2 on the Pixel 2: the computer brings up three tiles; choose the File Transfer one (xfer.tile_file_transfer). tight: a step has about 380 units.
@@ -44,6 +47,7 @@ fr = Choisissez Transfert
 de = Dateiübertragung wählen
 ja = ファイル転送を選択
 it = Scegli Trasferisci file
+vi = Chọn Truyền file
 
 [emptyhome.press_a]
 note = Step 2 elsewhere: press the A button. tight.
@@ -55,6 +59,7 @@ fr = Appuyez sur A
 de = A drücken
 ja = A を押す
 it = Premi A
+vi = Nhấn A
 
 [emptyhome.browse_to]
 note = Step 3: open this address in the computer's browser; %s is it ("10.42.0.1"). tight.
@@ -66,6 +71,7 @@ fr = Allez sur %s
 de = %s aufrufen
 ja = %s にアクセス
 it = Vai su %s
+vi = Truy cập %s
 
 [emptyhome.open_address]
 note = Step 3 when the address is not known yet: the screen that opens shows it. tight.
@@ -77,6 +83,7 @@ fr = Ouvrez l'adresse affichée
 de = Angezeigte Adresse öffnen
 ja = 表示されたアドレスを開く
 it = Apri l'indirizzo mostrato
+vi = Mở địa chỉ hiển thị
 
 [emptyhome.unplug_adapter]
 note = Under USB's steps when it cannot start: the Pixel 2's one USB port has the Wi-Fi adapter in it. tight: a reason has about 420 units.
@@ -88,6 +95,7 @@ fr = Retirez l'adaptateur Wi-Fi.
 de = Zieh den WLAN-Adapter ab.
 ja = アダプターを抜いてください。
 it = Scollega l'adattatore Wi-Fi.
+vi = Rút bộ thu Wi-Fi ra.
 
 [emptyhome.plug_computer_first]
 note = Under USB's steps when no computer is on the cable: say what is missing. tight: about 420 units.
@@ -99,6 +107,7 @@ fr = Aucun ordinateur branché.
 de = Kein Computer verbunden.
 ja = パソコンが未接続です。
 it = Prima collega un computer.
+vi = Hãy cắm vào máy tính trước.
 
 [emptyhome.connect_wifi]
 note = Wi-Fi File Transfer's card, step 1, on a handheld with Wi-Fi built in. tight.
@@ -110,6 +119,7 @@ fr = Connectez-vous au Wi-Fi
 de = Mit WLAN verbinden
 ja = Wi-Fi に接続
 it = Connettiti al Wi-Fi
+vi = Kết nối Wi-Fi
 
 [emptyhome.plug_adapter]
 note = Step 1 on the Pixel 2, whose Wi-Fi is a USB adapter. tight.
@@ -121,6 +131,7 @@ fr = Branchez l'adaptateur
 de = WLAN-Adapter einstecken
 ja = Wi-Fi アダプターを挿す
 it = Collega l'adattatore Wi-Fi
+vi = Cắm bộ thu Wi-Fi
 
 [emptyhome.press_y]
 note = Step 2: press the Y button. tight.
@@ -132,6 +143,7 @@ fr = Appuyez sur Y
 de = Y drücken
 ja = Y を押す
 it = Premi Y
+vi = Nhấn Y
 
 [emptyhome.connect_wifi_first]
 note = Under Wi-Fi's steps when there is no network and no way to make one; MENU is the button. tight: about 420 units with MENU as a word, as the Brick draws it.
@@ -143,6 +155,7 @@ fr = Connectez le Wi-Fi via MENU.
 de = WLAN im MENU verbinden.
 ja = 先に MENU で Wi-Fi に接続
 it = Connettiti al Wi-Fi in MENU.
+vi = Kết nối Wi-Fi trong MENU.
 
 [emptyhome.plug_adapter_first]
 note = Under Wi-Fi's steps on the Pixel 2 with no adapter in: say what is missing. tight: about 420 units.
@@ -154,6 +167,7 @@ fr = Aucun adaptateur Wi-Fi.
 de = Kein WLAN-Adapter.
 ja = アダプター未接続です。
 it = Manca l'adattatore Wi-Fi.
+vi = Hãy cắm bộ thu Wi-Fi trước.
 
 [emptyhome.bios]
 note = Under the two cards: where the files some emulators need go. Bios/ is the card's folder, kept as it is.
@@ -165,6 +179,7 @@ fr = Les fichiers BIOS vont dans Bios/ sur la carte.
 de = BIOS-Dateien gehören in Bios/ auf der Karte.
 ja = BIOS ファイルはカードの Bios/ に入れます。
 it = I file BIOS vanno in Bios/ sulla scheda.
+vi = File BIOS chép vào thư mục Bios/ trên thẻ nhớ.
 
 [emptyhome.flash_drive]
 note = In the USB card, at its foot where the Wi-Fi card says what is missing, where the image has Flash Drive: the other choice on the same cable, where the computer opens the card as a USB stick. Its name is xfer.tile_usb_drive's, as the Computer Connected tile says it; Says no more: the Flash Drive screen says where games go. tight: about 420 units.
@@ -176,6 +191,7 @@ fr = Ou choisissez Clé USB
 de = Oder USB-Stick wählen
 ja = または USBメモリ を選択
 it = Oppure scegli Chiavetta USB
+vi = Hoặc chọn Ổ USB
 
 [emptyhome.settings]
 note = The footer's hint beside the MENU button: MENU opens the settings.
@@ -187,6 +203,7 @@ fr = Réglages
 de = Einstellungen
 ja = 設定
 it = Impostazioni
+vi = Cài đặt
 
 [emptyhome.cheer]
 note = Zyper's bubble when the first games arrive: how many. Zyper is the dog; a ! belongs here.
@@ -204,6 +221,7 @@ de.other = %d Spiele!
 ja = ゲームが %d 本！
 it.one = %d gioco!
 it.other = %d giochi!
+vi = %d game!
 
 [emptyhome.card_usb]
 note = The empty home's first card's title, the USB way to add games. tight: 420 units at 38 SemiBold, so a short form of USB File Transfer where the screen's name is longer (My note: "Transferir USB")
@@ -215,6 +233,7 @@ fr = Transfert USB
 de = USB-Transfer
 ja = USB ファイル転送
 it = Trasferisci USB
+vi = Truyền qua USB
 
 [emptyhome.card_wifi]
 note = The empty home's second card's title, the Wi-Fi way. tight: 420 units, as card_usb
@@ -226,3 +245,4 @@ fr = Transfert Wi-Fi
 de = WLAN-Transfer
 ja = Wi-Fi ファイル転送
 it = Trasferisci Wi-Fi
+vi = Truyền qua Wi-Fi

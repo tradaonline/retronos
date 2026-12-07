@@ -10,6 +10,7 @@ fr = Aperçus vidéo
 de = Videovorschau
 ja = 動画プレビュー
 it = Anteprime video
+vi = Video xem trước
 
 [snaps.given_back]
 note = The message after it: %s is the room the card has back ("1.2 GB").
@@ -21,3 +22,4 @@ fr = %s libérés.
 de = %s freigegeben.
 ja = %s を解放しました。
 it = %s liberati.
+vi = Đã giải phóng %s.

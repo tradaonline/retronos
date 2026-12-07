@@ -16,6 +16,7 @@ fr = Commandes : %s
 de = Steuerung: %s
 ja = 操作方法：%s
 it = Comandi: %s
+vi = Điều khiển: %s
 
 [controls.page.moving]
 note = The first page's name, in "Controls: Moving": the buttons that move you around the home and a shelf.
@@ -27,6 +28,7 @@ fr = Bouger
 de = Bewegen
 ja = 移動
 it = Movimento
+vi = Di chuyển
 
 [controls.page.shelf]
 note = A page's name, in "Controls: On the shelf": a system's list of games. tight
@@ -38,6 +40,7 @@ fr = Liste
 de = Spieleliste
 ja = ゲーム一覧
 it = Nell'elenco
+vi = Trên kệ game
 
 [controls.page.game]
 note = A page's name, in "Controls: In a game": the hotkeys while a game runs.
@@ -49,6 +52,7 @@ fr = En jeu
 de = Im Spiel
 ja = ゲーム中
 it = In gioco
+vi = Trong game
 
 [controls.page.hotkeys]
 note = A Controls page's name, in "Controls: Hotkeys": SELECT held with a shoulder, in a game (quick save and load, the speed). Beside the page count: keep it short. review: fr Combos, as Raccourcis did not fit beside the count.
@@ -60,6 +64,7 @@ fr = Combos
 de = Schnelltasten
 ja = ホットキー
 it = Scorciatoie
+vi = Phím tắt
 
 [controls.page.mp4]
 note = A page's name, in "Controls: In MP4": MP4 is the media player's name, never translated.
@@ -71,6 +76,7 @@ fr = MP4
 de = In MP4
 ja = MP4
 it = In MP4
+vi = Trong MP4
 
 [controls.page.anywhere]
 note = A page's name, in "Controls: Anywhere": what works on every screen. tight: es and pt-BR say "General". review: pt-BR "Geral"
@@ -82,6 +88,7 @@ fr = Partout
 de = Überall
 ja = 共通
 it = Ovunque
+vi = Mọi nơi
 
 # Moving
 
@@ -95,6 +102,7 @@ fr = Gauche/Droite
 de = Links/Rechts
 ja = 左/右
 it = Sx/Dx
+vi = Trái/Phải
 
 [controls.move]
 note = What Left/Right do on the home and a shelf.
@@ -106,6 +114,7 @@ fr = Se déplacer
 de = Bewegen
 ja = 移動
 it = Sposta
+vi = Di chuyển
 
 [controls.key.up_down]
 note = The button column: the d-pad's up and down.
@@ -117,6 +126,7 @@ fr = Haut/Bas
 de = Oben/Unten
 ja = 上/下
 it = Su/Giù
+vi = Lên/Xuống
 
 [controls.jump_letter]
 note = What Up/Down do on a shelf: jump to the next letter of the games' names. On the home too: the next letter of the systems' names, or 3 systems when MENU > System Order is release date.
@@ -128,6 +138,7 @@ fr = Lettre, ou 3 systèmes
 de = Buchstabe oder 3
 ja = 頭文字か3システム
 it = Lettera, o 3 sistemi
+vi = Chữ cái, hoặc 3 hệ máy
 
 [controls.jump_systems]
 note = What L1/R1 do: 3 systems at a time on the home, a screenful of games on a shelf.
@@ -139,6 +150,7 @@ fr = 3 systèmes, un écran
 de = 3 Systeme, eine Seite
 ja = 3 システム、1 画面分
 it = 3 sistemi, una schermata
+vi = 3 hệ máy, một trang
 
 [controls.songs]
 note = What L2/R2 do: the previous or next song of the music playing.
@@ -150,6 +162,7 @@ fr = Changer de morceau
 de = Titel wechseln
 ja = 前/次の曲
 it = Cambia brano
+vi = Bài trước/sau
 
 # On the shelf
 
@@ -163,6 +176,7 @@ fr = Ouvrir ou jouer
 de = Öffnen oder spielen
 ja = 開く/プレイ
 it = Apri o gioca
+vi = Mở hoặc chơi
 
 [controls.back]
 note = What B does.
@@ -174,6 +188,7 @@ fr = Retour
 de = Zurück
 ja = 戻る
 it = Indietro
+vi = Quay lại
 
 [controls.details]
 note = What X does on a shelf.
@@ -185,6 +200,7 @@ fr = Détails du jeu
 de = Spieldetails
 ja = ゲームの詳細
 it = Dettagli del gioco
+vi = Chi tiết game
 
 [controls.fresh]
 note = What Y does on a shelf: start the game from its beginning, not from where it was left (its own saves stay).
@@ -196,6 +212,7 @@ fr = Depuis le début
 de = Von vorn
 ja = 最初から
 it = Dall'inizio
+vi = Chơi từ đầu
 
 [controls.view]
 note = MENU > Controls, START's value on the shelf page: on the home START steps MENU > Home Screen (Spotlight, Gallery, Grid), on a shelf MENU > View (Covers, Grid, List). The two MENU rows' names (sysmenu.home_screen, sysmenu.view), the home's first, as "Open or play" puts the home's job first; fr and de say the home as controls.home does, as the row's names do not fit.
@@ -207,6 +224,7 @@ fr = Accueil ou affichage
 de = Startseite oder Ansicht
 ja = ホーム画面/表示
 it = Schermata Home o vista
+vi = Màn hình chính / Xem
 
 [controls.favorite]
 note = What Y does on a shelf: mark the game a favorite.
@@ -218,6 +236,7 @@ fr = Favori
 de = Favorit
 ja = お気に入り
 it = Preferito
+vi = Yêu thích
 
 [controls.battery]
 note = What L2+R2 do on the Pixel 2: show the battery's level on its side lights.
@@ -229,6 +248,7 @@ fr = Niveau de batterie
 de = Akkustand
 ja = バッテリー残量
 it = Livello batteria
+vi = Mức pin
 
 # In a game
 
@@ -242,6 +262,7 @@ fr = Menu du jeu
 de = Spielmenü
 ja = ゲーム内メニュー
 it = Menu di gioco
+vi = Menu trong game
 
 [controls.mp4_menu]
 note = What SELECT does in a game: MP4, the media player, is in the in-game menu.
@@ -253,6 +274,7 @@ fr = MP4 dans le menu
 de = MP4 im Menü
 ja = メニューの MP4
 it = MP4 nel menu
+vi = MP4 trong menu
 
 [controls.turbo_row]
 note = What X/Y/L2/R2 do in a game: turbo (held, the button repeats) of A, B, L1 and R1. The * marks the note under it.
@@ -264,6 +286,7 @@ fr = Turbo A/B/L1/R1 *
 de = Turbo A/B/L1/R1 *
 ja = A/B/L1/R1 連射 *
 it = Turbo A/B/L1/R1 *
+vi = Turbo A/B/L1/R1 *
 
 [controls.save_off]
 note = What POWER does: save the game and turn the handheld off.
@@ -275,6 +298,7 @@ fr = Sauvegarde et arrêt
 de = Speichern und aus
 ja = セーブして電源オフ
 it = Salva e spegni
+vi = Lưu và tắt máy
 
 [controls.save_off_hold]
 note = What POWER does when MENU > Power Button is Hold: held for 1 second, it saves the game and turns the handheld off.
@@ -286,6 +310,7 @@ fr = Maintien : sauve et éteint
 de = Halten: speichern und aus
 ja = 長押し：セーブ・電源オフ
 it = Tieni: salva e spegni
+vi = Giữ: lưu và tắt máy
 
 [controls.note_some]
 note = The footnote under the turbo row, the width of the panel: cut after about 30 characters.
@@ -297,6 +322,7 @@ fr = * sur certains systèmes
 de = * bei manchen Systemen
 ja = * 一部のシステムのみ
 it = * per alcuni sistemi
+vi = * với một số hệ máy
 
 # Hotkeys: SELECT held and a shoulder, in a game
 
@@ -310,6 +336,7 @@ fr = Sauvegarde rapide
 de = Schnell speichern
 ja = クイックセーブ
 it = Salvataggio rapido
+vi = Lưu nhanh
 
 [controls.quick_load]
 note = What SELECT+L1 does in a game: loads the state in the quick slot. As gamemenu.load's word.
@@ -321,6 +348,7 @@ fr = Chargement rapide
 de = Schnell laden
 ja = クイックロード
 it = Caricamento rapido
+vi = Tải nhanh
 
 [controls.faster]
 note = What SELECT+R2 does in a game: the game runs faster, a step a press (1.5x, 2x, 3x, Max).
@@ -332,6 +360,7 @@ fr = Plus vite
 de = Schneller
 ja = 速くする
 it = Più veloce
+vi = Tăng tốc
 
 [controls.slower]
 note = What SELECT+L2 does in a game: the game runs slower, a step a press, back to normal speed.
@@ -343,6 +372,7 @@ fr = Moins vite
 de = Langsamer
 ja = 遅くする
 it = Più lento
+vi = Giảm tốc
 
 [controls.note_select]
 note = The note under the hotkeys: a press of SELECT with no shoulder after it still reaches the game as its SELECT. The width of the panel: about 30 characters.
@@ -354,6 +384,7 @@ fr = SELECT seul reste au jeu
 de = SELECT allein gehört dem Spiel
 ja = SELECT だけならゲームの操作
 it = SELECT da solo resta al gioco
+vi = Bấm riêng SELECT vẫn vào game
 
 # In MP4
 
@@ -367,6 +398,7 @@ fr = Lecture ou pause
 de = Abspielen oder Pause
 ja = 再生/一時停止
 it = Riproduci o pausa
+vi = Phát hoặc tạm dừng
 
 [controls.track]
 note = What L1/R1 do in MP4: the previous or next track, or a book's chapter.
@@ -378,6 +410,7 @@ fr = Piste ou chapitre
 de = Titel oder Kapitel
 ja = 曲/章
 it = Traccia o capitolo
+vi = Bài hoặc chương
 
 [controls.seek]
 note = What Left/Right do in MP4: seek back or forward, faster while held. tight: beside Left/Right, es, pt-BR and fr say only "forward or back". review: pt-BR
@@ -389,6 +422,7 @@ fr = Avance/retour
 de = Spulen
 ja = 巻き戻し/早送り
 it = Avanti o indietro
+vi = Tua tới/lui
 
 [controls.mode]
 note = What Y does in MP4: the play mode (repeat, shuffle) on music, a book's speed, or a video's Repeat (Off, One, All; the word of MP4's menu row sysmenu.mp4_repeat).
@@ -400,6 +434,7 @@ fr = Mode, vitesse ou répétition
 de = Modus, Tempo, Wiederholen
 ja = モード、速度、リピート
 it = Modalità, velocità o ripeti
+vi = Chế độ, tốc độ, lặp
 
 [controls.lock]
 note = What X does in MP4: lock every button until SELECT and START are held.
@@ -411,6 +446,7 @@ fr = Verrou (SELECT+START)
 de = Sperre bis SELECT+START
 ja = SELECT+START までロック
 it = Blocca fino a SELECT+START
+vi = Khóa đến SELECT+START
 
 # Anywhere
 
@@ -424,6 +460,7 @@ fr = Paramètres
 de = Einstellungen
 ja = 設定
 it = Impostazioni
+vi = Cài đặt
 
 [controls.key.volume]
 note = The button column: the two volume keys, as words (they have no printed name).
@@ -435,6 +472,7 @@ fr = Volume
 de = Lautstärke
 ja = 音量ボタン
 it = Tasti volume
+vi = Phím âm lượng
 
 [controls.sound]
 note = What the volume keys do.
@@ -446,6 +484,7 @@ fr = Son
 de = Ton
 ja = 音量
 it = Audio
+vi = Âm thanh
 
 [controls.brightness]
 note = What F1/F2 (MENU+VOL on the Pixel 2) do.
@@ -457,6 +496,7 @@ fr = Luminosité
 de = Helligkeit
 ja = 明るさ
 it = Luminosità
+vi = Độ sáng
 
 [controls.turn_off]
 note = What POWER does outside a game.
@@ -468,6 +508,7 @@ fr = Éteindre
 de = Ausschalten
 ja = 電源オフ
 it = Spegni
+vi = Tắt máy
 
 # In a game: a system's buttons as its core names them. A name printed on
 # the system's own pad (Start, Select, Mode, C, II) is not here and is never
@@ -483,6 +524,7 @@ fr = Maintien : éteindre
 de = Halten: ausschalten
 ja = 長押し：電源オフ
 it = Tieni: spegni
+vi = Giữ: tắt máy
 
 [controls.turbo]
 note = A button that repeats while held: %s is the button the game sees (A, Button 1). Two such rows are said as one when they share a word: "Turbo A/B".
@@ -494,6 +536,7 @@ fr = Turbo %s
 de = Turbo %s
 ja = %s 連射
 it = Turbo %s
+vi = Turbo %s
 
 [controls.nothing]
 note = What a button does when it is set to nothing: the game gets no button from it. A button's value on the Controls tab (the value column beside the button), and the last of its list of choices. Short, a value.
@@ -505,6 +548,7 @@ fr = Rien
 de = Nichts
 ja = なし
 it = Niente
+vi = Không gán
 
 [controls.fire]
 note = A joystick's button (Atari 2600), and a phone's OK/Fire key (J2ME).
@@ -516,6 +560,7 @@ fr = Tir
 de = Feuer
 ja = 発射
 it = Fuoco
+vi = Bắn
 
 [controls.left_switch_a]
 note = Atari 2600: the left difficulty switch set to A.
@@ -527,6 +572,7 @@ fr = Interrupteur g. A
 de = Linker Schalter A
 ja = 左スイッチ A
 it = Interruttore sin. A
+vi = Công tắc trái A
 
 [controls.right_switch_a]
 note = Atari 2600: the right difficulty switch set to A.
@@ -538,6 +584,7 @@ fr = Interrupteur d. A
 de = Rechter Schalter A
 ja = 右スイッチ A
 it = Interruttore des. A
+vi = Công tắc phải A
 
 [controls.left_switch_b]
 note = Atari 2600: the left difficulty switch set to B.
@@ -549,6 +596,7 @@ fr = Interrupteur g. B
 de = Linker Schalter B
 ja = 左スイッチ B
 it = Interruttore sin. B
+vi = Công tắc trái B
 
 [controls.right_switch_b]
 note = Atari 2600: the right difficulty switch set to B.
@@ -560,6 +608,7 @@ fr = Interrupteur d. B
 de = Rechter Schalter B
 ja = 右スイッチ B
 it = Interruttore des. B
+vi = Công tắc phải B
 
 [controls.game_button]
 note = Game & Watch: the game's own button.
@@ -571,6 +620,7 @@ fr = Bouton du jeu
 de = Spieltaste
 ja = ゲームボタン
 it = Pulsante del gioco
+vi = Nút game
 
 [controls.help]
 note = Game & Watch: the game's help.
@@ -582,6 +632,7 @@ fr = Aide
 de = Hilfe
 ja = ヘルプ
 it = Aiuto
+vi = Trợ giúp
 
 [controls.game_menu]
 note = Game & Watch: the game's menu (Game A, Game B, the time).
@@ -593,6 +644,7 @@ fr = Menu du jeu
 de = Spielmenü
 ja = ゲームメニュー
 it = Menu del gioco
+vi = Menu game
 
 [controls.fire_n]
 note = Atari 5200: a numbered fire button; %s is its number (1, 2).
@@ -604,6 +656,7 @@ fr = Tir %s
 de = Feuer %s
 ja = 発射 %s
 it = Fuoco %s
+vi = Bắn %s
 
 [controls.keypad]
 note = Atari 5200: a key of the controller's keypad; %s is the key (0, 1, #, *).
@@ -615,6 +668,7 @@ fr = Pavé %s
 de = Tastenfeld %s
 ja = キーパッド %s
 it = Tastierino %s
+vi = Phím số %s
 
 [controls.show_keypad]
 note = Atari 5200: shows the on-screen keypad.
@@ -626,6 +680,7 @@ fr = Afficher le pavé
 de = Tastenfeld zeigen
 ja = キーパッドを表示
 it = Mostra tastierino
+vi = Hiện bàn phím số
 
 [controls.button]
 note = A numbered or lettered button of a system (Vectrex, MSX, arcades, PICO-8); %s is its number or letter (1, 6, X, O).
@@ -637,6 +692,7 @@ fr = Bouton %s
 de = Taste %s
 ja = ボタン %s
 it = Pulsante %s
+vi = Nút %s
 
 [controls.disk_side]
 note = Famicom Disk System: turn the disk over.
@@ -648,6 +704,7 @@ fr = Face du disque
 de = Disk wenden
 ja = ディスク面切り替え
 it = Gira il disco
+vi = Lật mặt đĩa
 
 [controls.eject_disk]
 note = Famicom Disk System.
@@ -659,6 +716,7 @@ fr = Éjecter le disque
 de = Disk auswerfen
 ja = ディスクを取り出す
 it = Espelli disco
+vi = Đẩy đĩa ra
 
 [controls.left_difficulty]
 note = Atari 7800: the left difficulty switch.
@@ -670,6 +728,7 @@ fr = Difficulté gauche
 de = Schwierigkeit links
 ja = 左難易度
 it = Difficoltà sin.
+vi = Độ khó trái
 
 [controls.right_difficulty]
 note = Atari 7800: the right difficulty switch.
@@ -681,6 +740,7 @@ fr = Difficulté droite
 de = Schwierigkeit rechts
 ja = 右難易度
 it = Difficoltà des.
+vi = Độ khó phải
 
 [controls.turn_screen]
 note = Lynx and WonderSwan: turn the picture for a game played on its side.
@@ -692,6 +752,7 @@ fr = Tourner l'écran
 de = Bild drehen
 ja = 画面を回転
 it = Ruota lo schermo
+vi = Xoay màn hình
 
 [controls.play]
 note = 3DO: its P button, which is play and pause. P stays.
@@ -703,6 +764,7 @@ fr = P (lecture)
 de = P (Wiedergabe)
 ja = P（再生）
 it = P (riproduci)
+vi = P (phát)
 
 [controls.stop]
 note = 3DO: its X button, which is stop. X stays.
@@ -714,6 +776,7 @@ fr = X (arrêt)
 de = X (Stopp)
 ja = X（停止）
 it = X (ferma)
+vi = X (dừng)
 
 [controls.right_pad_up]
 note = Virtual Boy: up on its right-hand d-pad.
@@ -725,6 +788,7 @@ fr = Croix droite haut
 de = Rechtes Pad oben
 ja = 右十字キー上
 it = Pad destro su
+vi = D-pad phải lên
 
 [controls.right_pad_left]
 note = Virtual Boy: left on its right-hand d-pad.
@@ -736,6 +800,7 @@ fr = Croix droite gauche
 de = Rechtes Pad links
 ja = 右十字キー左
 it = Pad destro sinistra
+vi = D-pad phải trái
 
 [controls.y_left]
 note = WonderSwan: the left one of its Y buttons, a second d-pad.
@@ -747,6 +812,7 @@ fr = Pad Y gauche
 de = Y-Pad links
 ja = Y 左
 it = Pad Y sinistra
+vi = Cụm Y trái
 
 [controls.y_right]
 note = WonderSwan: the right one of its Y buttons.
@@ -758,6 +824,7 @@ fr = Pad Y droite
 de = Y-Pad rechts
 ja = Y 右
 it = Pad Y destra
+vi = Cụm Y phải
 
 [controls.y_down]
 note = WonderSwan: the lower one of its Y buttons.
@@ -769,6 +836,7 @@ fr = Pad Y bas
 de = Y-Pad unten
 ja = Y 下
 it = Pad Y giù
+vi = Cụm Y xuống
 
 [controls.y_up]
 note = WonderSwan: the upper one of its Y buttons.
@@ -780,6 +848,7 @@ fr = Pad Y haut
 de = Y-Pad oben
 ja = Y 上
 it = Pad Y su
+vi = Cụm Y lên
 
 [controls.trigger]
 note = Dreamcast: an analog trigger; %s is L or R. Two are said as one, "L/R trigger", by the word they share.
@@ -791,6 +860,7 @@ fr = Gâchette %s
 de = Trigger %s
 ja = %s トリガー
 it = Grilletto %s
+vi = Cò %s
 
 [controls.coin]
 note = Arcades: put in a coin (a credit).
@@ -802,6 +872,7 @@ fr = Pièce
 de = Münze
 ja = コイン投入
 it = Moneta
+vi = Nạp xu
 
 [controls.right_soft]
 note = J2ME: a phone's right soft key, under the screen.
@@ -813,6 +884,7 @@ fr = Touche écran droite
 de = Rechter Softkey
 ja = 右ソフトキー
 it = Tasto selezione destro
+vi = Phím mềm phải
 
 [controls.left_soft]
 note = J2ME: a phone's left soft key, under the screen.
@@ -824,6 +896,7 @@ fr = Touche écran gauche
 de = Linker Softkey
 ja = 左ソフトキー
 it = Tasto selezione sinistro
+vi = Phím mềm trái
 
 [controls.click]
 note = ScummVM: a mouse click.
@@ -835,6 +908,7 @@ fr = Clic
 de = Klick
 ja = クリック
 it = Clic
+vi = Nhấp chuột
 
 [controls.right_click]
 note = ScummVM: a right mouse click.
@@ -846,6 +920,7 @@ fr = Clic droit
 de = Rechtsklick
 ja = 右クリック
 it = Clic destro
+vi = Nhấp chuột phải
 
 [controls.space]
 note = ScummVM: the keyboard's space bar.
@@ -857,6 +932,7 @@ fr = Espace
 de = Leertaste
 ja = スペース
 it = Spazio
+vi = Phím cách
 
 [controls.skip_esc]
 note = ScummVM: Esc, which skips a scene. Esc is the key's name.
@@ -868,6 +944,7 @@ fr = Passer (Échap)
 de = Überspringen (Esc)
 ja = スキップ（Esc）
 it = Salta (Esc)
+vi = Bỏ qua (Esc)
 
 [controls.return]
 note = ScummVM: the keyboard's Return (Enter) key.
@@ -879,6 +956,7 @@ fr = Entrée
 de = Eingabe
 ja = Enter
 it = Invio
+vi = Phím Return
 
 [controls.slow_pointer]
 note = ScummVM: moves the pointer slower while held.
@@ -890,6 +968,7 @@ fr = Pointeur lent
 de = Zeiger langsam
 ja = ポインター低速
 it = Puntatore lento
+vi = Làm chậm con trỏ
 
 [controls.scummvm_menu]
 note = ScummVM: its own menu. ScummVM is a name.
@@ -901,6 +980,7 @@ fr = Menu ScummVM
 de = ScummVM-Menü
 ja = ScummVM メニュー
 it = Menu di ScummVM
+vi = Menu ScummVM
 
 [controls.keyboard]
 note = ScummVM: the on-screen keyboard.
@@ -912,6 +992,7 @@ fr = Clavier
 de = Tastatur
 ja = キーボード
 it = Tastiera
+vi = Bàn phím
 
 [controls.shake]
 note = Pokémon mini: shakes the handheld, as the real one is shaken.
@@ -923,6 +1004,7 @@ fr = Secouer
 de = Schütteln
 ja = 振る
 it = Scuoti
+vi = Lắc máy
 
 [controls.home]
 note = What MENU+START, held a second, does where zyhome runs (the Pixel 2, the Brick, the R36S): whatever runs ends and the home screen comes back (tools/zyhome.c). Short: a Controls row's value, beside the wide MENU+START.
@@ -934,6 +1016,7 @@ fr = Accueil
 de = Startseite
 ja = ホーム画面
 it = Home
+vi = Màn hình chính
 
 [controls.power]
 note = Pokémon mini: its power button.
@@ -945,6 +1028,7 @@ fr = Marche/arrêt
 de = Ein/Aus
 ja = 電源
 it = Accensione
+vi = Nút nguồn
 
 [controls.arrows]
 note = PICO-8's d-pad: its four arrow buttons (left, right, up, down).
@@ -956,6 +1040,7 @@ fr = Flèches
 de = Pfeiltasten
 ja = 方向キー
 it = Frecce
+vi = Phím mũi tên
 
 [controls.pause_menu]
 note = What START does on the PICO-8: opens its pause menu.
@@ -967,6 +1052,7 @@ fr = Menu pause
 de = Pausenmenü
 ja = ポーズメニュー
 it = Menu di pausa
+vi = Menu tạm dừng
 
 # In a game: the page a system adds
 
@@ -980,6 +1066,7 @@ fr = Attaque
 de = Angriff
 ja = 攻撃
 it = Attacco
+vi = Tấn công
 
 [controls.attack_n]
 note = OpenBOR: its other attack buttons, %s their number (2, 3, 4): "Attack 2". Two of them pair as "Attack 3/4".
@@ -991,6 +1078,7 @@ fr = Attaque %s
 de = Angriff %s
 ja = 攻撃 %s
 it = Attacco %s
+vi = Tấn công %s
 
 [controls.jump]
 note = OpenBOR: the button that jumps.
@@ -1002,6 +1090,7 @@ fr = Saut
 de = Sprung
 ja = ジャンプ
 it = Salto
+vi = Nhảy
 
 [controls.special]
 note = OpenBOR: the special move, a fighter's strongest attack.
@@ -1013,6 +1102,7 @@ fr = Spécial
 de = Spezial
 ja = 必殺技
 it = Speciale
+vi = Tuyệt chiêu
 
 [controls.pause]
 note = OpenBOR: START pauses the game and opens OpenBOR's own menu.
@@ -1024,6 +1114,7 @@ fr = Pause
 de = Pause
 ja = ポーズ
 it = Pausa
+vi = Tạm dừng
 
 [controls.screenshot]
 note = OpenBOR: SELECT saves a picture of the screen.
@@ -1035,6 +1126,7 @@ fr = Capture
 de = Bildschirmfoto
 ja = スクショ
 it = Screenshot
+vi = Chụp màn hình
 
 [controls.menu_port]
 note = What MENU does in OpenBOR or a port, each a program of its own: the in-game menu, with no hotkeys. Also what START does in Doom: Doom's own menu.
@@ -1046,6 +1138,7 @@ fr = Menu
 de = Menü
 ja = メニュー
 it = Menu
+vi = Menu
 
 [controls.quit_off]
 note = What POWER does in OpenBOR or a port: the game ends and the handheld turns off (no save state to resume).
@@ -1057,6 +1150,7 @@ fr = Quitter, éteindre
 de = Beenden und aus
 ja = 終了して電源オフ
 it = Esci e spegni
+vi = Thoát và tắt máy
 
 [controls.quit_off_hold]
 note = What POWER does in OpenBOR or a port when MENU > Power Button is Hold: held for 1 second, the game ends and the handheld turns off.
@@ -1068,6 +1162,7 @@ fr = Maintien : quitter, éteindre
 de = Halten: beenden und aus
 ja = 長押し：終了して電源オフ
 it = Tieni: esci e spegni
+vi = Giữ: thoát và tắt máy
 
 [controls.c_buttons]
 note = Nintendo 64: the page of its C buttons, in "Controls: C buttons". tight: French's heading has room for "C" only
@@ -1079,6 +1174,7 @@ fr = C
 de = C-Tasten
 ja = C ボタン
 it = Pulsanti C
+vi = Các nút C
 
 [controls.c_up]
 note = Nintendo 64: the C buttons' up one.
@@ -1090,6 +1186,7 @@ fr = C haut
 de = C oben
 ja = C 上
 it = C su
+vi = C lên
 
 [controls.c_right]
 en = C right
@@ -1100,6 +1197,7 @@ fr = C droite
 de = C rechts
 ja = C 右
 it = C destra
+vi = C phải
 
 [controls.c_down]
 en = C down
@@ -1110,6 +1208,7 @@ fr = C bas
 de = C unten
 ja = C 下
 it = C giù
+vi = C xuống
 
 [controls.c_left]
 en = C left
@@ -1120,6 +1219,7 @@ fr = C gauche
 de = C links
 ja = C 左
 it = C sinistra
+vi = C trái
 
 [controls.pak_in]
 note = Under a Nintendo 64 game's C buttons: which Pak its controller holds, the row's name and its value, as the Controls tab's Pak row says them (the row is chosen there). %1$s is gamemenu.pak, %2$s the Pak, a product name never translated: "Rumble Pak" or "Controller Pak" (the N64's memory card). The width of the panel: about 30 characters with "Controller Pak".
@@ -1131,6 +1231,7 @@ fr = %s : %s
 de = %s: %s
 ja = %s：%s
 it = %s: %s
+vi = %s: %s
 
 [controls.two_screens]
 note = Nintendo DS: the page of its screens and stylus, in "Controls: Two screens". tight
@@ -1142,6 +1243,7 @@ fr = Écrans
 de = Bildschirme
 ja = 2 画面
 it = Due schermi
+vi = Hai màn hình
 
 [controls.other_screen]
 note = Nintendo DS: L2 shows the other screen.
@@ -1153,6 +1255,7 @@ fr = Autre écran
 de = Anderer Bildschirm
 ja = 画面切り替え
 it = Altro schermo
+vi = Màn hình kia
 
 [controls.stylus]
 note = Nintendo DS: R2 turns the stylus on and off.
@@ -1164,6 +1267,7 @@ fr = Stylet oui/non
 de = Touchpen an/aus
 ja = タッチペン オン/オフ
 it = Attiva/disattiva stilo
+vi = Bật/tắt bút cảm ứng
 
 [controls.key.dpad]
 note = The button column: the d-pad, as words.
@@ -1175,6 +1279,7 @@ fr = Croix
 de = Steuerkreuz
 ja = 十字キー
 it = Croce
+vi = D-pad
 
 [controls.stylus_moves]
 note = Nintendo DS: the d-pad moves the stylus while it is on.
@@ -1186,6 +1291,7 @@ fr = Déplace le stylet
 de = Bewegt Touchpen
 ja = タッチペンを動かす
 it = Muove lo stilo
+vi = Di chuyển bút cảm ứng
 
 [controls.stylus_touch]
 note = Nintendo DS: A touches the screen while the stylus is on.
@@ -1197,6 +1303,7 @@ fr = Touche, stylet actif
 de = Tippt, Touchpen an
 ja = タッチ（ペンオン時）
 it = Tocca, stilo attivo
+vi = Chạm, khi bật bút
 
 # A port from the Ports shelf (src/portdoc.h): its README's controls, the
 # keys its gptokeyb keymap types, PortMaster's own buttons, and its About.
@@ -1211,6 +1318,7 @@ fr = Touches : %s
 de = Tasten: %s
 ja = キー：%s
 it = Tasti: %s
+vi = Phím: %s
 
 [controls.about_heading]
 note = The heading of a port's last page: what to copy where before it runs, and what it is, as its PortMaster entry says. %s is the port's name. Title size: keep it short.
@@ -1222,6 +1330,7 @@ fr = À propos : %s
 de = Über: %s
 ja = 概要：%s
 it = Info: %s
+vi = Giới thiệu: %s
 
 [controls.quit_game]
 note = What SELECT+START does in a port that types keys with gptokeyb: PortMaster's own way to end the game, after which the shelf comes back. tight
@@ -1233,6 +1342,7 @@ fr = Quitter le jeu
 de = Spiel beenden
 ja = ゲームを終了
 it = Esci dal gioco
+vi = Thoát game
 
 [controls.key_arrows]
 note = A port's keys: the d-pad types the keyboard's four arrow keys.
@@ -1244,6 +1354,7 @@ fr = Flèches
 de = Pfeiltasten
 ja = 矢印キー
 it = Frecce
+vi = Các phím mũi tên
 
 [controls.middle_click]
 note = A port's keys: the button is the mouse's middle button.
@@ -1255,6 +1366,7 @@ fr = Clic milieu
 de = Mittelklick
 ja = 中クリック
 it = Clic centrale
+vi = Chuột giữa
 
 [controls.arrow.up]
 note = A port's keys: the button types the keyboard's up arrow key.
@@ -1266,6 +1378,7 @@ fr = Flèche haut
 de = Pfeil hoch
 ja = 上矢印キー
 it = Freccia su
+vi = Mũi tên lên
 
 [controls.arrow.down]
 note = A port's keys: the keyboard's down arrow key.
@@ -1277,6 +1390,7 @@ fr = Flèche bas
 de = Pfeil runter
 ja = 下矢印キー
 it = Freccia giù
+vi = Mũi tên xuống
 
 [controls.arrow.left]
 note = A port's keys: the keyboard's left arrow key.
@@ -1288,6 +1402,7 @@ fr = Flèche gauche
 de = Pfeil links
 ja = 左矢印キー
 it = Freccia sx
+vi = Mũi tên trái
 
 [controls.arrow.right]
 note = A port's keys: the keyboard's right arrow key.
@@ -1299,6 +1414,7 @@ fr = Flèche droite
 de = Pfeil rechts
 ja = 右矢印キー
 it = Freccia dx
+vi = Mũi tên phải
 
 [controls.key.up]
 note = The button column, in a port's controls: the d-pad's up alone, as Up/Down is the pair.
@@ -1310,6 +1426,7 @@ fr = Haut
 de = Oben
 ja = 上
 it = Su
+vi = Lên
 
 [controls.key.down]
 note = The button column: the d-pad's down alone.
@@ -1321,6 +1438,7 @@ fr = Bas
 de = Unten
 ja = 下
 it = Giù
+vi = Xuống
 
 [controls.key.left]
 note = The button column: the d-pad's left alone.
@@ -1332,6 +1450,7 @@ fr = Gauche
 de = Links
 ja = 左
 it = Sinistra
+vi = Trái
 
 [controls.key.right]
 note = The button column: the d-pad's right alone.
@@ -1343,6 +1462,7 @@ fr = Droite
 de = Rechts
 ja = 右
 it = Destra
+vi = Phải
 
 [controls.pm_page]
 note = PortMaster's own app: what L1/R1 do in its lists, a screenful up or down. tight
@@ -1354,6 +1474,7 @@ fr = Page préc./suiv.
 de = Seite hoch/runter
 ja = ページ送り
 it = Pagina su/giù
+vi = Lên/xuống trang
 
 [controls.pm_choose]
 note = PortMaster's own app: what A does, open the menu item or the port under the cursor.
@@ -1365,6 +1486,7 @@ fr = Choisir
 de = Auswählen
 ja = 決定
 it = Scegli
+vi = Chọn
 
 [controls.pm_filters]
 note = PortMaster's own app: what X does in its list of every port, open its filters (genre, ready to run...).
@@ -1376,6 +1498,7 @@ fr = Filtres
 de = Filter
 ja = 絞り込み
 it = Filtri
+vi = Bộ lọc
 
 [controls.pm_uninstall]
 note = PortMaster's own app: what Y does on a port that is installed.
@@ -1387,6 +1510,7 @@ fr = Désinstaller
 de = Deinstallieren
 ja = 削除
 it = Disinstalla
+vi = Gỡ cài đặt
 
 [controls.stick]
 note = Nintendo 64: what the d-pad is in its games, the N64 controller's analog stick (Nintendo calls it the Control Stick). The value column beside "D-pad".
@@ -1398,6 +1522,7 @@ fr = Stick
 de = Analogstick
 ja = 3D スティック
 it = Levetta
+vi = Control Stick
 
 [controls.analog_stick]
 note = The Dreamcast and the PlayStation: what the d-pad is in a game whose D-pad as Stick is on, the controller's analog stick (popup.stick's words). The value column beside "D-pad".
@@ -1409,6 +1534,7 @@ fr = Stick analogique
 de = Analogstick
 ja = アナログスティック
 it = Levetta analogica
+vi = Cần analog
 
 [controls.select_dpad]
 note = The button column: SELECT held, then the d-pad. SELECT is printed on the handheld and never translated; the d-pad is the word of controls.key.dpad.
@@ -1420,6 +1546,7 @@ fr = SELECT+Croix
 de = SELECT+Kreuz
 ja = SELECT+十字キー
 it = SELECT+Croce
+vi = SELECT+D-pad
 
 [controls.n64_dpad]
 note = Nintendo 64: what SELECT+D-pad is, the N64 controller's own D-pad (the d-pad alone is its stick). The value column.
@@ -1431,6 +1558,7 @@ fr = Croix de la N64
 de = N64-Steuerkreuz
 ja = N64 の十字キー
 it = Croce del N64
+vi = D-pad N64
 
 [controls.left_button]
 note = ColecoVision: the button on the controller's left side (its yellow one). The value column.
@@ -1442,6 +1570,7 @@ fr = Bouton gauche
 de = Linke Taste
 ja = 左ボタン
 it = Tasto sinistro
+vi = Nút trái
 
 [controls.right_button]
 note = ColecoVision: the button on the controller's right side (its red one). The value column.
@@ -1453,6 +1582,7 @@ fr = Bouton droit
 de = Rechte Taste
 ja = 右ボタン
 it = Tasto destro
+vi = Nút phải
 
 [controls.move_turn]
 note = Doom: what the d-pad does, walk forward and back (up, down) and turn (left, right). The value column.
@@ -1464,6 +1594,7 @@ fr = Avancer, tourner
 de = Gehen, drehen
 ja = 移動・向きを変える
 it = Muovi e gira
+vi = Di chuyển và xoay
 
 [controls.use]
 note = Doom: the button that opens doors and presses switches. The value column.
@@ -1475,6 +1606,7 @@ fr = Utiliser
 de = Benutzen
 ja = 使う
 it = Usa
+vi = Sử dụng
 
 [controls.strafe]
 note = Doom: held, the d-pad's left and right step sideways instead of turning. The value column.
@@ -1486,6 +1618,7 @@ fr = Pas latéral
 de = Seitwärts
 ja = 横移動
 it = Passo laterale
+vi = Đi ngang
 
 [controls.walk]
 note = Doom: held, the player walks. ZyperOS runs all the time (prboom.cfg's autorun, 1.0.6), and this button walks while held. The value column.
@@ -1497,6 +1630,7 @@ fr = Marcher
 de = Gehen
 ja = 歩く
 it = Cammina
+vi = Đi bộ
 
 [controls.strafe_left]
 note = Doom: a step sideways to the left. The value column.
@@ -1508,6 +1642,7 @@ fr = Pas à gauche
 de = Seitwärts links
 ja = 左へ横移動
 it = Passo a sinistra
+vi = Đi ngang trái
 
 [controls.strafe_right]
 note = Doom: a step sideways to the right. The value column.
@@ -1519,6 +1654,7 @@ fr = Pas à droite
 de = Seitwärts rechts
 ja = 右へ横移動
 it = Passo a destra
+vi = Đi ngang phải
 
 [controls.prev_weapon]
 note = Doom: switches to the weapon before the one in hand. The value column.
@@ -1530,6 +1666,7 @@ fr = Arme précédente
 de = Vorherige Waffe
 ja = 前の武器
 it = Arma precedente
+vi = Vũ khí trước
 
 [controls.next_weapon]
 note = Doom: switches to the weapon after the one in hand. The value column.
@@ -1541,6 +1678,7 @@ fr = Arme suivante
 de = Nächste Waffe
 ja = 次の武器
 it = Arma successiva
+vi = Vũ khí sau
 
 [controls.map]
 note = Doom: shows and hides the map of the level (its automap). The value column.
@@ -1552,6 +1690,7 @@ fr = Carte
 de = Karte
 ja = マップ
 it = Mappa
+vi = Bản đồ
 
 [controls.dpad_stick]
 note = PSP: R2 turns the d-pad into the PSP's analog stick and back (the PSP's games move with one or the other; the handheld has no stick). The value column beside R2.
@@ -1563,6 +1702,7 @@ fr = Croix en stick
 de = Kreuz als Stick
 ja = 十字キーをスティックに
 it = Croce come levetta
+vi = D-pad làm cần
 
 # ---- the in-game menu's Controls tab (src/ctltab.c, src/ctltab_screen.c) ------
 # Its rows sit beside the handheld, in a column 580 units wide: a row's label
@@ -1578,6 +1718,7 @@ fr = Stick oui/non
 de = Stick an/aus
 ja = スティック切替
 it = Levetta sì/no
+vi = Bật/tắt cần
 
 [controls.stick_hold]
 note = A choice for a button on the Controls tab, beside controls.stick_toggle: while the button is held the d-pad is the game's left stick, and when it is let go it is the d-pad again (with D-pad as Stick on, the other way round). A value beside the button (358 units at most) and a row of the button's list of choices. es and pt-BR say it as controls.held_dpad does (Mantén: palanca, Segure: analógico), where the phrase did not fit.
@@ -1589,6 +1730,7 @@ fr = Stick si maintenu
 de = Stick beim Halten
 ja = 押す間スティック
 it = Levetta se tenuto
+vi = Giữ: cần analog
 
 [controls.pick_gives]
 note = The foot of a button's list of choices on the Controls tab, under a rule, for the choice under the cursor: the first %s the handheld's button as printed (Y), the second the choice (Cross, Turbo B, Nothing). One line, the panel's width (about 760 units).
@@ -1600,6 +1742,7 @@ fr = %s donne %s.
 de = %s gibt %s.
 ja = %s で %s。
 it = %s dà %s.
+vi = %s sẽ là %s.
 
 [controls.pick_swap]
 note = The foot's first line on a choice another button already gives (issue #305): A takes it with a swap, and the other button (the first %s, as printed) takes what this one gave (the second %s). "A:" is the button as printed. One line, about 760 units.
@@ -1611,6 +1754,7 @@ fr = A : %s prend %s.
 de = A: %s übernimmt %s.
 ja = A：%s は %s に。
 it = A: %s prende %s.
+vi = A: %s nhận %s.
 
 [controls.pick_both]
 note = The foot's second line on such a choice: Y gives it to both buttons. The first %s this button (Y), the second the other one or ones (B, or B/X, a pair written as the Controls pages write one), the third the choice (Cross). "Y:" is the button as printed. One line, about 760 units.
@@ -1622,6 +1766,7 @@ fr = Y : %s et %s donnent %s.
 de = Y: %s und %s geben %s.
 ja = Y：%s と %s で %s。
 it = Y: %s e %s danno %s.
+vi = Y: %s và %s cùng là %s.
 
 [controls.key_swap]
 note = The keys at the foot of a button's list, on a choice another button gives: A's word, the choice taken with a swap. One short word beside A's glyph.
@@ -1633,6 +1778,7 @@ fr = Échanger
 de = Tauschen
 ja = 入れ替え
 it = Scambia
+vi = Đổi
 
 [controls.key_both]
 note = Beside controls.key_swap: Y's word, the choice given to both buttons. One short word beside Y's glyph.
@@ -1644,6 +1790,7 @@ fr = Les deux
 de = Beide
 ja = 両方
 it = Entrambi
+vi = Cả hai
 
 [controls.key_take]
 note = The keys at the foot of a button's list, on any other choice: A's word, the choice taken. One short word beside A's glyph.
@@ -1655,6 +1802,7 @@ fr = Choisir
 de = Wählen
 ja = 選ぶ
 it = Scegli
+vi = Chọn
 
 [controls.dpad_stick_title]
 note = The Controls tab's row: the d-pad turned into the game's left stick, On or Off (menu.on_title, menu.off_title), for this game (the N64, the Dreamcast, the PlayStation, the PSP); the handheld beside it lights the d-pad. controls.dpad_stick as a row's name, in Title Case where English writes one. A row's label in the 580-unit column: with its value and the 36-unit gap it has 575, so beside a long Off the phrase does not fit (es "Cruceta como palanca" 537 units beside "Desactivado" 298; pt-BR, fr and it the same) and the row says the stick as popup.stick's short form does (es Palanca, pt-BR Analógico, it Levetta; ja 十字 for 十字キー). fr has no short form there (popup.stick's Stick analogique is 401 units), so its row says Mode stick (256 beside Désactivé's 236). review: es, pt-BR and it name the stick alone; the whole phrase needs a shorter Off for this row, or the label on two lines.
@@ -1666,6 +1814,7 @@ fr = Mode stick
 de = Kreuz als Stick
 ja = 十字でスティック
 it = Levetta
+vi = D-pad làm Cần
 
 [controls.face_buttons]
 note = The Controls tab's row on a system whose face buttons carry letters (the Dreamcast, the Saturn, the Neo Geo Pocket): sets the handheld's four face buttons, A, B, X and Y, at once, By Letter or By Place; the handheld beside it lights the four. A row's label in the 580-unit column beside its value: where the language's words for face buttons do not fit beside By Place (es "Botones frontales" 416 units beside "Por posición" 291, of 539), the four as printed on the handheld, never translated, joined by the slash pairs are (L1/R1): A/B/X/Y.
@@ -1677,6 +1826,7 @@ fr = A/B/X/Y
 de = A/B/X/Y
 ja = ABXY ボタン
 it = A/B/X/Y
+vi = Nút A/B/X/Y
 
 [controls.by_letter]
 note = Face Buttons' value: each button of the handheld gives the game's button with its letter (A gives A). The value column beside Face Buttons.
@@ -1688,6 +1838,7 @@ fr = Par lettre
 de = Buchstabe
 ja = 文字どおり
 it = Per lettera
+vi = Theo chữ cái
 
 [controls.by_place]
 note = Face Buttons' value: each button of the handheld gives the game's button in its place on the original pad. The value column beside Face Buttons.
@@ -1699,6 +1850,7 @@ fr = Par position
 de = Position
 ja = 位置どおり
 it = Per posizione
+vi = Theo vị trí
 
 [controls.faces_mixed]
 note = Face Buttons' value when the four are neither By Letter nor By Place (one was changed on its own). The value column beside Face Buttons.
@@ -1710,6 +1862,7 @@ fr = Mixte
 de = Gemischt
 ja = 混在
 it = Misto
+vi = Hỗn hợp
 
 [controls.default]
 note = In a button's list of choices, at the right of the choice it gives when nothing is changed (the system's, or ZyperOS's for every game), while another choice is on. Lowercase where the language writes a status so. The value column beside a choice, whose name can be long (an NES's "Turbo A", an Atari 2600's "Interruptor der. A"): the shortest natural word.
@@ -1721,6 +1874,7 @@ fr = Par défaut
 de = Standard
 ja = 既定
 it = Predefinito
+vi = Mặc định
 
 [controls.no_button_now]
 note = A quiet row under a button of the Controls tab whose change left one of the game's buttons on no button of the handheld: %s is that game button as its core names it (×, Start, C, Interruptor der. A). Wrapped to the 580-unit column a line a row, as gamemenu.own_buttons is: keep it to two lines.
@@ -1732,6 +1886,7 @@ fr = %s n'a plus de bouton
 de = %s hat keine Taste mehr
 ja = %s のボタンがありません
 it = %s resta senza pulsante
+vi = %s chưa được gán nút
 
 [controls.select_c_buttons]
 note = The Controls tab's SELECT row on a Nintendo 64 game, which cannot change: SELECT is the N64's C buttons (held, with A, B, X, Y). The N64's own name for them, as the C buttons page says it, written whole. The value column beside SELECT, in the 580-unit column.
@@ -1743,6 +1898,7 @@ fr = Boutons C
 de = C-Tasten
 ja = C ボタン
 it = Pulsanti C
+vi = Các nút C
 
 [controls.held_dpad]
 note = The Controls tab's SELECT row on a Dreamcast game with D-pad as Stick on: SELECT is held for the Dreamcast's own d-pad. The value column beside SELECT (181 units of the 575), so 358 at most: the d-pad by its short word where controls.key.dpad's does not fit after the verb (es cruz for Cruceta, pt-BR D-pad for Direcional).
@@ -1754,6 +1910,7 @@ fr = Tenir : croix
 de = Halten: Kreuz
 ja = 長押し：十字
 it = Tieni: croce
+vi = Giữ: D-pad
 
 [controls.pick_heading]
 note = The heading of a button's list of choices, opened with A on its row of the Controls tab: the button as printed (Y), then the system's name (PlayStation). Title size, over a 860-unit panel.
@@ -1765,3 +1922,4 @@ fr = %s : %s
 de = %s: %s
 ja = %s：%s
 it = %s: %s
+vi = %s: %s

@@ -11,6 +11,7 @@ fr = Date et heure
 de = Datum und Uhrzeit
 ja = 日付と時刻
 it = Data e ora
+vi = Ngày & Giờ
 
 [datetime.wifi_sets]
 note = A note under the rows, on a handheld with Wi-Fi: once Wi-Fi connects, the clock is set from the network (a time set here lasts until then)
@@ -22,6 +23,7 @@ fr = Le Wi-Fi règle l'horloge une fois connecté
 de = Mit WLAN wird die Uhr automatisch gestellt
 ja = Wi-Fi 接続時に時計を自動で合わせます
 it = Il Wi-Fi imposta l'ora quando è connesso
+vi = Wi-Fi tự động chỉnh giờ khi kết nối
 
 [datetime.auto_note]
 note = The message as Time Zone is set to Auto: to find the zone, the handheld asks an internet service (ipwho.is), which sees its public address. One short sentence, on up to two lines
@@ -33,3 +35,4 @@ fr = Auto demande en ligne où vous êtes
 de = Automatisch fragt online, wo du bist
 ja = 自動は現在地をオンラインで調べます
 it = Automatico chiede online dove ti trovi
+vi = Tự động sẽ hỏi dịch vụ trực tuyến vị trí của bạn

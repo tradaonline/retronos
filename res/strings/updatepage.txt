@@ -12,6 +12,7 @@ fr = Mise à jour du système
 de = Systemupdate
 ja = システムアップデート
 it = Aggiornamento di sistema
+vi = Cập nhật hệ thống
 
 [updatepage.rollback]
 note = The heading of the question before going back to the version installed before, and its button that does it. review: fr "Rétrograder" and zh-Hans 回退 for going back a version
@@ -23,6 +24,7 @@ fr = Rétrograder
 de = Zurückstufen
 ja = バージョンを戻す
 it = Torna indietro
+vi = Quay lại bản cũ
 
 [updatepage.rollback_ask]
 note = The question under updatepage.rollback: %s is the version before ("0.9.2"); the handheld switches at its next start
@@ -34,3 +36,4 @@ fr = Revenir à %s au prochain démarrage\u00a0?
 de = Beim nächsten Start zu %s zurückkehren?
 ja = 次回起動時に %s に戻しますか？
 it = Tornare a %s al prossimo avvio?
+vi = Quay lại %s vào lần khởi động sau?

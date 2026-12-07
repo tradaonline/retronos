@@ -12,6 +12,7 @@ fr = Jaquette et vidéo
 de = Cover und Video
 ja = パッケージ画像と動画
 it = Copertina e video
+vi = Ảnh bìa & Video
 
 [media.value_no_cover]
 note = The row's value when the game has no cover yet. A status, begun with a capital. tight: beside the row's label in the details panel (Italian's "senza copertina" did not fit beside "Copertina e video")
@@ -23,6 +24,7 @@ fr = Sans jaquette
 de = Kein Cover
 ja = 画像なし
 it = Senza cover
+vi = Chưa có bìa
 
 [media.value_no_video]
 note = The row's value when the game has a cover and no video snap. A status, begun with a capital.
@@ -34,6 +36,7 @@ fr = Pas de vidéo
 de = Kein Video
 ja = 動画なし
 it = Nessun video
+vi = Chưa có video
 
 [media.now]
 note = The heading over the cover the shelf shows now. tight: 264 units
@@ -45,6 +48,7 @@ fr = Actuelle
 de = Jetzt
 ja = 現在
 it = Attuale
+vi = Hiện tại
 
 [media.found]
 note = The heading over the pictures the sources offer, a count at its right. Plural, the pictures found.
@@ -56,6 +60,7 @@ fr = Trouvées
 de = Gefunden
 ja = 見つかった画像
 it = Trovate
+vi = Tìm thấy
 
 [media.before]
 note = A chip on the picture that was the cover before the last change; A puts it back. tight: a chip on a thumbnail
@@ -67,6 +72,7 @@ fr = Avant
 de = Vorher
 ja = 以前
 it = Prima
+vi = Trước đó
 
 [media.video]
 note = The heading over the game's video snap and its rows. The glossary's video snap, short.
@@ -78,6 +84,7 @@ fr = Vidéo
 de = Video
 ja = 動画
 it = Video
+vi = Video
 
 [media.kind_box]
 note = The kind of picture: the front of the game's box.
@@ -89,6 +96,7 @@ fr = Face avant
 de = Vorderseite
 ja = パッケージ表面
 it = Fronte della scatola
+vi = Bìa hộp
 
 [media.kind_box3d]
 note = The kind of picture: the box drawn in 3D, at an angle.
@@ -100,6 +108,7 @@ fr = Boîte 3D
 de = 3D-Box
 ja = 3D パッケージ
 it = Scatola 3D
+vi = Hộp 3D
 
 [media.kind_title]
 note = The kind of picture: the game's title screen.
@@ -111,6 +120,7 @@ fr = Écran titre
 de = Titelbild
 ja = タイトル画面
 it = Schermata del titolo
+vi = Màn hình tựa
 
 [media.kind_shot]
 note = The kind of picture: a screenshot of the game being played.
@@ -122,6 +132,7 @@ fr = Capture d'écran
 de = Screenshot
 ja = スクリーンショット
 it = Screenshot
+vi = Ảnh chụp
 
 [media.kind_fan]
 note = The kind of picture: a cover drawn by a fan (SteamGridDB's grids).
@@ -133,6 +144,7 @@ fr = Jaquette de fan
 de = Fan-Cover
 ja = ファン制作の画像
 it = Copertina dei fan
+vi = Bìa fan vẽ
 
 [media.region_us]
 note = A picture's region, after its kind: "Box Front · USA".
@@ -144,6 +156,7 @@ fr = États-Unis
 de = USA
 ja = アメリカ
 it = USA
+vi = Mỹ
 
 [media.region_eu]
 note = A picture's region.
@@ -155,6 +168,7 @@ fr = Europe
 de = Europa
 ja = ヨーロッパ
 it = Europa
+vi = Châu Âu
 
 [media.region_jp]
 note = A picture's region.
@@ -166,6 +180,7 @@ fr = Japon
 de = Japan
 ja = 日本
 it = Giappone
+vi = Nhật Bản
 
 [media.region_wor]
 note = A picture's region: the whole world.
@@ -177,6 +192,7 @@ fr = Monde
 de = Welt
 ja = ワールド
 it = Mondo
+vi = Quốc tế
 
 [media.region_br]
 note = A picture's region.
@@ -188,6 +204,7 @@ fr = Brésil
 de = Brasilien
 ja = ブラジル
 it = Brasile
+vi = Brazil
 
 [media.region_kr]
 note = A picture's region.
@@ -199,6 +216,7 @@ fr = Corée
 de = Korea
 ja = 韓国
 it = Corea
+vi = Hàn Quốc
 
 [media.region_au]
 note = A picture's region.
@@ -210,6 +228,7 @@ fr = Australie
 de = Australien
 ja = オーストラリア
 it = Australia
+vi = Úc
 
 [media.look]
 note = Beside A's glyph under the pictures: A shows the focused one big, before anything changes.
@@ -221,6 +240,7 @@ fr = Agrandir
 de = Vergrößern
 ja = 拡大
 it = Ingrandisci
+vi = Xem lớn
 
 [media.use]
 note = Beside A's glyph on the big look: A makes this picture the game's cover.
@@ -232,6 +252,7 @@ fr = Utiliser comme jaquette
 de = Als Cover nehmen
 ja = この画像にする
 it = Usa come copertina
+vi = Đặt làm bìa
 
 [media.put_back]
 note = Beside A's glyph on Before's picture: A puts the cover there was back.
@@ -243,6 +264,7 @@ fr = Remettre
 de = Zurücksetzen
 ja = 元に戻す
 it = Ripristina
+vi = Khôi phục
 
 [media.back]
 note = Beside B's glyph on the big look: B goes back to the page.
@@ -254,6 +276,7 @@ fr = Retour
 de = Zurück
 ja = 戻る
 it = Indietro
+vi = Quay lại
 
 [media.watch]
 note = A video row: A plays the video snap on the whole screen with its sound. tight: beside the video's picture, a value "12 s"
@@ -265,6 +288,7 @@ fr = Regarder
 de = Ansehen
 ja = 再生
 it = Guarda
+vi = Xem
 
 [media.replace]
 note = A video row: A downloads the video snap again over the one there is. tight: beside the video's picture, a value "2.4 MB" or "needs Wi-Fi"
@@ -276,6 +300,7 @@ fr = Remplacer
 de = Ersetzen
 ja = 置き換え
 it = Sostituisci
+vi = Thay thế
 
 [media.download]
 note = A video row, for a game with no video snap: A downloads it. tight: beside the video's picture, a value "1.1 / 2.4 MB"
@@ -287,6 +312,7 @@ fr = Télécharger
 de = Laden
 ja = ダウンロード
 it = Scarica
+vi = Tải về
 
 [media.delete]
 note = A video row: A deletes the video snap, asking first. tight: beside the video's picture
@@ -298,6 +324,7 @@ fr = Supprimer
 de = Löschen
 ja = 削除
 it = Elimina
+vi = Xóa
 
 [media.asking]
 note = While a source is asked, at the right of the Found heading; %s is its name (ScreenScraper, libretro, SteamGridDB). tight: about 600 units
@@ -309,6 +336,7 @@ fr = Recherche sur %s
 de = Frage %s
 ja = %s に問い合わせ中
 it = Ricerca su %s
+vi = Đang hỏi %s
 
 [media.looking]
 note = On the video's picture while ScreenScraper is asked whether it has one. tight: 256 units, two lines
@@ -320,6 +348,7 @@ fr = Recherche
 de = Suche läuft
 ja = 検索中
 it = Ricerca
+vi = Đang tìm
 
 [media.none_found]
 note = On the video's picture when no source has a video for the game. tight: 256 units, two lines
@@ -331,6 +360,7 @@ fr = Aucune
 de = Keins gefunden
 ja = 見つかりません
 it = Nessuno
+vi = Không thấy
 
 [media.no_video]
 note = On the video's picture when the game has none. tight: 256 units, two lines
@@ -342,6 +372,7 @@ fr = Pas de vidéo
 de = Kein Video
 ja = 動画なし
 it = Nessun video
+vi = Chưa có video
 
 [media.no_cover]
 note = Under the Now heading's card when the game has no cover yet. tight: 264 units
@@ -353,6 +384,7 @@ fr = Sans jaquette
 de = Noch kein Cover
 ja = 画像なし
 it = Senza copertina
+vi = Chưa có bìa
 
 [media.or_pc]
 note = Under "Connect to Wi-Fi first." where the pictures would be: the other way to get covers. Wrapped to two lines of about 600 units.
@@ -364,6 +396,7 @@ fr = Ou ajoutez des jaquettes depuis un ordinateur avec le transfert de fichiers
 de = Oder füge Cover per Dateiübertragung vom Computer hinzu.
 ja = ファイル転送でパソコンから画像を追加することもできます。
 it = Oppure aggiungi copertine da un computer con il trasferimento file.
+vi = Hoặc thêm ảnh bìa từ máy tính qua Truyền tệp.
 
 [media.nothing]
 note = Where the pictures would be, when every source has answered with none.
@@ -375,6 +408,7 @@ fr = Rien trouvé.
 de = Nichts gefunden.
 ja = 見つかりませんでした。
 it = Nessun risultato.
+vi = Không tìm thấy gì.
 
 [media.src_unknown]
 note = A source's line under "Nothing found.": "ScreenScraper · unknown game". Lowercase, a status.
@@ -386,6 +420,7 @@ fr = jeu inconnu
 de = unbekanntes Spiel
 ja = 不明なゲーム
 it = gioco sconosciuto
+vi = chưa rõ game
 
 [media.src_no_match]
 note = A source's line: it had no picture for this game. Lowercase, a status.
@@ -397,6 +432,7 @@ fr = aucun résultat
 de = kein Treffer
 ja = 該当なし
 it = nessun risultato
+vi = không khớp
 
 [media.src_not_linked]
 note = A source's line: no account or key is linked to it (MENU > Scraper). Lowercase, a status.
@@ -408,6 +444,7 @@ fr = non lié
 de = nicht verknüpft
 ja = 未連携
 it = non collegato
+vi = chưa liên kết
 
 [media.src_no_answer]
 note = A source's line: it did not answer. Lowercase, a status.
@@ -419,6 +456,7 @@ fr = pas de réponse
 de = keine Antwort
 ja = 応答なし
 it = nessuna risposta
+vi = không phản hồi
 
 [media.delete_ask]
 note = A yes/no question, the Delete video row.
@@ -430,6 +468,7 @@ fr = Supprimer la vidéo de ce jeu\u00a0? Elle peut être téléchargée à nouv
 de = Das Video dieses Spiels löschen? Es lässt sich wieder laden.
 ja = このゲームの動画を削除しますか？あとでもう一度取得できます。
 it = Eliminare il video di questo gioco? Si può scaricare di nuovo.
+vi = Xóa video của game này? Có thể tải lại sau.
 
 [media.delete_heading]
 note = The heading of the question the Delete video row asks. A heading, the action.
@@ -441,6 +480,7 @@ fr = Supprimer la vidéo
 de = Video löschen
 ja = 動画を削除
 it = Elimina video
+vi = Xóa video
 
 [media.failed]
 note = A one-line message: a picture or a video did not download.
@@ -452,6 +492,7 @@ fr = Le téléchargement a échoué. Réessayez.
 de = Nicht geladen. Versuch es noch einmal.
 ja = ダウンロードできませんでした。もう一度お試しください。
 it = Download non riuscito. Riprova.
+vi = Tải về thất bại. Hãy thử lại.
 
 [media.vnote_offline]
 note = Where the video's rows would be, when there is no video and no Wi-Fi: why nothing can be downloaded. Wrapped to three lines of about 600 units.
@@ -463,6 +504,7 @@ fr = Connectez-vous au Wi-Fi pour chercher une vidéo de ce jeu.
 de = Verbinde dich mit WLAN, um ein Video zu diesem Spiel zu suchen.
 ja = Wi-Fi に接続すると、このゲームの動画を探せます。
 it = Connettiti al Wi-Fi per cercare un video di questo gioco.
+vi = Kết nối Wi-Fi để tìm video cho game này.
 
 [media.vnote_link]
 note = Where the video's rows would be, when ScreenScraper, the only source of videos, has no account linked; %s is the name of MENU's Scraper row. Wrapped to three lines of about 600 units.
@@ -474,6 +516,7 @@ fr = Pour les vidéos, liez ScreenScraper dans MENU > %s.
 de = Für Videos ScreenScraper unter MENU > %s verknüpfen.
 ja = 動画を探すには、MENU > %s で ScreenScraper を連携してください。
 it = Per i video, collega ScreenScraper in MENU > %s.
+vi = Để tìm video, hãy liên kết ScreenScraper trong MENU > %s.
 
 [media.vnote_none]
 note = Where the video's rows would be, when ScreenScraper has no video of the game. Wrapped to three lines of about 600 units.
@@ -485,3 +528,4 @@ fr = ScreenScraper n'a pas encore de vidéo de ce jeu.
 de = ScreenScraper hat noch kein Video zu diesem Spiel.
 ja = ScreenScraper にはまだこのゲームの動画がありません。
 it = ScreenScraper non ha ancora un video di questo gioco.
+vi = ScreenScraper chưa có video cho game này.

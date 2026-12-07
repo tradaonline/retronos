@@ -11,6 +11,7 @@ fr = A à Z
 de = A bis Z
 ja = A〜Z
 it = Dalla A alla Z
+vi = A đến Z
 
 [panel.order_release]
 note = MENU > System Order's value: systems sorted by the year they came out. A named choice.
@@ -22,6 +23,7 @@ fr = Date de sortie
 de = Jahr
 ja = 発売日
 it = Data di uscita
+vi = Ngày phát hành
 
 [panel.battery_bars]
 note = MENU > Battery Icon's value: the corner's battery as its mark alone. A named choice. review: zh-Hans 电量格 (the battery's bars).
@@ -33,6 +35,7 @@ fr = Barres
 de = Balken
 ja = 目盛り
 it = Barre
+vi = Vạch pin
 
 [panel.battery_percentage]
 note = MENU > Battery Icon's value: the battery's charge written beside the mark ("82%"). A named choice.
@@ -44,6 +47,7 @@ fr = Pourcentage
 de = Prozent
 ja = パーセント
 it = Percentuale
+vi = Phần trăm
 
 [panel.battery_time]
 note = MENU > Battery Icon's value: the time left written beside the mark ("3 h 20 min"), the time to full on the cable. A named choice.
@@ -55,6 +59,7 @@ fr = Temps restant
 de = Restzeit
 ja = 残り時間
 it = Tempo
+vi = Thời gian còn
 
 [panel.side_lights]
 note = The heading of MENU > Side Lights, the lights on the handheld's sides.
@@ -66,6 +71,7 @@ fr = Lumières latérales
 de = Seitenlichter
 ja = サイドライト
 it = Luci laterali
+vi = Đèn cạnh bên
 
 [panel.controls]
 note = The heading of MENU > Controls; %s is the page's name ("On the shelf", "In a game").
@@ -77,6 +83,7 @@ fr = Commandes\u00a0: %s
 de = Steuerung: %s
 ja = 操作方法：%s
 it = Comandi: %s
+vi = Điều khiển: %s
 
 [panel.cancel]
 note = A yes/no panel's safe answer, under the question and the yes answer.
@@ -88,6 +95,7 @@ fr = Annuler
 de = Abbrechen
 ja = キャンセル
 it = Annulla
+vi = Hủy
 
 [panel.join]
 note = Two sentences of a question on a yes/cancel panel made one paragraph: the first %s the question, the second what goes with it. Chinese and Japanese join with no space.
@@ -99,6 +107,7 @@ fr = %s %s
 de = %s %s
 ja = %s%s
 it = %s %s
+vi = %s %s
 
 [panel.needs_wifi]
 note = A message when a screen needs the network and there is none.
@@ -110,6 +119,7 @@ fr = Connectez-vous d'abord au Wi-Fi.
 de = Verbinde dich zuerst mit dem WLAN.
 ja = 先に Wi-Fi に接続してください。
 it = Connettiti prima al Wi-Fi.
+vi = Hãy kết nối Wi-Fi trước.
 
 [panel.password]
 note = The keyboard's title when signing in (RetroAchievements, ScreenScraper), and the Wi-Fi hotspot screen's password, above it.
@@ -121,6 +131,7 @@ fr = Mot de passe
 de = Passwort
 ja = パスワード
 it = Password
+vi = Mật khẩu
 
 [panel.signing_in]
 note = One line on a panel while a sign-in asks the service.
@@ -132,6 +143,7 @@ fr = Connexion...
 de = Wird angemeldet ...
 ja = サインイン中…
 it = Accesso in corso...
+vi = Đang đăng nhập...
 
 [panel.signed_in_as]
 note = The message after a sign-in worked; %s is the account's user name.
@@ -143,6 +155,7 @@ fr = Connecté en tant que %s
 de = Angemeldet als %s
 ja = %s としてサインインしました
 it = Accesso eseguito come %s
+vi = Đã đăng nhập với tên %s
 
 [panel.sign_in_failed]
 note = The message when a sign-in did not work and the service said nothing more.
@@ -154,4 +167,5 @@ fr = Échec de la connexion
 de = Anmeldung fehlgeschlagen
 ja = サインインに失敗しました
 it = Accesso non riuscito
+vi = Đăng nhập thất bại
 

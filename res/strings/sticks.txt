@@ -17,6 +17,7 @@ fr = Sticks
 de = Sticks
 ja = スティック
 it = Stick
+vi = Cần analog
 
 [sticks.lstick_row]
 note = A row of a game's Controls tab, right under Applies To, On or Off (menu.on_title, menu.off_title) for this game or every game of its system: in a game of a system whose controllers had a d-pad and no stick (NES, Game Boy, PICO-8), the handheld's left stick moves as the d-pad too. Only on a handheld with a left stick (the R36S, the Smart Pro). A row's label in the Controls tab's 580-unit column: with its value and the 36-unit gap it has 575, so beside a long Off the whole phrase does not fit (es "Stick como cruceta" 456 units beside "Desactivado" 298; pt-BR, fr, de, ja and it the same). The row is the other way round from controls.dpad_stick_title, and says it as that row does: es, pt-BR and it name the d-pad alone (Cruceta, Direcional, Croce), as Palanca, Analógico and Levetta name the stick; fr Mode croix, as Mode stick; de Stick als Kreuz and ja スティックで十字, Kreuz als Stick and 十字でスティック turned round. A game of such a system has no D-pad as Stick row, so the two never share a tab. Title Case in English.
@@ -28,6 +29,7 @@ fr = Mode croix
 de = Stick als Kreuz
 ja = スティックで十字
 it = Croce
+vi = Cần trái thành D-pad
 
 [sticks.calibrated]
 note = The Sticks row's value once the sticks are calibrated (else controls.default, Default); and Try It's Y hint back to the calibration from sticks.key_before. Begins with a capital, as every value does; the plural where the language agrees it with the sticks.
@@ -39,6 +41,7 @@ fr = Calibrés
 de = Kalibriert
 ja = 調整済み
 it = Calibrati
+vi = Đã hiệu chỉnh
 
 [sticks.heading]
 note = The calibration panel's heading: what it does. Title Case in English, sentence case where the language writes headings so.
@@ -50,6 +53,7 @@ fr = Calibrer les sticks
 de = Sticks kalibrieren
 ja = スティックの調整
 it = Calibra stick
+vi = Hiệu chỉnh cần analog
 
 [sticks.rest]
 note = The calibration's first line, before anything is measured: both sticks must rest untouched for a moment (their middle). The panel's first line, in meta, centred over the handheld and the circle; also the tutorial step's line. One line in the panel's 864 units.
@@ -61,6 +65,7 @@ fr = Relâchez les deux sticks.
 de = Lass beide Sticks los.
 ja = 両方のスティックから指を離してください。
 it = Rilascia entrambi gli stick.
+vi = Thả tay khỏi cả hai cần.
 
 [sticks.rest_note]
 note = Under sticks.rest, the quieter second line: the sticks are read while they rest, a ring filling round the circle.
@@ -72,6 +77,7 @@ fr = Ne bougez plus un instant.
 de = Einen Moment stillhalten.
 ja = 少しそのままお待ちください。
 it = Resta fermo un momento.
+vi = Giữ yên một lát.
 
 [sticks.spin_left]
 note = The calibration's line for the left stick: push it to its edge and turn it round, so every way's furthest point is recorded. One line in the panel's 864 units.
@@ -83,6 +89,7 @@ fr = Faites tourner le stick gauche tout autour.
 de = Dreh den linken Stick ganz außen herum.
 ja = 左スティックを端まで倒して一周回してください。
 it = Ruota lo stick sinistro lungo tutto il bordo.
+vi = Xoay tròn cần trái hết vòng.
 
 [sticks.spin_right]
 note = As sticks.spin_left, the right stick, after the left.
@@ -94,6 +101,7 @@ fr = Faites tourner le stick droit tout autour.
 de = Dreh den rechten Stick ganz außen herum.
 ja = 右スティックを端まで倒して一周回してください。
 it = Ruota lo stick destro lungo tutto il bordo.
+vi = Xoay tròn cần phải hết vòng.
 
 [sticks.spin_note]
 note = Under sticks.spin_left and sticks.spin_right: how much spinning it takes (each way counts once reached twice).
@@ -105,6 +113,7 @@ fr = Deux ou trois tours lents.
 de = Zwei oder drei langsame Runden.
 ja = ゆっくり 2、3 周。
 it = Due o tre giri lenti.
+vi = Xoay chậm hai hoặc ba vòng.
 
 [sticks.hold]
 note = Every one of the eight ways has counted: a ring fills for a second while the outline holds still, then the stick is done by itself.
@@ -116,6 +125,7 @@ fr = Toutes les directions atteintes.
 de = Alle Richtungen erreicht.
 ja = すべての方向に届きました。
 it = Tutte le direzioni raggiunte.
+vi = Đã đủ mọi hướng.
 
 [sticks.hold_next]
 note = Under sticks.hold for the left stick: when its ring is full the right stick is asked for.
@@ -127,6 +137,7 @@ fr = Le stick droit ensuite.
 de = Gleich kommt der rechte Stick.
 ja = 次は右スティックです。
 it = Ora tocca allo stick destro.
+vi = Tiếp theo là cần phải.
 
 [sticks.hold_save]
 note = Under sticks.hold for the right stick: when its ring is full the calibration is saved by itself.
@@ -138,6 +149,7 @@ fr = Enregistrement dans un instant.
 de = Gleich wird gespeichert.
 ja = まもなく保存します。
 it = Salvataggio tra un momento.
+vi = Đang lưu trong giây lát.
 
 [sticks.reset]
 note = X's hint on the calibration panel while a calibration is kept, and the right answer of Reset's question (in the warning color): the sticks back as the handheld came, the calibration deleted. As Reset Buttons' "Reset" (gamemenu.reset_buttons), never the game's restart.
@@ -149,6 +161,7 @@ fr = Rétablir
 de = Zurücksetzen
 ja = リセット
 it = Ripristina
+vi = Đặt lại
 
 [sticks.reset_heading]
 note = Reset's question's heading, the action, as gamemenu.reset_buttons names its own.
@@ -160,6 +173,7 @@ fr = Rétablir les sticks
 de = Sticks zurücksetzen
 ja = スティックをリセット
 it = Ripristina stick
+vi = Đặt lại cần analog
 
 [sticks.reset_ask]
 note = Reset's question: the sticks back to the scale the handheld came with (its device tree's), the calibration deleted. sticks.reset_lost follows it, joined.
@@ -171,6 +185,7 @@ fr = Remettre les sticks comme à l'origine ?
 de = Die Sticks wieder wie ab Werk einstellen?
 ja = スティックを最初の状態に戻しますか？
 it = Riportare gli stick come all'inizio?
+vi = Đưa cần analog về mặc định ban đầu?
 
 [sticks.reset_lost]
 note = After sticks.reset_ask: what is lost. A calibration once gone takes a new one.
@@ -182,6 +197,7 @@ fr = Votre calibrage sera effacé.
 de = Deine Kalibrierung wird gelöscht.
 ja = 調整した内容は消えます。
 it = La tua calibrazione verrà cancellata.
+vi = Dữ liệu hiệu chỉnh sẽ mất.
 
 [sticks.try_heading]
 note = The panel after a calibration is saved, where the sticks are tried in a stand-in game: Zyper, a dog, walks under 90% of a push and runs past it; up and down he looks, jumps and lies down. Title Case in English.
@@ -193,6 +209,7 @@ fr = Essayez
 de = Ausprobieren
 ja = 試してみる
 it = Prova
+vi = Thử nghiệm
 
 [sticks.try_calibrated]
 note = Try It's line over the push's share, with the calibration on: Zyper runs past %d%% of a full push (90). In meta, beside the circle; one line of about 540 units.
@@ -204,6 +221,7 @@ fr = Calibrés : court au-delà de %d%%.
 de = Kalibriert: ab %d%% wird gerannt.
 ja = 調整済み：%d%% を超えると走ります。
 it = Calibrati: corre oltre il %d%%.
+vi = Đã hiệu chỉnh: chạy quá %d%%.
 
 [sticks.try_before]
 note = As sticks.try_calibrated, with Y's gains of before the calibration on, to feel the difference.
@@ -215,6 +233,7 @@ fr = Avant : court au-delà de %d%%.
 de = Vorher: ab %d%% wird gerannt.
 ja = 調整前：%d%% を超えると走ります。
 it = Prima: corre oltre il %d%%.
+vi = Trước đó: chạy quá %d%%.
 
 [sticks.still]
 note = What Zyper, Try It's dog, does at the stick's push: standing (under 12% of a push). A value beside the circle, begun with a capital. The seven of these words (sticks.still, walk, run, look_up, look_down, jump, lie_down) each say one thing he does, in the same form.
@@ -226,6 +245,7 @@ fr = Immobile
 de = Steht
 ja = 停止
 it = Fermo
+vi = Đứng yên
 
 [sticks.walk]
 note = As sticks.still: walking (a push left or right under 90%).
@@ -237,6 +257,7 @@ fr = Marche
 de = Geht
 ja = 歩く
 it = Cammina
+vi = Đi bộ
 
 [sticks.run]
 note = As sticks.still: running (a push left or right past 90%), in accent-ink.
@@ -248,6 +269,7 @@ fr = Court
 de = Rennt
 ja = 走る
 it = Corre
+vi = Chạy
 
 [sticks.look_up]
 note = As sticks.still: his head turned up, his legs still (a push up under 90%). Title Case in English.
@@ -259,6 +281,7 @@ fr = Regarde en haut
 de = Schaut hoch
 ja = 上を見る
 it = Guarda su
+vi = Ngước lên
 
 [sticks.look_down]
 note = As sticks.look_up: his head turned down (a push down under 90%).
@@ -270,6 +293,7 @@ fr = Regarde en bas
 de = Schaut runter
 ja = 下を見る
 it = Guarda giù
+vi = Cúi xuống
 
 [sticks.jump]
 note = As sticks.still: jumping (a push up past 90%), in accent-ink.
@@ -281,6 +305,7 @@ fr = Saute
 de = Springt
 ja = 跳ぶ
 it = Salta
+vi = Nhảy
 
 [sticks.lie_down]
 note = As sticks.still: lying down on the ground (a push down past 90%), in accent-ink. Title Case in English.
@@ -292,6 +317,7 @@ fr = Se couche
 de = Liegt
 ja = 伏せる
 it = Si sdraia
+vi = Nằm xuống
 
 [sticks.left_pct]
 note = Try It's big number: the push's way and its share of a full push, %d its percent (100 is the end). In the title size, beside the stick's glyph (L3 or R3).
@@ -303,6 +329,7 @@ fr = Gauche %d%%
 de = Links %d%%
 ja = 左 %d%%
 it = Sinistra %d%%
+vi = Trái %d%%
 
 [sticks.right_pct]
 note = As sticks.left_pct, pushed right.
@@ -314,6 +341,7 @@ fr = Droite %d%%
 de = Rechts %d%%
 ja = 右 %d%%
 it = Destra %d%%
+vi = Phải %d%%
 
 [sticks.up_pct]
 note = As sticks.left_pct, pushed up.
@@ -325,6 +353,7 @@ fr = Haut %d%%
 de = Oben %d%%
 ja = 上 %d%%
 it = Su %d%%
+vi = Lên %d%%
 
 [sticks.down_pct]
 note = As sticks.left_pct, pushed down.
@@ -336,6 +365,7 @@ fr = Bas %d%%
 de = Unten %d%%
 ja = 下 %d%%
 it = Giù %d%%
+vi = Xuống %d%%
 
 [sticks.key_done]
 note = Try It's A hint: leave, the calibration kept. The glossary's Done.
@@ -347,6 +377,7 @@ fr = Terminé
 de = Fertig
 ja = 完了
 it = Fatto
+vi = Xong
 
 [sticks.key_before]
 note = Try It's Y hint: the gains of before the calibration on, to feel the difference (Y again: sticks.calibrated).
@@ -358,3 +389,4 @@ fr = Avant
 de = Vorher
 ja = 調整前
 it = Prima
+vi = Trước đó

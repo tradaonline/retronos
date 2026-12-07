@@ -11,6 +11,7 @@ fr = Stockage
 de = Speicher
 ja = ストレージ
 it = Archiviazione
+vi = Bộ nhớ
 
 [storage.free]
 note = The MENU row's value, and the page's top right: the room left on the card; %s is a size ("7.4 GB"). Lowercase, as a status value. tight
@@ -22,6 +23,7 @@ fr = %s libres
 de = %s frei
 ja = 空き %s
 it = %s liberi
+vi = trống %s
 
 [storage.used]
 note = The page's top left: the room the card has used; %s is a size, drawn larger than the words ("120.6 GB used").
@@ -33,6 +35,7 @@ fr = %s utilisés
 de = %s belegt
 ja = %s 使用済み
 it = %s usati
+vi = %s đã dùng
 
 [storage.cat_games]
 note = The bar's legend: the games themselves (one word if it can be). tight
@@ -44,6 +47,7 @@ fr = Jeux
 de = Spiele
 ja = ゲーム
 it = Giochi
+vi = Game
 
 [storage.cat_saves]
 note = The bar's legend: saves and save states together (the glossary's saves). tight
@@ -55,6 +59,7 @@ fr = Sauvegardes
 de = Spielstände
 ja = セーブ
 it = Salvataggi
+vi = Bản lưu
 
 [storage.cat_art]
 note = The bar's legend: the games' covers and video snaps together, the pictures and the short videos. tight
@@ -66,6 +71,7 @@ fr = Visuels
 de = Grafiken
 ja = アート
 it = Grafica
+vi = Ảnh & Video
 
 [storage.cat_media]
 note = The bar's legend: music, videos and audiobooks together (what MP4 plays). tight
@@ -77,6 +83,7 @@ fr = Médias
 de = Medien
 ja = メディア
 it = Media
+vi = Media
 
 [storage.cat_zyperos]
 note = The bar's legend and a row: the system itself. A product name, never translated. tight
@@ -88,6 +95,7 @@ fr = ZyperOS
 de = ZyperOS
 ja = ZyperOS
 it = ZyperOS
+vi = ZyperOS
 
 [storage.cat_other]
 note = The bar's legend and the last row: everything the other parts do not name. tight
@@ -99,6 +107,7 @@ fr = Autres
 de = Sonstiges
 ja = その他
 it = Altro
+vi = Khác
 
 [storage.videos]
 note = A row: the card's Videos folder (films). tight
@@ -110,6 +119,7 @@ fr = Vidéos
 de = Videos
 ja = ビデオ
 it = Video
+vi = Video
 
 [storage.music]
 note = A row: the card's Music folder. tight
@@ -121,6 +131,7 @@ fr = Musique
 de = Musik
 ja = ミュージック
 it = Musica
+vi = Nhạc
 
 [storage.books]
 note = A row: the card's Audiobooks folder. tight
@@ -132,6 +143,7 @@ fr = Livres audio
 de = Hörbücher
 ja = オーディオブック
 it = Audiolibri
+vi = Sách nói
 
 [storage.bios]
 note = A row: the card's Bios folder, the firmware files emulators read. The folder's name, never translated. tight
@@ -143,6 +155,7 @@ fr = BIOS
 de = BIOS
 ja = BIOS
 it = BIOS
+vi = BIOS
 
 [storage.unused_art]
 note = A recommendation's row: the covers and video snaps of games that are no longer on the card, which can be deleted. tight
@@ -154,6 +167,7 @@ fr = Visuels inutilisés
 de = Ungenutzte Grafiken
 ja = 使われていないアート
 it = Grafica inutilizzata
+vi = Ảnh & video thừa
 
 [storage.old_states]
 note = A recommendation's row: save states of games not played for a year, which can be deleted (the glossary's save states). tight
@@ -165,6 +179,7 @@ fr = Anciens états
 de = Alte Speicherstände
 ja = 古いステートセーブ
 it = Stati salvati vecchi
+vi = Save State cũ
 
 [storage.unused_caption]
 note = The line under the list for Unused Art: what it is. A sentence, at most two lines.
@@ -176,6 +191,7 @@ fr = Jaquettes et aperçus vidéo de jeux qui ne sont plus sur la carte.
 de = Cover und Videovorschauen von Spielen, die nicht mehr auf der Karte sind.
 ja = カードにもうないゲームのパッケージ画像と動画プレビュー。
 it = Copertine e anteprime video di giochi non più sulla scheda.
+vi = Ảnh bìa và video xem trước của game không còn trên thẻ.
 
 [storage.old_caption]
 note = The line under the list for Old Save States: %d is how many games' states. Saves (in-game save files) are never deleted, and it says so.
@@ -193,6 +209,7 @@ de.other = Speicherstände von %d Spielen, ein Jahr nicht gespielt. Spielstände
 ja = 1 年遊んでいない %d 本のゲームのステートセーブ。セーブデータは残ります。
 it.one = Stati salvati di %d gioco non giocato da un anno. I salvataggi restano.
 it.other = Stati salvati di %d giochi non giocati da un anno. I salvataggi restano.
+vi = Save State của %d game chưa chơi suốt một năm. Bản lưu vẫn còn.
 
 [storage.unused_ask]
 note = The yes/no question for Unused Art; %s is the room it gives back ("1.2 GB"). A fetch is MENU > Scraper's, which can get them again.
@@ -204,6 +221,7 @@ fr = Supprimer les jaquettes et aperçus vidéo des jeux qui ne sont plus sur la
 de = Cover und Videovorschauen von Spielen löschen, die nicht mehr auf der Karte sind? %s. Sie lassen sich wieder laden.
 ja = カードにもうないゲームのパッケージ画像と動画プレビューを削除しますか？%s。もう一度取得できます。
 it = Eliminare copertine e anteprime video dei giochi non più sulla scheda? %s. Si possono scaricare di nuovo.
+vi = Xóa ảnh bìa và video xem trước của các game không còn trên thẻ? %s. Có thể tải lại khi quét.
 
 [storage.unused_heading]
 note = The heading of the question for Unused Art. A heading, the action.
@@ -215,6 +233,7 @@ fr = Supprimer les visuels inutilisés
 de = Ungenutzte Grafiken löschen
 ja = 使われていないアートを削除
 it = Elimina grafica inutilizzata
+vi = Xóa ảnh & video thừa
 
 [storage.old_ask]
 note = The yes/no question for Old Save States; %d is how many games' states, %s the room it gives back ("940 MB"). Saves stay.
@@ -232,6 +251,7 @@ de.other = Speicherstände von %d Spielen löschen, die ein Jahr nicht gespielt 
 ja = 1 年遊んでいない %d 本のゲームのステートセーブを削除しますか？%s。セーブデータは残ります。
 it.one = Eliminare gli stati salvati di %d gioco non giocato da un anno? %s. I suoi salvataggi restano.
 it.other = Eliminare gli stati salvati di %d giochi non giocati da un anno? %s. I loro salvataggi restano.
+vi = Xóa Save State của %d game chưa chơi suốt một năm? %s. Bản lưu vẫn còn.
 
 [storage.ds_copies]
 note = A recommendation's row: the copies DSperate unpacked of zipped Nintendo DS games (in .dsperate beside them), kept so a game starts at once; they can be deleted and are unpacked again when the game starts. tight
@@ -243,6 +263,7 @@ fr = Jeux DS décompressés
 de = Entpackte DS-Spiele
 ja = 展開済みの DS ゲーム
 it = Giochi DS decompressi
+vi = Game DS đã giải nén
 
 [storage.ds_caption]
 note = The line under the list for Unpacked DS Games: what it is. Saves and save states are never deleted, and it says so. A sentence, at most two lines.
@@ -254,6 +275,7 @@ fr = Copies des jeux DS zippés, pour un lancement immédiat. Sauvegardes et ét
 de = Kopien gezippter DS-Spiele, damit sie sofort starten. Spielstände bleiben.
 ja = zip の DS ゲームをすぐ起動するためのコピー。セーブデータとステートセーブは残ります。
 it = Copie dei giochi DS in zip, per avviarli subito. Salvataggi e stati restano.
+vi = Bản giải nén của game DS nén ZIP để mở ngay. Bản lưu và Save State vẫn còn.
 
 [storage.ds_ask]
 note = The yes/no question for Unpacked DS Games; %s is the room it gives back ("1.8 GB"). Saves and save states stay, and each game is unpacked again (a few seconds) the next time it starts.
@@ -265,6 +287,7 @@ fr = Supprimer les copies DS décompressées ? %s. Sauvegardes et états restent
 de = Entpackte DS-Spiele löschen? %s. Spiel- und Speicherstände bleiben, jedes Spiel wird beim Start neu entpackt.
 ja = zip の DS ゲームの展開済みコピーを削除しますか？%s。セーブデータとステートセーブは残り、次の起動時にもう一度展開します。
 it = Eliminare le copie decompresse dei giochi DS in zip? %s. Salvataggi e stati restano, e ogni gioco si decomprime all'avvio.
+vi = Xóa các bản giải nén của game DS nén ZIP? %s. Bản lưu và Save State vẫn còn, game sẽ tự giải nén lại khi mở.
 
 [storage.old_heading]
 note = The heading of the question for Old Save States. A heading, the action.
@@ -276,6 +299,7 @@ fr = Supprimer les anciens états
 de = Alte Speicherstände löschen
 ja = 古いステートセーブを削除
 it = Elimina stati salvati vecchi
+vi = Xóa Save State cũ
 
 [storage.ds_heading]
 note = The heading of the question for Unpacked DS Games. A heading, the action.
@@ -287,6 +311,7 @@ fr = Supprimer les copies DS
 de = Entpackte DS-Spiele löschen
 ja = 展開済みの DS ゲームを削除
 it = Elimina le copie DS
+vi = Xóa game DS đã giải nén
 
 [storage.saves_part]
 note = A part of a system's line under the list: its saves and save states take %s ("1.3 GB"). Lowercase: it follows a dot in the line.
@@ -298,6 +323,7 @@ fr = sauvegardes %s
 de = Spielstände %s
 ja = セーブ %s
 it = salvataggi %s
+vi = bản lưu và Save State %s
 
 [storage.art_part]
 note = A part of a system's line under the list: its covers and video snaps take %s ("900 MB"). Lowercase.
@@ -309,6 +335,7 @@ fr = visuels %s
 de = Grafiken %s
 ja = アート %s
 it = grafica %s
+vi = ảnh & video %s
 
 [storage.songs]
 note = The line under the list for Music: how many songs.
@@ -326,6 +353,7 @@ de.other = %d Titel
 ja = %d 曲
 it.one = %d brano
 it.other = %d brani
+vi = %d bài hát
 
 
 
@@ -339,6 +367,7 @@ fr = Le système et ses émulateurs
 de = Das System und seine Emulatoren
 ja = システムとエミュレーター
 it = Il sistema e i suoi emulatori
+vi = Hệ điều hành và các trình giả lập
 
 [storage.bios_caption]
 note = The line under the list for BIOS: what the folder holds.
@@ -350,6 +379,7 @@ fr = Fichiers dont certains émulateurs ont besoin
 de = Dateien, die manche Emulatoren brauchen
 ja = 一部のエミュレーターに必要なファイル
 it = File necessari ad alcuni emulatori
+vi = Tệp cần thiết để một số trình giả lập khởi chạy
 
 [storage.other_caption]
 note = The line under the list for Other: what it holds.
@@ -361,6 +391,7 @@ fr = Réglages, bibliothèque et tout le reste
 de = Einstellungen, Bibliothek und alles andere
 ja = 設定、ライブラリ、その他すべて
 it = Impostazioni, libreria e tutto il resto
+vi = Cài đặt, thư viện và mọi thứ khác
 
 [storage.delete_snaps]
 note = A row on a system's page: deletes all of that system's video snaps (the glossary's Video Snaps). Also the heading of every question that deletes video snaps. tight
@@ -372,6 +403,7 @@ fr = Supprimer les aperçus
 de = Videovorschauen löschen
 ja = 動画プレビューを削除
 it = Elimina anteprime video
+vi = Xóa video xem trước
 
 [storage.snaps_caption]
 note = The line under a system's list for Delete Video Snaps; %s is the system's name.
@@ -383,6 +415,7 @@ fr = Tous les aperçus vidéo de %s. Vous pourrez les récupérer.
 de = Alle Videovorschauen von %s. Sie lassen sich wieder laden.
 ja = %s の動画プレビューすべて。もう一度取得できます。
 it = Tutte le anteprime video di %s. Si possono scaricare di nuovo.
+vi = Mọi video xem trước của %s. Có thể tải lại khi quét.
 
 [storage.last_played]
 note = A part of a game's line under the list: when it was last played; %s is "3mo ago", "yesterday" (stats.*). Lowercase.
@@ -394,6 +427,7 @@ fr = dernière partie %s
 de = zuletzt %s
 ja = 最後にプレイ：%s
 it = ultima volta %s
+vi = chơi gần nhất %s
 
 [storage.never_played]
 note = A game's line under the list when it was never played. Lowercase.
@@ -405,6 +439,7 @@ fr = jamais joué
 de = nie gespielt
 ja = 未プレイ
 it = mai giocato
+vi = chưa từng chơi
 
 [storage.measuring]
 note = The page the first time it opens, while the card is measured: the line under Zyper.
@@ -416,6 +451,7 @@ fr = Mesure de la carte
 de = Karte wird gemessen
 ja = カードを計測中
 it = Misurazione della scheda
+vi = Đang đo dung lượng thẻ
 
 [storage.progress]
 note = Under it: the system being measured and how far, "PlayStation · 41 of 116"; %s is the system, then two counts.
@@ -427,6 +463,7 @@ fr = %s · %d sur %d
 de = %s · %d von %d
 ja = %s · %d / %d
 it = %s · %d di %d
+vi = %s · %d / %d
 
 [storage.first_note]
 note = The line at the foot of that page: measuring takes time only once, the cache makes it fast after.
@@ -438,6 +475,7 @@ fr = La première fois seulement. Ensuite, elle s'ouvre aussitôt.
 de = Nur beim ersten Mal. Danach öffnet es sofort.
 ja = 初回のみです。次からはすぐに開きます。
 it = Solo la prima volta. Poi si apre subito.
+vi = Chỉ mất thời gian lần đầu. Sau này sẽ mở ngay.
 
 [storage.measuring_part]
 note = The bar's legend, for the part not measured yet, while it is measured. tight
@@ -449,6 +487,7 @@ fr = Mesure…
 de = Wird gemessen …
 ja = 計測中…
 it = Misurazione...
+vi = Đang đo...
 
 [storage.orphan_caption]
 note = The line under the list for a folder on the Ports shelf whose script is not on the card (a PortMaster port that cannot start): what it is.
@@ -460,6 +499,7 @@ fr = Son script n'est pas sur la carte\u00a0: la liste ne peut pas le lancer.
 de = Sein Skript ist nicht auf der Karte, also kann die Spieleliste es nicht starten.
 ja = スクリプトがカードにないため、ゲーム一覧から起動できません。
 it = Il suo script non è sulla scheda, quindi l'elenco non può avviarlo.
+vi = Thiếu tệp khởi chạy trên thẻ nên không thể mở từ danh sách.
 
 [storage.orphan_ask]
 note = The yes/no question for such a folder; the first %s is its name (its port.json's title, else the folder), the second the room it gives back ("1.6 GB").
@@ -471,6 +511,7 @@ fr = Supprimer %s\u00a0? Son script n'est pas sur la carte, il ne peut pas se la
 de = %s löschen? Sein Skript ist nicht auf der Karte, es kann nicht starten. %s. Das lässt sich nicht rückgängig machen.
 ja = %s を削除しますか？スクリプトがカードにないため起動できません。%s。元に戻せません。
 it = Eliminare %s? Il suo script non è sulla scheda, quindi non può avviarsi. %s. Non si può annullare.
+vi = Xóa %s? Thiếu tệp khởi chạy trên thẻ nên không thể mở. %s. Không thể hoàn tác.
 
 [storage.rest]
 note = The last row on a system's page: the files in its folders that no game on it owns (art of games gone, a loose file), so the rows add up. tight
@@ -482,6 +523,7 @@ fr = Autres fichiers
 de = Weitere Dateien
 ja = その他のファイル
 it = Altri file
+vi = Tệp khác
 
 [storage.rest_caption]
 note = The line under the list for that row: what it holds.
@@ -493,6 +535,7 @@ fr = Fichiers de ses dossiers qui ne sont à aucun jeu
 de = Dateien in seinen Ordnern, die zu keinem Spiel gehören
 ja = どのゲームのものでもない、フォルダー内のファイル
 it = File delle sue cartelle che non sono di nessun gioco
+vi = Các tệp trong thư mục không thuộc game nào
 
 [storage.sort_size]
 note = The order of a Storage list, beside X under it: the largest first. tight
@@ -504,6 +547,7 @@ fr = Taille
 de = Größe
 ja = サイズ
 it = Dimensione
+vi = Dung lượng
 
 [storage.files]
 note = The line under the list for a book on the Audiobooks page: how many files it is.
@@ -521,6 +565,7 @@ de.other = %d Dateien
 ja = %d 個のファイル
 it.one = %d file
 it.other = %d file
+vi = %d tệp
 
 [storage.media_ask_folder]
 note = The yes/no question for an album, a book or a folder of videos on a media page; the first %s is its name, the second the room it gives back ("640 MB").
@@ -532,6 +577,7 @@ fr = Supprimer %s et tout son contenu\u00a0? %s. Impossible d'annuler.
 de = %s mit allem darin löschen? %s. Das lässt sich nicht rückgängig machen.
 ja = %s と中身をすべて削除しますか？%s。元に戻せません。
 it = Eliminare %s e tutto ciò che contiene? %s. Non si può annullare.
+vi = Xóa %s và toàn bộ nội dung bên trong? %s. Không thể hoàn tác.
 
 [storage.media_ask_file]
 note = The yes/no question for a single song, book or video on a media page; the first %s is its name, the second the room it gives back.
@@ -543,6 +589,7 @@ fr = Supprimer %s\u00a0? %s. Impossible d'annuler.
 de = %s löschen? %s. Das lässt sich nicht rückgängig machen.
 ja = %s を削除しますか？%s。元に戻せません。
 it = Eliminare %s? %s. Non si può annullare.
+vi = Xóa %s? %s. Không thể hoàn tác.
 
 [storage.media_heading_folder]
 note = The heading of the question for an album, a book or a folder of videos on a media page (storage.media_ask_folder). A heading, the action.
@@ -554,6 +601,7 @@ fr = Supprimer le dossier
 de = Ordner löschen
 ja = フォルダを削除
 it = Elimina cartella
+vi = Xóa thư mục
 
 [storage.media_heading_file]
 note = The heading of the question for a single song, book or video on a media page (storage.media_ask_file). A heading, the action.
@@ -565,6 +613,7 @@ fr = Supprimer le fichier
 de = Datei löschen
 ja = ファイルを削除
 it = Elimina file
+vi = Xóa tệp
 
 [storage.media_rest_caption]
 note = The line under the list for the last row on a Music, Videos or Audiobooks page: the files in its folders that no row above holds, so the rows add up.
@@ -576,3 +625,4 @@ fr = Fichiers de ses dossiers hors des lignes ci-dessus\u00a0: pochettes, listes
 de = Dateien in seinen Ordnern, die zu keiner Zeile gehören: Cover, Playlists
 ja = 上のどの行にも入らない、フォルダー内のファイル：カバー、プレイリスト
 it = File delle sue cartelle che non sono di nessuna riga: copertine, playlist
+vi = Các tệp trong thư mục không nằm ở mục trên: ảnh bìa, danh sách phát
