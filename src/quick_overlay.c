@@ -7,11 +7,13 @@
  *   Row 2: Bluetooth, Audio (Mute/Volume %), Vibration (On/Off + haptic buzz) */
 #include "panel.h"
 #include "bt.h"
+#include "db.h"
 #include "wifi.h"
 #include "ds/panel.h"
 
 #include <fcntl.h>
 #include <linux/input.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/ioctl.h>
@@ -67,51 +69,67 @@ static void fan_write_pwm(int pwm)
 	}
 }
 
-/* Short haptic pulse on pwm-vibrator (event1 on TG5050) when Vibration is enabled */
+/* Short haptic pulse on pwm-vibrator (event1 on TG5050) when Vibration is enabled.
+ * Keep fd open across pulses: closing an input-ff fd immediately invokes
+ * input_ff_flush() in the kernel and cancels the running effect. */
 static void vibrator_pulse(void)
 {
-	char path[32], name[64];
+	static int vib_fd = -2;
+	static int vib_id = -1;
+	struct input_event play;
 
-	for (int i = 0; i < 8; i++) {
-		int fd;
+	if (vib_fd == -2) {
+		char path[32], name[64];
 
-		snprintf(path, sizeof path, "/dev/input/event%d", i);
-		fd = open(path, O_RDWR | O_NONBLOCK | O_CLOEXEC);
-		if (fd < 0) continue;
-		name[0] = '\0';
-		if (ioctl(fd, EVIOCGNAME(sizeof name), name) >= 0 &&
-		    strstr(name, "vibrator")) {
-			struct ff_effect eff;
-			struct input_event play;
+		vib_fd = -1;
+		for (int i = 0; i < 8; i++) {
+			int fd;
 
-			memset(&eff, 0, sizeof eff);
-			eff.type = FF_RUMBLE;
-			eff.id = -1;
-			eff.u.rumble.strong_magnitude = 0x8000;
-			eff.u.rumble.weak_magnitude = 0x8000;
-			eff.replay.length = 70;
-			if (ioctl(fd, EVIOCSFF, &eff) == 0) {
-				memset(&play, 0, sizeof play);
-				play.type = EV_FF;
-				play.code = (unsigned short)eff.id;
-				play.value = 1;
-				if (write(fd, &play, sizeof play) < 0) { /* ignore */ }
+			snprintf(path, sizeof path, "/dev/input/event%d", i);
+			fd = open(path, O_RDWR | O_NONBLOCK | O_CLOEXEC);
+			if (fd < 0) continue;
+			name[0] = '\0';
+			if (ioctl(fd, EVIOCGNAME(sizeof name), name) >= 0 &&
+			    strstr(name, "vibrator")) {
+				struct ff_effect eff;
+
+				memset(&eff, 0, sizeof eff);
+				eff.type = FF_RUMBLE;
+				eff.id = -1;
+				eff.u.rumble.strong_magnitude = 0xC000;
+				eff.u.rumble.weak_magnitude = 0xC000;
+				eff.replay.length = 90;
+				if (ioctl(fd, EVIOCSFF, &eff) == 0) {
+					vib_fd = fd;
+					vib_id = eff.id;
+					break;
+				}
 			}
 			close(fd);
-			return;
 		}
-		close(fd);
 	}
+	if (vib_fd < 0 || vib_id < 0) return;
+	memset(&play, 0, sizeof play);
+	play.type = EV_FF;
+	play.code = (unsigned short)vib_id;
+	play.value = 1;
+	if (write(vib_fd, &play, sizeof play) < 0) { /* ignore */ }
 }
 
-static void stick_leds_apply(bool on)
+static pthread_mutex_t g_led_mx = PTHREAD_MUTEX_INITIALIZER;
+
+static void *stick_leds_thread(void *arg)
 {
+	bool on = (arg != NULL);
 	const ds_theme *thm = theme();
 	int r = on ? (int)(thm->accent.r * 55 / 100) : 0;
 	int g = on ? (int)(thm->accent.g * 55 / 100) : 0;
 	int b = on ? (int)(thm->accent.b * 55 / 100) : 0;
 	char path[64];
 
+	/* 20 ms per channel write proven ZERO_ERRORS on TG5050 sunxi_ledc
+	 * (3 ms caused sunxi_ledc_complete led xfer timeout). */
+	pthread_mutex_lock(&g_led_mx);
 	for (int i = 1; i <= 16; i++) {
 		static const char ch[3] = { 'r', 'g', 'b' };
 		int val[3] = { r, g, b };
@@ -125,8 +143,19 @@ static void stick_leds_apply(bool on)
 				fprintf(f, "%d\n", val[c]);
 				fclose(f);
 			}
+			usleep(20000);
 		}
 	}
+	pthread_mutex_unlock(&g_led_mx);
+	return NULL;
+}
+
+static void stick_leds_apply(bool on)
+{
+	pthread_t tid;
+
+	if (pthread_create(&tid, NULL, stick_leds_thread, on ? (void *)1 : NULL) == 0)
+		pthread_detach(tid);
 }
 
 static bool bt_is_up(void)
@@ -297,6 +326,8 @@ void quick_overlay(app *a)
 				uisound_play(DS_SOUND_ACCEPT);
 				if (wifi_on) wifi_down();
 				else wifi_up();
+				db_set_int(db_dev(), "wifi", wifi_on ? 0 : 1);
+				db_write_boot_env();
 				dirty = true;
 			} else if (sel == QO_BT) {
 				if (!plat_has_bluetooth()) {
@@ -305,6 +336,8 @@ void quick_overlay(app *a)
 					uisound_play(DS_SOUND_ACCEPT);
 					if (bt_on) bt_down();
 					else bt_up();
+					db_set_int(db_dev(), "bluetooth", bt_on ? 0 : 1);
+					db_write_boot_env();
 					dirty = true;
 				}
 			} else if (sel == QO_LEDS) {

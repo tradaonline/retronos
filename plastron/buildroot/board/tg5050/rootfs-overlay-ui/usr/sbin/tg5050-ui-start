@@ -1,69 +1,23 @@
 #!/bin/sh
-# Retronos TG5050 Stage-2 UI launcher startup.
-# 1. Detaches p4 bootstrap from /mnt so /mnt/SDCARD is visible
-# 2. Loads Mali-G57 (mali_kbase.ko) and AIC8800 Wi-Fi (aic8800_bsp + aic8800_fdrv)
-# 3. Starts trimui_inputd, tg5050-fand, and dropbear SSH (for LAN dev/updates)
-# 4. Mounts verified SD FAT32 partition 1 at /mnt/SDCARD (never touches eMMC)
-# 5. Bind-mounts /usr/share/retronos/ZyperOS -> /mnt/SDCARD/ZyperOS
-# 6. Runs zyperos.elf in a clean poweroff/reboot/restart loop, logging to UI.LOG
+# Retronos TG5050 Stage-2 UI launcher startup (fast-boot parallelized).
+# Critical path (runs immediately):
+#   1. Detach p4, load mali_kbase.ko, start trimui_inputd
+#   2. Mount verified SD FAT32 partition 1 at /mnt/SDCARD (never touches eMMC)
+#   3. Bind-mount /usr/share/retronos/ZyperOS -> /mnt/SDCARD/ZyperOS
+#   4. Launch resident Diatom + zyperos.elf immediately
+# Parallel background path (never delays first frame):
+#   - Audio mixer defaults, AIC8800 Wi-Fi modules + wpa_supplicant, dropbear SSH,
+#     tg5050-fand (PWM fan + FN switch), and saved Stick LEDs restore.
 
 MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
 
 umount -l /mnt 2>/dev/null || true
 
-# Keep bottom-center power LED lit (green) while OS is running
-[ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
-[ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
-[ -w /sys/class/leds/sunxi_led0b/brightness ] && printf '0\n' > /sys/class/leds/sunxi_led0b/brightness 2>/dev/null || true
+# Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)
+[ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
 
-# Load Mali-G57 GPU driver
-if [ -f /lib/modules/5.15.147/mali_kbase.ko ]; then
-	insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
-fi
-
-# Load AIC8800 Wi-Fi 6 drivers in dependency order
-if [ -f /lib/modules/5.15.147/aic8800_bsp.ko ]; then
-	insmod /lib/modules/5.15.147/aic8800_bsp.ko 2>/dev/null || true
-fi
-if [ -f /lib/modules/5.15.147/aic8800_fdrv.ko ]; then
-	insmod /lib/modules/5.15.147/aic8800_fdrv.ko 2>/dev/null || true
-fi
-
-# Start Smart Pro S gamepad daemon (reads /dev/ttyAS5 + /dev/ttyAS7 -> /dev/uinput)
-if [ -x /usr/bin/trimui_inputd ]; then
-	/usr/bin/trimui_inputd >/tmp/trimui_inputd.log 2>&1 &
-fi
-
-# Start active PWM fan daemon
-if [ -x /usr/sbin/tg5050-fand ]; then
-	/usr/sbin/tg5050-fand &
-fi
-
-# Bring up loopback and start dropbear SSH for LAN dev/updates
-ifconfig lo 127.0.0.1 up 2>/dev/null || true
-if [ -x /usr/sbin/dropbear ]; then
-	mkdir -p /var/run
-	(
-		KEY=/tmp/dropbear_ed25519_host_key
-		[ -f "$KEY" ] || /usr/bin/dropbearkey -t ed25519 -f "$KEY" >/tmp/dropbear.log 2>&1
-		/usr/sbin/dropbear -B -r "$KEY" -p 22 >>/tmp/dropbear.log 2>&1
-	) &
-fi
-
-# Enable full Allwinner sun55iw3 audiocodec playback path (proven from PLAST1.LOG
-# + Scarab trimui-dac-swap: DACL/DACR + LINEOUTL/LINEOUTR + SPK + DACL DACR Swap)
-if command -v amixer >/dev/null 2>&1; then
-	amixer -c 0 sset 'DAC' 200 >/dev/null 2>&1 || true
-	amixer -c 0 sset 'DACL' on >/dev/null 2>&1 || true
-	amixer -c 0 sset 'DACR' on >/dev/null 2>&1 || true
-	amixer -c 0 sset 'LINEOUTL' on >/dev/null 2>&1 || true
-	amixer -c 0 sset 'LINEOUTR' on >/dev/null 2>&1 || true
-	amixer -c 0 sset 'LINEOUT Gain' 28 >/dev/null 2>&1 || true
-	amixer -c 0 sset 'SPK' on >/dev/null 2>&1 || true
-	amixer -c 0 sset 'DACL DACR Swap' On >/dev/null 2>&1 || true
-	amixer -c 0 sset 'HPOUT' on >/dev/null 2>&1 || true
-	amixer -c 0 sset 'HPOUT Gain' 5 >/dev/null 2>&1 || true
-fi
+# Start Smart Pro S gamepad daemon immediately
+[ -x /usr/bin/trimui_inputd ] && /usr/bin/trimui_inputd >/tmp/trimui_inputd.log 2>&1 &
 
 # Mount verified removable SD FAT partition 1 at /mnt/SDCARD
 mounted=0
@@ -96,45 +50,82 @@ mkdir -p /mnt/SDCARD/ZyperOS /mnt/SDCARD/.userdata/tg5050 /mnt/SDCARD/.userdata/
          /mnt/SDCARD/Music /mnt/SDCARD/Audiobooks "/mnt/SDCARD/Menu Music"
 
 mount --bind /usr/share/retronos/ZyperOS /mnt/SDCARD/ZyperOS
-
-# Populate PPSSPP assets into Bios/PPSSPP once (fonts, compat.ini, flash0)
-if [ -d /mnt/SDCARD/ZyperOS/ppsspp ] && [ ! -f /mnt/SDCARD/Bios/PPSSPP/compat.ini ]; then
-	mkdir -p /mnt/SDCARD/Bios/PPSSPP
-	cp -R /mnt/SDCARD/ZyperOS/ppsspp/* /mnt/SDCARD/Bios/PPSSPP/ 2>/dev/null || true
-fi
-
 export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
 
-# Restore saved Stick LEDs state on boot (sunxi_led1..16)
-if [ -r "$USERDATA_PATH/stick_leds" ] && [ "$(cat "$USERDATA_PATH/stick_leds" 2>/dev/null)" = "on" ]; then
-	for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
-		printf '40\n'  > "/sys/class/leds/sunxi_led${i}r/brightness" 2>/dev/null || true
-		printf '115\n' > "/sys/class/leds/sunxi_led${i}g/brightness" 2>/dev/null || true
-		printf '105\n' > "/sys/class/leds/sunxi_led${i}b/brightness" 2>/dev/null || true
-	done
-fi
+# Parallel background bring-up: audio mixer, Wi-Fi, SSH, fan/FN daemon, PPSSPP assets, Stick LEDs
+(
+	# Enable Allwinner sun55iw3 audiocodec playback path
+	if command -v amixer >/dev/null 2>&1; then
+		amixer -c 0 sset 'DAC' 200 >/dev/null 2>&1 || true
+		amixer -c 0 sset 'DACL' on >/dev/null 2>&1 || true
+		amixer -c 0 sset 'DACR' on >/dev/null 2>&1 || true
+		amixer -c 0 sset 'LINEOUTL' on >/dev/null 2>&1 || true
+		amixer -c 0 sset 'LINEOUTR' on >/dev/null 2>&1 || true
+		amixer -c 0 sset 'LINEOUT Gain' 28 >/dev/null 2>&1 || true
+		amixer -c 0 sset 'SPK' on >/dev/null 2>&1 || true
+		amixer -c 0 sset 'DACL DACR Swap' On >/dev/null 2>&1 || true
+		amixer -c 0 sset 'HPOUT' on >/dev/null 2>&1 || true
+		amixer -c 0 sset 'HPOUT Gain' 5 >/dev/null 2>&1 || true
+	fi
 
-# Auto-start saved Wi-Fi networks if wpa_supplicant.conf already exists
-if [ -x /etc/init.d/wpa_supplicant ] && [ -f "$USERDATA_PATH/wifi/wpa_supplicant.conf" ]; then
-	/etc/init.d/wpa_supplicant start >/tmp/wifi-boot.log 2>&1 &
-fi
+	# Start active PWM fan + FN switch daemon
+	[ -x /usr/sbin/tg5050-fand ] && /usr/sbin/tg5050-fand &
+
+	# Populate PPSSPP assets into Bios/PPSSPP once
+	if [ -d /mnt/SDCARD/ZyperOS/ppsspp ] && [ ! -f /mnt/SDCARD/Bios/PPSSPP/compat.ini ]; then
+		mkdir -p /mnt/SDCARD/Bios/PPSSPP
+		cp -R /mnt/SDCARD/ZyperOS/ppsspp/* /mnt/SDCARD/Bios/PPSSPP/ 2>/dev/null || true
+	fi
+
+	# Bring up loopback + instant dropbear SSH (using pre-generated host key)
+	ifconfig lo 127.0.0.1 up 2>/dev/null || true
+	if [ -x /usr/sbin/dropbear ]; then
+		mkdir -p /var/run
+		KEY=/etc/dropbear/dropbear_ed25519_host_key
+		if [ ! -f "$KEY" ]; then
+			KEY=/tmp/dropbear_ed25519_host_key
+			[ -f "$KEY" ] || /usr/bin/dropbearkey -t ed25519 -f "$KEY" >/tmp/dropbear.log 2>&1
+		fi
+		/usr/sbin/dropbear -B -r "$KEY" -p 22 >>/tmp/dropbear.log 2>&1
+	fi
+
+	# Load AIC8800 Wi-Fi drivers, then restore last Wi-Fi & Bluetooth state from
+	# ZyperOS's boot.env (both default to OFF if unset or previously turned off).
+	[ -f /lib/modules/5.15.147/aic8800_bsp.ko ] && insmod /lib/modules/5.15.147/aic8800_bsp.ko 2>/dev/null || true
+	[ -f /lib/modules/5.15.147/aic8800_fdrv.ko ] && insmod /lib/modules/5.15.147/aic8800_fdrv.ko 2>/dev/null || true
+	BOOT_WIFI=0
+	BOOT_BT=0
+	if [ -r "$USERDATA_PATH/boot.env" ]; then
+		grep -q "^WIFI='1'" "$USERDATA_PATH/boot.env" 2>/dev/null && BOOT_WIFI=1
+		grep -q "^BLUETOOTH='1'" "$USERDATA_PATH/boot.env" 2>/dev/null && BOOT_BT=1
+	fi
+	if [ "$BOOT_WIFI" = "1" ] && [ -x /etc/init.d/wpa_supplicant ] && [ -f "$USERDATA_PATH/wifi/wpa_supplicant.conf" ]; then
+		/etc/init.d/wpa_supplicant start >/tmp/wifi-boot.log 2>&1 &
+	fi
+	if [ "$BOOT_BT" = "1" ] && [ -x /etc/init.d/bluetooth ]; then
+		/etc/init.d/bluetooth start >/tmp/bt-boot.log 2>&1 &
+	fi
+
+	# Keep bottom-center power LED lit + restore saved Stick LEDs with 20ms pacing
+	[ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
+	if [ -r "$USERDATA_PATH/stick_leds" ] && [ "$(cat "$USERDATA_PATH/stick_leds" 2>/dev/null)" = "on" ]; then
+		for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
+			printf '40\n'  > "/sys/class/leds/sunxi_led${i}r/brightness" 2>/dev/null || true; sleep 0.02
+			printf '115\n' > "/sys/class/leds/sunxi_led${i}g/brightness" 2>/dev/null || true; sleep 0.02
+			printf '105\n' > "/sys/class/leds/sunxi_led${i}b/brightness" 2>/dev/null || true; sleep 0.02
+		done
+	fi
+) &
 
 # Run Retronos/ZyperOS UI in a clean loop handling poweroff/reboot/restart
 (
 	LOG=/mnt/SDCARD/UI.LOG
-	{
-		printf '=== Retronos TG5050 UI start ===\n'
-		ls -l /dev/dri/ /dev/mali* /dev/uinput /dev/input/event* /sys/class/net/ 2>&1 || true
-		cat /proc/bus/input/devices 2>&1 || true
-		printf '=== Launching zyperos.elf ===\n'
-	} > "$LOG" 2>&1
-	sync
+	printf '=== Retronos TG5050 UI start ===\n' > "$LOG" 2>&1
 	export SDL_VIDEODRIVER=kmsdrm
 	export SDL_RENDER_DRIVER=opengles2
 	export HOME=/mnt/SDCARD/.userdata/tg5050
 	export ZYPEROS_DIATOM_SOCKET=/tmp/zyperos-diatom.sock
 	cd /usr/share/retronos/ZyperOS
-	# Start resident Diatom so games launch quickly and MENU returns cleanly
 	start_diatom() {
 		if [ -x /usr/share/retronos/ZyperOS/diatom ]; then
 			rm -f "$ZYPEROS_DIATOM_SOCKET"
@@ -147,8 +138,16 @@ fi
 	start_diatom
 	clean_halt() {
 		cmd=$1
+		[ -x /etc/init.d/bluetooth ] && /etc/init.d/bluetooth stop 2>/dev/null || true
+		[ -x /etc/init.d/wpa_supplicant ] && /etc/init.d/wpa_supplicant stop 2>/dev/null || true
 		kill "$(cat /tmp/diatom.pid 2>/dev/null)" 2>/dev/null || true
 		killall trimui_inputd tg5050-fand wpa_supplicant dropbear 2>/dev/null || true
+		sleep 0.3
+		killall -9 diatom trimui_inputd tg5050-fand wpa_supplicant dropbear 2>/dev/null || true
+		ifconfig wlan0 down 2>/dev/null || true
+		rmmod aic8800_fdrv 2>/dev/null || true
+		rmmod aic8800_bsp 2>/dev/null || true
+		rmmod aic8800_btlpm 2>/dev/null || true
 		for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
 			printf '0\n' > "/sys/class/leds/sunxi_led${i}r/brightness" 2>/dev/null || true
 			printf '0\n' > "/sys/class/leds/sunxi_led${i}g/brightness" 2>/dev/null || true
@@ -157,8 +156,6 @@ fi
 		sync
 		umount -l /mnt/SDCARD/ZyperOS /mnt/SDCARD 2>/dev/null || true
 		sync
-		"$cmd"
-		sleep 2
 		"$cmd" -f
 	}
 	while true; do
@@ -177,7 +174,6 @@ fi
 			start_diatom
 			continue
 		fi
-		# Clean exit on power button without marker -> power off cleanly
 		if [ "$rc" = 0 ]; then
 			clean_halt poweroff
 			break
