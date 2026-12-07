@@ -903,6 +903,7 @@ static int button_map[DIATOM_BTN_COUNT] = {
 	[DIATOM_BTN_MENU]   = -1,          /* Diatom's own; never reaches a core */
 	[DIATOM_BTN_L3]     = RETRO_DEVICE_ID_JOYPAD_L3,
 	[DIATOM_BTN_R3]     = RETRO_DEVICE_ID_JOYPAD_R3,
+	[DIATOM_BTN_HOME]   = -1,          /* Diatom's own; never reaches a core */
 };
 
 static int identity_map[DIATOM_BTN_COUNT];

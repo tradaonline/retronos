@@ -121,6 +121,10 @@ enum {
 	 * and BTN_THUMBR): the RetroPad's L3 and R3. After MENU, so every
 	 * other button keeps its bit. */
 	DIATOM_BTN_L3, DIATOM_BTN_R3,
+	/* Dedicated hardware HOME button (e.g. TG5050 KEY_HOMEPAGE): pauses the
+	 * game with PAUSED for=quick so the launcher opens Quick Controls over
+	 * the paused frame; never forwarded to a core. */
+	DIATOM_BTN_HOME,
 	DIATOM_BTN_COUNT
 };
 #define DIATOM_BIT(b) (1u << (b))

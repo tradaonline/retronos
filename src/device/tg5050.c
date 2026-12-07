@@ -11,6 +11,7 @@
 #define RK_LEVELS_H       "tg5050_levels.h"
 #define RK_BACKLIGHT_PATH "/sys/class/backlight/backlight0"
 #define RK_BL_SKIP_POWER  1
+#define RK_DIM_FLOOR      50
 #define RK_AUTO_GAIN_SCALE 1
 #define RK_CABLE_LINK     0
 #define RK_BATT_DIR       "/sys/class/power_supply/axp2202-battery"

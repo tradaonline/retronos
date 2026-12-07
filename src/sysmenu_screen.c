@@ -1364,7 +1364,8 @@ int menu_build(app *a, screen_id screen, int sys,
 						}
 				}
 			}
-			u.bt_name = btname[0] ? btname : NULL;
+			u.bt_name = btname[0] ? btname
+			          : (access("/sys/class/bluetooth/hci0", F_OK) != 0 ? T(S_MENU_OFF_TITLE) : NULL);
 		}
 	}
 	menu_choices(a, sys, u.games);

@@ -37,6 +37,7 @@ static inline int padmap_btn(in_button b)
 	case IN_MENU:     return DIATOM_BTN_MENU;
 	case IN_L3:       return DIATOM_BTN_L3;
 	case IN_R3:       return DIATOM_BTN_R3;
+	case IN_HOME:     return DIATOM_BTN_HOME;
 	case IN_VOLUP:
 	case IN_VOLDN:
 	case IN_BRIGHTUP:

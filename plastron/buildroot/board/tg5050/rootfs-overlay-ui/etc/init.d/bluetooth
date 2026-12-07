@@ -47,11 +47,33 @@ save_state() {
 }
 
 attach() {
+	# AIC8800 BT shares SDIO firmware/power init with aic8800_bsp.ko; ensure it is
+	# loaded even when Wi-Fi has not been enabled since boot.
+	if [ -f /lib/modules/5.15.147/aic8800_bsp.ko ]; then
+		grep -q "^aic8800_bsp " /proc/modules || insmod /lib/modules/5.15.147/aic8800_bsp.ko 2>/dev/null || true
+	fi
 	if [ -f /lib/modules/5.15.147/aic8800_btlpm.ko ]; then
 		grep -q "^aic8800_btlpm " /proc/modules || insmod /lib/modules/5.15.147/aic8800_btlpm.ko 2>/dev/null || true
 	fi
-	[ -w /proc/bluetooth/sleep/btwrite ] && echo 1 > /proc/bluetooth/sleep/btwrite 2>/dev/null || true
-	rfkill unblock bluetooth >/dev/null 2>&1 || true
+	# Ensure sunxi-bt hardware reset (rfkill0) is unblocked (never re-block on
+	# stop, as cutting bt_rst wipes AIC8800 BT RAM firmware without notifying aicbsp).
+	for r in /sys/class/rfkill/rfkill*; do
+		[ -r "$r/name" ] && [ "$(cat "$r/name" 2>/dev/null)" = "sunxi-bt" ] && \
+			printf '1\n' > "$r/state" 2>/dev/null || true
+	done
+	# Unblock aicbt rfkill (triggers aicbsp_set_subsys AIC_BLUETOOTH -> 1).
+	need_fw_wait=0
+	for r in /sys/class/rfkill/rfkill*; do
+		if [ -r "$r/name" ] && [ "$(cat "$r/name" 2>/dev/null)" = "bluetooth" ]; then
+			[ "$(cat "$r/state" 2>/dev/null)" = "0" ] && need_fw_wait=1
+			printf '1\n' > "$r/state" 2>/dev/null || true
+		fi
+	done
+	[ "$need_fw_wait" = "1" ] && sleep 1 || sleep 0.2
+	# AIC8800 BT patch runs with lpm_enable=1; enable BlueSleep LPM and assert
+	# btwrite before aic_hciattach so the UART wakes the BT core.
+	[ -w /proc/bluetooth/sleep/lpm ] && printf '1\n' > /proc/bluetooth/sleep/lpm 2>/dev/null || true
+	[ -w /proc/bluetooth/sleep/btwrite ] && printf '1\n' > /proc/bluetooth/sleep/btwrite 2>/dev/null || true
 
 	daemon hciattach /usr/bin/aic_hciattach -n ttyAS1 aic
 	i=0
@@ -81,6 +103,13 @@ start() {
 		i=$((i + 1))
 	done
 	daemon bluealsa bluealsa -S -p a2dp-source -p hfp-ag --a2dp-volume
+	if [ -f /usr/share/retronos/ZyperOS/bt-alsa.sh ]; then
+		USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
+		export USERDATA_PATH
+		. /usr/share/retronos/ZyperOS/bt-alsa.sh
+		bt_write_asoundrc 2>/dev/null || true
+		( sleep 2; bt_reconnect ) >/dev/null 2>&1 &
+	fi
 }
 
 stop() {
@@ -89,8 +118,12 @@ stop() {
 	stopd bluetoothd
 	stopd hciattach
 	rm -f /tmp/zyperos_btsink
-	[ -w /proc/bluetooth/sleep/btwrite ] && echo 0 > /proc/bluetooth/sleep/btwrite 2>/dev/null || true
-	rfkill block bluetooth >/dev/null 2>&1 || true
+	[ -w /proc/bluetooth/sleep/btwrite ] && printf '0\n' > /proc/bluetooth/sleep/btwrite 2>/dev/null || true
+	[ -w /proc/bluetooth/sleep/lpm ] && printf '0\n' > /proc/bluetooth/sleep/lpm 2>/dev/null || true
+	for r in /sys/class/rfkill/rfkill*; do
+		[ -r "$r/name" ] && [ "$(cat "$r/name" 2>/dev/null)" = "bluetooth" ] && \
+			printf '0\n' > "$r/state" 2>/dev/null || true
+	done
 }
 
 case "${1:-}" in
