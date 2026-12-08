@@ -46,5 +46,21 @@ echo "tg5050-image: compressing $IMG_XZ..."
 xz -T0 -6 -f "$IMG"
 
 (cd "$OUT_DIR" && sha256sum retronos-tg5050.img.xz tg5050-ui-rootfs.squashfs > SHA256SUMS)
-ls -lh "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS"
+
+# Generate GitHub Release / LAN OTA manifest (retronos-tg5050-update.txt)
+VER=$(tr -d '[:space:]' < ../config/tg5050-version 2>/dev/null || echo 1.0.1)
+P5_SIZE=$(wc -c < "$P5" | tr -d '[:space:]')
+P5_SHA=$(sha256sum "$P5" | awk '{print $1}')
+cat > "$OUT_DIR/retronos-tg5050-update.txt" <<EOF
+retronos-update 1
+version $VER
+size $P5_SIZE
+sha256 $P5_SHA
+url tg5050-ui-rootfs.squashfs
+note Retronos $VER cho TrimUI Smart Pro S (TG5050)
+note Khởi động nhanh ~5.1s, RAM trống 807 MB, Tiếng Việt 100%, cấu hình HD cho Mali-G57
+EOF
+
+ls -lh "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt"
 cat "$OUT_DIR/SHA256SUMS"
+

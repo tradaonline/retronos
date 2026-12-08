@@ -98,11 +98,11 @@ Bản image hoàn chỉnh nằm tại `plastron/out/retronos-tg5050.img.xz` (ki�
 
 Cơ chế OTA của `p4 /init` cho phép cập nhật toàn bộ hệ điều hành **không cần tháo thẻ nhớ** và **không mất game/save/cài đặt**.
 
-### Bước 1: Build bản rootfs mới (khi có thay đổi mã nguồn)
+### Bước 1: Build bản rootfs & image mới (khi có thay đổi mã nguồn)
 Yêu cầu Docker trên máy tính Linux và thư mục vendor blobs `../retrox/tg5050-blobs`:
 ```bash
-make -C plastron tg5050-ui
-# File đầu ra: plastron/out/tg5050-ui-rootfs.squashfs
+make -C plastron tg5050-ui       # out/tg5050-ui-rootfs.squashfs
+make -C plastron tg5050-image    # đóng gói retronos-tg5050.img.xz + retronos-tg5050-update.txt + SHA256SUMS
 ```
 
 ### Bước 2: Setup để máy nhận cập nhật OTA
@@ -110,20 +110,21 @@ make -C plastron tg5050-ui
 2. Xác nhận máy có thể truy cập qua mạng nội bộ bằng tên miền `zyperos.local` hoặc địa chỉ IP hiển thị trong **Cài đặt → Wi-Fi**.
 3. Trên bản dev image, SSH (`dropbear`) tự động mở sau khi vào giao diện chính (có thể tắt/bật trong **Cài đặt → Nhà phát triển**).
 
-### Bước 3: Thực hiện cập nhật OTA (chọn 1 trong 2 cách)
+### Bước 3: Thực hiện cập nhật OTA (chọn 1 trong 3 cách)
 
-#### Cách A — Qua Wi-Fi SSH (nhanh nhất, khuyến nghị)
+#### Cách A — Trực tiếp trên máy cầm tay (không cần PC)
+1. Bật Wi-Fi và vào **MENU → Cập nhật hệ thống** (`System Update`).
+2. Máy tự kiểm tra bản mới từ GitHub Release (`tradaonline/retronos`, tệp `retronos-tg5050-update.txt`), hiện ghi chú thay đổi, tải nối tiếp qua HTTPS, tự kiểm tra `hsqs` + SHA-256 và báo **Khởi động lại ngay** khi xong.
+3. *(Tùy chọn cho dev/mạng LAN)*: đặt URL máy chủ nội bộ (ví dụ `http://192.168.1.10:8000/`) vào `.userdata/tg5050/update/source` để tải bản cập nhật thẳng từ thư mục `plastron/out/` trong LAN.
+
+#### Cách B — 1 lệnh từ PC qua Wi-Fi (nhanh nhất cho dev)
 ```bash
-HOST=zyperos.local   # hoặc IP máy, ví dụ 192.168.1.21
-ssh -o StrictHostKeyChecking=no root@$HOST 'mkdir -p /mnt/SDCARD/.dev'
-scp -O -o StrictHostKeyChecking=no plastron/out/tg5050-ui-rootfs.squashfs \
-    root@$HOST:/mnt/SDCARD/.dev/root-update.squashfs.new
-ssh -o StrictHostKeyChecking=no root@$HOST \
-    'mv /mnt/SDCARD/.dev/root-update.squashfs.new /mnt/SDCARD/.dev/root-update.squashfs && sync && reboot'
+make -C plastron tg5050-ota HOST=zyperos.local
+# hoặc gọi trực tiếp: sh tools/tg5050-wifi-push.sh [IP]
 ```
-*(Lưu ý dùng `scp -O` vì máy dùng `dropbear` không chạy `sftp-server`.)*
+Script tự đánh thức Wi-Fi, kiểm tra định dạng SquashFS (`hsqs`) & SHA-256 trước/sau khi gửi, đẩy an toàn vào `.dev/root-update.squashfs` rồi tự khởi động lại.
 
-#### Cách B — Không cần SSH (qua Web File Transfer hoặc cắm thẻ nhớ)
+#### Cách C — Thủ công qua Web File Transfer hoặc cắm thẻ nhớ
 1. Tạo thư mục `.dev` ở thư mục gốc thẻ nhớ (`RETRONOS/.dev/`).
 2. Chép file `tg5050-ui-rootfs.squashfs` vào `.dev/` và đổi tên thành **`root-update.squashfs`**.
 3. Khởi động lại máy (**Reboot**).
