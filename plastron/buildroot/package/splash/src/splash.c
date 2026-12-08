@@ -128,27 +128,36 @@ static void log_to_kernel(const char *text)
 /* The theme's files (theme_light, in main) */
 static const char *frames_path = FRAMES, *first_path = FIRST;
 
-#define HEADER 16
 static const uint8_t *frames;
 static size_t frames_size;
-static unsigned frame_count, fps, frame_w, frame_h, loop_from;
+static unsigned frame_count, fps, frame_w, frame_h, loop_from, header_len;
 
 static int frames_open(void)
 {
 	struct stat st;
 	int fd = open(frames_path, O_RDONLY | O_CLOEXEC);
 
-	if (fd < 0 || fstat(fd, &st) < 0 || st.st_size < HEADER) return -1;
+	if (fd < 0 || fstat(fd, &st) < 0 || st.st_size < 12) return -1;
 	frames = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
 	close(fd);
-	if (frames == MAP_FAILED || memcmp(frames, "TSPY", 4)) return -1;
+	if (frames == MAP_FAILED) return -1;
 	frames_size = st.st_size;
 	frame_w = frames[4] | frames[5] << 8;
 	frame_h = frames[6] | frames[7] << 8;
 	frame_count = frames[8] | frames[9] << 8;
 	fps = frames[10] | frames[11] << 8;
-	loop_from = frames[12] | frames[13] << 8;
-	return frame_count && fps && HEADER + 4 * (frame_count + 1) <= frames_size ? 0 : -1;
+	if (!memcmp(frames, "TSPY", 4)) {
+		if (frames_size < 16) return -1;
+		header_len = 16;
+		loop_from = frames[12] | frames[13] << 8;
+		return frame_count && fps && header_len + 4 * (frame_count + 1) <= frames_size ? 0 : -1;
+	}
+	if (!memcmp(frames, "TSPZ", 4)) {
+		header_len = 12;
+		loop_from = frame_count;
+		return frame_count && fps && header_len + 4 * frame_count <= frames_size ? 0 : -1;
+	}
+	return -1;
 }
 
 static uint32_t get32(const uint8_t *p)
@@ -169,7 +178,7 @@ static uint32_t get32(const uint8_t *p)
 static int frame_decode(unsigned n, uint8_t *pixels, unsigned *first, unsigned *rows)
 {
 	size_t stride = (size_t)frame_w * 4;
-	uint32_t at = get32(frames + HEADER + 4 * n);
+	uint32_t at = get32(frames + header_len + 4 * n);
 
 	if (at + 8 > frames_size) return -1;
 	*first = frames[at] | frames[at + 1] << 8;

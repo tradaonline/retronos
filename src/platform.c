@@ -817,10 +817,28 @@ static void fn_osd_tick_and_draw(SDL_Renderer *r, Uint32 now)
 				if (!strncmp(mode, "off", 3)) {
 					msg[0] = '\0';
 				} else if (!strncmp(mode, "performance", 11)) {
-					snprintf(msg, sizeof msg, "%s", sw ? "FN: Performance" : "FN: Balanced");
+					if (sw) {
+						snprintf(msg, sizeof msg, "FN: %s", T(S_QUICK_PERF_HIGH));
+					} else {
+						char pmode[32] = "balanced";
+						const char *label = T(S_QUICK_PERF_BALANCED);
+
+						snprintf(path, sizeof path, "%s/perf_mode", P_USERDATA);
+						f = fopen(path, "r");
+						if (f) {
+							if (!fgets(pmode, sizeof pmode, f)) pmode[0] = '\0';
+							fclose(f);
+						}
+						if (!strncmp(pmode, "quiet", 5))
+							label = T(S_QUICK_PERF_QUIET);
+						else if (!strncmp(pmode, "performance", 11))
+							label = T(S_QUICK_PERF_HIGH);
+						snprintf(msg, sizeof msg, "FN: %s", label);
+					}
 					show_until = now + 1800;
 				} else if (!strncmp(mode, "wifi", 4)) {
-					snprintf(msg, sizeof msg, "%s", sw ? "FN: Wi-Fi Off" : "FN: Wi-Fi On");
+					snprintf(msg, sizeof msg, "FN: %s %s",
+					         T(S_QUICK_WIFI), sw ? T(S_QUICK_OFF) : T(S_QUICK_ON));
 					show_until = now + 1800;
 				} else {
 					snprintf(msg, sizeof msg, "%s", sw ? "FN: Muted" : "FN: Unmuted");

@@ -522,6 +522,12 @@ void plat_present(void)
 		show_screen();
 		if (!g_port_menu) signal_splash(SIGTERM);
 		video_shown = true;
+		{
+			/* Wake deferred boot services (Wi-Fi/BT/SSH) once the first UI
+			 * frame is on glass so the launcher gets 100% of SD/CPU at boot. */
+			int rfd = open("/tmp/zyperos_ready", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+			if (rfd >= 0) close(rfd);
+		}
 	} else if (display_lost) {
 		int err = 0;
 
