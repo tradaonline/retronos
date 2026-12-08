@@ -13,13 +13,21 @@ MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
 
 umount -l /mnt 2>/dev/null || true
 
+# Boot at full CPU clocks + expedited RCU (matching upstream board/brick):
+# tg5050-fand restores the user's saved perf_mode right after the first UI frame.
+for g in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do
+	[ -w "$g" ] && printf 'performance\n' > "$g" 2>/dev/null || true
+done
+[ -w /sys/kernel/rcu_expedited ] && printf '1\n' > /sys/kernel/rcu_expedited 2>/dev/null || true
+
 # Keep mmcblk0 read_ahead_kb at Linux's 128 KiB default (exact match to
-# SquashFS -b 128K). Setting 2048 KiB was proven on TG5050 to cause 40x
-# read-amplification on scattered libmali.so mmap faults (boot:video 12.8s
-# vs 0.32s at 128 KiB).
+# SquashFS -b 128K) and sequentially prefetch libmali.so (47 MB) into page
+# cache in parallel with insmod/mount/diatom (matching upstream boot-read.sh).
+[ -r /usr/lib/libmali.so.0.32.0 ] && cat /usr/lib/libmali.so.0.32.0 >/dev/null 2>&1 &
 
 # Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)
 [ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
+[ -w /sys/class/devfreq/1800000.gpu/governor ] && printf 'performance\n' > /sys/class/devfreq/1800000.gpu/governor 2>/dev/null || true
 
 # Start Smart Pro S gamepad daemon immediately
 [ -x /usr/bin/trimui_inputd ] && /usr/bin/trimui_inputd >/tmp/trimui_inputd.log 2>&1 &
