@@ -21,9 +21,7 @@ done
 [ -w /sys/kernel/rcu_expedited ] && printf '1\n' > /sys/kernel/rcu_expedited 2>/dev/null || true
 
 # Keep mmcblk0 read_ahead_kb at Linux's 128 KiB default (exact match to
-# SquashFS -b 128K) and sequentially prefetch libmali.so (47 MB) into page
-# cache in parallel with insmod/mount/diatom (matching upstream boot-read.sh).
-[ -r /usr/lib/libmali.so.0.32.0 ] && cat /usr/lib/libmali.so.0.32.0 >/dev/null 2>&1 &
+# SquashFS -b 128K).
 
 # Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)
 [ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
