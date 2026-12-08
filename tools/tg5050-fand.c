@@ -387,7 +387,8 @@ int main(void)
 				long long tot = rx + tx;
 				long long diff = tot - last_wifi_bytes;
 				last_wifi_bytes = tot;
-				if (diff >= 16384 || ssh_session_active()) {
+				if (diff >= 16384 || ssh_session_active() ||
+				    access("/var/run/hostapd/wlan0", F_OK) == 0) {
 					wifi_idle_s = 0;
 				} else {
 					wifi_idle_s += 30;

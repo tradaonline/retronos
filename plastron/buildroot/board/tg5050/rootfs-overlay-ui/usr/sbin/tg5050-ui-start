@@ -149,24 +149,29 @@ mkfifo /tmp/zyperos_ready
 		/etc/init.d/bluetooth start >/tmp/bt-boot.log 2>&1 &
 	fi
 
-	# Keep bottom-center power LED lit + restore saved Stick LEDs via TrimUI's
-	# /sys/class/led_anim/ kernel driver (static effect 4 = solid ON, 0 = OFF).
+	# Keep bottom-center power LED lit + start Side Lights gauge daemon.
+	# If Quick Overlay Stick LEDs is explicitly ON, let led_anim's static ring
+	# effect drive the sticks; otherwise disable effect_enable so gauge's
+	# frame_hex owns all 23 LEDs (charging bar, low-batt, transfers, L2+R2).
 	if [ -d /sys/class/led_anim ]; then
 		printf '1\n' > /sys/class/led_anim/enable 2>/dev/null || true
-		printf '30\n' > /sys/class/led_anim/max_scale 2>/dev/null || true
-		printf '1\n' > /sys/class/led_anim/effect_enable 2>/dev/null || true
 		if [ -r "$USERDATA_PATH/stick_leds" ] && [ "$(cat "$USERDATA_PATH/stick_leds" 2>/dev/null)" = "on" ]; then
+			printf '30\n' > /sys/class/led_anim/max_scale 2>/dev/null || true
+			printf '1\n' > /sys/class/led_anim/effect_enable 2>/dev/null || true
 			printf '287369 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
 			printf '%s\n' '-1' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
 			printf '1000\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
 			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
 		else
+			printf '60\n' > /sys/class/led_anim/max_scale 2>/dev/null || true
 			printf '000000 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
 			printf '1\n' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
 			printf '100\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
 			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
+			printf '0\n' > /sys/class/led_anim/effect_enable 2>/dev/null || true
 		fi
 	fi
+	[ -x /usr/sbin/gauge ] && /usr/sbin/gauge >/dev/null 2>&1 &
 	[ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
 ) &
 
@@ -194,18 +199,16 @@ mkfifo /tmp/zyperos_ready
 		[ -x /etc/init.d/bluetooth ] && /etc/init.d/bluetooth stop 2>/dev/null || true
 		[ -x /etc/init.d/wpa_supplicant ] && /etc/init.d/wpa_supplicant stop 2>/dev/null || true
 		kill "$(cat /tmp/diatom.pid 2>/dev/null)" 2>/dev/null || true
-		killall trimui_inputd tg5050-fand wpa_supplicant dropbear 2>/dev/null || true
+		killall trimui_inputd tg5050-fand gauge wpa_supplicant hostapd udhcpd dropbear 2>/dev/null || true
 		sleep 0.3
-		killall -9 diatom trimui_inputd tg5050-fand wpa_supplicant dropbear 2>/dev/null || true
+		killall -9 diatom trimui_inputd tg5050-fand gauge wpa_supplicant hostapd udhcpd dropbear 2>/dev/null || true
 		ifconfig wlan0 down 2>/dev/null || true
 		rmmod aic8800_fdrv 2>/dev/null || true
 		rmmod aic8800_bsp 2>/dev/null || true
 		rmmod aic8800_btlpm 2>/dev/null || true
 		if [ -d /sys/class/led_anim ]; then
-			printf '000000 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
-			printf '1\n' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
-			printf '100\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
-			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
+			printf '0\n' > /sys/class/led_anim/effect_enable 2>/dev/null || true
+			printf '000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000\n' > /sys/class/led_anim/frame_hex 2>/dev/null || true
 		fi
 		printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
 		printf '0\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true

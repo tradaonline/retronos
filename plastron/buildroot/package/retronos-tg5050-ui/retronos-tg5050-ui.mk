@@ -57,6 +57,12 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 		$(@D)/tools/tg5050-update.c \
 		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos-update \
 		-lcurl -lcrypto
+	$(TARGET_MAKE_ENV) $(TARGET_CC) -O2 -mcpu=cortex-a55 -Wall -Wextra -Wno-unused-parameter \
+		-std=gnu11 -D_GNU_SOURCE -I$(STAGING_DIR)/usr/include -I$(@D)/src \
+		-L$(STAGING_DIR)/usr/lib -Wl,-rpath-link,$(STAGING_DIR)/usr/lib \
+		$$(find $(@D)/src/p2d -maxdepth 1 -name '*.c' | sort) \
+		$(@D)/src/httpd.c $(@D)/src/captive.c \
+		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/p2d -lz
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/diatom PORT=tg5050 CC="$(TARGET_CC) -mcpu=cortex-a55"
 endef
 
@@ -66,9 +72,10 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos.elf "$$P/zyperos.elf"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/mp4d "$$P/mp4d"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos-update "$$P/zyperos-update"; \
+	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/p2d "$$P/p2d"; \
 	printf '%s\n' "$(RETRONOS_TG5050_VER)" > "$$P/VERSION"; \
 	mkdir -p "$(TARGET_DIR)/etc/zyperos"; \
-	printf 'version %s\nupdate %s\ndevice tg5050\n' "$(RETRONOS_TG5050_VER)" "$(RETRONOS_TG5050_VER)" > "$(TARGET_DIR)/etc/zyperos/system"; \
+	printf 'version %s\nupdate %s\ndevice tg5050\nhas hostapd\n' "$(RETRONOS_TG5050_VER)" "$(RETRONOS_TG5050_VER)" > "$(TARGET_DIR)/etc/zyperos/system"; \
 	$(INSTALL) -D -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/tg5050-fand "$(TARGET_DIR)/usr/sbin/tg5050-fand"; \
 	$(INSTALL) -m 0755 $(@D)/diatom/build/tg5050/diatom "$$P/diatom"; \
 	$(INSTALL) -m 0644 $(@D)/sd/zyperos/bt-alsa.sh "$$P/bt-alsa.sh"; \

@@ -18,16 +18,9 @@ if [ -x "$TARGET_DIR/usr/libexec/bluetooth/bluetoothd" ]; then
 	ln -sf /tmp/bt-state/bluealsa "$TARGET_DIR/var/lib/bluealsa"
 fi
 
-# Wi-Fi scripts for ZyperOS's Settings > Wi-Fi (reusing Plastron's shared scripts
-# with TG5050's userdata path).
+# Wi-Fi scripts for ZyperOS's Settings > Wi-Fi and hotspot (radio mode).
 if [ -x "$TARGET_DIR/usr/sbin/wpa_supplicant" ]; then
-	install -D -m 0755 "$BR2_EXTERNAL_PX2_PATH/board/px2/rootfs-overlay/etc/init.d/wpa_supplicant" \
-		"$TARGET_DIR/etc/init.d/wpa_supplicant"
-	sed -i 's|/mnt/SDCARD/.userdata/pixel2|/mnt/SDCARD/.userdata/tg5050|g' \
-		"$TARGET_DIR/etc/init.d/wpa_supplicant"
-	# Lazy-load AIC8800 Wi-Fi kernel modules on demand when wpa_supplicant starts
-	sed -i '/^start() {/a\	if [ ! -d /sys/class/net/wlan0 ]; then [ -f /lib/modules/5.15.147/aic8800_bsp.ko ] && insmod /lib/modules/5.15.147/aic8800_bsp.ko 2>/dev/null || true; [ -f /lib/modules/5.15.147/aic8800_fdrv.ko ] && insmod /lib/modules/5.15.147/aic8800_fdrv.ko 2>/dev/null || true; i=0; while [ "$i" -lt 25 ] && [ ! -d /sys/class/net/wlan0 ]; do sleep 0.2; i=$((i+1)); done; fi' \
-		"$TARGET_DIR/etc/init.d/wpa_supplicant"
+	[ -f "$TARGET_DIR/etc/init.d/wpa_supplicant" ] && chmod 0755 "$TARGET_DIR/etc/init.d/wpa_supplicant"
 	install -D -m 0755 "$BR2_EXTERNAL_PX2_PATH/board/px2/rootfs-overlay/usr/lib/zyperos/wifi-dhcp" \
 		"$TARGET_DIR/usr/lib/zyperos/wifi-dhcp"
 fi

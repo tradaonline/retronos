@@ -1,0 +1,12 @@
+# Retronos TG5050 (TrimUI Smart Pro S) gauge config (/etc/default/gauge):
+#   - AXP2202 battery & USB charger sysfs
+#   - 23 WS2812 RGB LEDs via /sys/class/led_anim/frame_hex:
+#     LED 0 = bottom center bar, 1-11 = left stick ring, 12-22 = right stick ring
+BATTERY=/sys/class/power_supply/axp2202-battery/capacity
+STATUS=/sys/class/power_supply/axp2202-battery/status
+CHARGER=/sys/class/power_supply/axp2202-usb/online
+MODE=/mnt/SDCARD/.userdata/tg5050/side-lights
+FRAME=/sys/class/led_anim/frame_hex
+FRAME_LEDS=23
+FRAME_LIGHTS="0 1-4,12-15 5-8,16-19 9-11,20-22"
+FRAME_LEVEL=40
