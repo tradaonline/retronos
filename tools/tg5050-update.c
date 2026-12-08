@@ -27,10 +27,12 @@
 #include <time.h>
 #include <unistd.h>
 
+/* Use LAN filesrv during private repo development; switch back to GitHub Releases once public:
+ *   https://github.com/tradaonline/retronos/releases/latest/download/retronos-tg5050-update.txt */
 #define DEFAULT_STABLE_URL \
-	"https://github.com/tradaonline/retronos/releases/latest/download/retronos-tg5050-update.txt"
+	"http://192.168.1.13:8118/files/retronos-tg5050-update.txt"
 #define DEFAULT_TEST_URL \
-	"https://github.com/tradaonline/retronos/releases/latest/download/retronos-tg5050-test-update.txt"
+	"http://192.168.1.13:8118/files/retronos-tg5050-test-update.txt"
 
 #define MANIFEST_NAME_STABLE "retronos-tg5050-update.txt"
 #define MANIFEST_NAME_TEST   "retronos-tg5050-test-update.txt"

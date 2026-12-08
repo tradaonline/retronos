@@ -114,8 +114,9 @@ make -C plastron tg5050-image    # đóng gói retronos-tg5050.img.xz + retronos
 
 #### Cách A — Trực tiếp trên máy cầm tay (không cần PC)
 1. Bật Wi-Fi và vào **MENU → Cập nhật hệ thống** (`System Update`).
-2. Máy tự kiểm tra bản mới từ GitHub Release (`tradaonline/retronos`, tệp `retronos-tg5050-update.txt`), hiện ghi chú thay đổi, tải nối tiếp qua HTTPS, tự kiểm tra `hsqs` + SHA-256 và báo **Khởi động lại ngay** khi xong.
-3. *(Tùy chọn cho dev/mạng LAN)*: đặt URL máy chủ nội bộ (ví dụ `http://192.168.1.10:8000/`) vào `.userdata/tg5050/update/source` để tải bản cập nhật thẳng từ thư mục `plastron/out/` trong LAN.
+2. Mặc định trong giai đoạn phát triển (repo còn private), máy tự kiểm tra manifest qua mạng LAN từ `http://192.168.1.13:8118/files/retronos-tg5050-update.txt` (`TG5050_LAN_DIR=/home/jack/dev/bun/filesrv/files`, được `make -C plastron tg5050-image` tự động đồng bộ sau mỗi lần đóng gói).
+3. Máy hiển thị ghi chú thay đổi, tải nối tiếp `tg5050-ui-rootfs.squashfs`, tự kiểm tra định dạng `hsqs` + SHA-256 và báo **Khởi động lại ngay** khi xong.
+4. *(Tùy chọn đổi nguồn OTA)*: ghi URL manifest hoặc thư mục máy chủ vào `.userdata/tg5050/update/source` (ví dụ URL GitHub Release khi repo đã public).
 
 #### Cách B — 1 lệnh từ PC qua Wi-Fi (nhanh nhất cho dev)
 ```bash
