@@ -57,6 +57,8 @@ endif
 # system alone (make base) has none of ZyperOS's files, and takes what it has.
 ifeq ($(BR2_PACKAGE_BRICK_ROOTSWITCH),y)
 ROOTFS_SQUASHFS_ARGS += -sort $(BR2_EXTERNAL_PX2_PATH)/board/brick/squashfs-sort.txt
+else ifeq ($(BR2_PACKAGE_RETRONOS_TG5050_UI),y)
+ROOTFS_SQUASHFS_ARGS += -sort $(BR2_EXTERNAL_PX2_PATH)/board/tg5050/squashfs-sort.txt
 else ifeq ($(BR2_PACKAGE_USBROLE),y)
 PX2_BOOT_SORT = $(FS_DIR)/squashfs-boot-sort.txt
 define PX2_BOOT_SORT_MAKE

@@ -64,7 +64,7 @@ SPLASH_LIBS = $$($(PKG_CONFIG_HOST_BINARY) --cflags --libs libdrm) -lz -lm
 define SPLASH_INSTALL_FIRST_START
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/splash
 	$(INSTALL) -m 0644 $(SPLASH_PKGDIR)/$(SPLASH_ART)first-start*.bin $(TARGET_DIR)/usr/share/splash/
-	$(INSTALL) -D -m 0644 $(SPLASH_PKGDIR)/$(SPLASH_FRAMES_LIGHT) $(TARGET_DIR)/usr/share/splash/frames-light.bin
+	$(if $(SPLASH_FRAMES_LIGHT),$(INSTALL) -D -m 0644 $(SPLASH_PKGDIR)/$(SPLASH_FRAMES_LIGHT) $(TARGET_DIR)/usr/share/splash/frames-light.bin)
 	$(INSTALL) -m 0644 $(SPLASH_PKGDIR)/glyphs.bin $(TARGET_DIR)/usr/share/splash/
 endef
 endif

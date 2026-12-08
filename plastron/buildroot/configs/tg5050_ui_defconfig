@@ -41,8 +41,13 @@ BR2_PACKAGE_FFMPEG=y
 BR2_PACKAGE_FFMPEG_SWSCALE=y
 # BR2_PACKAGE_FFMPEG_FFMPEG is not set
 
-# Retronos/ZyperOS launcher UI for TG5050
+# Retronos/ZyperOS launcher UI + DRM boot splash for TG5050
 BR2_PACKAGE_RETRONOS_TG5050_UI=y
+BR2_PACKAGE_SPLASH=y
+BR2_PACKAGE_SPLASH_FRAMES="smartpro/frames.bin"
+BR2_PACKAGE_SPLASH_FRAMES_LIGHT=""
+BR2_PACKAGE_SPLASH_PICTURES=""
+BR2_PACKAGE_SPLASH_SLOW="smartpro"
 
 # Wi-Fi (AIC8800): wpa_supplicant + hostapd (File Transfer hotspot) + curl/OpenSSL
 BR2_PACKAGE_WPA_SUPPLICANT=y

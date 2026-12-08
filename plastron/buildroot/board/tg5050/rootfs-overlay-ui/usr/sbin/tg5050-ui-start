@@ -13,6 +13,15 @@ MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
 
 umount -l /mnt 2>/dev/null || true
 
+# Boost microSD read-ahead to 2 MiB (upstream Brick/Pixel 2 rule) for fast
+# sequential SquashFS boot reads and large PSP/Dreamcast ISO/CHD loading.
+[ -w /sys/block/mmcblk0/queue/read_ahead_kb ] && printf '2048\n' > /sys/block/mmcblk0/queue/read_ahead_kb 2>/dev/null || true
+
+# Start animated DRM boot splash IMMEDIATELY (before mali_kbase.ko / SD mount /
+# zyperos.elf) so the user sees live loading feedback instead of a black screen.
+# zyperos.elf signals SIGUSR1 on its first frame for a tear-free DRM handoff.
+[ -x /usr/bin/splash ] && /usr/bin/splash >/dev/null 2>&1 &
+
 # Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)
 [ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
 
@@ -31,15 +40,15 @@ for part in /sys/class/block/mmcblk*p1; do
 	read -r size < "$part/size" 2>/dev/null || continue
 	[ "$start:$size" = 73728:10485760 ] || continue
 	dev="/dev/$name"
-	mount -t vfat -o ro,nosuid,nodev,noexec "$dev" /mnt/SDCARD 2>/dev/null || continue
+	mount -t vfat -o ro,nosuid,nodev,noexec,noatime "$dev" /mnt/SDCARD 2>/dev/null || continue
 	marker=""
 	read -r marker < /mnt/SDCARD/RETROLOG.ID 2>/dev/null || true
-	umount /mnt/SDCARD 2>/dev/null || continue
 	if [ "$marker" = "$MARKER_EXPECTED" ] &&
-	   mount -t vfat -o rw,nosuid,nodev,noexec "$dev" /mnt/SDCARD 2>/dev/null; then
+	   mount -o remount,rw,noatime /mnt/SDCARD 2>/dev/null; then
 		mounted=1
 		break
 	fi
+	umount /mnt/SDCARD 2>/dev/null || true
 done
 
 [ "$mounted" = 1 ] || exit 1
@@ -70,6 +79,18 @@ export ALSA_CONFIG_PATH=/usr/share/alsa/alsa.conf:$USERDATA_PATH/.asoundrc
 		amixer -c 0 sset 'DACL DACR Swap' On >/dev/null 2>&1 || true
 		amixer -c 0 sset 'HPOUT' on >/dev/null 2>&1 || true
 		amixer -c 0 sset 'HPOUT Gain' 5 >/dev/null 2>&1 || true
+	fi
+
+	# Tune Linux VM & page cache for 1 GiB handheld (keep SquashFS/FAT32 dentries
+	# hot, batch SD writes, and enable 256 MiB LZ4 zRAM if kernel supports zram0).
+	[ -w /proc/sys/vm/vfs_cache_pressure ] && printf '50\n' > /proc/sys/vm/vfs_cache_pressure 2>/dev/null || true
+	[ -w /proc/sys/vm/dirty_writeback_centisecs ] && printf '1500\n' > /proc/sys/vm/dirty_writeback_centisecs 2>/dev/null || true
+	[ -w /proc/sys/vm/dirty_expire_centisecs ] && printf '3000\n' > /proc/sys/vm/dirty_expire_centisecs 2>/dev/null || true
+	[ -w /proc/sys/vm/swappiness ] && printf '20\n' > /proc/sys/vm/swappiness 2>/dev/null || true
+	if [ -w /sys/block/zram0/disksize ] && [ -b /dev/zram0 ]; then
+		[ -w /sys/block/zram0/comp_algorithm ] && printf 'lz4\n' > /sys/block/zram0/comp_algorithm 2>/dev/null || true
+		printf '268435456\n' > /sys/block/zram0/disksize 2>/dev/null && \
+			mkswap /dev/zram0 >/dev/null 2>&1 && swapon -p 100 /dev/zram0 2>/dev/null || true
 	fi
 
 	# Start active PWM fan + FN switch daemon
@@ -140,7 +161,7 @@ export ALSA_CONFIG_PATH=/usr/share/alsa/alsa.conf:$USERDATA_PATH/.asoundrc
 
 # Run Retronos/ZyperOS UI in a clean loop handling poweroff/reboot/restart
 (
-	LOG=/mnt/SDCARD/UI.LOG
+	LOG=/tmp/UI.LOG
 	printf '=== Retronos TG5050 UI start ===\n' > "$LOG" 2>&1
 	export SDL_VIDEODRIVER=kmsdrm
 	export SDL_RENDER_DRIVER=opengles2

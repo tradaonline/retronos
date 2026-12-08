@@ -124,6 +124,13 @@ stop() {
 		[ -r "$r/name" ] && [ "$(cat "$r/name" 2>/dev/null)" = "bluetooth" ] && \
 			printf '0\n' > "$r/state" 2>/dev/null || true
 	done
+	# If Wi-Fi is also off, unload AIC8800 modules to free kernel threads & power.
+	if [ ! -r /sys/class/net/wlan0/operstate ] || \
+	   [ "$(cat /sys/class/net/wlan0/operstate 2>/dev/null)" != "up" ]; then
+		rmmod aic8800_btlpm 2>/dev/null || true
+		rmmod aic8800_fdrv 2>/dev/null || true
+		rmmod aic8800_bsp 2>/dev/null || true
+	fi
 }
 
 case "${1:-}" in
