@@ -163,12 +163,11 @@ mkfifo /tmp/zyperos_ready
 			printf '1000\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
 			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
 		else
-			printf '60\n' > /sys/class/led_anim/max_scale 2>/dev/null || true
-			printf '000000 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
-			printf '1\n' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
-			printf '100\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
-			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
 			printf '0\n' > /sys/class/led_anim/effect_enable 2>/dev/null || true
+			printf '0\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
+			printf '000000 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
+			printf '60\n' > /sys/class/led_anim/max_scale 2>/dev/null || true
+			printf '000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 \n' > /sys/class/led_anim/frame_hex 2>/dev/null || true
 		fi
 	fi
 	[ -x /usr/sbin/gauge ] && /usr/sbin/gauge >/dev/null 2>&1 &
