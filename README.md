@@ -7,12 +7,60 @@
 
 # Retronos — TrimUI Smart Pro S (TG5050)
 
-**Retronos** là bản port cá nhân phát triển từ [ZyperOS](https://github.com/tarikbc/ZyperOS) dành riêng cho **TrimUI Smart Pro S (`TG5050` — Allwinner A523/T527, Mali-G57 MC1, màn hình 1280×720 KMSDRM, Wi-Fi 6 / Bluetooth 5.4, quạt PWM chủ động)**. Hệ điều hành chạy **hoàn toàn từ thẻ microSD**, không ghi đè eMMC (tháo thẻ nhớ là máy quay về hệ điều hành gốc).
+**Retronos** là bản hệ điều hành tùy biến phát triển từ [ZyperOS](https://github.com/tarikbc/ZyperOS) tối ưu riêng cho **TrimUI Smart Pro S (`TG5050`)**. Toàn bộ hệ điều hành chạy độc lập trên thẻ nhớ microSD, **không đụng chạm phân vùng eMMC gốc** (tháo thẻ nhớ là máy khởi động lại vào ROM gốc bình thường).
 
-### Tính năng nổi bật trên TG5050
-- **Khởi động nhanh (~15s)**: giữ 1 splash Retronos duy nhất, hoãn nạp Wi-Fi/BT/SSH sang ngay sau khung hình UI đầu tiên qua FIFO `/tmp/zyperos_ready`.
-- **Quick Controls (`HOME`) & công tắc vật lý `FN`**: điều chỉnh Hiệu năng (`Êm ái` / `Cân bằng` / `Hiệu năng cao` — đổi xung CPU/GPU thực tế), Quạt PWM (`Tự động` / mức `0..4`), Wi-Fi, Bluetooth (nhấn `A` bật/tắt nhanh, giữ `A` mở cài đặt chi tiết), Đèn cần gạt (`/sys/class/led_anim/`), Rung phản hồi.
-- **Đầy đủ Tiếng Việt (`vi`)** toàn bộ giao diện & Web File Transfer, 35+ core giả lập, trình phát nhạc MP3/MP4 với ALSA `dmix` 48 kHz.
+---
+
+## Tính năng quan trọng & Cải tiến nổi bật
+
+- **Khởi động nhanh (~15 giây)** với duy nhất 1 màn hình boot **Retronos**: kernel module được strip gọn (`mali_kbase.ko` giảm từ ~30 MB xuống ~1.1 MB), sắp xếp khối đọc SquashFS (`squashfs-sort`), và cơ chế đồng bộ FIFO `/tmp/zyperos_ready` hoãn nạp Wi-Fi/Bluetooth/SSH sang ngay sau khung hình UI đầu tiên để nhường 100% I/O thẻ nhớ & CPU cho giao diện chính.
+- **Tối ưu RAM & Pin tối đa cho game**:
+  - Loại bỏ toàn bộ dịch vụ chạy nền không cần thiết; daemon phần cứng `tg5050-fand` viết bằng **C thuần (< 300 KiB RAM, 0 fork ở trạng thái nghỉ)**.
+  - **Lazy-load Wi-Fi/Bluetooth (`aic8800_*`)**: chỉ nạp driver khi bật mạng; tự động ngắt Wi-Fi & gỡ module sau 10 phút rảnh (khi không có SSH) để tiết kiệm pin và giải phóng kernel threads.
+  - Tinh chỉnh VM page cache (`vfs_cache_pressure=50`, `swappiness=20`, `dirty_writeback_centisecs=1500`) và tự kích hoạt **256 MiB zRAM (LZ4)** nếu kernel hỗ trợ.
+- **Quick Controls Overlay (`HOME`) — mở mọi lúc kể cả đang chơi game**:
+  - 6 ô điều khiển nhanh: **Hiệu năng**, **Quạt tản nhiệt**, **Wi-Fi**, **Bluetooth**, **Đèn cần gạt**, **Rung phản hồi**.
+  - Bấm nhanh `A` trên **Wi-Fi / Bluetooth** để bật/tắt bất đồng bộ (không khựng UI); **giữ `A` (~0.65s)** để nhảy thẳng vào màn hình quét mạng / ghép đôi thiết bị.
+- **3 chế độ Hiệu năng thực tế + đồng bộ 100% với công tắc vật lý `FN`**:
+  - **Êm ái (`quiet`)**: CPU `schedutil` giới hạn trần `1.032 / 1.200 GHz`, GPU `simple_ondemand` trần `400 MHz` — mát máy, tiết kiệm pin, không khựng UI/game 2D.
+  - **Cân bằng (`balanced`)**: CPU `schedutil` (`408 MHz – 1.416 / 2.160 GHz`), GPU `simple_ondemand` (`150 – 888 MHz`).
+  - **Hiệu năng cao (`performance` / gạt `FN`)**: CPU `performance` khóa tối đa `1.416 / 2.160 GHz`, GPU `performance` khóa `888 MHz` cho PSP/Dreamcast/N64.
+- **Hỗ trợ Tiếng Việt đầy đủ (`vi`)**: toàn bộ **2.189 chuỗi** trên giao diện máy, Quick Controls và trang Web File Transfer, font Lexend hiển thị đầy đủ dấu tiếng Việt.
+- **Hệ sinh thái game & giải trí hoàn chỉnh**:
+  - 35+ core giả lập (NES, SNES, GBA, GBC, NDS, PS1, N64, Dreamcast, PSP, Arcade/FBNeo/MAME, PortMaster, PICO-8, OpenBOR...) với autosave/resume, 6 slot lưu, shader CRT/LCD/Sharp-Shimmerless, RetroAchievements.
+  - Trình phát nhạc/video **MP3 / MP4 (`mp4d`)** dùng ALSA `dmix` 48 kHz chia sẻ âm thanh mượt mà với tiếng bấm UI, hỗ trợ phát nền khi duyệt game.
+  - **Web File Transfer** (`http://zyperos.local`) truyền ROM/BIOS/nhạc qua trình duyệt có mã PIN bảo vệ, và **cập nhật OTA qua Wi-Fi** không cần tháo thẻ.
+
+---
+
+## Ưu điểm so với ROM gốc (Stock Firmware) của TrimUI Smart Pro S
+
+| Hạng mục | ROM gốc (Stock) | Retronos (TG5050) |
+|---|---|---|
+| **Cài đặt & an toàn eMMC** | Cài trên eMMC nội bộ | Chạy 100% từ microSD, không động eMMC |
+| **Thời gian khởi động** | ~25–35 giây | **~15 giây**, 1 splash Retronos duy nhất |
+| **Giao diện & trải nghiệm** | Cơ bản, ít tùy biến | UI 60fps hiện đại (Light/Dark, 10 màu nhấn, box art + video preview, Quick Controls `HOME` trong game) |
+| **Ngôn ngữ Tiếng Việt** | Không có / thiếu dấu | **Tiếng Việt 100%** (2.189 chuỗi + Web UI) |
+| **Quản lý RAM & Pin** | Nhiều tiến trình nền, driver Wi-Fi luôn nạp | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800`, tối ưu page cache |
+| **Kiểm soát Hiệu năng & Quạt** | Hạn chế, khó biết xung thực tế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) đồng bộ tức thì với công tắc `FN` |
+| **Chép game & Cập nhật OS** | Chủ yếu phải tháo thẻ nhớ | Web File Transfer qua trình duyệt + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |
+| **Âm thanh Bluetooth & Nhạc** | Hay lỗi đồng bộ nguồn phát | Chuyển đổi loa/tai nghe Bluetooth mượt (`bt-alsa`), nghe nhạc MP3/MP4 ổn định với `dmix` |
+
+---
+
+## Hỗ trợ đầy đủ phần cứng & phím bấm vật lý (TG5050)
+
+| Thành phần | Trạng thái & Chi tiết hỗ trợ |
+|---|---|
+| **CPU & GPU** | Allwinner A523/T527 (4× Cortex-A55 1.416 GHz + 4× Cortex-A55 2.160 GHz) + Mali-G57 MC1 (`888 MHz`, KMSDRM/GBM/EGL/GLES2) |
+| **Màn hình & Độ sáng** | IPS 1280×720 60Hz VSync; khôi phục độ sáng sớm từ `p4 /init`; khóa màn hình (`MENU + L2`) tắt/mở đèn nền ổn định |
+| **Quạt tản nhiệt chủ động** | Điều khiển PWM `/sys/class/hwmon/hwmon0/pwm1` theo đường cong nhiệt độ 3 cảm biến (`thermal_zone0..2`) hoặc chỉnh tay mức `0..4` |
+| **Wi-Fi 6 & Bluetooth 5.4** | AIC8800 (`aic8800_bsp` / `aic8800_fdrv` / BlueSleep LPM), bật/tắt qua sysfs `rfkill`, hỗ trợ tai nghe Bluetooth trong cả UI lẫn game |
+| **Âm thanh** | Loa ngoài stereo, jack tai nghe 3.5mm (tự nhận cắm/rút), âm thanh Bluetooth, ALSA `dmix` 48 kHz + EQ 5 băng tần |
+| **Rung phản hồi (Rumble)** | Motor `pwm-vibrator` (`/dev/input/event1`) hỗ trợ rung trong game (PS1/N64/Dreamcast/GBC) và phản hồi trong Quick Controls |
+| **Đèn LED RGB cần gạt** | Điều khiển chuẩn qua kernel driver `/sys/class/led_anim/` (đổi màu theo accent theme, bật/tắt tức thì, không timeout LEDC) |
+| **Công tắc vật lý `FN`** | Đọc trực tiếp phần cứng `GPIO 363` (active-LOW), tùy chọn 4 chế độ (**Tắt tiếng / Hiệu năng cao / Tắt Wi-Fi / Tắt**) + thông báo OSD đồng bộ với Quick Controls |
+| **Toàn bộ phím bấm vật lý** | D-Pad, 2 cần analog (kèm hiệu chỉnh), `A/B/X/Y`, `L1/L2/R1/R2`, `SELECT`, `START`, `MENU` (mở cài đặt / menu game), `HOME` (mở Quick Controls Overlay), `VOL+ / VOL-`, `POWER` (giữ để tắt máy an toàn), `MENU + L1` (chụp màn hình), `MENU + L2` (khóa màn hình) |
 
 ---
 
