@@ -14,11 +14,13 @@
 #include <dirent.h>
 #include <fcntl.h>
 #include <glob.h>
+#include <signal.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
 
 #define FAN_PWM        "/sys/class/hwmon/hwmon0/pwm1"
@@ -28,6 +30,7 @@
 #define PERF_MODE_FILE "/mnt/SDCARD/.userdata/tg5050/perf_mode"
 #define FAN_MODE_FILE  "/mnt/SDCARD/.userdata/tg5050/fan_mode"
 #define FN_PERF_FLAG   "/tmp/tg5050_fn_perf"
+#define GAME_POWER_FILE "/tmp/tg5050_game_power"
 #define GPU_GOV        "/sys/class/devfreq/1800000.gpu/governor"
 #define GPU_MAX_FREQ   "/sys/class/devfreq/1800000.gpu/max_freq"
 /* TG5050 (A523/T527) proven hardware OPP ceilings (kHz for CPU, Hz for GPU):
@@ -142,24 +145,6 @@ static void wifi_rfkill(int state)
 	closedir(d);
 }
 
-static int get_dac_vol(void)
-{
-	FILE *fp = popen("amixer -c 0 cget name='DAC Volume' 2>/dev/null", "r");
-	char line[256];
-	int vol = -1;
-
-	if (!fp) return -1;
-	while (fgets(line, sizeof line, fp)) {
-		char *p = strstr(line, ": values=");
-		if (p) {
-			vol = atoi(p + 9);
-			break;
-		}
-	}
-	pclose(fp);
-	return vol;
-}
-
 static void run_cmd(const char *cmd)
 {
 	int rc = system(cmd);
@@ -212,20 +197,12 @@ static void unload_wifi_if_idle(void)
 enum { FN_NONE = 0, FN_MUTE, FN_PERF, FN_WIFI };
 
 static int fn_active = FN_NONE;
-static int saved_vol = 45;
 static bool perf_on = false;
 
 static void apply_fn_off(void)
 {
-	char cmd[128];
-
 	if (fn_active == FN_MUTE) {
 		run_cmd("amixer -c 0 cset name='SPK Switch' on >/dev/null 2>&1");
-		if (saved_vol > 0) {
-			snprintf(cmd, sizeof cmd,
-			         "amixer -c 0 cset name='DAC Volume' %d >/dev/null 2>&1", saved_vol);
-			run_cmd(cmd);
-		}
 	} else if (fn_active == FN_PERF) {
 		perf_on = false;
 		write_file_create(FN_PERF_FLAG, "0\n");
@@ -239,9 +216,8 @@ static void apply_fn_off(void)
 static void apply_fn_on(int mode)
 {
 	if (mode == FN_MUTE) {
-		int v = get_dac_vol();
-		if (v > 0) saved_vol = v;
-		run_cmd("amixer -c 0 cset name='DAC Volume' 0 >/dev/null 2>&1");
+		/* Speaker hardware switch; zyperos/diatom plat_mute_poll handles DAC Volume,
+		 * headphone/Bluetooth mute, SETMUTE and saved cur_vol cleanly without conflict. */
 		run_cmd("amixer -c 0 cset name='SPK Switch' off >/dev/null 2>&1");
 		fn_active = FN_MUTE;
 	} else if (mode == FN_PERF) {
@@ -268,17 +244,23 @@ static int read_fn_mode(void)
 
 int main(void)
 {
-	int cur_pwm = -1, cur_eff = -1; /* 0 quiet, 1 balanced, 2 performance */
+	int cur_pwm = -1, cur_eff = -1; /* 0 quiet, 2 performance */
 	unsigned tick = 0;
 	long long last_wifi_bytes = 0;
 	int wifi_idle_s = 0;
+	sigset_t usr1_set;
+
+	sigemptyset(&usr1_set);
+	sigaddset(&usr1_set, SIGUSR1);
+	sigprocmask(SIG_BLOCK, &usr1_set, NULL);
 
 	if (access("/sys/class/gpio/gpio" FN_GPIO, F_OK) != 0)
 		write_str("/sys/class/gpio/export", FN_GPIO "\n");
 	write_file_create(FN_PERF_FLAG, "0\n");
+	write_file_create(GAME_POWER_FILE, "idle\n");
 
 	for (;;) {
-		/* 1. Poll FN switch every 1s (GPIO 363 is active-LOW: 0=ON, 1=OFF) */
+		/* 1. Poll FN switch (GPIO 363 is active-LOW: 0=ON, 1=OFF) */
 		char sw[8];
 		if (read_line(FN_VAL, sw, sizeof sw)) {
 			int mode = read_fn_mode();
@@ -286,42 +268,42 @@ int main(void)
 				if (fn_active != mode) {
 					if (fn_active != FN_NONE) apply_fn_off();
 					apply_fn_on(mode);
-				} else if (fn_active == FN_MUTE && (tick % 2) == 0) {
-					int v = get_dac_vol();
-					if (v > 0) {
-						saved_vol = v;
-						run_cmd("amixer -c 0 cset name='DAC Volume' 0 >/dev/null 2>&1");
-						run_cmd("amixer -c 0 cset name='SPK Switch' off >/dev/null 2>&1");
-					}
 				}
 			} else if (fn_active != FN_NONE) {
 				apply_fn_off();
 			}
 		}
 
-		/* 2. Apply performance profile immediately on any change (every 1s):
-		 *    - performance: CPU performance @ full clocks, GPU performance @ 888 MHz
-		 *    - balanced:    CPU schedutil   @ full clocks, GPU simple_ondemand @ 888 MHz
-		 *    - quiet:       CPU schedutil   @ 1.03/1.20 GHz cap, GPU simple_ondemand @ 400 MHz */
+		/* 2. Apply performance profile (woken instantaneously by SIGUSR1 from Diatom/UI):
+		 *    - FN forcing Performance or user 'performance': CPU/GPU performance @ full clocks
+		 *    - User 'quiet': always capped to Quiet clocks (even for 3D games)
+		 *    - User 'balanced' (Smart Balanced):
+		 *        * Shelf / Menu / 2D light|medium games -> Quiet (1.03/1.20 GHz, GPU 400 MHz)
+		 *        * 3D / heavy ('full') games or Fast Forward -> Performance (2.16 GHz, GPU 888 MHz) */
 		{
-			char pbuf[32];
-			int eff = 1; /* balanced */
+			char pbuf[32], gbuf[32] = "idle";
+			int mode = 1; /* balanced */
+			int eff;
 
 			if (read_line(PERF_MODE_FILE, pbuf, sizeof pbuf)) {
-				if (strcmp(pbuf, "quiet") == 0) eff = 0;
-				else if (strcmp(pbuf, "performance") == 0) eff = 2;
+				if (strcmp(pbuf, "quiet") == 0) mode = 0;
+				else if (strcmp(pbuf, "performance") == 0) mode = 2;
 			}
-			if (perf_on) eff = 2;
+			if (perf_on || mode == 2) {
+				eff = 2;
+			} else if (mode == 0) {
+				eff = 0;
+			} else {
+				read_line(GAME_POWER_FILE, gbuf, sizeof gbuf);
+				eff = strcmp(gbuf, "full") == 0 ? 2 : 0;
+			}
 			if (eff != cur_eff) {
 				if (eff == 2) {
 					set_cpu_profile("performance", false);
 					set_gpu_profile("performance", FULL_GPU_MAX);
-				} else if (eff == 0) {
+				} else {
 					set_cpu_profile("schedutil", true);
 					set_gpu_profile("simple_ondemand", QUIET_GPU_MAX);
-				} else {
-					set_cpu_profile("schedutil", false);
-					set_gpu_profile("simple_ondemand", FULL_GPU_MAX);
 				}
 				cur_eff = eff;
 			}
@@ -406,8 +388,11 @@ int main(void)
 			}
 		}
 
-		tick++;
-		sleep(1);
+		{
+			struct timespec ts = { .tv_sec = 1, .tv_nsec = 0 };
+			int sig = sigtimedwait(&usr1_set, NULL, &ts);
+			if (sig != SIGUSR1) tick++;
+		}
 	}
 	return 0;
 }

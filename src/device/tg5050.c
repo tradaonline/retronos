@@ -19,5 +19,7 @@
 #define RK_CHARGER_ONLINE "/sys/class/power_supply/axp2202-usb/online"
 #define RK_JACK           1
 #define RK_WIFI_BUILTIN   1
+#define RK_FN_SWITCH      1
+#define RK_TG5050_POWER   1
 
 #include "pixel2.c"

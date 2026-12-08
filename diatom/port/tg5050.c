@@ -10,6 +10,7 @@
 #define BACKLIGHT        "/sys/class/backlight/backlight0/brightness"
 #define GAIN_CTL         "DAC Volume"
 #define RK_AUTO_GAIN_SCALE 1
+#define RK_TG5050_POWER    1
 #define RK_FB_FORMAT     DRM_FORMAT_XRGB8888
 
 #include "pixel2.c"
