@@ -60,14 +60,15 @@ url tg5050-ui-rootfs.squashfs
 note Retronos $VER cho TrimUI Smart Pro S (TG5050)
 note Khởi động nhanh ~5.1s, RAM trống 807 MB, Tiếng Việt 100%, cấu hình HD cho Mali-G57
 EOF
+cp -f "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt"
 
-ls -lh "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt"
+ls -lh "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt"
 cat "$OUT_DIR/SHA256SUMS"
 
 # Sync release & OTA assets to local LAN filesrv when available (for private-repo dev OTA)
 LAN_DIR="${TG5050_LAN_DIR:-/home/jack/dev/bun/filesrv/files}"
 if [ -d "$LAN_DIR" ]; then
-	cp -f "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt" "$LAN_DIR/"
+	cp -f "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt" "$LAN_DIR/"
 	echo "tg5050-image: synced OTA & release assets to $LAN_DIR (http://192.168.1.13:8118/files/retronos-tg5050-update.txt)"
 fi
 
