@@ -38,6 +38,7 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 		$(@D)/src/device/td_model.c \
 		$(@D)/src/device/smartpro_model.c \
 		$(@D)/src/device/pixel2_coreopts.c \
+		$(@D)/src/device/tg5050_coreopts.c \
 		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos.elf \
 		-lSDL2 -lSDL2_image -lSDL2_ttf -lsqlite3 -lz -llzma -lasound -lpthread -lm
 	$(TARGET_MAKE_ENV) $(TARGET_CC) -O2 -mcpu=cortex-a55 -Wall -Wextra -Wno-unused-parameter \
