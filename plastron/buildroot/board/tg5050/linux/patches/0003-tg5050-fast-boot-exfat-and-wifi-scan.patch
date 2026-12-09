@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Retronos <jack@techup.vn>
+Subject: [PATCH] tg5050: batch exFAT allocation bitmap read and defer unpowered SDIO scan at boot
+
+1. Batch sb_breadahead() for exFAT allocation bitmap sectors via blk_plug
+   (from upstream Brick patch 0034).
+2. Skip scanning the unpowered SDIO Wi-Fi slot (sdc1) during kernel boot until
+   aic8800_bsp powers the chip and calls sunxi_mmc_rescan_card().
+---
+--- a/fs/exfat/balloc.c	2026-12-09 23:06:17.366101529 +0700
++++ b/fs/exfat/balloc.c	2026-12-09 23:50:16.257455402 +0700
+@@ -48,6 +48,7 @@
+ static int exfat_allocate_bitmap(struct super_block *sb,
+ 		struct exfat_dentry *ep)
+ {
++	struct blk_plug plug;
+ 	struct exfat_sb_info *sbi = EXFAT_SB(sb);
+ 	long long map_size;
+ 	unsigned int i, need_map_size;
+@@ -75,6 +76,10 @@
+ 		return -ENOMEM;
+ 
+ 	sector = exfat_cluster_to_sector(sbi, sbi->map_clu);
++	blk_start_plug(&plug);
++	for (i = 0; i < sbi->map_sectors; i++)
++		sb_breadahead(sb, sector + i);
++	blk_finish_plug(&plug);
+ 	for (i = 0; i < sbi->map_sectors; i++) {
+ 		sbi->vol_amap[i] = sb_bread(sb, sector + i);
+ 		if (!sbi->vol_amap[i]) {
+
+--- a/bsp/drivers/mmc/sunxi-mmc.h	2026-12-09 23:06:12.506667664 +0700
++++ b/bsp/drivers/mmc/sunxi-mmc.h	2026-12-09 23:50:16.257519362 +0700
+@@ -449,6 +449,7 @@
+ 	int ferror;
+ 
+ 	u32 power_on;
++	bool scan_when_asked;
+ 	u32 time_pwroff_ms;
+ 
+ 	/* pinctrl handles */
+
+--- a/bsp/drivers/mmc/sunxi-mmc.c	2026-12-09 23:06:12.506667664 +0700
++++ b/bsp/drivers/mmc/sunxi-mmc.c	2026-12-09 23:50:16.257851293 +0700
+@@ -3188,6 +3188,9 @@
+ 	int gpio_val = 0;
+ 	struct sunxi_mmc_host *host = mmc_priv(mmc);
+ 
++	if (host->scan_when_asked)
++		return 0;
++
+ 	if (!(mmc->caps & MMC_CAP_NEEDS_POLL)
+ 		|| !(host->ctl_spec_cap & SUNXI_DIS_KER_NAT_CD))
+ 		return mmc_gpio_get_cd(mmc);
+@@ -4326,6 +4329,10 @@
+ 
+ 	mmc_of_parse(mmc);
+ 	sunxi_mmc_extra_of_parse(mmc);
++	if (of_property_read_bool(pdev->dev.of_node, "retronos,scan-when-asked") ||
++	    ((mmc->caps2 & MMC_CAP2_NO_SD) && (mmc->caps2 & MMC_CAP2_NO_MMC) &&
++	     !(mmc->caps & MMC_CAP_NONREMOVABLE) && mmc_gpio_get_cd(mmc) < 0))
++		host->scan_when_asked = true;
+ 
+ 	if (host->sunxi_caps3 & MMC_SUNXI_CAP3_RDPST) {
+ 		host->mrq_slot[MRQ_SYNC] = host->mrq_slot[MRQ_ASYNC] = NULL;
+
+--- a/bsp/drivers/mmc/sunxi-mmc-export.c	2026-12-09 23:06:12.505809904 +0700
++++ b/bsp/drivers/mmc/sunxi-mmc-export.c	2026-12-09 23:50:16.257999459 +0700
+@@ -62,6 +62,7 @@
+ 		return;
+ 	}
+ 
++	sunxi_hosts[id]->scan_when_asked = false;
+ 	mmc_detect_change(sunxi_hosts[id]->mmc, 0);
+ }
+ EXPORT_SYMBOL_GPL(sunxi_mmc_rescan_card);

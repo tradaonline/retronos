@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Retronos <jack@techup.vn>
+Subject: [PATCH] tg5050: point AIC8800 firmware path to /lib/firmware and fix focaltech include
+
+Retronos TG5050 stages AIC8800 firmware under /lib/firmware/aic8800{dc,d80}/
+instead of Android's /vendor/etc/firmware, and out-of-tree Kbuild (O=...)
+needs -I$(src)/focaltech_flash for fw_sample.i.
+---
+ bsp/drivers/input/ctp/focaltech_touch/Makefile               | 2 ++
+ bsp/drivers/net/wireless/aic8800/sdio/aic8800_bsp/Makefile   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/bsp/drivers/input/ctp/focaltech_touch/Makefile b/bsp/drivers/input/ctp/focaltech_touch/Makefile
+index 1111111..2222222 100644
+--- a/bsp/drivers/input/ctp/focaltech_touch/Makefile
++++ b/bsp/drivers/input/ctp/focaltech_touch/Makefile
+@@ -1,5 +1,7 @@
+ # Makefile for the focaltech touchscreen drivers.
+ 
++ccflags-y += -I$(src)/focaltech_flash
++
+ 
+ 
+ obj-$(CONFIG_TOUCHSCREEN_FTS) += focaltech_tp.o
+diff --git a/bsp/drivers/net/wireless/aic8800/sdio/aic8800_bsp/Makefile b/bsp/drivers/net/wireless/aic8800/sdio/aic8800_bsp/Makefile
+index 1111111..2222222 100644
+--- a/bsp/drivers/net/wireless/aic8800/sdio/aic8800_bsp/Makefile
++++ b/bsp/drivers/net/wireless/aic8800/sdio/aic8800_bsp/Makefile
+@@ -1,6 +1,6 @@
+ CONFIG_SDIO_SUPPORT := y
+ CONFIG_SDIO_PWRCTRL := y
+-CONFIG_AIC_FW_PATH = "/vendor/etc/firmware"
++CONFIG_AIC_FW_PATH = "/lib/firmware"
+ #CONFIG_AIC_FW_PATH = "/lib/firmware/aic8800"
+ export CONFIG_AIC_FW_PATH
+ ccflags-y += -DCONFIG_AIC_FW_PATH=\"$(CONFIG_AIC_FW_PATH)\"

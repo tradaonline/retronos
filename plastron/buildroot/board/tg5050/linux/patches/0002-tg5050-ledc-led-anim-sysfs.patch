@@ -1,0 +1,417 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Retronos <jack@techup.vn>
+Subject: [PATCH] tg5050: add /sys/class/led_anim sysfs interface and clean shutdown to ledc-sunxi
+
+Exposes frame_hex, enable, max_scale, effect_enable, effect_lr and related
+controls under /sys/class/led_anim so gauge and Quick Overlay work identically
+on the open REG-Linux 5.15.147 kernel without vendor out-of-tree led_anim.
+---
+--- a/bsp/drivers/ledc/ledc-sunxi.h	2026-12-09 23:06:12.503951405 +0700
++++ b/bsp/drivers/ledc/ledc-sunxi.h	2026-12-09 23:50:16.253755273 +0700
+@@ -180,6 +180,15 @@
+ 	struct regulator *regulator;
+ 	struct reset_control *reset;
+ 	u32 regs_backup[ARRAY_SIZE(sunxi_led_regs_offset)];
++	/* TrimUI /sys/class/led_anim compatibility state */
++	bool anim_enable;
++	u32 anim_max_scale;
++	bool anim_effect_enable;
++	u32 anim_effect_lr;
++	u32 anim_effect_rgb_lr;
++	int anim_effect_cycles_lr;
++	u32 anim_effect_duration_lr;
++	u32 anim_frames[23];
+ };
+ 
+ enum {
+
+--- a/bsp/drivers/ledc/ledc-sunxi.c	2026-12-09 23:06:12.503951405 +0700
++++ b/bsp/drivers/ledc/ledc-sunxi.c	2026-12-09 23:50:16.253997504 +0700
+@@ -29,6 +29,7 @@
+ #include <linux/delay.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/reset.h>
++#include <linux/ctype.h>
+ 
+ #if IS_ENABLED(CONFIG_PM)
+ #include <linux/pm.h>
+@@ -47,6 +48,7 @@
+ static u32 debug_mask = 1;
+ static struct sunxi_led *sunxi_led_global;
+ static struct class *led_class;
++static struct class *led_anim_class;
+ 
+ #define sunxi_slave_id(d, s) (((d)<<16) | (s))
+ 
+@@ -1775,6 +1777,322 @@
+ 	}
+ }
+ 
++#define LED_ANIM_FRAMES_MAX 23
++
++static u32 led_anim_pack_rgb(u32 rgb, u32 scale, bool enabled)
++{
++	u32 r, g, b;
++
++	if (!enabled || !scale)
++		return 0;
++	r = min_t(u32, (((rgb >> 16) & 0xff) * scale) / 100, 255);
++	g = min_t(u32, (((rgb >> 8) & 0xff) * scale) / 100, 255);
++	b = min_t(u32, ((rgb & 0xff) * scale) / 100, 255);
++	return (g << 16) | (r << 8) | b;
++}
++
++static int led_anim_flush_locked(struct sunxi_led *led)
++{
++	u32 i, count;
++	unsigned long flags;
++	int err, ret;
++
++	if (!led || !led->data || !led->led_count)
++		return -ENODEV;
++	count = led->led_count;
++	spin_lock_irqsave(&led->lock, flags);
++	for (i = 0; i < count; i++) {
++		u32 rgb = i < LED_ANIM_FRAMES_MAX ? led->anim_frames[i] : 0;
++
++		if (led->anim_effect_enable && led->anim_effect_lr == 4 && i > 0)
++			rgb = led->anim_effect_rgb_lr;
++		led->data[i] = led_anim_pack_rgb(rgb, led->anim_max_scale, led->anim_enable);
++	}
++	led->length = count;
++	spin_unlock_irqrestore(&led->lock, flags);
++
++	if (led->length > SUNXI_LEDC_FIFO_DEPTH) {
++		err = sunxi_ledc_dma_get(led);
++		if (err)
++			return err;
++	}
++	sunxi_ledc_trans_data(led);
++	ret = sunxi_ledc_complete(led);
++	if (led->length > SUNXI_LEDC_FIFO_DEPTH)
++		sunxi_ledc_dma_put(led);
++	return ret;
++}
++
++static int led_anim_parse_hex24(const char **pp, const char *end, u32 *out)
++{
++	const char *p = *pp;
++	u32 v = 0;
++	int k;
++
++	while (p < end && isspace(*p))
++		p++;
++	if (p >= end)
++		return 0;
++	for (k = 0; k < 6; k++) {
++		int d = (p + k < end) ? hex_to_bin(p[k]) : -1;
++
++		if (d < 0)
++			return -EINVAL;
++		v = (v << 4) | d;
++	}
++	p += 6;
++	if (p < end && !isspace(*p))
++		return -EINVAL;
++	*pp = p;
++	*out = v;
++	return 1;
++}
++
++static ssize_t anim_enable_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%d\n", led && led->anim_enable ? 1 : 0);
++}
++
++static ssize_t anim_enable_store(struct class *c, struct class_attribute *a,
++				 const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	int val, ret;
++
++	if (!led)
++		return -ENODEV;
++	if (kstrtoint(buf, 10, &val))
++		return -EINVAL;
++	mutex_lock(&led->mutex_lock);
++	led->anim_enable = val != 0;
++	ret = led_anim_flush_locked(led);
++	mutex_unlock(&led->mutex_lock);
++	return ret < 0 ? ret : count;
++}
++
++static ssize_t anim_max_scale_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%u\n", led ? led->anim_max_scale : 0);
++}
++
++static ssize_t anim_max_scale_store(struct class *c, struct class_attribute *a,
++				    const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	u32 val;
++	int ret;
++
++	if (!led)
++		return -ENODEV;
++	if (kstrtou32(buf, 10, &val))
++		return -EINVAL;
++	if (val > 100)
++		val = 100;
++	mutex_lock(&led->mutex_lock);
++	led->anim_max_scale = val;
++	ret = led_anim_flush_locked(led);
++	mutex_unlock(&led->mutex_lock);
++	return ret < 0 ? ret : count;
++}
++
++static ssize_t anim_frame_hex_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	ssize_t n = 0;
++	u32 i;
++
++	if (!led)
++		return -ENODEV;
++	mutex_lock(&led->mutex_lock);
++	for (i = 0; i < LED_ANIM_FRAMES_MAX && n < PAGE_SIZE - 8; i++) {
++		u32 rgb = led->anim_frames[i];
++
++		if (led->anim_effect_enable && led->anim_effect_lr == 4 && i > 0)
++			rgb = led->anim_effect_rgb_lr;
++		n += scnprintf(buf + n, PAGE_SIZE - n, "%06X ", rgb & 0xffffff);
++	}
++	if (n < PAGE_SIZE - 1)
++		buf[n++] = '\n';
++	mutex_unlock(&led->mutex_lock);
++	return n;
++}
++
++static ssize_t anim_frame_hex_store(struct class *c, struct class_attribute *a,
++				    const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	const char *p = buf, *end = buf + count;
++	u32 tmp[LED_ANIM_FRAMES_MAX];
++	u32 n = 0;
++	int ret;
++
++	if (!led)
++		return -ENODEV;
++	memset(tmp, 0, sizeof(tmp));
++	while (n < LED_ANIM_FRAMES_MAX) {
++		u32 v = 0;
++		int got = led_anim_parse_hex24(&p, end, &v);
++
++		if (got < 0)
++			return got;
++		if (got == 0)
++			break;
++		tmp[n++] = v;
++	}
++	mutex_lock(&led->mutex_lock);
++	memcpy(led->anim_frames, tmp, sizeof(tmp));
++	ret = led_anim_flush_locked(led);
++	mutex_unlock(&led->mutex_lock);
++	return ret < 0 ? ret : count;
++}
++
++static ssize_t anim_effect_enable_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%d\n", led && led->anim_effect_enable ? 1 : 0);
++}
++
++static ssize_t anim_effect_enable_store(struct class *c, struct class_attribute *a,
++					const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	int val, ret;
++
++	if (!led)
++		return -ENODEV;
++	if (kstrtoint(buf, 10, &val))
++		return -EINVAL;
++	mutex_lock(&led->mutex_lock);
++	led->anim_effect_enable = val != 0;
++	ret = led_anim_flush_locked(led);
++	mutex_unlock(&led->mutex_lock);
++	return ret < 0 ? ret : count;
++}
++
++static ssize_t anim_effect_lr_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%u\n", led ? led->anim_effect_lr : 0);
++}
++
++static ssize_t anim_effect_lr_store(struct class *c, struct class_attribute *a,
++				    const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	u32 val;
++	int ret;
++
++	if (!led)
++		return -ENODEV;
++	if (kstrtou32(buf, 10, &val))
++		return -EINVAL;
++	mutex_lock(&led->mutex_lock);
++	led->anim_effect_lr = val;
++	ret = led_anim_flush_locked(led);
++	mutex_unlock(&led->mutex_lock);
++	return ret < 0 ? ret : count;
++}
++
++static ssize_t anim_effect_rgb_hex_lr_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%06X \n", led ? (led->anim_effect_rgb_lr & 0xffffff) : 0);
++}
++
++static ssize_t anim_effect_rgb_hex_lr_store(struct class *c, struct class_attribute *a,
++					    const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	const char *p = buf;
++	u32 v = 0;
++	int got, ret;
++
++	if (!led)
++		return -ENODEV;
++	got = led_anim_parse_hex24(&p, buf + count, &v);
++	if (got <= 0)
++		return -EINVAL;
++	mutex_lock(&led->mutex_lock);
++	led->anim_effect_rgb_lr = v;
++	ret = led->anim_effect_enable ? led_anim_flush_locked(led) : 0;
++	mutex_unlock(&led->mutex_lock);
++	return ret < 0 ? ret : count;
++}
++
++static ssize_t anim_effect_cycles_lr_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%d\n", led ? led->anim_effect_cycles_lr : 0);
++}
++
++static ssize_t anim_effect_cycles_lr_store(struct class *c, struct class_attribute *a,
++					   const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	int val;
++
++	if (!led)
++		return -ENODEV;
++	if (kstrtoint(buf, 10, &val))
++		return -EINVAL;
++	mutex_lock(&led->mutex_lock);
++	led->anim_effect_cycles_lr = val;
++	mutex_unlock(&led->mutex_lock);
++	return count;
++}
++
++static ssize_t anim_effect_duration_lr_show(struct class *c, struct class_attribute *a, char *buf)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	return scnprintf(buf, PAGE_SIZE, "%u\n", led ? led->anim_effect_duration_lr : 0);
++}
++
++static ssize_t anim_effect_duration_lr_store(struct class *c, struct class_attribute *a,
++					     const char *buf, size_t count)
++{
++	struct sunxi_led *led = sunxi_led_global;
++	u32 val;
++
++	if (!led)
++		return -ENODEV;
++	if (kstrtou32(buf, 10, &val))
++		return -EINVAL;
++	mutex_lock(&led->mutex_lock);
++	led->anim_effect_duration_lr = val;
++	mutex_unlock(&led->mutex_lock);
++	return count;
++}
++
++static struct class_attribute led_anim_attrs[] = {
++	__ATTR(enable, 0644, anim_enable_show, anim_enable_store),
++	__ATTR(max_scale, 0644, anim_max_scale_show, anim_max_scale_store),
++	__ATTR(frame_hex, 0644, anim_frame_hex_show, anim_frame_hex_store),
++	__ATTR(effect_enable, 0644, anim_effect_enable_show, anim_effect_enable_store),
++	__ATTR(effect_lr, 0644, anim_effect_lr_show, anim_effect_lr_store),
++	__ATTR(effect_rgb_hex_lr, 0644, anim_effect_rgb_hex_lr_show, anim_effect_rgb_hex_lr_store),
++	__ATTR(effect_cycles_lr, 0644, anim_effect_cycles_lr_show, anim_effect_cycles_lr_store),
++	__ATTR(effect_duration_lr, 0644, anim_effect_duration_lr_show, anim_effect_duration_lr_store),
++};
++
++static void led_anim_node_init(void)
++{
++	int i, err;
++
++	for (i = 0; i < ARRAY_SIZE(led_anim_attrs); i++) {
++		err = class_create_file(led_anim_class, &led_anim_attrs[i]);
++		if (err) {
++			LED_ERR("led_anim class_create_file() failed!\n");
++			while (i--)
++				class_remove_file(led_anim_class, &led_anim_attrs[i]);
++			class_destroy(led_anim_class);
++			led_anim_class = NULL;
++			return;
++		}
++	}
++}
++
+ static int sunxi_led_probe(struct platform_device *pdev)
+ {
+ 	int err;
+@@ -1877,6 +2195,14 @@
+ 	led_node_init();
+ 
+ 	mutex_init(&led->mutex_lock);
++	led->anim_enable = true;
++	led->anim_max_scale = 60;
++
++	led_anim_class = class_create(THIS_MODULE, "led_anim");
++	if (!IS_ERR(led_anim_class))
++		led_anim_node_init();
++	else
++		led_anim_class = NULL;
+ 
+ 	dprintk(DEBUG_INIT, "finish\n");
+ 	return 0;
+@@ -1916,6 +2242,10 @@
+ 
+ 	mutex_destroy(&led->mutex_lock);
+ 
++	if (led_anim_class) {
++		class_destroy(led_anim_class);
++		led_anim_class = NULL;
++	}
+ 	class_destroy(led_class);
+ 
+ #ifdef CONFIG_DEBUG_FS
+@@ -2093,9 +2423,22 @@
+ 	{},
+ };
+ 
++static void sunxi_led_shutdown(struct platform_device *pdev)
++{
++	struct sunxi_led *led = platform_get_drvdata(pdev);
++
++	if (!led)
++		return;
++	mutex_lock(&led->mutex_lock);
++	led->anim_enable = false;
++	led_anim_flush_locked(led);
++	mutex_unlock(&led->mutex_lock);
++}
++
+ static struct platform_driver sunxi_led_driver = {
+ 	.probe		= sunxi_led_probe,
+ 	.remove		= sunxi_led_remove,
++	.shutdown	= sunxi_led_shutdown,
+ 	.driver		= {
+ 		.name	= "sunxi-leds",
+ 		.owner	= THIS_MODULE,
