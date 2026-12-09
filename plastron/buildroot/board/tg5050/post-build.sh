@@ -41,8 +41,8 @@ fi
 # Strip DWARF debug info from vendor kernel modules (mali_kbase.ko shrinks from
 # ~30 MiB to ~1.5 MiB while preserving all kernel symbols/relocations).
 STRIP="$HOST_DIR/bin/aarch64-buildroot-linux-gnu-strip"
-if [ -x "$STRIP" ] && [ -d "$TARGET_DIR/lib/modules/5.15.147" ]; then
-	for ko in "$TARGET_DIR"/lib/modules/5.15.147/*.ko; do
+if [ -x "$STRIP" ]; then
+	for ko in "$TARGET_DIR"/lib/modules/5.15.147*/*.ko; do
 		[ -f "$ko" ] && "$STRIP" --strip-debug "$ko" 2>/dev/null || true
 	done
 fi

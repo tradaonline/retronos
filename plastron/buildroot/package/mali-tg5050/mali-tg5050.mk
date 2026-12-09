@@ -7,6 +7,7 @@
 MALI_TG5050_VERSION = 0.32.0
 MALI_TG5050_SITE = /tg5050-blobs
 MALI_TG5050_SITE_METHOD = local
+MALI_TG5050_PLASTRON_INPUTS = $(wildcard /tg5050-kmods/*.ko)
 MALI_TG5050_LICENSE = PROPRIETARY
 MALI_TG5050_REDISTRIBUTE = NO
 MALI_TG5050_INSTALL_STAGING = YES
@@ -44,8 +45,16 @@ endef
 
 define MALI_TG5050_INSTALL_TARGET_CMDS
 	$(call MALI_TG5050_INSTALL_LIBS,$(TARGET_DIR))
-	mkdir -p $(TARGET_DIR)/lib/modules/5.15.147 $(TARGET_DIR)/lib/firmware
-	cp -a $(@D)/modules/5.15.147/*.ko $(TARGET_DIR)/lib/modules/5.15.147/
+	rm -rf $(TARGET_DIR)/lib/modules/5.15.147 \
+		$(TARGET_DIR)/lib/modules/5.15.147-stock \
+		$(TARGET_DIR)/lib/modules/5.15.147-retronos
+	mkdir -p $(TARGET_DIR)/lib/modules/5.15.147-stock $(TARGET_DIR)/lib/firmware
+	cp -a $(@D)/modules/5.15.147/*.ko $(TARGET_DIR)/lib/modules/5.15.147-stock/
+	if [ -d /tg5050-kmods ]; then \
+		mkdir -p $(TARGET_DIR)/lib/modules/5.15.147-retronos; \
+		cp -a /tg5050-kmods/*.ko $(TARGET_DIR)/lib/modules/5.15.147-retronos/; \
+	fi
+	ln -sfn /run/kmods $(TARGET_DIR)/lib/modules/5.15.147
 	cp -a $(@D)/firmware/* $(TARGET_DIR)/lib/firmware/
 	$(INSTALL) -D -m 0755 $(@D)/bin/trimui_inputd $(TARGET_DIR)/usr/bin/trimui_inputd
 	$(INSTALL) -D -m 0755 $(@D)/bin/aic_hciattach $(TARGET_DIR)/usr/bin/aic_hciattach
