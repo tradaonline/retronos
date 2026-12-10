@@ -27,10 +27,14 @@ const dev_default dev_coreopts_tg5050[] = {
 	{ "coreopt.PS1.pcsx_rearmed_analog_combo", "l3+r3" },
 	/* 3DO (Opera): offload DSP to its own CPU core. */
 	{ "coreopt..opera_dsp_threaded", "enabled" },
-	/* PSP (PPSSPP): 2x internal resolution (960x544) with OpenGL ES, JIT,
+	/* PSP (PPSSPP): 2x internal resolution (960x544) with Vulkan, JIT,
 	 * fast memory, hardware transform, software skinning, lazy texture
-	 * caching, medium splines, and 4x anisotropic filtering on Mali-G57. */
-	{ "coreopt.PSP.ppsspp_backend",                       "opengl" },
+	 * caching, medium splines, and 4x anisotropic filtering on Mali-G57.
+	 * Vulkan, as the stock firmware's PPSSPP offers it: God of War: Ghost of
+	 * Sparta's same scene ran at 0.93x on it and 0.61x on OpenGL ES
+	 * (Diatom's Vulkan frames, diatom/src/hw_vk.c, 2026-12-10). OpenGL ES
+	 * stays a choice in the game's Core Settings. */
+	{ "coreopt.PSP.ppsspp_backend",                       "vulkan" },
 	{ "coreopt.PSP.ppsspp_cpu_core",                      "JIT" },
 	{ "coreopt.PSP.ppsspp_fast_memory",                   "enabled" },
 	{ "coreopt.PSP.ppsspp_internal_resolution",           "960x544" },
