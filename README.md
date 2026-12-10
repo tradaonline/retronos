@@ -5,6 +5,89 @@
   </picture>
 </p>
 
+# Retronos — TrimUI Smart Pro S (TG5050)
+
+**Retronos** là bản port cá nhân phát triển từ [ZyperOS](https://github.com/tarikbc/ZyperOS) dành riêng cho **TrimUI Smart Pro S (`TG5050` — Allwinner A523/T527, Mali-G57 MC1, màn hình 1280×720 KMSDRM, Wi-Fi 6 / Bluetooth 5.4, quạt PWM chủ động)**. Hệ điều hành chạy **hoàn toàn từ thẻ microSD**, không ghi đè eMMC (tháo thẻ nhớ là máy quay về hệ điều hành gốc).
+
+### Tính năng nổi bật trên TG5050
+- **Khởi động nhanh (~15s)**: giữ 1 splash Retronos duy nhất, hoãn nạp Wi-Fi/BT/SSH sang ngay sau khung hình UI đầu tiên qua FIFO `/tmp/zyperos_ready`.
+- **Quick Controls (`HOME`) & công tắc vật lý `FN`**: điều chỉnh Hiệu năng (`Êm ái` / `Cân bằng` / `Hiệu năng cao` — đổi xung CPU/GPU thực tế), Quạt PWM (`Tự động` / mức `0..4`), Wi-Fi, Bluetooth (nhấn `A` bật/tắt nhanh, giữ `A` mở cài đặt chi tiết), Đèn cần gạt (`/sys/class/led_anim/`), Rung phản hồi.
+- **Đầy đủ Tiếng Việt (`vi`)** toàn bộ giao diện & Web File Transfer, 35+ core giả lập, trình phát nhạc MP3/MP4 với ALSA `dmix` 48 kHz.
+
+---
+
+## 1. Cài đặt lần đầu lên thẻ microSD mới
+
+Bản image hoàn chỉnh nằm tại `plastron/out/retronos-tg5050.img.xz` (kiểm tra mã SHA-256 trong `plastron/out/SHA256SUMS`).
+
+### Bước 1: Flash image ra thẻ microSD (tối thiểu 8 GB)
+- **Windows / macOS / Linux (giao diện đồ họa)**: dùng **BalenaEtcher**, **Rufus**, hoặc **Raspberry Pi Imager** — chọn trực tiếp file `retronos-tg5050.img.xz` (không cần giải nén trước) và ghi vào thẻ nhớ.
+- **Linux (dòng lệnh)**:
+  ```bash
+  xzcat plastron/out/retronos-tg5050.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+  ```
+  *(Thay `/dev/sdX` bằng thiết bị thẻ nhớ thực tế từ `lsblk`.)*
+
+### Bước 2: Khởi động & chép dữ liệu
+1. Cắm thẻ microSD vào máy **TrimUI Smart Pro S** và bật nguồn. Lần đầu khởi động máy sẽ tự tạo đầy đủ thư mục (`Roms/`, `Bios/`, `Saves/`, `Music/`, `Audiobooks/`, `.userdata/tg5050/`).
+2. Chép ROM, BIOS và nhạc theo 2 cách:
+   - **Trực tiếp trên thẻ nhớ** (phân vùng FAT32 `RETRONOS`).
+   - **Qua trình duyệt (Web File Transfer)**: bật Wi-Fi trên máy → mở **Cài đặt → Chuyển tệp (File Transfer)** → truy cập `http://zyperos.local` hoặc `http://<IP-máy>` *(lưu ý gõ rõ tiền tố `http://`, giữ nguyên màn hình Chuyển tệp đang mở)* và nhập mã PIN 4 số trên màn hình.
+
+### Bố cục 5 phân vùng GPT của thẻ nhớ
+| Phân vùng | Dung lượng | Định dạng | Chức năng |
+|---|---|---|---|
+| `p1` | 5 GiB | FAT32 (`RETRONOS`) | `RETROLOG.ID`, `bootlogo.bmp`, ROMs, BIOS, Saves, Music, `.userdata/`, `.dev/` |
+| `p2` | 16 MiB | Raw | Biến môi trường U-Boot |
+| `p3` | 96 MiB | Android boot.img | Linux Kernel 5.15.147 + DTB |
+| `p4` | 8 MiB | ext4 | `init` giai đoạn 1 (khôi phục độ sáng sớm + tự động nạp OTA vào `p5`) |
+| `p5` | 512 MiB | SquashFS (LZ4) | Rootfs Retronos (`tg5050-ui-rootfs.squashfs`) |
+
+---
+
+## 2. Hướng dẫn Build & Cập nhật OTA qua Wi-Fi
+
+Cơ chế OTA của `p4 /init` cho phép cập nhật toàn bộ hệ điều hành **không cần tháo thẻ nhớ** và **không mất game/save/cài đặt**.
+
+### Bước 1: Build bản rootfs mới (khi có thay đổi mã nguồn)
+Yêu cầu Docker trên máy tính Linux và thư mục vendor blobs `../retrox/tg5050-blobs`:
+```bash
+make -C plastron tg5050-ui
+# File đầu ra: plastron/out/tg5050-ui-rootfs.squashfs
+```
+
+### Bước 2: Setup để máy nhận cập nhật OTA
+1. Bật **Wi-Fi** trên máy (bấm nút `HOME` → ô **Wi-Fi**, hoặc giữ `A` để vào chọn mạng & nhập mật khẩu).
+2. Xác nhận máy có thể truy cập qua mạng nội bộ bằng tên miền `zyperos.local` hoặc địa chỉ IP hiển thị trong **Cài đặt → Wi-Fi**.
+3. Trên bản dev image, SSH (`dropbear`) tự động mở sau khi vào giao diện chính (có thể tắt/bật trong **Cài đặt → Nhà phát triển**).
+
+### Bước 3: Thực hiện cập nhật OTA (chọn 1 trong 2 cách)
+
+#### Cách A — Qua Wi-Fi SSH (nhanh nhất, khuyến nghị)
+```bash
+HOST=zyperos.local   # hoặc IP máy, ví dụ 192.168.1.21
+ssh -o StrictHostKeyChecking=no root@$HOST 'mkdir -p /mnt/SDCARD/.dev'
+scp -O -o StrictHostKeyChecking=no plastron/out/tg5050-ui-rootfs.squashfs \
+    root@$HOST:/mnt/SDCARD/.dev/root-update.squashfs.new
+ssh -o StrictHostKeyChecking=no root@$HOST \
+    'mv /mnt/SDCARD/.dev/root-update.squashfs.new /mnt/SDCARD/.dev/root-update.squashfs && sync && reboot'
+```
+*(Lưu ý dùng `scp -O` vì máy dùng `dropbear` không chạy `sftp-server`.)*
+
+#### Cách B — Không cần SSH (qua Web File Transfer hoặc cắm thẻ nhớ)
+1. Tạo thư mục `.dev` ở thư mục gốc thẻ nhớ (`RETRONOS/.dev/`).
+2. Chép file `tg5050-ui-rootfs.squashfs` vào `.dev/` và đổi tên thành **`root-update.squashfs`**.
+3. Khởi động lại máy (**Reboot**).
+
+### Quá trình tự động nạp OTA khi khởi động lại
+- Khi khởi động lại, `p4 /init` phát hiện `/mnt/.dev/root-update.squashfs`, tự động kiểm tra chữ ký định dạng SquashFS (`hsqs`).
+- Đèn LED chuyển màu **vàng cam** trong ~12–15 giây khi ghi an toàn vào phân vùng `p5`.
+- Sau khi ghi xong, file tạm được tự động xóa, kết quả ghi vào `/mnt/SDCARD/BOOTP4.LOG` (`UPDATE_STATUS=applied_<bytes>`), và máy khởi động thẳng vào bản Retronos mới.
+
+---
+
+## Upstream ZyperOS Documentation
+
 <h3 align="center">A fast, light firmware for the GKD Pixel 2, the TrimUI Brick, the TrimUI Smart Pro and the R36S that plays your whole retro library.</h3>
 
 <p align="center">
