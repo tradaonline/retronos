@@ -13,7 +13,7 @@
 
 ## Tính năng quan trọng & Cải tiến nổi bật
 
-- **Khởi động nhanh (~15 giây)** với duy nhất 1 màn hình boot **Retronos**: kernel module được strip gọn (`mali_kbase.ko` giảm từ ~30 MB xuống ~1.1 MB), sắp xếp khối đọc SquashFS (`squashfs-sort`), và cơ chế đồng bộ FIFO `/tmp/zyperos_ready` hoãn nạp Wi-Fi/Bluetooth/SSH sang ngay sau khung hình UI đầu tiên để nhường 100% I/O thẻ nhớ & CPU cho giao diện chính.
+- **Khởi động cực nhanh (~5–6 giây)** với duy nhất 1 màn hình boot **Retronos**: tắt `slub_debug=UFPZ` & `earlycon` (`loglevel=1 quiet`) trong U-Boot `p2` (cắt kernel từ 9.2s xuống **3.9s**), strip gọn `mali_kbase.ko` (30 MB → 1.1 MB), sắp xếp khối SquashFS (`squashfs-sort`), ép xung `performance` + `rcu_expedited=1` trong lúc boot, và hoãn nạp Wi-Fi/Bluetooth/SSH sang ngay sau khung hình UI đầu tiên qua FIFO `/tmp/zyperos_ready` (`zyperos.elf` vào khung hình đầu tiên chỉ **~1.15 giây**).
 - **Tối ưu RAM & Pin tối đa cho game**:
   - Loại bỏ toàn bộ dịch vụ chạy nền không cần thiết; daemon phần cứng `tg5050-fand` viết bằng **C thuần (< 300 KiB RAM, 0 fork ở trạng thái nghỉ)**.
   - **Lazy-load Wi-Fi/Bluetooth (`aic8800_*`)**: chỉ nạp driver khi bật mạng; tự động ngắt Wi-Fi & gỡ module sau 10 phút rảnh (khi không có SSH) để tiết kiệm pin và giải phóng kernel threads.
@@ -38,7 +38,8 @@
 | Hạng mục | ROM gốc (Stock) | Retronos (TG5050) |
 |---|---|---|
 | **Cài đặt & an toàn eMMC** | Cài trên eMMC nội bộ | Chạy 100% từ microSD, không động eMMC |
-| **Thời gian khởi động** | ~25–35 giây | **~15 giây**, 1 splash Retronos duy nhất |
+| **Thời gian khởi động** | ~25–35 giây | **~5–6 giây** (3.9s kernel + 1.15s UI), 1 splash Retronos duy nhất |
+| **RAM trống khả dụng** | ~650 MB | **~807 MB / 960 MB** (+113 MB sau khi tắt `slub_debug=UFPZ` & tối ưu daemon) |
 | **Giao diện & trải nghiệm** | Cơ bản, ít tùy biến | UI 60fps hiện đại (Light/Dark, 10 màu nhấn, box art + video preview, Quick Controls `HOME` trong game) |
 | **Ngôn ngữ Tiếng Việt** | Không có / thiếu dấu | **Tiếng Việt 100%** (2.189 chuỗi + Web UI) |
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền, driver Wi-Fi luôn nạp | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800`, tối ưu page cache |
