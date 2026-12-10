@@ -63,12 +63,12 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 ### Highlights
 
 - **~5–6s cold boot:** trimmed U-Boot `p2` bootargs (`loglevel=1 quiet`, disabling `slub_debug=UFPZ` & `earlycon`), DWARF-stripped `mali_kbase.ko` (30 MB → 1.1 MB), block-sorted SquashFS (`squashfs-sort`), boot-time `performance` clocks + `rcu_expedited=1`, seamless `RETRONOS` U-Boot `bootlogo.bmp` → DRM `splash` handoff, and deferred Wi-Fi/BT/SSH initialization after the first UI frame via `/tmp/zyperos_ready`.
-- **~807 MB free RAM & zero-fork hardware daemon:** native C `tg5050-fand` daemon (`< 300 KiB` RSS, zero steady-state forks), lazy-loaded `aic8800_*` Wi-Fi/Bluetooth kernel modules with 10-minute idle auto-unmount when SSH is inactive, and tuned VM cache settings.
+- **~740 MB available RAM & zero-fork hardware daemon:** native C `tg5050-fand` daemon (`< 300 KiB` RSS, zero steady-state forks), lazy-loaded `aic8800_*` Wi-Fi/Bluetooth kernel modules with 10-minute idle auto-unmount when SSH is inactive, and tuned VM cache settings.
 - **Quick Controls Overlay (`HOME` button — works anywhere, even in-game):** 6-tile instant overlay for **Performance**, **Fan Speed**, **Wi-Fi**, **Bluetooth**, **Stick LEDs**, and **Rumble**. Press `A` to toggle radios asynchronously; hold `A` (`~0.65s`) on Wi-Fi or Bluetooth to jump straight to network scan / pairing.
 - **3 real hardware power profiles + Smart Balanced + physical `FN` lock:**
   - **Quiet:** CPU `schedutil` capped at `1.032 / 1.200 GHz`, GPU `simple_ondemand` capped at `400 MHz`.
   - **Balanced (Smart):** automatically boosts to full clocks for 3D systems (PS1, PSP, Dreamcast, N64, Saturn, NAOMI, Atomiswave, 3DO, NDS) while keeping 2D consoles cool and efficient.
-  - **Performance (or `FN` switch ON):** locks CPU (`1.416 / 2.160 GHz`) and Mali-G57 GPU (`888 MHz`). When `FN` locks Performance or Mute, manual UI overrides explain why and stay synchronized.
+  - **Performance (or `FN` switch ON):** locks CPU (`1.416 / 2.160 GHz`) and Mali-G57 GPU (`888 MHz`). With `FN` in High Performance the lock applies while a game runs; the shelf and menus drop to Quiet clocks so the switch left on does not keep the fan spinning. When `FN` locks Performance or Mute, manual UI overrides explain why and stay synchronized.
 - **Shared ALSA `dmix` audio & Bluetooth audio:** 48 kHz `dmix` mixing across UI sounds, `mp4d`, and emulators plus seamless speaker / 3.5 mm / Bluetooth switching (`bt-alsa`).
 - **Native Wi-Fi OTA updater (`zyperos-update`):** downloads SquashFS `p5` and optional `p4` updates directly on-device, verifies `hsqs`/`ext4` headers and SHA-256 checksums, stages atomically to `.dev/`, and flashes safely on reboot with orange LED feedback and logging to `BOOTP4.LOG`.
 
@@ -78,7 +78,7 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 |---|---|---|
 | **Install & eMMC safety** | Modifies internal eMMC | Runs 100% from microSD, eMMC untouched |
 | **Cold boot time** | ~25–35 s | **~5–6 s** with unified Retronos boot splash |
-| **Available free RAM** | ~650 MB | **~807 MB / 960 MB** |
+| **Available free RAM** | ~650 MB | **~740 MB / 960 MB** (MemAvailable at the shelf after boot, Wi‑Fi on) |
 | **Launcher & UX** | Basic stock frontend | 60 fps UI (Light/Dark, box art + video, in-game `HOME` overlay) |
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
 | **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |

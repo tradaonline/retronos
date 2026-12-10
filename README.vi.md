@@ -26,7 +26,7 @@
 - **3 chế độ Hiệu năng thực tế + Smart Balanced + đồng bộ với công tắc vật lý `FN`**:
   - **Êm ái (`quiet`)**: CPU `schedutil` giới hạn trần `1.032 / 1.200 GHz`, GPU `simple_ondemand` trần `400 MHz`.
   - **Cân bằng (`balanced`)**: tự động nâng xung khi chạy hệ máy nặng 3D (PS1, PSP, Dreamcast, N64, Saturn, NAOMI, Atomiswave, 3DO, NDS) và giữ mát/tiết kiệm pin cho các hệ máy nhẹ 2D.
-  - **Hiệu năng cao (`performance` / gạt `FN`)**: CPU `performance` khóa tối đa `1.416 / 2.160 GHz`, GPU `performance` khóa `888 MHz`.
+  - **Hiệu năng cao (`performance` / gạt `FN`)**: CPU `performance` khóa tối đa `1.416 / 2.160 GHz`, GPU `performance` khóa `888 MHz`. Khi gạt `FN` ở chế độ Hiệu năng cao, xung chỉ khóa tối đa lúc đang chơi game; ở màn hình chính và menu máy về mức Quiet để không nóng và quạt không quay liên tục.
 - **Hỗ trợ đa ngôn ngữ**: hỗ trợ nhiều ngôn ngữ giao diện ngay trong **MENU → Ngôn ngữ** với font Lexend hiển thị đầy đủ dấu.
 - **Hệ sinh thái game & giải trí hoàn chỉnh**:
   - 35+ core giả lập với autosave/resume, 6 slot lưu, shader CRT/LCD/Sharp-Shimmerless, RetroAchievements.
@@ -41,7 +41,7 @@
 |---|---|---|
 | **Cài đặt & an toàn eMMC** | Cài trên eMMC nội bộ | Chạy 100% từ microSD, không động eMMC |
 | **Thời gian khởi động** | ~25–35 giây | **~5–6 giây**, boot splash Retronos đồng nhất |
-| **RAM trống khả dụng** | ~650 MB | **~807 MB / 960 MB** |
+| **RAM trống khả dụng** | ~650 MB | **~740 MB / 960 MB** (MemAvailable ở màn hình chính sau khi boot, bật Wi‑Fi) |
 | **Giao diện & trải nghiệm** | Cơ bản, ít tùy biến | UI 60fps hiện đại (Light/Dark, 10 màu nhấn, box art + video preview, Quick Controls `HOME`) |
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800` |
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |

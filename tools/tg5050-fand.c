@@ -275,7 +275,10 @@ int main(void)
 		}
 
 		/* 2. Apply performance profile (woken instantaneously by SIGUSR1 from Diatom/UI):
-		 *    - FN forcing Performance or user 'performance': CPU/GPU performance @ full clocks
+		 *    - User 'performance': CPU/GPU performance @ full clocks
+		 *    - FN forcing Performance: full clocks while a game runs; on the
+		 *      shelf and menus (game power 'idle') Quiet clocks, so the switch
+		 *      left on does not hold the SoC at top clocks and the fan on
 		 *    - User 'quiet': always capped to Quiet clocks (even for 3D games)
 		 *    - User 'balanced' (Smart Balanced):
 		 *        * Shelf / Menu / 2D light|medium games -> Quiet (1.03/1.20 GHz, GPU 400 MHz)
@@ -284,17 +287,19 @@ int main(void)
 			char pbuf[32], gbuf[32] = "idle";
 			int mode = 1; /* balanced */
 			int eff;
+			bool in_game;
 
 			if (read_line(PERF_MODE_FILE, pbuf, sizeof pbuf)) {
 				if (strcmp(pbuf, "quiet") == 0) mode = 0;
 				else if (strcmp(pbuf, "performance") == 0) mode = 2;
 			}
-			if (perf_on || mode == 2) {
+			read_line(GAME_POWER_FILE, gbuf, sizeof gbuf);
+			in_game = strcmp(gbuf, "idle") != 0;
+			if (mode == 2 || (perf_on && in_game)) {
 				eff = 2;
-			} else if (mode == 0) {
+			} else if (mode == 0 || perf_on) {
 				eff = 0;
 			} else {
-				read_line(GAME_POWER_FILE, gbuf, sizeof gbuf);
 				eff = strcmp(gbuf, "full") == 0 ? 2 : 0;
 			}
 			if (eff != cur_eff) {

@@ -133,7 +133,7 @@ P5_SHA=$(sha256sum "$P5" | awk '{print $1}')
 		printf 'p4_url tg5050-p4.ext4\n'
 	fi
 	printf 'note Retronos %s for TrimUI Smart Pro S (TG5050)\n' "$VER"
-	printf 'note Fast cold boot, ~807 MB free RAM, Smart Balanced clocks, Mali-G57 HD\n'
+	printf 'note Fast cold boot, ~740 MB available RAM, Smart Balanced clocks, Mali-G57 HD\n'
 	if [ -f "$P3" ]; then
 		printf 'note Experimental open 5.15.147 kernel with zRAM LZ4\n'
 	fi

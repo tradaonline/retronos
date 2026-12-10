@@ -139,6 +139,7 @@ const char *P_FONT = "/mnt/SDCARD/ZyperOS/menu.ttf";
  * once and the partition let go when the last user is done, and a point
  * still mounted from before is let go of first: one stuck mount never stops
  * every later write. */
+#if !(defined(RK_TG5050_POWER) && RK_TG5050_POWER)
 #define BOOT_MOUNT "/run/zyperos-boot-theme"
 
 static int boot_theme_failed(const char *step, const char *what)
@@ -175,8 +176,19 @@ static bool boot_theme_still_mounted(void)
 	return bootmount_find(text, NULL, BOOT_MOUNT, NULL, 0, NULL);
 }
 
+#endif
+
 int plat_boot_theme(const char *text)
 {
+#if defined(RK_TG5050_POWER) && RK_TG5050_POWER
+	/* The TG5050's boot reads no theme.txt: its vendor U-Boot runs a fixed
+	 * environment (p2: sunxi_flash read boot; bootm) with no boot.scr, and
+	 * the splash is the static bootlogo.bmp on p1, which tg5050-datapart
+	 * keeps mounted read-only at /boot. Nothing to write, as on a device
+	 * without a boot theme (platform_default.c). */
+	(void)text;
+	return 0;
+#else
 	char card[64] = "/dev/mmcblk0", dev[80], path[128], tmp[128], line[160];
 	FILE *f = fopen("/etc/default/datapart", "r");
 	size_t len = strlen(text);
@@ -225,6 +237,7 @@ int plat_boot_theme(const char *text)
 	boot_theme_let_go();
 	bootlock_drop(lock);
 	return ok ? 1 : -1;
+#endif
 }
 
 /* ---- the screen ------------------------------------------------------------ */

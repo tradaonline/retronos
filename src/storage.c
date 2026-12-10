@@ -1068,6 +1068,15 @@ typedef struct {
 	long now;
 } job_view;
 
+/* Whether a and b are on the same filesystem */
+static bool same_fs(const char *a, const char *b)
+{
+	struct stat sa, sb;
+
+	if (stat(a, &sa) != 0 || stat(b, &sb) != 0) return true;
+	return sa.st_dev == sb.st_dev;
+}
+
 static unsigned long long root_bytes(const char *abs, bool trust, bool force, bool *cut, tsum *ts)
 {
 	tsum t = { 0 };
@@ -1333,7 +1342,11 @@ static bool measure(const job_view *j, st_card *c, bool trust, bool force, bool 
 	for (i = 0; i < STM_KINDS && !cut; i++) media_items(j->p.card, (st_media_kind)i);
 	snprintf(path, sizeof path, "%s/Bios", j->p.card);
 	c->bios = root_bytes(path, trust, force, &cut, NULL);
-	c->zyperos = root_bytes(j->p.root, trust, force, &cut, NULL);
+	/* ZyperOS's folder only when it is on the card's own filesystem: where it
+	 * is another filesystem mounted there (the TG5050 binds its read-only
+	 * system partition over it), its bytes are that partition's, which
+	 * card_size already counts in c->partitions */
+	c->zyperos = same_fs(j->p.root, j->p.card) ? root_bytes(j->p.root, trust, force, &cut, NULL) : 0;
 	snprintf(path, sizeof path, "%s/Emulators", j->p.card);
 	c->emulators = root_bytes(path, trust, force, &cut, NULL);
 	c->saves = root_bytes(saves, trust, force, &cut, NULL);

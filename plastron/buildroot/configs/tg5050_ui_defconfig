@@ -88,6 +88,9 @@ BR2_PACKAGE_UTIL_LINUX_PARTX=y
 BR2_PACKAGE_UTIL_LINUX_LSBLK=y
 BR2_PACKAGE_EXFATPROGS=y
 BR2_PACKAGE_DROPBEAR=y
+# Signed wireless regulatory database (regulatory.db + .p7s) for cfg80211,
+# which the stock kernel requires (CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y)
+BR2_PACKAGE_WIRELESS_REGDB=y
 
 # Read-only SquashFS LZ4 rootfs
 BR2_TARGET_ROOTFS_SQUASHFS=y

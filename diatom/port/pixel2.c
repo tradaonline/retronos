@@ -717,6 +717,10 @@ static uint32_t bo_fb(struct gbm_bo *bo)
 	return fb;
 }
 
+#ifdef RK_TG5050_POWER
+static void tg5050_power_apply(void);
+#endif
+
 /* Take the display, if it is not ours already, and find out whether anything
  * is scanning out. With the launcher or the boot splash in front, the CRTC is
  * lit and a flip is all it takes; standalone, nothing is, and the first frame
@@ -732,6 +736,9 @@ static bool take_display(void)
 		return false;
 	}
 	g_have_master = true;
+#ifdef RK_TG5050_POWER
+	tg5050_power_apply();
+#endif
 	crtc = drmModeGetCrtc(g_drm_fd, g_crtc_id);
 	g_crtc_lit = crtc && crtc->mode_valid && crtc->buffer_id;
 	drmModeFreeCrtc(crtc);
@@ -1796,29 +1803,30 @@ void diatom_port_fast_clock(bool cpu, bool gpu)
 		tg5050_power_notify("full\n");
 }
 
+/* The level Diatom last asked for, written to tg5050-fand only while a game
+ * holds the display. Diatom asks for FULL at its start, at EXIT and around
+ * the launcher's turns, none of them a game: written then, the shelf ran at
+ * full clocks under Smart Balanced from boot until the first game ended (and
+ * FN's Performance, which applies only in a game, held there too). RUN and
+ * RESUME ask for the game's level before take_display(), which writes it;
+ * give_display() writes idle. */
+static int g_tg5050_power_level = -1;
+
+static void tg5050_power_apply(void)
+{
+	int l = g_tg5050_power_level;
+
+	if (l < 0) return;
+	tg5050_power_notify(l == DIATOM_POWER_LIGHT ? "light\n"
+	                  : l == DIATOM_POWER_MEDIUM ? "medium\n"
+	                  : "full\n");
+}
+
 void diatom_port_power(int level)
 {
-	static int pending = -1;
-	const char *word;
-
 	if (level < DIATOM_POWER_FULL || level > DIATOM_POWER_LIGHT) return;
-	/* Note: Diatom passes DIATOM_POWER_FULL at startup, MENU pause and EXIT
-	 * when g_have_master is false (display not owned). Ignore non-gameplay FULL
-	 * writes when idle so the launcher menu stays in Quiet/Balanced mode;
-	 * RUN/RESUME always sends the game's level right before take_display(). */
-	if (!g_have_master) {
-		if (level != DIATOM_POWER_FULL || pending < 0) {
-			pending = level;
-		} else {
-			return;
-		}
-	} else {
-		pending = level;
-	}
-	word = pending == DIATOM_POWER_LIGHT ? "light\n"
-	     : pending == DIATOM_POWER_MEDIUM ? "medium\n"
-	     : "full\n";
-	tg5050_power_notify(word);
+	g_tg5050_power_level = level;
+	if (g_have_master) tg5050_power_apply();
 }
 
 void diatom_port_power_invalidate(void) { g_tg5050_power_sent = NULL; }
