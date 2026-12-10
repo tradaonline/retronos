@@ -14,6 +14,7 @@ fr = Rechercher un jeu
 de = Spiele suchen
 ja = ゲームを検索
 it = Cerca giochi
+vi = Tìm game
 
 [sysmenu.play_time]
 note = A MENU row that opens the play time screen; also a shelf's sort order
@@ -25,6 +26,7 @@ fr = Temps de jeu
 de = Spielzeit
 ja = プレイ時間
 it = Tempo di gioco
+vi = Thời gian chơi
 
 [sysmenu.random_game]
 note = A row of MENU and of a system's menu: a game picked at random and started
@@ -36,6 +38,7 @@ fr = Jeu au hasard
 de = Zufallsspiel
 ja = ランダムゲーム
 it = Gioco a caso
+vi = Game ngẫu nhiên
 
 [sysmenu.wifi_connecting]
 note = MENU > Wi-Fi's value while it joins a network
@@ -47,6 +50,7 @@ fr = Connexion…
 de = Verbindet …
 ja = 接続中
 it = Connessione…
+vi = Đang kết nối
 
 [sysmenu.audio_output]
 note = A MENU row: where the sound goes
@@ -58,6 +62,7 @@ fr = Sortie audio
 de = Tonausgabe
 ja = 音声出力
 it = Uscita audio
+vi = Đầu ra âm thanh
 
 [sysmenu.audio_auto]
 note = review: Audio Output's value when set to Auto; %s is where the sound goes now (speaker, wired, bluetooth, usb). Also Audio Channels' value when set to Auto; %s is the mix it makes now (stereo, mono). es and pt-BR write auto as English does, for the row's room; the glossary's word is automático.
@@ -69,6 +74,7 @@ fr = Auto (%s)
 de = Auto (%s)
 ja = 自動（%s）
 it = Auto (%s)
+vi = Tự động (%s)
 
 [sysmenu.audio_channels]
 note = A MENU row: auto, stereo, mono, or mono on one side
@@ -80,6 +86,7 @@ fr = Canaux audio
 de = Audiokanäle
 ja = 音声チャンネル
 it = Canali audio
+vi = Kênh âm thanh
 
 [sysmenu.rumble]
 note = A MENU row on the Sound tab, and the in-game Controls tab's row: how hard the rumble motor runs in games (Off, Low, Medium, Full). The word a console's own settings use for the controller's vibration.
@@ -91,6 +98,7 @@ fr = Vibration
 de = Vibration
 ja = 振動
 it = Vibrazione
+vi = Rung
 
 [sysmenu.ui_sounds]
 note = A MENU row: the launcher's own sounds (Wood, Glass, Bubble or Off)
@@ -102,6 +110,7 @@ fr = Sons de l'interface
 de = Bedientöne
 ja = 操作音
 it = Suoni dell'interfaccia
+vi = Âm thanh giao diện
 
 [sysmenu.menu_music]
 note = A MENU row, and the heading of the page it opens
@@ -113,6 +122,7 @@ fr = Musique du menu
 de = Menümusik
 ja = メニュー音楽
 it = Musica del menu
+vi = Nhạc menu
 
 [sysmenu.xfer_wifi]
 note = A MENU row and the name of the file server a phone or computer opens over Wi-Fi. tight: beside "needs Wi-Fi" on MENU, so the empty home's short forms (emptyhome.card_wifi)
@@ -124,6 +134,7 @@ fr = Transfert Wi-Fi
 de = WLAN-Transfer
 ja = Wi-Fi ファイル転送
 it = Trasferisci Wi-Fi
+vi = Chuyển tệp Wi-Fi
 
 [sysmenu.xfer_cable]
 note = The same, where the files go over the USB cable; the empty home's short forms too (emptyhome.card_usb)
@@ -135,6 +146,7 @@ fr = Transfert USB
 de = USB-Transfer
 ja = USB ファイル転送
 it = Trasferisci USB
+vi = Chuyển tệp USB
 
 [sysmenu.hotspot]
 note = review: Wi-Fi File Transfer's value with no network: the handheld makes a network of its own. pt-BR and es keep the English word; roteador/punto de acceso are the other choices.
@@ -146,6 +158,7 @@ fr = Point d'accès
 de = Hotspot
 ja = ホットスポット
 it = Hotspot
+vi = Hotspot
 
 [sysmenu.date_time]
 note = A MENU row: the date, the time and the time zone
@@ -157,6 +170,7 @@ fr = Date et heure
 de = Datum & Uhrzeit
 ja = 日付と時刻
 it = Data e ora
+vi = Ngày & Giờ
 
 [sysmenu.clock]
 note = A MENU row: how the time is written, 24-hour or 12-hour
@@ -168,6 +182,7 @@ fr = Horloge
 de = Uhr
 ja = 時計
 it = Orologio
+vi = Đồng hồ
 
 [sysmenu.clock_24h]
 note = Clock's value
@@ -179,6 +194,7 @@ fr = 24 heures
 de = 24 Stunden
 ja = 24 時間表示
 it = 24 ore
+vi = 24 giờ
 
 [sysmenu.clock_12h]
 note = Clock's value
@@ -190,6 +206,7 @@ fr = 12 heures
 de = 12 Stunden
 ja = 12 時間表示
 it = 12 ore
+vi = 12 giờ
 
 [sysmenu.auto_off]
 note = A MENU row: the handheld turns itself off after this long with nothing pressed
@@ -201,6 +218,7 @@ fr = Arrêt auto
 de = Automatisch aus
 ja = 自動電源オフ
 it = Spegnimento automatico
+vi = Tự động tắt
 
 [sysmenu.auto_off_never]
 note = Auto Off's value when it is off. Begun with a capital. tight
@@ -212,6 +230,7 @@ fr = Jamais
 de = Nie
 ja = しない
 it = Mai
+vi = Không bao giờ
 
 [sysmenu.auto_off_secs]
 note = Auto Off's value in seconds (30 s). tight: 15 bytes at most
@@ -223,6 +242,7 @@ fr = %d s
 de = %d s
 ja = %d 秒
 it = %d s
+vi = %d giây
 
 [sysmenu.power_button]
 note = A MENU row on System, under Auto Off: what turns the handheld off, a press of POWER or POWER held for 1 second
@@ -234,6 +254,7 @@ fr = Bouton marche
 de = Ein/Aus-Taste
 ja = 電源ボタン
 it = Tasto accensione
+vi = Nút POWER
 
 [sysmenu.power_press]
 note = Power Button's value: a press of POWER turns the handheld off (the default). Short, as Ask is.
@@ -245,6 +266,7 @@ fr = Appuyer
 de = Drücken
 ja = 押す
 it = Premi
+vi = Nhấn
 
 [sysmenu.power_hold]
 note = Power Button's value: POWER held for 1 second turns the handheld off, and a press alone does not. Short, as Ask is.
@@ -256,6 +278,7 @@ fr = Maintenir
 de = Halten
 ja = 長押し
 it = Tieni premuto
+vi = Nhấn giữ
 
 [sysmenu.auto_off_mins]
 note = Auto Off's value in minutes (2 min). tight: 15 bytes at most
@@ -267,6 +290,7 @@ fr = %d min
 de = %d min
 ja = %d 分
 it = %d min
+vi = %d phút
 
 [sysmenu.screensaver]
 note = A MENU row: after this long with nothing pressed on the shelf, the video snaps of random games play over the whole screen. Its value is the delay (the same words as Auto Off's), or off
@@ -278,6 +302,7 @@ fr = Écran de veille
 de = Bildschirmschoner
 ja = スクリーンセーバー
 it = Salvaschermo
+vi = Bảo vệ màn hình
 
 [sysmenu.charge_limit]
 note = A MENU row: the battery stops charging at this level
@@ -289,6 +314,7 @@ fr = Limite de charge
 de = Ladelimit
 ja = 充電上限
 it = Limite di carica
+vi = Giới hạn sạc
 
 [sysmenu.side_lights]
 note = A MENU row: what the lights on the handheld's sides show
@@ -300,6 +326,7 @@ fr = Lumières latérales
 de = Seitenlichter
 ja = サイドライト
 it = Luci laterali
+vi = Đèn cạnh bên
 
 [sysmenu.home_screen]
 note = A MENU row: the home's layout, Spotlight or Gallery
@@ -311,6 +338,7 @@ fr = Écran d'accueil
 de = Startbildschirm
 ja = ホーム画面
 it = Schermata Home
+vi = Màn hình chính
 
 [sysmenu.system_order]
 note = A MENU row: the order of the systems on the home
@@ -322,6 +350,7 @@ fr = Ordre des systèmes
 de = Systemreihenfolge
 ja = システムの並び順
 it = Ordine dei sistemi
+vi = Thứ tự hệ máy
 
 [sysmenu.game_names]
 note = A MENU row, on the Display tab: how every shelf names its games, Short (the name without the tags in brackets) or File Name (the file's whole name, with them)
@@ -333,6 +362,7 @@ fr = Noms des jeux
 de = Spielnamen
 ja = ゲーム名
 it = Nomi dei giochi
+vi = Tên game
 
 [sysmenu.names_short]
 note = Game Names' value, as it ships: each game by its name, the tags in brackets after it left out ("Final Fantasy VII")
@@ -344,6 +374,7 @@ fr = Courts
 de = Kurz
 ja = 短く
 it = Brevi
+vi = Ngắn gọn
 
 [sysmenu.names_file]
 note = Game Names' value: each game by its file's whole name on the card, with every tag in brackets ("Final Fantasy VII (USA) (Disc 1)"). The same word as the file name in the glossary
@@ -355,6 +386,7 @@ fr = Nom de fichier
 de = Dateiname
 ja = ファイル名
 it = Nome del file
+vi = Tên tệp
 
 [sysmenu.names_short_note]
 note = What Short does, under Game Names' list (sysmenu.names_short): each game by its name, without the tags in brackets the file has. Two short lines at most: keep the words before the example short, and the example name as it is, in English
@@ -366,6 +398,7 @@ fr = Sans les mentions : Final Fantasy VII
 de = Ohne Zusätze: Final Fantasy VII
 ja = タグなし：Final Fantasy VII
 it = Senza le etichette: Final Fantasy VII
+vi = Bỏ các thẻ: Final Fantasy VII
 
 [sysmenu.names_file_note]
 note = What File Name does, under Game Names' list (sysmenu.names_file): each game by its file's whole name, with every tag in brackets (region, revision, disc, version). Two short lines at most: keep the words before the example short, and the example name as it is
@@ -377,6 +410,7 @@ fr = Avec toutes les mentions : Final Fantasy VII (USA) (Disc 1)
 de = Mit allen Zusätzen: Final Fantasy VII (USA) (Disc 1)
 ja = タグもすべて：Final Fantasy VII (USA) (Disc 1)
 it = Con tutte le etichette: Final Fantasy VII (USA) (Disc 1)
+vi = Giữ mọi thẻ: Final Fantasy VII (USA) (Disc 1)
 
 [sysmenu.order_az]
 note = System Order's value: by name
@@ -388,6 +422,7 @@ fr = A à Z
 de = A bis Z
 ja = A〜Z
 it = Dalla A alla Z
+vi = A đến Z
 
 [sysmenu.order_release]
 note = System Order's value: by the year each console came out
@@ -399,6 +434,7 @@ fr = Date de sortie
 de = Jahr
 ja = 発売日
 it = Data di uscita
+vi = Ngày phát hành
 
 [sysmenu.home_systems]
 note = A MENU row on Display, under System Order: which shelves the home shows, each system with games, Favorites and Recents; A opens the page of switches. Its heading too
@@ -410,6 +446,7 @@ fr = Systèmes affichés
 de = Angezeigte Systeme
 ja = ホームのシステム
 it = Sistemi in Home
+vi = Hệ máy trang chính
 
 [sysmenu.home_systems_all]
 note = Home Systems' value when every shelf is on the home. Short, as a value is
@@ -421,6 +458,7 @@ fr = Tous
 de = Alle
 ja = すべて
 it = Tutti
+vi = Tất cả
 
 [sysmenu.home_systems_some]
 note = Home Systems' value when some shelves are off: how many are on the home, of how many there are (12 of 15)
@@ -432,6 +470,7 @@ fr = %d sur %d
 de = %d von %d
 ja = %d / %d
 it = %d di %d
+vi = %d / %d
 
 [sysmenu.home_systems_note]
 note = Under Home Systems' switches: a system turned off leaves the home, Random Game and Search, and nothing of it is deleted: its games stay on the card. One line, as short as English's
@@ -443,6 +482,7 @@ fr = Les jeux restent sur la carte.
 de = Spiele bleiben auf der Karte.
 ja = ゲームはカードに残ります。
 it = I giochi restano sulla scheda.
+vi = Game vẫn còn trên thẻ.
 
 [sysmenu.home_systems_last]
 note = Under Home Systems' switches, when only one system is on the home: that one cannot be turned off, and this says why. One line, as short as English's
@@ -454,6 +494,7 @@ fr = Un système reste à l'accueil.
 de = Ein System bleibt immer an.
 ja = システムは 1 つ残ります。
 it = Un sistema resta sulla Home.
+vi = Giữ lại một hệ máy trên trang chính.
 
 [sysmenu.battery_icon]
 note = A MENU row: how the status corner shows the battery
@@ -465,6 +506,7 @@ fr = Icône de batterie
 de = Akkusymbol
 ja = バッテリーアイコン
 it = Icona della batteria
+vi = Biểu tượng pin
 
 [sysmenu.battery_bars]
 note = Battery Icon's value: the mark alone, its bars
@@ -476,6 +518,7 @@ fr = Barres
 de = Balken
 ja = 目盛り
 it = Barre
+vi = Vạch pin
 
 [sysmenu.battery_percent]
 note = Battery Icon's value: the charge written beside the mark
@@ -487,6 +530,7 @@ fr = Pourcentage
 de = Prozent
 ja = パーセント
 it = Percentuale
+vi = Phần trăm
 
 [sysmenu.battery_time]
 note = Battery Icon's value: the time left written beside the mark ("3 h 20 min"), or the time to full on the cable
@@ -498,6 +542,7 @@ fr = Temps restant
 de = Restzeit
 ja = 残り時間
 it = Tempo
+vi = Thời gian còn lại
 
 [sysmenu.appearance]
 note = A MENU row: Light, Dark or Auto
@@ -509,6 +554,7 @@ fr = Apparence
 de = Erscheinungsbild
 ja = 外観
 it = Aspetto
+vi = Giao diện
 
 [sysmenu.cheevos]
 note = A row of MENU > Downloads and of the game menus: RetroAchievements' achievements, and the page the row opens. Called Achievements in English, and by each language's own word for them (not Cheevos, RetroAchievements' slang).
@@ -520,6 +566,7 @@ fr = Succès
 de = Erfolge
 ja = 実績
 it = Obiettivi
+vi = Thành tựu
 
 [sysmenu.sign_in]
 note = The Achievements row's value when no account is signed in. Begun with a capital.
@@ -531,6 +578,7 @@ fr = Se connecter
 de = Anmelden
 ja = サインイン
 it = Accedi
+vi = Đăng nhập
 
 [sysmenu.controls]
 note = A MENU row and an in-game menu row: what every button does
@@ -542,6 +590,7 @@ fr = Commandes
 de = Steuerung
 ja = 操作方法
 it = Comandi
+vi = Điều khiển
 
 [sysmenu.tutorial]
 note = A MENU row: the first start's tutorial again
@@ -553,6 +602,7 @@ fr = Voir le tutoriel
 de = Tutorial ansehen
 ja = チュートリアルを見る
 it = Mostra tutorial
+vi = Xem hướng dẫn
 
 [sysmenu.developer]
 note = A MENU row on a development image
@@ -564,6 +614,7 @@ fr = Mode développeur
 de = Entwicklermodus
 ja = 開発者モード
 it = Modalità sviluppatore
+vi = Chế độ nhà phát triển
 
 [sysmenu.update]
 note = A MENU row, and the heading of the notice over a game that says an update is there. tight: the row's value beside it is the news (update.value_available, update.value_restart_update, update.value_restart_back, update.value_downloading), and a row's label and its value share the panel's 864 units, so the glossary's short form of System Update where the feature's whole name leaves a value no room (es "Actualización del sistema" is 601 units, which leaves 227 for "0.1.1 disponible"'s 358). The page's own heading is updatepage.title, the whole name
@@ -575,6 +626,7 @@ fr = Mise à jour
 de = Update
 ja = アップデート
 it = Aggiornamento
+vi = Cập nhật
 
 [sysmenu.about]
 note = A MENU row
@@ -586,6 +638,7 @@ fr = À propos de ZyperOS
 de = Über ZyperOS
 ja = ZyperOS について
 it = Informazioni su ZyperOS
+vi = Giới thiệu ZyperOS
 
 # ---- MENU's tabs (DESIGN.md 11.3): the tab row, L1 and R1 going round them
 
@@ -599,6 +652,7 @@ fr = Jeux
 de = Spiele
 ja = ゲーム
 it = Giochi
+vi = Game
 
 [sysmenu.tab_display]
 note = A MENU tab: Appearance, Theme, Home Screen and the look
@@ -610,6 +664,7 @@ fr = Affichage
 de = Anzeige
 ja = 画面
 it = Schermo
+vi = Hiển thị
 
 [sysmenu.tab_sound]
 note = A MENU tab: Audio Output, UI Sounds, Menu Music
@@ -621,6 +676,7 @@ fr = Son
 de = Ton
 ja = サウンド
 it = Audio
+vi = Âm thanh
 
 [sysmenu.tab_connections]
 note = A MENU tab: Wi-Fi, Bluetooth, USB, File Transfer
@@ -632,6 +688,7 @@ fr = Connexions
 de = Verbindungen
 ja = 接続
 it = Connessioni
+vi = Kết nối
 
 [sysmenu.tab_system]
 note = A MENU tab: date and time, language, battery, storage, updates
@@ -643,6 +700,7 @@ fr = Système
 de = System
 ja = システム
 it = Sistema
+vi = Hệ thống
 
 [sysmenu.tab_about]
 note = A MENU tab: About ZyperOS, Controls, Show Tutorial
@@ -654,6 +712,7 @@ fr = À propos
 de = Info
 ja = 情報
 it = Info
+vi = Thông tin
 
 [sysmenu.night_mode]
 note = A MENU row on Display, under Screen Colors: warmer colors on the whole screen for the night. Its value Off, On (menu.off_title, menu.on_title) or By Hours (sysmenu.night_by_hours); A opens its page, which has this as its heading and its first row. Title Case in English
@@ -665,6 +724,7 @@ fr = Mode nuit
 de = Nachtmodus
 ja = ナイトモード
 it = Modalità notte
+vi = Chế độ ban đêm
 
 [sysmenu.night_by_hours]
 note = Night Mode's third choice, beside Off and On: on only between the two times on Night Mode's page (look.night_from, look.night_until). A named choice: capitals as each language writes one
@@ -676,6 +736,7 @@ fr = Selon l'horaire
 de = Nach Uhrzeit
 ja = 時間指定
 it = Per orario
+vi = Theo giờ
 
 [sysmenu.night_warmth]
 note = A row of Night Mode's page, under Night Mode, quiet while it is Off: how much warmer Night Mode makes the screen, 1 to 10 (8 as it ships). Its value is the number alone
@@ -687,6 +748,7 @@ fr = Intensité de nuit
 de = Nachtwärme
 ja = 暖色の強さ
 it = Intensità notturna
+vi = Độ ấm ban đêm
 
 [sysmenu.theme]
 note = A MENU row: the accent, background tones, corners and Zyper
@@ -698,6 +760,7 @@ fr = Thème
 de = Design
 ja = テーマ
 it = Tema
+vi = Chủ đề
 
 # ---- a shelf's system menu --------------------------------------------------
 
@@ -711,6 +774,7 @@ fr = Jeux
 de = Spiele
 ja = ゲーム
 it = Giochi
+vi = Game
 
 [sysmenu.core]
 note = A system menu row: the emulator core that runs the shelf's games
@@ -722,6 +786,7 @@ fr = Cœur
 de = Core
 ja = コア
 it = Core
+vi = Core
 
 [sysmenu.core_settings]
 note = A system menu row and an in-game menu row: opens the page of that core's options (mapper, sound cart, ...)
@@ -733,6 +798,7 @@ fr = Réglages du cœur
 de = Core-Einstellungen
 ja = コア設定
 it = Impostazioni core
+vi = Cài đặt Core
 
 [sysmenu.core_settings_empty]
 note = Core Settings when this core has nothing to configure (no options, or none known yet)
@@ -744,6 +810,7 @@ fr = Aucune option.
 de = Keine Optionen.
 ja = オプションはありません。
 it = Nessuna opzione.
+vi = Không có tùy chọn.
 
 [sysmenu.dslang]
 note = A system menu row, on the Nintendo DS shelf: the language its games speak, whatever the firmware.bin on the card was dumped from
@@ -755,6 +822,7 @@ fr = Langue du jeu
 de = Spielsprache
 ja = ゲームの言語
 it = Lingua del gioco
+vi = Ngôn ngữ game
 
 [sysmenu.dslang_auto]
 note = Game Language's value when it follows MENU > Language: %s is the language the DS game comes to, in its own name ("English", "Español"), English where the DS has none of the handheld's
@@ -766,6 +834,7 @@ fr = Auto (%s)
 de = Auto (%s)
 ja = 自動（%s）
 it = Auto (%s)
+vi = Tự động (%s)
 
 [sysmenu.sgb]
 note = A system menu row, on the Game Boy and Game Boy Color shelves when mGBA runs them: whether games start as on a Super Game Boy (Nintendo's adapter that played Game Boy games on a SNES, with colors and a border around the screen). The machine's name, never translated. Its value is menu.off_title or sysmenu.sgb_games
@@ -777,6 +846,7 @@ fr = Super Game Boy
 de = Super Game Boy
 ja = Super Game Boy
 it = Super Game Boy
+vi = Super Game Boy
 
 [sysmenu.sgb_games]
 note = Super Game Boy's value: only the games made for the Super Game Boy start as on one, with their own colors and border
@@ -788,6 +858,7 @@ fr = Ses jeux
 de = Seine Spiele
 ja = 対応ソフト
 it = I suoi giochi
+vi = Game hỗ trợ
 
 [sysmenu.sgb_off_note]
 note = What Off does, under the picture beside Super Game Boy's list (menu.off_title): games start as before, in the shelf's colors and with no border. Six short lines at most in a narrow column, about 70 letters
@@ -799,6 +870,7 @@ fr = Comme avant : le jeu aux couleurs de l'étagère, sans bordure.
 de = Wie bisher: das Spiel in den Farben des Regals, ohne Rahmen.
 ja = これまでどおり：この棚の色で、枠はありません。
 it = Come prima: il gioco nei colori dello scaffale, senza cornice.
+vi = Như trước: game dùng bảng màu của hệ máy, không có viền.
 
 [sysmenu.sgb_games_note]
 note = What Its Games does, under the picture beside Super Game Boy's list (sysmenu.sgb_games): a game made for the Super Game Boy shows its own colors and its own border, which the game sends itself, so no BIOS file is needed; other games as with Off. Six short lines at most in a narrow column, about 70 letters
@@ -810,6 +882,7 @@ fr = Un jeu conçu pour lui montre ses couleurs et sa bordure. Sans BIOS.
 de = Ein Spiel dafür zeigt seine Farben und seinen Rahmen. Ohne BIOS.
 ja = 対応ソフトは自分の色と枠で表示されます。BIOS は不要です。
 it = Un gioco fatto per lui mostra i suoi colori e la sua cornice. Senza BIOS.
+vi = Game hỗ trợ sẽ hiện màu và viền riêng. Không cần BIOS.
 
 [sysmenu.pace]
 note = A system menu row, on the GBA, Game Boy, Game Boy Color, Nintendo DS and Genesis shelves: how the games are paced against the screen (sysmenu.pace_smooth or sysmenu.pace_exact). Short: the value column beside it holds "Smooth" or "Exact"
@@ -821,6 +894,7 @@ fr = Cadence
 de = Timing
 ja = タイミング
 it = Cadenza
+vi = Nhịp khung
 
 [sysmenu.pace_smooth]
 note = Timing's value, the default on these shelves: one game frame each screen refresh, so motion is even, and the game runs up to 0.6% faster than the console
@@ -832,6 +906,7 @@ fr = Fluide
 de = Flüssig
 ja = なめらか
 it = Fluida
+vi = Mượt
 
 [sysmenu.pace_exact]
 note = Timing's other value: the game at the console's own speed, for timers and rhythm, with a frame shown twice about every 3 seconds
@@ -843,6 +918,7 @@ fr = Exacte
 de = Exakt
 ja = 正確
 it = Esatta
+vi = Chính xác
 
 [sysmenu.pace_smooth_note]
 note = What Smooth does, under the picture beside Timing's list (sysmenu.pace_smooth): a new game frame each screen refresh, so motion is even, the game a little faster than the console. Six short lines at most in a narrow column, about 70 letters: keep it short, no long words
@@ -854,6 +930,7 @@ fr = Une image neuve à chaque cycle : mouvement régulier, jeu un peu rapide.
 de = Pro Bildaufbau ein neues Bild: gleichmäßig, das Spiel etwas schnell.
 ja = 更新ごとに新しいフレーム：動きが均一、ゲームは少し速め。
 it = Un fotogramma nuovo a ogni ciclo: moto uniforme, gioco un po' veloce.
+vi = Mỗi nhịp quét một khung mới: mượt đều, game chạy hơi nhanh hơn.
 
 [sysmenu.card_picture]
 note = A row of the Recents shelf's menu, under View: what each of its cards shows, the game's cover or the screen it was left on. Two values (sysmenu.card_picture_cover, sysmenu.card_picture_screen); A opens them as a list with a picture
@@ -865,6 +942,7 @@ fr = Image
 de = Bild der Spiele
 ja = ゲームの画像
 it = Immagine
+vi = Ảnh thẻ game
 
 [sysmenu.card_picture_cover]
 note = Card Picture's first value: each Recents card is the game's cover (box art), as before
@@ -876,6 +954,7 @@ fr = Jaquette
 de = Cover
 ja = パッケージ
 it = Copertina
+vi = Ảnh bìa
 
 [sysmenu.card_picture_screen]
 note = Card Picture's second value: each Recents card is the screen the game was left on, its resume point's picture
@@ -887,6 +966,7 @@ fr = Dernier écran
 de = Letzter Bildschirm
 ja = 最後の画面
 it = Ultima schermata
+vi = Màn hình cuối
 
 [sysmenu.card_picture_cover_note]
 note = What Cover does, under the picture beside Card Picture's list. Six short lines at most in a narrow column, about 70 letters
@@ -898,6 +978,7 @@ fr = Chaque jeu montre sa jaquette, comme avant.
 de = Jedes Spiel zeigt sein Cover, wie bisher.
 ja = 各ゲームのパッケージを表示します（これまでどおり）。
 it = Ogni gioco mostra la copertina, come prima.
+vi = Mỗi thẻ là ảnh bìa của game, như trước.
 
 [sysmenu.card_picture_screen_note]
 note = What Last Screen does, under the picture beside Card Picture's list: the screen where the player stopped, the cover small in its corner; a game with no resume point shows its cover. Six short lines at most, about 70 letters
@@ -909,6 +990,7 @@ fr = L'écran où vous vous êtes arrêté, la jaquette en petit dans le coin.
 de = Der Bildschirm, an dem du aufgehört hast, das Cover klein in der Ecke.
 ja = やめたところの画面。隅に小さくパッケージ。
 it = La schermata dove ti sei fermato, la copertina piccola nell'angolo.
+vi = Màn hình lúc bạn dừng, kèm ảnh bìa nhỏ ở góc.
 
 [sysmenu.pace_exact_note]
 note = What Exact does, under the picture beside Timing's list (sysmenu.pace_exact): the console's own speed, for timers and rhythm games, and now and then one frame shown twice. Six short lines at most in a narrow column, about 70 letters: keep it short, no long words
@@ -920,6 +1002,7 @@ fr = La vitesse de la console, pour le rythme : parfois une image se répète.
 de = Das Tempo der Konsole, für Rhythmus und Zeit: ab und zu ein Bild doppelt.
 ja = 実機の速さ。リズムやタイマー向け：ときどき1フレームが重なります。
 it = La velocità della console, per ritmo e tempi: a volte un fotogramma si ripete.
+vi = Đúng tốc độ máy gốc, hợp game nhịp điệu: thỉnh thoảng lặp một khung.
 
 [sysmenu.sort_by]
 note = A system menu row: the shelf's order
@@ -931,6 +1014,7 @@ fr = Trier par
 de = Sortieren nach
 ja = 並べ替え
 it = Ordina per
+vi = Sắp xếp theo
 
 [sysmenu.favorites_first]
 note = A system menu row under Sort By, On or Off: the shelf's favorite games ahead of its other games, each part in the Sort By order
@@ -942,6 +1026,7 @@ fr = Favoris en premier
 de = Favoriten zuerst
 ja = お気に入りを先頭に
 it = Preferiti in cima
+vi = Ưu tiên Yêu thích
 
 
 [sysmenu.rescan]
@@ -954,6 +1039,7 @@ fr = Réanalyser le dossier
 de = Ordner neu einlesen
 ja = フォルダを再スキャン
 it = Ripeti scansione cartella
+vi = Quét lại thư mục
 
 # ---- MP4's shelf menu (music, audiobooks, videos) ---------------------------
 
@@ -967,6 +1053,7 @@ fr = Livres
 de = Hörbücher
 ja = 本
 it = Libri
+vi = Sách
 
 [sysmenu.mp4_videos]
 note = MP4's menu: how many videos; also Show's value
@@ -978,6 +1065,7 @@ fr = Vidéos
 de = Videos
 ja = 動画
 it = Video
+vi = Video
 
 [sysmenu.mp4_albums]
 note = MP4's menu: how many albums
@@ -989,6 +1077,7 @@ fr = Albums
 de = Alben
 ja = アルバム
 it = Album
+vi = Album
 
 [sysmenu.mp4_show]
 note = MP4's menu row: which kind of the card's files the shelf shows
@@ -1000,6 +1089,7 @@ fr = Afficher
 de = Anzeigen
 ja = 表示
 it = Mostra
+vi = Hiển thị
 
 [sysmenu.mp4_all]
 note = Show's value: every kind of the card's files on one shelf, albums, audiobooks and videos mixed
@@ -1011,6 +1101,7 @@ fr = Tout
 de = Alle
 ja = すべて
 it = Tutto
+vi = Tất cả
 
 [sysmenu.mp4_total]
 note = MP4's menu, when Show is All: how many albums, audiobooks and videos there are together
@@ -1022,6 +1113,7 @@ fr = Total
 de = Gesamt
 ja = 合計
 it = Totale
+vi = Tổng cộng
 
 [sysmenu.mp4_audiobooks]
 note = Show's value
@@ -1033,6 +1125,7 @@ fr = Livres audio
 de = Hörbücher
 ja = オーディオブック
 it = Audiolibri
+vi = Sách nói
 
 [sysmenu.mp4_music]
 note = Show's value
@@ -1044,6 +1137,7 @@ fr = Musique
 de = Musik
 ja = 音楽
 it = Musica
+vi = Nhạc
 
 [sysmenu.mp4_author]
 note = Sort By's value on the books shelf
@@ -1055,6 +1149,7 @@ fr = Auteur
 de = Autor
 ja = 著者
 it = Autore
+vi = Tác giả
 
 [sysmenu.mp4_folder]
 note = Sort By's value on the videos shelf
@@ -1066,6 +1161,7 @@ fr = Dossier
 de = Ordner
 ja = フォルダ
 it = Cartella
+vi = Thư mục
 
 [sysmenu.mp4_artist]
 note = Sort By's value on the music shelf
@@ -1077,6 +1173,7 @@ fr = Artiste
 de = Künstler
 ja = アーティスト
 it = Artista
+vi = Nghệ sĩ
 
 [sysmenu.mp4_shuffle]
 note = MP4's menu row: play every song in a random order
@@ -1088,6 +1185,7 @@ fr = Tout en aléatoire
 de = Alle zufällig
 ja = すべてシャッフル
 it = Riproduzione casuale
+vi = Phát ngẫu nhiên
 
 [sysmenu.mp4_look]
 note = MP4's menu row on the music shelf: how Now Playing draws a song (Cover, Classic, Spectrum...); A opens the list, its picture the look under the cursor playing
@@ -1099,6 +1197,7 @@ fr = Apparence du lecteur
 de = Player-Look
 ja = プレーヤーの見た目
 it = Aspetto del lettore
+vi = Giao diện phát
 
 [sysmenu.look_cover]
 note = Player Look's first choice and the default: the album's cover large beside the song, as Now Playing always was. Begun with a capital
@@ -1110,6 +1209,7 @@ fr = Pochette
 de = Cover
 ja = ジャケット
 it = Copertina
+vi = Ảnh bìa
 
 [sysmenu.look_cover_note]
 note = Under Player Look's picture when Cover is under the cursor: one sentence, wrapped in a narrow column
@@ -1121,6 +1221,7 @@ fr = La pochette de l'album en grand, à côté du titre.
 de = Das Cover des Albums, groß, neben dem Titel.
 ja = アルバムのジャケットを大きく、曲をその横に表示します。
 it = La copertina dell'album, grande, accanto al brano.
+vi = Ảnh bìa album cỡ lớn bên cạnh tên bài hát.
 
 [sysmenu.look_cassette]
 note = A Player Look: a cassette tape, its reels turning with the song through its window. Begun with a capital
@@ -1132,6 +1233,7 @@ fr = Cassette
 de = Kassette
 ja = カセット
 it = Cassetta
+vi = Băng cassette
 
 [sysmenu.look_cassette_note]
 note = Under Player Look's picture when Cassette is under the cursor: a narrow column, at most five short lines
@@ -1143,6 +1245,7 @@ fr = Une cassette aux bobines qui tournent ; rembobinée à chaque titre.
 de = Eine Kassette, deren Spulen sich drehen; spult bei jedem Titel zurück.
 ja = 曲に合わせてリールが回るカセット。曲が変わると巻き戻します。
 it = Una cassetta con le bobine che girano; si riavvolge a ogni brano.
+vi = Cuộn băng cassette quay theo bài hát. Bài mới sẽ tua lại băng.
 
 [sysmenu.look_vinyl]
 note = A Player Look: a vinyl record turning on a turntable, the cover as its label, the tonearm on the song. Begun with a capital
@@ -1154,6 +1257,7 @@ fr = Vinyle
 de = Vinyl
 ja = レコード
 it = Vinile
+vi = Đĩa than
 
 [sysmenu.look_vinyl_note]
 note = Under Player Look's picture when Vinyl is under the cursor: a narrow column, at most five short lines
@@ -1165,6 +1269,7 @@ fr = Un disque de la couleur de la pochette ; le bras marque le titre.
 de = Eine Platte in der Farbe des Covers; der Arm zeigt den Titel.
 ja = ジャケットの色のレコード。アームが今の曲を指します。
 it = Un disco del colore della copertina; il braccio segna il brano.
+vi = Đĩa than theo màu ảnh bìa; cần kim chạy theo tiến độ bài.
 
 [sysmenu.look_classic]
 note = A Player Look: a big clock, bars that move with the sound, and the album's track list (like an old desktop music player). Begun with a capital
@@ -1176,6 +1281,7 @@ fr = Classique
 de = Klassisch
 ja = クラシック
 it = Classico
+vi = Cổ điển
 
 [sysmenu.look_classic_note]
 note = Under Player Look's picture when Classic is under the cursor
@@ -1187,6 +1293,7 @@ fr = Une grande horloge, des barres qui suivent le son et la liste des titres de
 de = Eine große Uhr, Balken im Takt des Klangs und die Titelliste des Albums.
 ja = 大きな時計、音に合わせて動くバー、アルバムの曲リスト。
 it = Un grande orologio, barre che seguono il suono e l'elenco dei brani dell'album.
+vi = Đồng hồ lớn, cột nháy theo nhạc và danh sách bài của album.
 
 [sysmenu.look_spectrum]
 note = A Player Look: the sound as 32 bars across the screen (a spectrum analyser), under the cover and the names. Begun with a capital
@@ -1198,6 +1305,7 @@ fr = Spectre
 de = Spektrum
 ja = スペクトラム
 it = Spettro
+vi = Phổ âm
 
 [sysmenu.look_spectrum_note]
 note = Under Player Look's picture when Spectrum is under the cursor
@@ -1209,6 +1317,7 @@ fr = Le son en 32 barres sur toute la largeur de l'écran, sous la pochette.
 de = Der Klang als 32 Balken über den ganzen Bildschirm, unter dem Cover.
 ja = 音を画面いっぱいの 32 本のバーで表示します。ジャケットはその上に表示します。
 it = Il suono in 32 barre su tutto lo schermo, sotto la copertina.
+vi = Âm thanh hiện thành 32 cột ngang màn hình, bên dưới ảnh bìa.
 
 [sysmenu.mp4_tape]
 note = MP4's menu row on the music shelf, under Player Look: which cassette the Cassette look draws (Pinstripe, Metal, Worn...); live only while the look is Cassette; A opens the list, its picture the tape playing
@@ -1220,6 +1329,7 @@ fr = Style de cassette
 de = Kassettenstil
 ja = カセットのスタイル
 it = Stile cassetta
+vi = Kiểu băng
 
 [sysmenu.tape_pinstripe]
 note = A Tape Style, the default: a black shell, a cream label and five thin red stripes, drawn as pixel art. Begun with a capital
@@ -1231,6 +1341,7 @@ fr = Fines rayures
 de = Nadelstreifen
 ja = ピンストライプ
 it = Gessato
+vi = Sọc mảnh
 
 [sysmenu.tape_pinstripe_note]
 note = Under Tape Style's picture when Pinstripe is under the cursor
@@ -1242,6 +1353,7 @@ fr = Boîtier noir, étiquette crème et fines rayures rouges, en pixel art.
 de = Schwarzes Gehäuse, cremefarbenes Etikett, rote Nadelstreifen, in Pixelgrafik.
 ja = 黒いシェル、クリーム色のラベル、赤い細いストライプ。ドット絵です。
 it = Guscio nero, etichetta crema e righe rosse sottili, in pixel art.
+vi = Vỏ đen, nhãn kem với các sọc mảnh đỏ, vẽ theo phong cách pixel art.
 
 [sysmenu.tape_band]
 note = A Tape Style: a black shell and cream label with a wide band in the album cover's main color, drawn as pixel art. Begun with a capital
@@ -1253,6 +1365,7 @@ fr = Bande pochette
 de = Coverstreifen
 ja = ジャケット帯
 it = Fascia copertina
+vi = Dải màu bìa
 
 [sysmenu.tape_band_note]
 note = Under Tape Style's picture when Cover Band is under the cursor
@@ -1264,6 +1377,7 @@ fr = Boîtier noir et une bande à la couleur de la pochette, en pixel art.
 de = Schwarzes Gehäuse und ein Streifen in der Farbe des Covers, in Pixelgrafik.
 ja = 黒いシェルにジャケットの色の帯。ドット絵です。
 it = Guscio nero e una fascia del colore della copertina, in pixel art.
+vi = Vỏ đen với dải băng cùng màu ảnh bìa, vẽ theo phong cách pixel art.
 
 [sysmenu.tape_ferric]
 note = A Tape Style: a cream shell with a sage line and a brown band, as an old ferric (normal bias) tape, drawn as pixel art. Begun with a capital
@@ -1275,6 +1389,7 @@ fr = Ferrique
 de = Ferro
 ja = フェリック
 it = Ferrico
+vi = Ferric
 
 [sysmenu.tape_ferric_note]
 note = Under Tape Style's picture when Ferric is under the cursor
@@ -1286,6 +1401,7 @@ fr = Boîtier crème, un filet vert sauge et une bande brune, en pixel art.
 de = Cremefarbenes Gehäuse, salbeigrüne Linie, braunes Band, in Pixelgrafik.
 ja = クリーム色のシェルにセージ色の線と茶色の帯。ドット絵です。
 it = Guscio crema, una linea verde salvia e una fascia marrone, in pixel art.
+vi = Vỏ màu kem, nét xanh xám và dải nâu, vẽ theo phong cách pixel art.
 
 [sysmenu.tape_metal]
 note = A Tape Style: a black shell and a black label printed in gold, as a metal (type IV) tape, drawn as pixel art. Begun with a capital
@@ -1297,6 +1413,7 @@ fr = Métal
 de = Metall
 ja = メタル
 it = Metal
+vi = Kim loại
 
 [sysmenu.tape_metal_note]
 note = Under Tape Style's picture when Metal is under the cursor
@@ -1308,6 +1425,7 @@ fr = Boîtier noir et étiquette noire imprimée en or, en pixel art.
 de = Schwarzes Gehäuse, schwarzes Etikett mit Golddruck, in Pixelgrafik.
 ja = 黒いシェルに金で印刷した黒いラベル。ドット絵です。
 it = Guscio nero ed etichetta nera stampata in oro, in pixel art.
+vi = Vỏ đen và nhãn đen in chữ nhũ vàng, vẽ theo phong cách pixel art.
 
 [sysmenu.tape_clear]
 note = A Tape Style: a see-through shell with its reels in full view and a label card along the top, drawn as pixel art. Begun with a capital
@@ -1319,6 +1437,7 @@ fr = Transparent
 de = Transparent
 ja = クリア
 it = Trasparente
+vi = Trong suốt
 
 [sysmenu.tape_clear_note]
 note = Under Tape Style's picture when Clear is under the cursor
@@ -1330,6 +1449,7 @@ fr = Boîtier transparent, bobines bien visibles, en pixel art.
 de = Durchsichtiges Gehäuse, die Spulen ganz zu sehen, in Pixelgrafik.
 ja = リールがすべて見える透明なシェル。ドット絵です。
 it = Guscio trasparente con le bobine in vista, in pixel art.
+vi = Vỏ trong suốt, thấy rõ hai cuộn băng bên trong, vẽ kiểu pixel art.
 
 [sysmenu.tape_red]
 note = A Tape Style: a red shell, a cream label and three black stripes, drawn as pixel art. Begun with a capital
@@ -1341,6 +1461,7 @@ fr = Rouge
 de = Rot
 ja = レッド
 it = Rosso
+vi = Đỏ
 
 [sysmenu.tape_red_note]
 note = Under Tape Style's picture when Red is under the cursor
@@ -1352,6 +1473,7 @@ fr = Boîtier rouge, étiquette crème et trois bandes noires, en pixel art.
 de = Rotes Gehäuse, cremefarbenes Etikett, drei schwarze Streifen, in Pixelgrafik.
 ja = 赤いシェル、クリーム色のラベル、3本の黒いライン。ドット絵です。
 it = Guscio rosso, etichetta crema e tre righe nere, in pixel art.
+vi = Vỏ đỏ, nhãn màu kem và ba sọc đen, vẽ theo phong cách pixel art.
 
 [sysmenu.tape_worn]
 note = A Tape Style: a tape played for years, its label yellowed, stained and peeling, drawn as pixel art. Begun with a capital
@@ -1363,6 +1485,7 @@ fr = Usée
 de = Abgenutzt
 ja = 使い古し
 it = Consumata
+vi = Cũ kỹ
 
 [sysmenu.tape_worn_note]
 note = Under Tape Style's picture when Worn is under the cursor
@@ -1374,6 +1497,7 @@ fr = Une cassette écoutée pendant des années : jaunie, tachée, décollée, e
 de = Eine jahrelang gehörte Kassette: vergilbt, fleckig, abgelöst, in Pixelgrafik.
 ja = 何年も聴いたテープ。黄ばみ、しみ、はがれ。ドット絵です。
 it = Una cassetta ascoltata per anni: ingiallita, macchiata e scollata, in pixel art.
+vi = Cuộn băng nghe nhiều năm: ố vàng, lấm bẩn và bong tróc, vẽ pixel art.
 
 [sysmenu.mp4_lock]
 note = MP4's menu row: turn the screen off and keep the music playing
@@ -1385,6 +1509,7 @@ fr = Verrouiller l'écran
 de = Bildschirmsperre
 ja = 画面ロック
 it = Blocca schermo
+vi = Khóa màn hình
 
 [sysmenu.mp4_repeat]
 note = MP4's menu row on the shelves with videos (Videos, All): play videos again. Its values are Off (as before: each once), mp4_repeat_one and mp4_repeat_all
@@ -1396,6 +1521,7 @@ fr = Répéter
 de = Wiederholen
 ja = リピート
 it = Ripeti
+vi = Lặp lại
 
 [sysmenu.mp4_repeat_one]
 note = Repeat's value: the video playing, again and again (a video: masculine in es, pt-BR, it; feminine in fr). Begun with a capital
@@ -1407,6 +1533,7 @@ fr = Une
 de = Eins
 ja = 1本
 it = Uno
+vi = Một video
 
 [sysmenu.mp4_repeat_all]
 note = Repeat's value: every video in its folder, then round again (videos: masculine in es, pt-BR, it; feminine in fr). Begun with a capital
@@ -1418,6 +1545,7 @@ fr = Toutes
 de = Alle
 ja = すべて
 it = Tutti
+vi = Tất cả
 
 [sysmenu.mp4_quit]
 note = MP4's menu row, its last, with X's glyph at its right (X does it from any row): leave MP4 for the screen it was opened from, as SELECT does; what plays keeps playing. The in-game menu's Quit (gamemenu.quit), the same word
@@ -1429,6 +1557,7 @@ fr = Quitter
 de = Beenden
 ja = 終了
 it = Esci
+vi = Thoát
 
 [sysmenu.mp4_lock_when]
 note = Lock Screen's value while nothing plays: it only works while music plays. Begun with a capital.
@@ -1440,6 +1569,7 @@ fr = En lecture
 de = Bei Wiedergabe
 ja = 再生中のみ
 it = Solo con musica
+vi = Khi đang phát
 
 [sysmenu.mp4_art]
 note = MP4's menu row: fetch album covers. tight: its value may be "needs Wi-Fi"
@@ -1451,6 +1581,7 @@ fr = Pochettes
 de = Albumcover
 ja = アルバムアート
 it = Copertine album
+vi = Ảnh bìa album
 
 # ---- MENU > Scraper ---------------------------------------------------------
 
@@ -1470,6 +1601,7 @@ de.other = %d fehlen
 ja = %d 件不足
 it.one = %d mancante
 it.other = %d mancanti
+vi = Thiếu %d
 
 [sysmenu.not_in_build]
 note = review: a value: this copy of ZyperOS was built without ScreenScraper's key, so the source cannot be used. Begun with a capital.
@@ -1481,6 +1613,7 @@ fr = Non disponible
 de = Nicht enthalten
 ja = 利用不可
 it = Non disponibile
+vi = Không có trong bản này
 
 [sysmenu.sc_linked_as]
 note = ScreenScraper's value: the account it is linked to; %s is the user name. tight: beside ScreenScraper, with room left for the name
@@ -1492,6 +1625,7 @@ fr = Lié : %s
 de = Verknüpft als %s
 ja = 連携：%s
 it = Collegato: %s
+vi = Liên kết: %s
 
 [sysmenu.sc_link]
 note = A source's value with no account linked: A links one. Begun with a capital.
@@ -1503,6 +1637,7 @@ fr = Lier
 de = Verknüpfen
 ja = 連携する
 it = Collega
+vi = Liên kết
 
 # ---- Scraper > ScreenScraper ------------------------------------------------
 
@@ -1516,6 +1651,7 @@ fr = Compte
 de = Konto
 ja = アカウント
 it = Account
+vi = Tài khoản
 
 [sysmenu.ss_account_none]
 note = Account's value with no account linked. Begun with a capital.
@@ -1527,6 +1663,7 @@ fr = Aucun
 de = Keines
 ja = なし
 it = Nessuno
+vi = Không có
 
 [sysmenu.status]
 note = A row on the ScreenScraper and SteamGridDB pages: whether the account or key works
@@ -1538,6 +1675,7 @@ fr = État
 de = Status
 ja = 状態
 it = Stato
+vi = Trạng thái
 
 [sysmenu.ss_linked]
 note = Status' value: the account is linked. Begun with a capital.
@@ -1549,6 +1687,7 @@ fr = Lié
 de = Verknüpft
 ja = 連携済み
 it = Collegato
+vi = Đã liên kết
 
 [sysmenu.unlink]
 note = A row on the ScreenScraper and SteamGridDB pages: forget the account or key
@@ -1560,6 +1699,7 @@ fr = Dissocier
 de = Entfernen
 ja = 連携を解除
 it = Scollega
+vi = Hủy liên kết
 
 [sysmenu.ss_note_brings]
 note = A note under ScreenScraper's rows: what it fetches
@@ -1571,6 +1711,7 @@ fr = Jaquettes, textes et vidéos.
 de = Cover, Texte und Videovorschauen.
 ja = 画像、テキスト、動画プレビュー。
 it = Copertine, testi e anteprime video.
+vi = Ảnh bìa, mô tả và video xem trước.
 
 [sysmenu.ss_note_free]
 note = A note: an account is free on its site
@@ -1582,6 +1723,7 @@ fr = Gratuit sur screenscraper.fr.
 de = Kostenlos auf screenscraper.fr.
 ja = screenscraper.fr で無料登録できます。
 it = Gratis su screenscraper.fr.
+vi = Tạo tài khoản miễn phí tại screenscraper.fr.
 
 [sysmenu.ss_note_key]
 note = A note in a build without ScreenScraper's developer key
@@ -1593,6 +1735,7 @@ fr = Nécessite une version avec sa clé.
 de = Braucht eine Version mit Schlüssel.
 ja = キーを含むビルドが必要です。
 it = Serve una versione con la sua chiave.
+vi = Cần bản dựng có sẵn key.
 
 # ---- Scraper > Video Snaps --------------------------------------------------
 
@@ -1606,6 +1749,7 @@ fr = ScreenScraper requis
 de = braucht ScreenScraper
 ja = ScreenScraper が必要
 it = richiede ScreenScraper
+vi = cần ScreenScraper
 
 [sysmenu.sn_play]
 note = Video Snaps' row: play the focused game's snap on its shelf
@@ -1617,6 +1761,7 @@ fr = Lire dans la liste
 de = In Spieleliste abspielen
 ja = ゲーム一覧で再生
 it = Riproduci nell'elenco
+vi = Phát trên danh sách
 
 [sysmenu.sn_sound]
 note = Video Snaps' row: how loud a snap plays
@@ -1628,6 +1773,7 @@ fr = Son
 de = Ton
 ja = サウンド
 it = Audio
+vi = Âm thanh
 
 [sysmenu.sn_muted]
 note = Sound's value: no sound. Begun with a capital.
@@ -1639,6 +1785,7 @@ fr = Coupé
 de = Stumm
 ja = ミュート
 it = Muto
+vi = Tắt tiếng
 
 [sysmenu.sn_quiet]
 note = Sound's value: low. Begun with a capital.
@@ -1650,6 +1797,7 @@ fr = Faible
 de = Leise
 ja = 小さめ
 it = Basso
+vi = Nhỏ
 
 [sysmenu.sn_full]
 note = Sound's value: at the full volume. Begun with a capital.
@@ -1661,6 +1809,7 @@ fr = Plein
 de = Voll
 ja = 最大
 it = Massimo
+vi = Tối đa
 
 [sysmenu.sn_delete]
 note = Video Snaps' last row: delete every snap on the card; its value is the room they take
@@ -1672,6 +1821,7 @@ fr = Tout supprimer
 de = Alle löschen
 ja = すべて削除
 it = Elimina tutto
+vi = Xóa tất cả
 
 # ---- Scraper > SteamGridDB --------------------------------------------------
 
@@ -1685,6 +1835,7 @@ fr = Clé
 de = Schlüssel
 ja = キー
 it = Chiave
+vi = Key
 
 [sysmenu.sg_key_none]
 note = Key's value with no key. Begun with a capital.
@@ -1696,6 +1847,7 @@ fr = Aucune
 de = Keiner
 ja = なし
 it = Nessuna
+vi = Không có
 
 [sysmenu.sg_not_checked]
 note = Status' value before the key was tried. Begun with a capital.
@@ -1707,6 +1859,7 @@ fr = Non vérifiée
 de = Nicht geprüft
 ja = 未確認
 it = Non verificata
+vi = Chưa kiểm tra
 
 [sysmenu.sg_note_get]
 note = A note: where a key comes from
@@ -1718,6 +1871,7 @@ fr = Obtenez-en une sur steamgriddb.com.
 de = Hol dir einen auf steamgriddb.com.
 ja = steamgriddb.com で取得できます。
 it = Ottienila su steamgriddb.com.
+vi = Lấy key tại steamgriddb.com.
 
 [sysmenu.sg_note_paste]
 note = A note: the key can be pasted on the File Transfer page instead of typed
@@ -1729,6 +1883,7 @@ fr = Ou collez-la via le transfert.
 de = Oder füge ihn in der Dateiübertragung ein.
 ja = ファイル転送でも貼り付けられます。
 it = O incollala in Trasferimento file.
+vi = Hoặc dán trong Truyền file.
 
 # ---- sizes ------------------------------------------------------------------
 
@@ -1742,6 +1897,7 @@ fr = %llu Ko
 de = %llu KB
 ja = %llu KB
 it = %llu KB
+vi = %llu KB
 
 [sysmenu.size_mb]
 note = A size in megabytes
@@ -1753,6 +1909,7 @@ fr = %llu Mo
 de = %llu MB
 ja = %llu MB
 it = %llu MB
+vi = %llu MB
 
 [sysmenu.size_gb]
 note = A size in gigabytes; %s is the number with one decimal, written with menu.decimal_point (1.4)
@@ -1764,6 +1921,7 @@ fr = %s Go
 de = %s GB
 ja = %s GB
 it = %s GB
+vi = %s GB
 
 [sysmenu.usb_accessories]
 note = A MENU row on the Pixel 2, under File Transfer: what the handheld does when something that wants power is plugged into its USB port (headphones, a Wi-Fi adapter, a keyboard). Its value is sysmenu.usb_ask or sysmenu.usb_auto. Title Case in English.
@@ -1775,6 +1933,7 @@ fr = Accessoires USB
 de = USB-Zubehör
 ja = USB アクセサリー
 it = Accessori USB
+vi = Phụ kiện USB
 
 [sysmenu.usb_ask]
 note = USB Accessories' value: the handheld asks "What did you plug in?" each time (the default).
@@ -1786,6 +1945,7 @@ fr = Demander
 de = Fragen
 ja = 確認する
 it = Chiedi
+vi = Hỏi
 
 [sysmenu.usb_auto]
 note = USB Accessories' value: accessories get power without a question, two seconds after they go in.
@@ -1797,6 +1957,7 @@ fr = Automatique
 de = Automatisch
 ja = 自動
 it = Automatico
+vi = Tự động
 
 [sysmenu.usb_auto_said]
 note = A message when USB Accessories is turned to Automatic: what it does, and its one risk, plainly. Up to four balanced lines.
@@ -1808,6 +1969,7 @@ fr = Les accessoires sont alimentés aussitôt. Un ordinateur non connecté reç
 de = Zubehör bekommt sofort Strom. Ein noch nicht verbundener Computer bekommt etwa 2 Sekunden Strom, bis er erkannt wird.
 ja = アクセサリーにはすぐ給電します。まだ接続していないパソコンには、検出されるまで約 2 秒給電されます。
 it = Gli accessori ricevono subito corrente. Un computer non collegato riceve circa 2 secondi di corrente prima di essere rilevato.
+vi = Phụ kiện được cấp nguồn ngay. Nếu cắm vào máy tính chưa kết nối, cổng sẽ cấp nguồn khoảng 2 giây trước khi nhận diện.
 
 [sysmenu.usb_device]
 note = A MENU row at the top while something on the USB port waits for an answer: A asks "What did you plug in?" again for it, so an answer given wrong, or a plug made during a game, can be answered. Title Case in English.
@@ -1819,6 +1981,7 @@ fr = Périphérique USB
 de = USB-Gerät
 ja = USB 機器
 it = Dispositivo USB
+vi = Thiết bị USB
 
 [sysmenu.usb_choose]
 note = USB Device's value: it waits for an answer; A chooses. A value, begun with a capital.
@@ -1830,6 +1993,7 @@ fr = Choisir
 de = Wählen
 ja = 選択
 it = Scegli
+vi = Chọn
 
 [sysmenu.view]
 note = A system menu row, under Sort By: how the shelf shows its games, its covers in a row or a list of names (DESIGN.md 11.39). Title Case in English.
@@ -1841,6 +2005,7 @@ fr = Affichage
 de = Ansicht
 ja = 表示
 it = Vista
+vi = Chế độ xem
 
 [sysmenu.view_covers]
 note = View's value: the shelf shows its games' covers in a row, as it always did. A named choice; the Box Art term.
@@ -1852,6 +2017,7 @@ fr = Jaquettes
 de = Cover
 ja = パッケージ画像
 it = Copertine
+vi = Ảnh bìa
 
 [sysmenu.view_grid]
 note = View's value: the shelf shows its games' covers in a grid, two rows of them. A named choice.
@@ -1863,6 +2029,7 @@ fr = Grille
 de = Raster
 ja = グリッド
 it = Griglia
+vi = Lưới
 
 [sysmenu.view_list]
 note = View's value: the shelf shows its games as a list of names, a small cover beside each. A named choice.
@@ -1874,6 +2041,7 @@ fr = Liste
 de = Liste
 ja = リスト
 it = Elenco
+vi = Danh sách
 
 
 [sysmenu.view_video]
@@ -1886,3 +2054,4 @@ fr = Vidéo
 de = Video
 ja = ビデオ
 it = Video
+vi = Video

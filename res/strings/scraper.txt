@@ -12,6 +12,7 @@ fr = Scraper
 de = Cover und Videos
 ja = 画像と動画
 it = Copertine e video
+vi = Tải dữ liệu game
 
 [scraper.complete]
 note = MENU > Scraper's value when every game has its box art. A value, begun with a capital.
@@ -23,6 +24,7 @@ fr = Complet
 de = Vollständig
 ja = 取得済み
 it = Completo
+vi = Đầy đủ
 
 [scraper.missing_n]
 note = MENU > Scraper's value: how many games have no box art; also one fact of the run's count ("37 found · 2 missing · 61 already").
@@ -40,6 +42,7 @@ de.other = %d fehlen
 ja = %d 件不足
 it.one = %d mancante
 it.other = %d mancanti
+vi = thiếu %d
 
 [scraper.on]
 note = The Videos row of the Scraper page's Settings: on (they play on the shelf), then the room the snaps take ("on · 1.2 GB"). A value, begun with a capital.
@@ -51,6 +54,7 @@ fr = Activé
 de = An
 ja = オン
 it = Attivo
+vi = Bật
 
 [scraper.off]
 note = The same, off.
@@ -62,6 +66,7 @@ fr = Désactivé
 de = Aus
 ja = オフ
 it = Disattivo
+vi = Tắt
 
 [scraper.key_refused]
 note = Scraper's SteamGridDB row's value when SteamGridDB refused the key. A value, begun with a capital.
@@ -73,6 +78,7 @@ fr = Clé refusée
 de = Schlüssel abgelehnt
 ja = キー拒否
 it = Chiave rifiutata
+vi = Khóa bị từ chối
 
 [scraper.systems]
 note = A Box Art run for the whole card: a row label; its value is how many systems are done, "4 / 10".
@@ -84,6 +90,7 @@ fr = Systèmes
 de = Systeme
 ja = システム
 it = Sistemi
+vi = Hệ máy
 
 [scraper.done]
 note = Under the Box Art heading when the run ended with nothing wrong.
@@ -95,6 +102,7 @@ fr = Terminé
 de = Fertig
 ja = 完了
 it = Fatto
+vi = Xong
 
 [scraper.ss_user]
 note = The keyboard's title when linking a ScreenScraper account: type the user name, not the e-mail address. Their website's sign-in takes either one, so a player who signs in there with the e-mail types it here too; the device signs in with the user name. A heading: the keyboard panel's width, about 30 Latin letters, so the account's name is left to the ScreenScraper row it opens from.
@@ -106,6 +114,7 @@ fr = Nom d'utilisateur, pas l'e-mail
 de = Benutzername, keine E-Mail
 ja = ユーザー名（メールアドレス不可）
 it = Nome utente, non l'email
+vi = Tên đăng nhập, không phải Email
 
 [scraper.ss_no_key]
 note = A message: this build of ZyperOS was made without the key ScreenScraper gives developers, so no account can be linked.
@@ -117,6 +126,7 @@ fr = Cette version n'a pas de clé ScreenScraper.
 de = Diese Version hat keinen ScreenScraper-Schlüssel.
 ja = このビルドには ScreenScraper のキーがありません。
 it = Questa versione non ha la chiave di ScreenScraper.
+vi = Bản dựng này chưa có khóa ScreenScraper.
 
 [scraper.ss_left_today]
 note = ScreenScraper's page: the account's status, how many requests it has left today. A value, begun with a capital.
@@ -134,6 +144,7 @@ de.other = %d heute übrig
 ja = 本日残り %d 回
 it.one = Oggi ne resta %d
 it.other = Oggi ne restano %d
+vi = Còn %d lượt hôm nay
 
 [scraper.ss_linked]
 note = ScreenScraper's page: the account's status when the count is not known. A value, begun with a capital; the account is feminine in es/pt-BR (cuenta, conta).
@@ -145,6 +156,7 @@ fr = Associé
 de = Verknüpft
 ja = 連携済み
 it = Collegato
+vi = Đã liên kết
 
 [scraper.unlink_account_ask]
 note = A yes/no question on ScreenScraper's page, under scraper.unlink_account_heading.
@@ -156,6 +168,7 @@ fr = Dissocier le compte ScreenScraper\u00a0?
 de = ScreenScraper-Konto entfernen?
 ja = ScreenScraper のアカウントの連携を解除しますか？
 it = Scollegare l'account ScreenScraper?
+vi = Hủy liên kết tài khoản ScreenScraper?
 
 [scraper.unlink_account_heading]
 note = The heading of the question on ScreenScraper's page. A heading, the action.
@@ -167,6 +180,7 @@ fr = Dissocier le compte
 de = Konto entfernen
 ja = アカウントの連携を解除
 it = Scollega account
+vi = Hủy liên kết tài khoản
 
 [scraper.unlink]
 note = The yes answer to scraper.unlink_account_ask and scraper.unlink_key_ask.
@@ -178,6 +192,7 @@ fr = Dissocier
 de = Entfernen
 ja = 連携を解除
 it = Scollega
+vi = Hủy liên kết
 
 [scraper.unlinked]
 note = The message after unlinking an account or a key.
@@ -189,6 +204,7 @@ fr = Dissociation effectuée.
 de = Entfernt.
 ja = 連携を解除しました。
 it = Scollegamento eseguito.
+vi = Đã hủy liên kết.
 
 [scraper.sgdb_api_key]
 note = The keyboard's title on SteamGridDB's page: type the API key.
@@ -200,6 +216,7 @@ fr = Clé API SteamGridDB
 de = SteamGridDB-API-Schlüssel
 ja = SteamGridDB API キー
 it = Chiave API SteamGridDB
+vi = Khóa API SteamGridDB
 
 [scraper.sgdb_works]
 note = SteamGridDB's page: the key's Status value when SteamGridDB took it. A value, begun with a capital.
@@ -211,6 +228,7 @@ fr = Fonctionne
 de = Funktioniert
 ja = 有効
 it = Funziona
+vi = Hợp lệ
 
 [scraper.sgdb_refused]
 note = The key's Status value when SteamGridDB refused it. A value, begun with a capital; the key is feminine in es/pt-BR/fr.
@@ -222,6 +240,7 @@ fr = Refusée
 de = Abgelehnt
 ja = 拒否
 it = Rifiutata
+vi = Bị từ chối
 
 [scraper.sgdb_not_checked]
 note = The key's Status value before any check.
@@ -233,6 +252,7 @@ fr = Non vérifiée
 de = Nicht geprüft
 ja = 未確認
 it = Non verificata
+vi = Chưa kiểm tra
 
 [scraper.unlink_key_ask]
 note = A yes/no question on SteamGridDB's page, under scraper.unlink_key_heading.
@@ -244,6 +264,7 @@ fr = Dissocier la clé SteamGridDB\u00a0?
 de = SteamGridDB-Schlüssel entfernen?
 ja = SteamGridDB のキーの連携を解除しますか？
 it = Scollegare la chiave di SteamGridDB?
+vi = Hủy liên kết khóa SteamGridDB?
 
 [scraper.unlink_key_heading]
 note = The heading of the question on SteamGridDB's page. A heading, the action.
@@ -255,6 +276,7 @@ fr = Dissocier la clé
 de = Schlüssel entfernen
 ja = キーの連携を解除
 it = Scollega chiave
+vi = Hủy liên kết khóa
 
 # ---- MENU > Scraper's page (exploration, 2026-11-13): the plan before a
 # run, the Systems grid with a cover mark and a video mark a system, and
@@ -271,6 +293,7 @@ fr = Jaquettes
 de = Cover
 ja = 画像
 it = Copertine
+vi = Ảnh bìa
 
 [scraper.page_videos]
 note = The page's tile for video snaps, beside its mark, over the number of games to get one for; and the Systems grid's X hint (switches a system's videos)
@@ -282,6 +305,7 @@ fr = Vidéos
 de = Videos
 ja = 動画
 it = Video
+vi = Video
 
 [scraper.on_n_systems]
 note = Under the big number of a page tile: on how many systems the run will look. Short: it shares a line with "+525 MB"
@@ -299,6 +323,7 @@ de.other = auf %d Systemen
 ja = %d システム
 it.one = su %d sistema
 it.other = su %d sistemi
+vi = trên %d hệ máy
 
 [scraper.names_details]
 note = A row of the Scraper's Settings list: whether a run looks up the names, years and synopses of games that have a cover but no name; its value On or Off, and A switches it. Short.
@@ -310,6 +335,7 @@ fr = Noms et détails
 de = Namen und Details
 ja = 名前と詳細
 it = Nomi e dettagli
+vi = Tên và chi tiết
 
 [scraper.names_n]
 note = On the Scraper's plan, beside "656 MB to fetch": how many games a run looks up names and details for. Short: it shares the line.
@@ -327,6 +353,7 @@ de.other = %d Namen
 ja = 名前 %d 件
 it.one = %d nome
 it.other = %d nomi
+vi = %d tên game
 
 [scraper.videos_off_all]
 note = Under "Off" on the videos tile: no system has videos on. Short, lowercase
@@ -338,6 +365,7 @@ fr = tous désactivés
 de = alle aus
 ja = すべてオフ
 it = tutti spenti
+vi = tắt hết
 
 [scraper.all_done]
 note = The page's heading beside Zyper when a run is over
@@ -349,6 +377,7 @@ fr = Terminé
 de = Alles erledigt
 ja = 完了
 it = Tutto fatto
+vi = Hoàn tất
 
 [scraper.videos_on_card]
 note = Under the covers a run found: the room its videos take, said plainly. %d the systems with videos on, %s a size ("525 MB")
@@ -366,6 +395,7 @@ de.other = Videos: %d Systeme, %s auf der Karte
 ja = 動画：%d システム、カードに %s
 it.one = Video: %d sistema, %s sulla scheda
 it.other = Video: %d sistemi, %s sulla scheda
+vi = Video: %d hệ máy, %s trên thẻ nhớ
 
 [scraper.key_fetch]
 note = A hint at the page's foot: A starts the run. One word
@@ -377,6 +407,7 @@ fr = Chercher
 de = Holen
 ja = 取得
 it = Cerca
+vi = Tải
 
 [scraper.videos_for]
 note = A hint at the page's foot (X) and the heading of the question it opens: which games get videos
@@ -388,6 +419,7 @@ fr = Vidéos pour
 de = Videos für
 ja = 動画の対象
 it = Video per
+vi = Video cho
 
 [scraper.key_close]
 note = A hint at the page's foot: B closes the page. One word, capital, as the page's hints are
@@ -399,6 +431,7 @@ fr = Fermer
 de = Schließen
 ja = 閉じる
 it = Chiudi
+vi = Đóng
 
 [scraper.key_stop]
 note = A hint at the page's foot while a run goes: Y stops it (B continues it in the background). One word, capital
@@ -410,6 +443,7 @@ fr = Arrêter
 de = Stoppen
 ja = 停止
 it = Ferma
+vi = Dừng
 
 [scraper.key_again]
 note = A hint at the page's foot when a run is over: A runs it again
@@ -421,6 +455,7 @@ fr = Relancer
 de = Nochmal
 ja = もう一度
 it = Di nuovo
+vi = Chạy lại
 
 [scraper.all_games]
 note = A tile of Videos for: every game of the systems with videos on gets one
@@ -432,6 +467,7 @@ fr = Tous les jeux
 de = Alle Spiele
 ja = すべてのゲーム
 it = Tutti i giochi
+vi = Tất cả game
 
 [scraper.played]
 note = A tile of Videos for: only games played at least once get one
@@ -443,6 +479,7 @@ fr = Joués
 de = Gespielte
 ja = プレイ済み
 it = Giocati
+vi = Đã chơi
 
 [scraper.to_fetch]
 note = A size still to download, not on the card yet: %s is a size ("525 MB"). The Systems foot for the system in focus, the Videos for choices, and the plan's line over the keys. Lowercase, short
@@ -454,6 +491,7 @@ fr = %s à télécharger
 de = %s zu laden
 ja = 取得予定 %s
 it = %s da scaricare
+vi = cần tải %s
 
 [scraper.videos_for_systems]
 note = Under the Videos for question's heading: the choice is for every system with videos on, and its sizes add them up. Short
@@ -471,6 +509,7 @@ de.other = Für %d Systeme mit Videos an
 ja = 動画オンの %d システム
 it.one = Per %d sistema con i video attivi
 it.other = Per %d sistemi con i video attivi
+vi = Cho %d hệ máy đang bật video
 
 [scraper.no_room]
 note = A run would not fit on the card, or the card filled up during one: said when A is pressed, and under "All done" when a run stopped for it
@@ -482,6 +521,7 @@ fr = Pas assez d'espace sur la carte
 de = Nicht genug Platz auf der Karte
 ja = カードの空き容量が足りません
 it = Spazio insufficiente sulla scheda
+vi = Không đủ dung lượng trên thẻ nhớ
 
 [scraper.about_time]
 note = The plan's second line under its heading, beside a clock: how long the run will take, roughly; %s is a time ("40 min", "1 h 20 min"). Lowercase, short
@@ -493,3 +533,4 @@ fr = environ %s
 de = etwa %s
 ja = 約 %s
 it = circa %s
+vi = khoảng %s

@@ -11,6 +11,7 @@ fr = En attente
 de = Wartet
 ja = 待機中
 it = In attesa
+vi = Đang chờ
 
 [ssh.signed_in]
 note = How many are signed in over SSH right now
@@ -28,6 +29,7 @@ de.other = %d angemeldet
 ja = %d 人がサインイン中
 it.one = %d connesso
 it.other = %d connessi
+vi = %d đã đăng nhập
 
 [ssh.dev_image]
 note = A development image runs its own SSH, so this one does not start
@@ -39,6 +41,7 @@ fr = Image de développement
 de = Entwickler-Image
 ja = 開発用イメージ
 it = Immagine di sviluppo
+vi = Bản dev
 
 [ssh.locked]
 note = Five wrong PINs: SSH stops until the screen opens again
@@ -50,6 +53,7 @@ fr = Verrouillé
 de = Gesperrt
 ja = ロック中
 it = Bloccato
+vi = Đã khóa
 
 [ssh.not_with_wifi]
 note = review: pt-BR "indisponível com Wi-Fi". SSH over the cable does not run while Wi-Fi is up
@@ -61,6 +65,7 @@ fr = Indisponible avec le Wi-Fi
 de = Nicht mit WLAN
 ja = Wi-Fi 使用時は不可
 it = Non con Wi-Fi attivo
+vi = Không dùng với Wi-Fi
 
 [ssh.needs_key]
 note = SSH over Wi-Fi takes keys only, and the card has none yet, so it does not start
@@ -72,6 +77,7 @@ fr = Clé requise
 de = Schlüssel fehlt
 ja = 鍵が必要
 it = Serve una chiave
+vi = Cần khóa
 
 [ssh.off]
 en = Off
@@ -82,3 +88,4 @@ fr = Désactivé
 de = Aus
 ja = オフ
 it = Disattivo
+vi = Tắt

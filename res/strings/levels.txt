@@ -12,3 +12,4 @@ fr = Son coupé
 de = Stumm
 ja = ミュート中
 it = Muto
+vi = Tắt tiếng

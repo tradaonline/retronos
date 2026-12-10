@@ -13,6 +13,7 @@ fr = Supprimer la capture
 de = Screenshot löschen
 ja = スクショを削除
 it = Elimina screenshot
+vi = Xóa ảnh chụp
 
 [shots.delete_ask]
 note = The question Delete Screenshot asks, wrapped into lines over its two answers (Delete, Cancel); %s is the game's name as the shelf shows it. Says the game stays and that it cannot be undone.
@@ -24,6 +25,7 @@ fr = Supprimer cette capture de %s ? Le jeu reste. Impossible d'annuler.
 de = Diesen Screenshot von %s löschen? Das Spiel bleibt. Das lässt sich nicht rückgängig machen.
 ja = %s のこのスクショを削除しますか？ゲームは残ります。元に戻せません。
 it = Eliminare questo screenshot di %s? Il gioco resta. Non si può annullare.
+vi = Xóa ảnh chụp này của %s? Game vẫn còn. Không thể hoàn tác.
 
 [shots.failed]
 note = The message when the card would not let a screenshot go (a card read only, or taken out). Nothing changed.
@@ -35,3 +37,4 @@ fr = La capture n'a pas été supprimée. Vérifiez la carte et réessayez.
 de = Der Screenshot wurde nicht gelöscht. Prüfe die Karte und versuche es erneut.
 ja = スクショは削除されませんでした。カードを確認して、もう一度お試しください。
 it = Lo screenshot non è stato eliminato. Controlla la scheda e riprova.
+vi = Chưa xóa được ảnh chụp. Hãy kiểm tra thẻ và thử lại.

@@ -12,3 +12,4 @@ fr = Transfert de fichiers Wi-Fi
 de = WLAN-Dateiübertragung
 ja = Wi-Fi ファイル転送
 it = Trasferimento file via Wi-Fi
+vi = Truyền tệp qua Wi-Fi

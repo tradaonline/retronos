@@ -14,6 +14,7 @@ fr = catalogue %s
 de = %s-Katalog
 ja = %s のカタログ
 it = catalogo di %s
+vi = danh mục %s
 
 [art.now_no_art]
 note = Under the heading: no cover in the list matches this game; %s is the game's file name
@@ -25,6 +26,7 @@ fr = pas de jaquette\u00a0: %s
 de = kein Cover für %s
 ja = %s の画像なし
 it = senza copertina: %s
+vi = không có ảnh bìa cho %s
 
 [art.now_checksums]
 note = review: pt-BR keeps "checksums" in English, as Brazilian tech text often does. Under the heading while it reads a console's list of checksums, to name games by what they are: %s is the console's folder
@@ -36,6 +38,7 @@ fr = sommes de contrôle %s
 de = %s-Prüfsummen
 ja = %s のチェックサム
 it = checksum di %s
+vi = checksum %s
 
 [art.problem]
 note = Why a console was passed over: its folder, then one of the reasons below ("NES: no such folder")
@@ -47,6 +50,7 @@ fr = %s : %s
 de = %s: %s
 ja = %s：%s
 it = %s: %s
+vi = %s: %s
 
 [art.why_no_folder]
 note = tight. The console's folder is not on the card
@@ -58,6 +62,7 @@ fr = dossier introuvable
 de = Ordner fehlt
 ja = フォルダなし
 it = cartella assente
+vi = không có thư mục
 
 [art.why_not_in_table]
 note = tight. libretro has no collection of covers for this console
@@ -69,6 +74,7 @@ fr = absent de la table
 de = nicht in der Tabelle
 ja = 一覧に未収録
 it = non in tabella
+vi = không có trong bảng
 
 [art.why_no_curl]
 note = tight. curl is the program that downloads; it would not start
@@ -80,6 +86,7 @@ fr = impossible de lancer curl
 de = curl startet nicht
 ja = curl の起動に失敗
 it = curl non si avvia
+vi = không chạy được curl
 
 [art.why_index_failed]
 note = tight. The list of covers did not download: no answer (the network, not missing art). art.why_index_refused is the server saying no
@@ -91,6 +98,7 @@ fr = échec de l'index
 de = Index nicht geladen
 ja = 一覧の取得に失敗
 it = indice non scaricato
+vi = tải mục lục thất bại
 
 [art.why_index_refused]
 note = tight. The list of covers did not download: the server answered, with an error (HTTP 404 and the like), not the network
@@ -102,6 +110,7 @@ fr = index refusé par le serveur
 de = Server verweigert den Index
 ja = サーバーが一覧を拒否
 it = indice rifiutato dal server
+vi = máy chủ từ chối mục lục
 
 [art.problems]
 note = More than one console passed over in a run: how many, then the last one's line as art.problem gives it ("NES: index refused by the server")
@@ -113,6 +122,7 @@ fr = %d consoles ignorées\u00a0; %s
 de = %d Konsolen übersprungen; %s
 ja = %d 機種をスキップ；%s
 it = %d console saltate; %s
+vi = %d hệ máy bị bỏ qua; %s
 
 [art.why_index_bad]
 note = tight. The list of covers arrived but could not be read
@@ -124,6 +134,7 @@ fr = index illisible ou vide
 de = Index unlesbar oder leer
 ja = 一覧が読めないか空です
 it = indice illeggibile o vuoto
+vi = mục lục lỗi hoặc trống
 
 [art.ss_quota]
 note = tight. The ScreenScraper account's requests for today are used up; the run goes on with libretro
@@ -135,6 +146,7 @@ fr = ScreenScraper : quota du jour épuisé
 de = ScreenScraper: Tageslimit erreicht
 ja = ScreenScraper：本日の上限に到達
 it = ScreenScraper: quota di oggi esaurita
+vi = ScreenScraper: hết hạn mức
 
 [art.ss_too_many]
 note = tight. ScreenScraper refused twice for too many requests; it is not asked again this run
@@ -146,6 +158,7 @@ fr = ScreenScraper : trop de requêtes, arrêté
 de = ScreenScraper: zu viele Anfragen, gestoppt
 ja = ScreenScraper：リクエスト過多で停止
 it = ScreenScraper: troppe richieste, fermato
+vi = ScreenScraper: quá tải, đã dừng
 
 [art.ss_busy]
 note = tight. ScreenScraper is closed to the account for now (full, or closed); it is not asked again this run. The words are art.sg_busy's, shorter in zh-Hans and pt-BR: the heading's line holds about 28 characters and ScreenScraper is the longer name (check-i18n-shots, scraper-refused)
@@ -157,6 +170,7 @@ fr = ScreenScraper : surchargé
 de = ScreenScraper: überlastet
 ja = ScreenScraper：混雑中
 it = ScreenScraper: sovraccarico
+vi = ScreenScraper: quá bận
 
 [art.ss_no_answer]
 note = tight. ScreenScraper did not answer twice in a row; it is not asked again this run. The words are art.sg_no_answer's
@@ -168,6 +182,7 @@ fr = ScreenScraper : pas de réponse
 de = ScreenScraper: keine Antwort
 ja = ScreenScraper：応答なし
 it = ScreenScraper: nessuna risposta
+vi = ScreenScraper: không trả lời
 
 [art.sg_refused]
 note = tight. SteamGridDB refused the key; it is not asked again this run
@@ -179,6 +194,7 @@ fr = SteamGridDB : clé refusée
 de = SteamGridDB: Schlüssel abgelehnt
 ja = SteamGridDB：キーを拒否
 it = SteamGridDB: chiave rifiutata
+vi = SteamGridDB: key bị từ chối
 
 [art.sg_busy]
 note = tight. SteamGridDB said too many requests twice
@@ -190,6 +206,7 @@ fr = SteamGridDB : surchargé
 de = SteamGridDB: überlastet
 ja = SteamGridDB：混雑中
 it = SteamGridDB: sovraccarico
+vi = SteamGridDB: quá bận
 
 [art.sg_no_answer]
 note = tight. SteamGridDB did not answer twice in a row
@@ -201,3 +218,4 @@ fr = SteamGridDB : pas de réponse
 de = SteamGridDB: keine Antwort
 ja = SteamGridDB：応答なし
 it = SteamGridDB: nessuna risposta
+vi = SteamGridDB: không trả lời

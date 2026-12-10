@@ -19,6 +19,7 @@ fr = Je suis Zyper\u00a0!
 de = Ich bin Zyper!
 ja = Zyper です！
 it = Sono Zyper!
+vi = Chào! Zyper đây.
 
 [tour.welcome.lines]
 note = The two lines under his bubble; \n is where the second starts.
@@ -30,6 +31,7 @@ fr = Je vous présente les boutons.\nÇa prend une minute.
 de = Ich zeige dir die Tasten.\nDas dauert eine Minute.
 ja = ボタンを紹介しますね。\n1 分ほどで終わります。
 it = Ti mostro i pulsanti.\nCi vuole un minuto.
+vi = Để mình chỉ bạn các nút bấm nhé.\nChỉ mất một phút thôi.
 
 [tour.welcome.go]
 note = Beside the A glyph: what A does on the welcome. tight
@@ -41,6 +43,7 @@ fr = C'est parti
 de = Los geht's
 ja = はじめる
 it = Andiamo
+vi = Đi thôi
 
 # The lessons, a button each
 
@@ -53,6 +56,7 @@ fr = Se déplacer
 de = Bewegen
 ja = 移動
 it = Muoviti
+vi = Di chuyển
 
 [tour.move.line]
 note = The shelf is the row of systems or games, which goes left and right: LEFT and RIGHT are the d-pad's (or the left stick's), in capitals, as the choices' lines write them. tight: one line beside the handheld, no longer than English's.
@@ -64,6 +68,7 @@ fr = GAUCHE/DROITE pour parcourir la liste.
 de = LINKS/RECHTS zum Bewegen.
 ja = 左か右で一覧を移動します。
 it = SINISTRA/DESTRA per scorrere l'elenco.
+vi = TRÁI hoặc PHẢI để lướt danh sách.
 
 [tour.move.note]
 note = L1/R1 jump 3 systems at a time on the home.
@@ -75,6 +80,7 @@ fr = L1/R1 sautent 3 systèmes.
 de = L1/R1 springen 3 Systeme.
 ja = L1/R1 で 3 システムずつ移動。
 it = L1/R1 saltano 3 sistemi.
+vi = L1/R1 nhảy 3 hệ máy.
 
 [tour.a.title]
 en = Open a Game
@@ -85,6 +91,7 @@ fr = Ouvrir un jeu
 de = Spiel öffnen
 ja = ゲームを開く
 it = Apri un gioco
+vi = Mở game
 
 [tour.a.line]
 note = review: pt-BR "Aperte" for Press, in every line of the tutorial
@@ -96,6 +103,7 @@ fr = Appuyez sur A pour ouvrir le jeu choisi.
 de = Drücke A, um das Spiel zu öffnen.
 ja = A で、選んでいるゲームを開きます。
 it = Premi A per aprire il gioco selezionato.
+vi = Nhấn A để mở game đang chọn.
 
 [tour.b.title]
 en = Go Back
@@ -106,6 +114,7 @@ fr = Revenir
 de = Zurück
 ja = 戻る
 it = Torna indietro
+vi = Quay lại
 
 [tour.b.line]
 en = Press B to go back one step.
@@ -116,6 +125,7 @@ fr = Appuyez sur B pour revenir en arrière.
 de = Drücke B für einen Schritt zurück.
 ja = B で 1 つ前に戻ります。
 it = Premi B per tornare indietro di un passo.
+vi = Nhấn B để quay lại một bước.
 
 [tour.y.title]
 en = Keep a Favorite
@@ -126,6 +136,7 @@ fr = Ajouter un favori
 de = Favorit merken
 ja = お気に入りに追加
 it = Aggiungi un preferito
+vi = Lưu Yêu thích
 
 [tour.y.line]
 note = Comes right after "Press X for a game's details.": the details are the page X opens, where Y favorites the game (Favorite is one of its rows). On the shelf itself Y starts a game from the start, so the line says "in the details". Favorites is the home's list of favorite games. One line, centered: keep it short.
@@ -137,6 +148,7 @@ fr = Dans les détails, Y l'ajoute aux Favoris.
 de = In den Details merkst du es mit Y.
 ja = 詳細の Y でお気に入りに追加します。
 it = Nei dettagli, premi Y per i Preferiti.
+vi = Trong trang chi tiết, nhấn Y để yêu thích.
 
 [tour.x.title]
 en = See the Details
@@ -147,6 +159,7 @@ fr = Voir les détails
 de = Details ansehen
 ja = 詳細を見る
 it = Vedi i dettagli
+vi = Xem chi tiết
 
 [tour.x.line]
 en = Press X for a game's details.
@@ -157,6 +170,7 @@ fr = Appuyez sur X pour voir les détails.
 de = Drücke X für die Spieldetails.
 ja = X でゲームの詳細を表示します。
 it = Premi X per i dettagli di un gioco.
+vi = Nhấn X để xem chi tiết game.
 
 [tour.menu.title]
 en = Settings
@@ -167,6 +181,7 @@ fr = Paramètres
 de = Einstellungen
 ja = 設定
 it = Impostazioni
+vi = Cài đặt
 
 [tour.menu.line]
 note = %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters.
@@ -178,6 +193,7 @@ fr = Appuyez sur %s pour les paramètres.
 de = Drücke überall %s für Einstellungen.
 ja = %s でどこでも設定を開けます。
 it = Premi %s per le impostazioni, ovunque.
+vi = Nhấn %s để mở cài đặt ở mọi nơi.
 
 [tour.menu.note]
 note = The MENU lesson's note, beside Zyper's corner: MENU held with a button takes a screenshot on every screen and in a game too, the one Screenshot hotkey there is. %s is the keys as printed, "MENU+L1" ("FN+L1" on the R36S); the lock, MENU's other chord, is the lesson after (tour.lock). Keep it about as long as English's.
@@ -189,6 +205,7 @@ fr = %s fait une capture, en jeu aussi.
 de = %s: Bildschirmfoto, auch im Spiel.
 ja = %s でスクショ。ゲーム中も。
 it = %s fa uno screenshot, anche in gioco.
+vi = %s để chụp màn hình, cả trong game.
 
 [tour.quit.title]
 note = The lesson after Settings: leaving a game, MENU and then X (the in-game menu's Quit, whose X does it from anywhere on the menu). Short, as the other lessons' titles.
@@ -200,6 +217,7 @@ fr = Quitter un jeu
 de = Spiel beenden
 ja = ゲームを終える
 it = Esci dal gioco
+vi = Thoát game
 
 [tour.quit.line]
 note = Under the title: in a game, MENU opens the in-game menu and X quits. %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters, and X too.
@@ -211,6 +229,7 @@ fr = En jeu, appuyez sur %s, puis X.
 de = Im Spiel %s drücken, dann X.
 ja = ゲーム中に %s、続けて X。
 it = In gioco, premi %s, poi X.
+vi = Trong game, nhấn %s, rồi nhấn X.
 
 [tour.quit.note]
 note = The second line: the game keeps its resume point, and the next start of it goes on from there. Keep it about as long as English's.
@@ -222,6 +241,7 @@ fr = La prochaine fois, il reprend là.
 de = Nächstes Mal geht es dort weiter.
 ja = 次はそこから続きます。
 it = La prossima volta riprende da lì.
+vi = Lần sau sẽ chơi tiếp từ đó.
 
 [tour.lock.title]
 note = The lesson after Leave a Game: MENU held with a button locks the handheld on every screen, in a game too (MENU > System > Hotkeys' Lock Screen). Short, as the other lessons' titles.
@@ -233,6 +253,7 @@ fr = Verrouiller l'écran
 de = Bildschirm sperren
 ja = 画面をロック
 it = Blocca lo schermo
+vi = Khóa màn hình
 
 [tour.lock.line]
 note = Under the title: the first %s is the MENU key as it is printed (MENU, or FN on the R36S), the second the button with it (L2, or the one MENU > System > Hotkeys gives Lock Screen). Keep both as they are, in Latin letters.
@@ -244,6 +265,7 @@ fr = Maintenez %s, puis %s pour verrouiller.
 de = Halte %s, dann %s zum Sperren.
 ja = %s を押しながら %s でロック。
 it = Tieni %s, poi premi %s per bloccare.
+vi = Giữ %s, rồi nhấn %s để khóa.
 
 [tour.lock.note]
 note = The lock lesson's second line: MENU held with its button locks on every screen of the launcher, and in a game too. Keep it about as long as English's.
@@ -255,6 +277,7 @@ fr = Sur tout écran, en jeu aussi.
 de = Überall, auch im Spiel.
 ja = どの画面でも。ゲーム中も。
 it = Ovunque, anche in gioco.
+vi = Ở mọi màn hình, cả trong game.
 
 [tour.unlock.title]
 note = The lesson after Lock the Screen: the lock opens again with SELECT and START held together. Short, as the other lessons' titles.
@@ -266,6 +289,7 @@ fr = Déverrouiller l'écran
 de = Bildschirm entsperren
 ja = 画面のロックを解除
 it = Sblocca lo schermo
+vi = Mở khóa màn hình
 
 [tour.unlock.line]
 note = Under the title: how the lock opens, SELECT and START held together for Hold to Unlock's seconds. %s is the seconds as the page writes them: 0.5 (0,5 with a decimal comma), 1, 2, 3 or 5. SELECT and START are the buttons' printed names, drawn as their keys. Keep it about as long as English's.
@@ -277,6 +301,7 @@ fr = Maintenez SELECT et START %s s pour déverrouiller.
 de = SELECT und START %s s halten zum Entsperren.
 ja = SELECT と START を %s 秒押して解除。
 it = Tieni SELECT e START %s s per sbloccare.
+vi = Giữ SELECT và START %s s để mở khóa.
 
 [tour.select.title]
 en = Music
@@ -287,6 +312,7 @@ fr = Musique
 de = Musik
 ja = 音楽
 it = Musica
+vi = Nhạc
 
 [tour.select.line]
 note = MP4 is the media player's name. The widest line of the tutorial already: keep it no longer.
@@ -298,6 +324,7 @@ fr = Appuyez sur SELECT pour ouvrir le lecteur MP4.
 de = Drücke SELECT für MP4, den Mediaplayer.
 ja = SELECT でプレーヤーの MP4 を開きます。
 it = Premi SELECT per aprire MP4, il lettore.
+vi = Nhấn SELECT để mở trình phát MP4.
 
 [tour.select.note]
 note = L2/R2 change the song: MP4's while it plays, else the menu music's. A note beside Zyper's corner: keep it about as long as English's.
@@ -309,6 +336,7 @@ fr = L2/R2 changent de morceau.
 de = L2/R2 wechseln den Titel.
 ja = L2/R2 で前/次の曲を再生します。
 it = L2/R2 cambiano brano.
+vi = L2/R2 để chuyển bài trước hoặc sau.
 
 [tour.vol.title]
 en = Volume
@@ -319,6 +347,7 @@ fr = Volume
 de = Lautstärke
 ja = 音量
 it = Volume
+vi = Âm lượng
 
 [tour.vol.line]
 en = Press VOL+ or VOL-.
@@ -329,6 +358,7 @@ fr = Appuyez sur VOL+ ou VOL-.
 de = Drücke VOL+ oder VOL-.
 ja = VOL+ か VOL- を押しましょう。
 it = Premi VOL+ o VOL-.
+vi = Nhấn VOL+ hoặc VOL-.
 
 [tour.bright.title]
 en = Brightness
@@ -339,6 +369,7 @@ fr = Luminosité
 de = Helligkeit
 ja = 明るさ
 it = Luminosità
+vi = Độ sáng
 
 [tour.bright.line]
 note = On a handheld with brightness keys of its own, F1 and F2.
@@ -350,6 +381,7 @@ fr = Appuyez sur F1 ou F2.
 de = Drücke F1 oder F2.
 ja = F1 か F2 を押しましょう。
 it = Premi F1 o F2.
+vi = Nhấn F1 hoặc F2.
 
 [tour.bright.line_fn]
 note = On the Pixel 2, where brightness is MENU held with a volume key. %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters.
@@ -361,6 +393,7 @@ fr = Maintenez %s, puis VOL+ ou VOL-.
 de = Halte %s und drücke VOL+ oder VOL-.
 ja = %s を押しながら VOL+ か VOL- を押します。
 it = Tieni premuto %s e premi VOL+ o VOL-.
+vi = Giữ %s và nhấn VOL+ hoặc VOL-.
 
 [tour.power.title]
 note = The POWER button's lesson.
@@ -372,6 +405,7 @@ fr = Alimentation
 de = Ein/Aus
 ja = 電源
 it = Accensione
+vi = Nguồn
 
 [tour.power.line]
 en = Press POWER to save and turn off.
@@ -382,6 +416,7 @@ fr = Appuyez sur POWER pour sauvegarder et éteindre.
 de = Mit POWER speichern und ausschalten.
 ja = POWER でセーブして電源を切ります。
 it = Premi POWER per salvare e spegnere.
+vi = Nhấn POWER để lưu và tắt máy.
 
 [tour.power.line_hold]
 note = The tutorial's POWER step when MENU > Power Button is Hold: POWER held for 2 seconds saves and turns the handheld off.
@@ -393,6 +428,7 @@ fr = Maintenez POWER pour sauvegarder et éteindre.
 de = Halte POWER zum Speichern und Ausschalten.
 ja = POWER 長押しでセーブして電源を切ります。
 it = Tieni premuto POWER per salvare e spegnere.
+vi = Giữ POWER để lưu và tắt máy.
 
 [tour.power.note]
 note = The tutorial keeps the handheld on when POWER is pressed in this step.
@@ -404,6 +440,7 @@ fr = Cette fois, il reste allumé.
 de = Diesmal bleibt sie an.
 ja = 今回は電源は切れません。
 it = Questa volta resta acceso.
+vi = Lần này máy vẫn bật.
 
 [tour.power.note_done]
 note = Once POWER is pressed: a frozen handheld turns off with POWER held 10 seconds. A note beside Zyper's corner: keep it about as long as English's.
@@ -415,6 +452,7 @@ fr = Écran figé ? Maintenez POWER 10 s.
 de = Bild eingefroren? Halte POWER 10 s.
 ja = フリーズしたら POWER を 10 秒長押し。
 it = Schermo bloccato? Tieni POWER per 10 s.
+vi = Đơ màn hình? Giữ POWER trong 10 s.
 
 # The sticks step, on a handheld whose sticks can be calibrated (the R36S):
 # the calibration's measure on the stage; its lines are the calibration
@@ -430,6 +468,7 @@ fr = Calibrez les sticks
 de = Sticks kalibrieren
 ja = スティックの調整
 it = Calibra gli stick
+vi = Hiệu chỉnh cần analog
 
 [tour.sticks.done]
 note = The sticks step's note once the calibration is saved: every stick now reaches its full value each way. A note beside Zyper's corner: keep it about as long as English's.
@@ -441,6 +480,7 @@ fr = Enregistré. Tout va jusqu'au bout.
 de = Gespeichert. Jetzt bis ganz ans Ende.
 ja = 保存しました。どの方向も端まで届きます。
 it = Salvato. Ora arriva fino in fondo.
+vi = Đã lưu. Giờ đẩy hướng nào cũng tới.
 
 # The choices: each a MENU setting, its choices side by side
 
@@ -453,6 +493,7 @@ fr = Clair ou sombre ?
 de = Hell oder dunkel?
 ja = ライトかダークか？
 it = Chiaro o scuro?
+vi = Sáng hay tối?
 
 [tour.choice.look]
 note = Under the theme's and the home screen's choices. LEFT and RIGHT are the d-pad's, in capitals.
@@ -464,6 +505,7 @@ fr = GAUCHE ou DROITE pour voir, A pour choisir.
 de = LINKS/RECHTS zum Ansehen, A zum Behalten.
 ja = 左か右で見比べて、A で決定しましょう。
 it = SINISTRA o DESTRA per vedere, A per scegliere.
+vi = Nhấn TRÁI hoặc PHẢI để xem, A để chọn.
 
 [tour.theme.note]
 note = Appearance is MENU's row name.
@@ -475,6 +517,7 @@ fr = Plus tard\u00a0: MENU > Apparence.
 de = Änderbar in MENU > Erscheinungsbild.
 ja = あとで MENU > 外観 で変更できます。
 it = Puoi cambiarlo in MENU > Aspetto.
+vi = Đổi lại sau trong MENU > Giao diện.
 
 [tour.home.title]
 en = Your home screen
@@ -485,6 +528,7 @@ fr = Votre écran d'accueil
 de = Dein Startbildschirm
 ja = ホーム画面
 it = La tua schermata Home
+vi = Màn hình chính của bạn
 
 [tour.home.note]
 note = Home Screen is MENU's row name.
@@ -496,6 +540,7 @@ fr = Plus tard\u00a0: MENU > Écran d'accueil.
 de = Änderbar in MENU > Startbildschirm.
 ja = あとで MENU > ホーム画面 で変更できます。
 it = Puoi cambiarla in MENU > Schermata Home.
+vi = Đổi lại sau trong MENU > Màn hình chính.
 
 [tour.sounds.title]
 en = Button sounds
@@ -506,6 +551,7 @@ fr = Sons des boutons
 de = Tastentöne
 ja = 操作音
 it = Suoni dei pulsanti
+vi = Âm thanh phím bấm
 
 [tour.choice.listen]
 note = Under the sounds' and the menu music's choices.
@@ -517,6 +563,7 @@ fr = GAUCHE ou DROITE pour écouter, A pour choisir.
 de = LINKS/RECHTS zum Anhören, A zum Behalten.
 ja = 左か右で聴き比べて、A で決定しましょう。
 it = SINISTRA o DESTRA per ascoltare, A per scegliere.
+vi = Nhấn TRÁI hoặc PHẢI để nghe, A để chọn.
 
 [tour.sounds.note]
 note = UI Sounds is MENU's row name.
@@ -528,6 +575,7 @@ fr = Plus tard\u00a0: MENU > Sons de l'interface.
 de = Änderbar in MENU > Bedientöne.
 ja = あとで MENU > 操作音 で変更できます。
 it = Puoi cambiarli in MENU > Suoni dell'interfaccia.
+vi = Đổi lại sau trong MENU > Âm thanh giao diện.
 
 [tour.music.title]
 en = Menu music
@@ -538,6 +586,7 @@ fr = Musique du menu
 de = Menümusik
 ja = メニュー音楽
 it = Musica del menu
+vi = Nhạc nền menu
 
 [tour.music.note]
 note = Menu Music is MENU's row name.
@@ -549,6 +598,7 @@ fr = Plus tard\u00a0: MENU > Musique du menu.
 de = Änderbar in MENU > Menümusik.
 ja = あとで MENU > メニュー音楽 で変更できます。
 it = Puoi cambiarla in MENU > Musica del menu.
+vi = Đổi lại sau trong MENU > Nhạc nền menu.
 
 [tour.choice.light]
 note = The choices' names, under each, as MENU's row values name them: the theme.
@@ -560,6 +610,7 @@ fr = Clair
 de = Hell
 ja = ライト
 it = Chiaro
+vi = Sáng
 
 [tour.choice.dark]
 en = Dark
@@ -570,6 +621,7 @@ fr = Sombre
 de = Dunkel
 ja = ダーク
 it = Scuro
+vi = Tối
 
 [tour.choice.spotlight]
 note = The home screen's layouts.
@@ -581,6 +633,7 @@ fr = À la une
 de = Spotlight
 ja = スポットライト
 it = In evidenza
+vi = Nổi bật
 
 [tour.choice.gallery]
 en = Gallery
@@ -591,6 +644,7 @@ fr = Galerie
 de = Galerie
 ja = ギャラリー
 it = Galleria
+vi = Thư viện
 
 [tour.choice.grid]
 en = Grid
@@ -601,6 +655,7 @@ fr = Grille
 de = Raster
 ja = グリッド
 it = Griglia
+vi = Lưới
 
 [tour.choice.wood]
 note = The UI sounds.
@@ -612,6 +667,7 @@ fr = Bois
 de = Holz
 ja = ウッド
 it = Legno
+vi = Gỗ
 
 [tour.choice.glass]
 en = Glass
@@ -622,6 +678,7 @@ fr = Verre
 de = Glas
 ja = グラス
 it = Vetro
+vi = Thủy tinh
 
 [tour.choice.bubble]
 en = Bubble
@@ -632,6 +689,7 @@ fr = Bulle
 de = Blase
 ja = バブル
 it = Bolla
+vi = Bong bóng
 
 [tour.choice.on]
 note = The menu music on; a named choice, so capitalized where the language capitalizes one.
@@ -643,6 +701,7 @@ fr = Activé
 de = An
 ja = オン
 it = Attivo
+vi = Bật
 
 [tour.choice.off]
 note = The UI sounds or the menu music off.
@@ -654,6 +713,7 @@ fr = Désactivé
 de = Aus
 ja = オフ
 it = Disattivo
+vi = Tắt
 
 # The finish
 
@@ -667,6 +727,7 @@ fr = Tout est prêt !
 de = Alles bereit!
 ja = 準備完了！
 it = Tutto pronto!
+vi = Xong hết rồi!
 
 [tour.finish.lines]
 note = The two lines under his bubble, one sentence; \n is where the second line starts. Controls is MENU's row name.
@@ -678,6 +739,7 @@ fr = Tous les boutons sont dans\nMENU > Commandes.
 de = Alle Tasten findest du unter\nMENU > Steuerung.
 ja = ボタンの説明はすべて\nMENU > 操作方法 にあります。
 it = Trovi tutti i pulsanti in\nMENU > Comandi.
+vi = Mọi nút bấm đều ở\nMENU > Điều khiển.
 
 [tour.finish.go]
 note = Beside the A glyph: what A does on the finish. tight
@@ -689,6 +751,7 @@ fr = À vous de jouer
 de = Losspielen
 ja = プレイ開始
 it = Giochiamo
+vi = Chơi ngay
 
 # Zyper's bubble: his cheers, and his answer to the wrong button
 
@@ -702,6 +765,7 @@ fr = Bien joué !
 de = Super!
 ja = いいね！
 it = Bene!
+vi = Tuyệt!
 
 [tour.cheer.got_it]
 en = Got it!
@@ -712,6 +776,7 @@ fr = C'est ça !
 de = Genau!
 ja = できたね！
 it = Esatto!
+vi = Chuẩn rồi!
 
 [tour.cheer.woof]
 note = Zyper is a dog.
@@ -723,6 +788,7 @@ fr = Ouaf !
 de = Wuff!
 ja = ワン！
 it = Bau!
+vi = Gâu!
 
 [tour.cheer.perfect]
 en = Perfect!
@@ -733,6 +799,7 @@ fr = Parfait !
 de = Perfekt!
 ja = 完ぺき！
 it = Perfetto!
+vi = Hoàn hảo!
 
 [tour.cheer.good_one]
 en = Good one!
@@ -743,6 +810,7 @@ fr = Bravo !
 de = Klasse!
 ja = いい感じ！
 it = Ottimo!
+vi = Hay lắm!
 
 [tour.cheer.saved]
 note = Zyper's cheer once a choice is kept.
@@ -754,6 +822,7 @@ fr = Enregistré !
 de = Gespeichert!
 ja = 保存しました！
 it = Salvato!
+vi = Đã lưu!
 
 [tour.wrong]
 note = Zyper's answer to the wrong button: the first %s is the button pressed (A, SELECT, or a word below: Up, volume), the second what to press (A, MENU+VOL, or a phrase below). In his bubble, which breaks after the first sentence when it is too wide. review: pt-BR says "You pressed %s" so that a button needs no article; zh-Hans has a space before a key said in Chinese (这是 上键), the rule's space for a Latin one
@@ -765,6 +834,7 @@ fr = C'est %s. Essayez %s.
 de = Das war %s. Probier %s.
 ja = それは %s です。%s を押しましょう。
 it = Hai premuto %s. Prova %s.
+vi = Đó là %s. Thử %s.
 
 [tour.wrong.stick]
 note = Zyper's answer to the right stick pushed (the R36S's and the Smart Pro's), as tour.wrong is to a button: the first %s is the stick and its way (tour.key.right_stick_left and the rest), the second what to press, as in tour.wrong. The same words as tour.wrong but where a stick is moved, not pressed. review: pt-BR says "You moved %s" (Moveu %s), as a stick is moved, in my own words
@@ -776,6 +846,7 @@ fr = C'est %s. Essayez %s.
 de = Das war %s. Probier %s.
 ja = それは %s です。%s を押しましょう。
 it = Hai premuto %s. Prova %s.
+vi = Đó là %s. Thử %s.
 
 [tour.wrong.sticks]
 note = Zyper's answer to a button pressed in the sticks step, where the sticks are spun and no button is the answer: %s is the button pressed, as tour.wrong says it. In his bubble.
@@ -787,6 +858,7 @@ fr = C'est %s. Utilisez les sticks.
 de = Das war %s. Nimm die Sticks.
 ja = それは %s です。スティックを使いましょう。
 it = Hai premuto %s. Usa gli stick.
+vi = Đó là %s. Hãy xoay hai cần.
 
 [tour.wrong.sticks_rest]
 note = As tour.wrong.sticks, while the step waits for both sticks to rest before it measures them.
@@ -798,6 +870,7 @@ fr = C'est %s. Relâchez les sticks.
 de = Das war %s. Lass die Sticks los.
 ja = それは %s です。スティックから指を離しましょう。
 it = Hai premuto %s. Rilascia gli stick.
+vi = Đó là %s. Hãy thả hai cần ra.
 
 [tour.wrong.hold_menu]
 note = On the Pixel 2, a volume key alone in the brightness step: brightness is MENU held with it. %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters.
@@ -809,6 +882,7 @@ fr = C'est le volume. Maintenez aussi %s.
 de = Das war die Lautstärke. Halte auch %s.
 ja = それは音量ボタンです。%s も押さえましょう。
 it = È il volume. Tieni premuto anche %s.
+vi = Đó là âm lượng. Giữ thêm %s nữa.
 
 [tour.wrong.chord]
 note = On the Pixel 2, MENU alone in the brightness step: how the chord goes. One line in his bubble, beside "START: skip": keep it within English's length. %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters.
@@ -820,6 +894,7 @@ fr = Maintenez %s et VOL+.
 de = Halte %s, dann VOL+.
 ja = %s を押しながら VOL+。
 it = Tieni %s, poi premi VOL+.
+vi = Giữ %s, rồi nhấn VOL+.
 
 [tour.wrong.hold_key]
 note = In the lock lesson, its button alone (L2): the lock is MENU held with it. The first %s is the button pressed, as printed (L2); the second the MENU key as it is printed: MENU, or FN on the R36S. Keep both as they are, in Latin letters.
@@ -831,6 +906,7 @@ fr = C'est %s. Maintenez aussi %s.
 de = Das war %s. Halte auch %s.
 ja = それは %s。%s も押さえて。
 it = Hai premuto %s. Tieni anche %s.
+vi = Đó là %s. Giữ thêm %s nữa.
 
 [tour.wrong.chord_key]
 note = In the lock lesson, MENU alone: how the chord goes. The first %s is the MENU key as it is printed (MENU, or FN on the R36S), the second the button with it (L2). One line in his bubble, beside "START: skip": keep it within English's length.
@@ -842,6 +918,7 @@ fr = Maintenez %s et %s.
 de = Halte %s, dann %s.
 ja = %s を押しながら %s。
 it = Tieni %s, poi premi %s.
+vi = Giữ %s, rồi nhấn %s.
 
 [tour.wrong.first]
 note = In the Leave a Game lesson, X before MENU: MENU comes first, then X. The first %s is the button pressed (X), the second the MENU key as it is printed: MENU, or FN on the R36S. Keep both as they are, in Latin letters.
@@ -853,6 +930,7 @@ fr = C'est %s. D'abord %s.
 de = Das war %s. Erst %s.
 ja = それは %s。先に %s を押して。
 it = Hai premuto %s. Prima %s.
+vi = Đó là %s. Nhấn %s trước.
 
 [tour.key.up]
 note = A button pressed, said in "That's %s.": the d-pad's directions, the volume keys and the brightness keys.
@@ -864,6 +942,7 @@ fr = Haut
 de = Oben
 ja = 上キー
 it = Su
+vi = Lên
 
 [tour.key.down]
 en = Down
@@ -874,6 +953,7 @@ fr = Bas
 de = Unten
 ja = 下キー
 it = Giù
+vi = Xuống
 
 [tour.key.left]
 en = Left
@@ -884,6 +964,7 @@ fr = Gauche
 de = Links
 ja = 左キー
 it = Sinistra
+vi = Trái
 
 [tour.key.right]
 en = Right
@@ -894,6 +975,7 @@ fr = Droite
 de = Rechts
 ja = 右キー
 it = Destra
+vi = Phải
 
 [tour.key.volume]
 en = volume
@@ -904,6 +986,7 @@ fr = le volume
 de = die Lautstärke
 ja = 音量ボタン
 it = un tasto volume
+vi = âm lượng
 
 [tour.key.brightness]
 en = brightness
@@ -914,6 +997,7 @@ fr = la luminosité
 de = die Helligkeit
 ja = 明るさボタン
 it = un tasto luminosità
+vi = độ sáng
 
 [tour.key.right_stick_left]
 note = The right stick pushed one way, said in "That's %s." (the R36S's and the Smart Pro's): a wrong press in every lesson, as no screen moves with it. The direction first, as the d-pad's is said (tour.key.left and the rest), then which stick, so it reads as the left stick's "That's Left." does. Said in tour.wrong.stick; pt-BR names the stick first, as its "Moveu %s." says it ("Moveu o analógico direito à esquerda.").
@@ -925,6 +1009,7 @@ fr = Gauche sur le stick droit
 de = Links am rechten Stick
 ja = 右スティックの左
 it = Sinistra sullo stick destro
+vi = Trái trên cần phải
 
 [tour.key.right_stick_right]
 note = As tour.key.right_stick_left, pushed right.
@@ -936,6 +1021,7 @@ fr = Droite sur le stick droit
 de = Rechts am rechten Stick
 ja = 右スティックの右
 it = Destra sullo stick destro
+vi = Phải trên cần phải
 
 [tour.key.right_stick_up]
 note = As tour.key.right_stick_left, pushed up.
@@ -947,6 +1033,7 @@ fr = Haut sur le stick droit
 de = Oben am rechten Stick
 ja = 右スティックの上
 it = Su sullo stick destro
+vi = Lên trên cần phải
 
 [tour.key.right_stick_down]
 note = As tour.key.right_stick_left, pushed down.
@@ -958,6 +1045,7 @@ fr = Bas sur le stick droit
 de = Unten am rechten Stick
 ja = 右スティックの下
 it = Giù sullo stick destro
+vi = Xuống trên cần phải
 
 [tour.try.left_right]
 note = What to press, said in "Try %s.": the move step's, which takes LEFT and RIGHT alone (the d-pad's or the left stick's), in capitals as its line writes them. tight: the bubble's second line, beside "START: Skip"; es, pt-BR, fr, de and it name the two as a pair, as the choices' do.
@@ -969,6 +1057,7 @@ fr = GAUCHE/DROITE
 de = LINKS/RECHTS
 ja = 左か右
 it = SINISTRA/DESTRA
+vi = TRÁI hoặc PHẢI
 
 [tour.try.vol]
 note = The volume step's.
@@ -980,6 +1069,7 @@ fr = VOL+ ou VOL-
 de = VOL+ oder VOL-
 ja = VOL+ か VOL-
 it = VOL+ o VOL-
+vi = VOL+ hoặc VOL-
 
 [tour.try.f1_f2]
 note = The brightness step's, on a handheld with F1 and F2.
@@ -991,6 +1081,7 @@ fr = F1 ou F2
 de = F1 oder F2
 ja = F1 か F2
 it = F1 o F2
+vi = F1 hoặc F2
 
 [tour.try.choice]
 note = A choice's: the d-pad's LEFT and RIGHT, or A. tight: the bubble's second line, beside "START: skip"; es, pt-BR and fr name the two directions as a pair and leave A to the line above.
@@ -1002,6 +1093,7 @@ fr = GAUCHE/DROITE
 de = LINKS/RECHTS
 ja = 左、右か A
 it = SINISTRA/DESTRA
+vi = TRÁI, PHẢI hoặc A
 
 [tour.demo.now_playing]
 note = The stand-in MP4 screen's heading.
@@ -1013,6 +1105,7 @@ fr = Lecture en cours
 de = Jetzt läuft
 ja = 再生中
 it = In riproduzione
+vi = Đang phát
 
 [tour.demo.mix]
 note = The stand-in MP4 screen's album: a playlist of Zyper's. tight: at label size inside the stage.
@@ -1024,6 +1117,7 @@ fr = Mix de Zyper
 de = Zypers Mix
 ja = Zyper の曲
 it = Mix di Zyper
+vi = Mix của Zyper
 
 [tour.demo.saved]
 note = The stand-in power-off screen's words.
@@ -1035,3 +1129,4 @@ fr = Sauvegardé. À bientôt.
 de = Gespeichert. Bis bald.
 ja = セーブしました。またね。
 it = Salvato. A presto.
+vi = Đã lưu. Hẹn gặp lại.

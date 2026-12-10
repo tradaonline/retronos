@@ -13,6 +13,7 @@ fr = Vérification de la clé...
 de = Prüfe Schlüssel ...
 ja = キーを確認中…
 it = Verifica della chiave...
+vi = Đang kiểm tra key...
 
 [sgdb.try_works]
 note = tight. SteamGridDB took the key
@@ -24,6 +25,7 @@ fr = La clé fonctionne.
 de = Schlüssel gültig.
 ja = キーは有効です。
 it = La chiave funziona.
+vi = Key hợp lệ.
 
 [sgdb.try_kept]
 note = tight. SteamGridDB did not answer; the key is kept and the next Box Art run checks it
@@ -35,6 +37,7 @@ fr = Enregistrée, pas encore vérifiée.
 de = Gespeichert, ungeprüft.
 ja = 保存済み（未確認）。
 it = Salvata, da verificare.
+vi = Đã lưu, chưa kiểm tra.
 
 [sgdb.try_refused]
 note = tight. The key typed is not kept
@@ -46,6 +49,7 @@ fr = SteamGridDB a refusé cette clé.
 de = SteamGridDB lehnt ihn ab.
 ja = SteamGridDB が拒否しました。
 it = Chiave rifiutata da SteamGridDB.
+vi = SteamGridDB từ chối key này.
 
 [sgdb.try_bad]
 note = tight. What was typed is not the shape of a key
@@ -57,6 +61,7 @@ fr = Une clé a 32 lettres et chiffres.
 de = Ein Schlüssel hat 32 Zeichen.
 ja = キーは英数字 32 文字です。
 it = Una chiave ha 32 lettere e cifre.
+vi = Key gồm 32 chữ cái và số.
 
 [sgdb.try_busy]
 note = tight. A key was sent while another is still being checked
@@ -68,3 +73,4 @@ fr = Attendez la vérification.
 de = Warte auf die Prüfung.
 ja = キーを確認中です。
 it = Attendi la verifica.
+vi = Chờ kiểm tra key xong.

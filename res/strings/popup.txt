@@ -13,6 +13,7 @@ fr = Vitesse
 de = Tempo
 ja = 速度
 it = Velocità
+vi = Tốc độ
 
 [popup.speed_half]
 note = Under popup.speed: a step between two whole speeds, %d its whole part: "1.5x". With the language's decimal mark.
@@ -24,6 +25,7 @@ fr = %d,5x
 de = %d,5x
 ja = %d.5x
 it = %d,5x
+vi = %d,5x
 
 [popup.speed_whole]
 note = Under popup.speed: a whole speed, %d of it: "2x", and "1x" at the normal speed.
@@ -35,6 +37,7 @@ fr = %dx
 de = %dx
 ja = %dx
 it = %dx
+vi = %dx
 
 [popup.speed_max]
 note = Under popup.speed, and the value of hotkeys.ff_speed: the speed past 3x, as fast as the handheld can run the game. One short word: the fastest speed.
@@ -46,6 +49,7 @@ fr = Max
 de = Max.
 ja = 最速
 it = Massima
+vi = Tối đa
 
 [popup.saved]
 note = The pop-up after SELECT+R1 saved a state, first line; under it the slot (slots.slot, "Slot 2").
@@ -57,6 +61,7 @@ fr = Sauvegardé dans
 de = Gespeichert in
 ja = セーブしました
 it = Salvato in
+vi = Đã lưu vào
 
 [popup.loaded]
 note = The pop-up after SELECT+L1 loaded a state, first line; under it the slot.
@@ -68,6 +73,7 @@ fr = Chargé depuis
 de = Geladen aus
 ja = ロードしました
 it = Caricato da
+vi = Đã tải từ
 
 [popup.save_failed]
 note = The pop-up when SELECT+R1 could not save (the card is full, or the core refused), first line; under it the slot.
@@ -79,6 +85,7 @@ fr = Échec de la sauvegarde
 de = Speichern fehlgeschlagen
 ja = セーブできませんでした
 it = Impossibile salvare in
+vi = Không thể lưu vào
 
 [popup.load_failed]
 note = The pop-up when SELECT+L1 could not load the state (made by another version of the emulator), first line; under it the slot.
@@ -90,6 +97,7 @@ fr = Échec du chargement
 de = Laden fehlgeschlagen
 ja = ロードできませんでした
 it = Impossibile caricare
+vi = Không thể tải
 
 [popup.slot_empty]
 note = The pop-up when SELECT+L1 finds nothing saved in the quick slot, first line; under it the slot.
@@ -101,6 +109,7 @@ fr = Rien de sauvegardé dans
 de = Nichts gespeichert in
 ja = セーブがありません
 it = Niente salvato in
+vi = Chưa có dữ liệu ở
 
 [popup.no_states]
 note = The pop-up when SELECT+R1 or SELECT+L1 is pressed on a system with no save states (ScummVM, J2ME, TIC-80), first line; under it the system's name.
@@ -112,6 +121,7 @@ fr = Pas de sauvegarde d'état sur
 de = Keine Speicherstände auf
 ja = ステートセーブはありません
 it = Nessuno stato salvato su
+vi = Không hỗ trợ Save State trên
 
 [popup.dslang_head]
 note = Over a Nintendo DS game as it starts, first line, when Game Language (sysmenu.dslang) changed since the game was left: its resume point was in the old language, so it starts from the beginning in the new one (src/dsresume.h). Under it popup.dslang_body. The term is the row's own name.
@@ -123,6 +133,7 @@ fr = Langue du jeu modifiée
 de = Spielsprache geändert
 ja = ゲームの言語が変わりました
 it = Lingua del gioco cambiata
+vi = Ngôn ngữ game đã thay đổi
 
 [popup.dslang_body]
 note = Under popup.dslang_head: the game started from the beginning, not where it was left; its in-game saves are kept.
@@ -134,6 +145,7 @@ fr = Démarré depuis le début
 de = Von vorn gestartet
 ja = 最初から始めました
 it = Ripartito dall'inizio
+vi = Bắt đầu lại từ đầu
 
 [popup.corestate_head]
 note = Over a game as it starts, first line, when its resume point was left by the system's other core (the Core row, sysmenu.core): that core's save state does not load on this one, so the game starts from the beginning (src/corestate.h). Under it popup.corestate_body. The term is the row's own name.
@@ -145,6 +157,7 @@ fr = Cœur modifié
 de = Core geändert
 ja = コアが変わりました
 it = Core cambiato
+vi = Đã đổi Core
 
 [popup.corestate_body]
 note = Under popup.corestate_head: the game started from the beginning, not where it was left; its in-game saves are kept.
@@ -156,6 +169,7 @@ fr = Démarré depuis le début
 de = Von vorn gestartet
 ja = 最初から始めました
 it = Ripartito dall'inizio
+vi = Bắt đầu lại từ đầu
 
 [popup.stick]
 note = The pop-up as R2 turns a PSP game's d-pad into its analog stick or back, first line: the PSP's analog stick. Under it popup.stick_on or popup.stick_off.
@@ -167,6 +181,7 @@ fr = Stick analogique
 de = Analogstick
 ja = アナログスティック
 it = Levetta analogica
+vi = Cần analog
 
 [popup.stick_on]
 note = Under popup.stick: the d-pad now moves the analog stick.
@@ -178,6 +193,7 @@ fr = Sur la croix
 de = Auf dem Steuerkreuz
 ja = 十字キーで操作
 it = Sulla croce
+vi = Bật trên D-pad
 
 [popup.stick_off]
 note = Under popup.stick: the d-pad is the d-pad again, and the analog stick is not used.
@@ -189,6 +205,7 @@ fr = Non, croix normale
 de = Aus, Kreuz normal
 ja = オフ、十字キーに戻る
 it = No, croce normale
+vi = Tắt, D-pad về mặc định
 
 [popup.disk_side]
 note = The pop-up as L1 turns a Famicom Disk System game's disk to its next side (the disk out of the drive), first line: what L1 does, as the Controls page's controls.disk_side names it. Under it popup.disk_which, or popup.disk_eject_first when the disk is in.
@@ -200,6 +217,7 @@ fr = Face du disque
 de = Disk-Seite
 ja = ディスクの面
 it = Lato del disco
+vi = Mặt đĩa
 
 [popup.disk_in]
 note = The pop-up as R1 puts a Famicom Disk System game's disk into the drive, first line. Under it popup.disk_which, the side that went in.
@@ -211,6 +229,7 @@ fr = Disque inséré
 de = Disk eingelegt
 ja = ディスクを入れました
 it = Disco inserito
+vi = Đã nạp đĩa
 
 [popup.disk_out]
 note = The pop-up as R1 takes a Famicom Disk System game's disk out of the drive (controls.eject_disk), first line. Under it popup.disk_which, the side that came out.
@@ -222,6 +241,7 @@ fr = Disque éjecté
 de = Disk ausgeworfen
 ja = ディスクを取り出しました
 it = Disco espulso
+vi = Đã lấy đĩa ra
 
 [popup.disk_which]
 note = Under popup.disk_side, popup.disk_in or popup.disk_out: which disk and which of its two sides, %d the disk (1 to 4), %c its side, the letter A or B as the disk's label prints it (never translated). The dot between is a middle dot with a space either side.
@@ -233,6 +253,7 @@ fr = Disque %d · Face %c
 de = Disk %d · Seite %c
 ja = ディスク %d · %c 面
 it = Disco %d · Lato %c
+vi = Đĩa %d · Mặt %c
 
 [popup.disk_eject_first]
 note = Under popup.disk_side when L1 is pressed with the disk in the drive: the core turns a disk only while it is out, and R1 takes it out (controls.eject_disk). R1 is the button's name as printed (never translated).
@@ -244,3 +265,4 @@ fr = Éjectez-le d'abord avec R1
 de = Wirf sie zuerst mit R1 aus
 ja = 先に R1 で取り出してください
 it = Prima espellilo con R1
+vi = Nhấn R1 để lấy đĩa ra trước

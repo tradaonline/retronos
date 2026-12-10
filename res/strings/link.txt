@@ -17,6 +17,7 @@ fr = Câble Link
 de = Link-Kabel
 ja = 通信ケーブル
 it = Cavo Link
+vi = Cáp liên kết
 
 [link.host]
 note = A tile on the Link Cable page: this handheld makes the network and the other one joins it. One word, a tile's name.
@@ -28,6 +29,7 @@ fr = Héberger
 de = Hosten
 ja = ホスト
 it = Ospita
+vi = Chủ phòng
 
 [link.host_line]
 note = The small line on the Host tile, under link.host. The other one can be a Pixel 2 or a Brick (1.1.1), so a handheld, never a model.
@@ -39,6 +41,7 @@ fr = L'autre console rejoint celle-ci.
 de = Der andere Handheld verbindet sich mit diesem.
 ja = もう一台の本体がこちらに参加します。
 it = L'altra console si unisce a questa.
+vi = Máy kia sẽ kết nối vào máy này.
 
 [link.join]
 note = A tile on the Link Cable page: this handheld finds the other one, which hosts, and joins it. One word, a tile's name.
@@ -50,6 +53,7 @@ fr = Rejoindre
 de = Beitreten
 ja = 参加
 it = Unisciti
+vi = Tham gia
 
 [link.join_line]
 note = The small line on the Join tile, under link.join.
@@ -61,6 +65,7 @@ fr = Trouvez une console qui héberge.
 de = Einen hostenden Handheld finden.
 ja = ホストしている本体を探します。
 it = Trova una console che ospita.
+vi = Tìm một máy đang làm chủ.
 
 [link.adapters]
 note = The line under the Host and Join tiles: the link is over Wi-Fi, which a Brick has built in and a Pixel 2 has only through a USB Wi-Fi adapter. Pixel 2 is the handheld's name, never translated, with a no-break space. Two lines at most under the tiles.
@@ -72,6 +77,7 @@ fr = Chacune a besoin du Wi-Fi. Un Pixel 2 doit avoir un adaptateur Wi-Fi branc
 de = Jeder braucht WLAN. Ein Pixel 2 braucht einen eingesteckten WLAN-Adapter.
 ja = どちらも Wi-Fi が必要です。Pixel 2 には Wi-Fi アダプターが必要です。
 it = Ognuna ha bisogno del Wi-Fi. Un Pixel 2 deve avere un adattatore Wi-Fi inserito.
+vi = Cả hai máy cần Wi-Fi. Pixel\u00a02 cần cắm bộ thu Wi-Fi.
 
 [link.waiting]
 note = The large line of the page while this handheld hosts and the other has not joined yet. No full stop: a heading-like line.
@@ -83,6 +89,7 @@ fr = En attente de l'autre console
 de = Warte auf den anderen Handheld
 ja = もう一台の本体を待っています
 it = In attesa dell'altra console
+vi = Đang chờ máy kia
 
 [link.this_one]
 note = Under link.waiting: this handheld's name as the other one lists it, %s "Pixel 2 7F2A".
@@ -94,6 +101,7 @@ fr = Celui-ci est %s.
 de = Dieser ist %s.
 ja = この本体は %s です。
 it = Questo è %s.
+vi = Máy này là %s.
 
 [link.then_join]
 note = Under link.this_one, over the host's code drawn large: what to do on the other handheld. Link Cable and Join are link.row and link.join as they read in this language; the code is the one on this screen.
@@ -105,6 +113,7 @@ fr = Sur l'autre : Câble Link, Rejoindre, puis ce code.
 de = Auf dem anderen: Link-Kabel, Beitreten, dann dieser Code.
 ja = もう一台で：通信ケーブル、参加、そしてこのコード。
 it = Sull'altro: Cavo Link, Unisciti, poi questo codice.
+vi = Trên máy kia: Cáp\u00a0Link, Tham gia, rồi nhập mã này.
 
 [link.starting]
 note = The large line while the host's own network comes up, a few seconds. No full stop.
@@ -116,6 +125,7 @@ fr = Démarrage du réseau
 de = Netzwerk wird gestartet
 ja = ネットワークを起動しています
 it = Avvio della rete
+vi = Đang khởi tạo mạng
 
 [link.looking]
 note = The large line of the Join page while no host is found yet. No full stop.
@@ -127,6 +137,7 @@ fr = Recherche d'une console qui héberge
 de = Suche einen hostenden Handheld
 ja = ホストしている本体を探しています
 it = Ricerca di una console che ospita
+vi = Đang tìm máy làm chủ
 
 [link.then_host]
 note = Under link.looking: what to do on the other handheld first. Link Cable and Host are link.row and link.host as they read in this language.
@@ -138,6 +149,7 @@ fr = Sur l'autre : Câble Link, puis Héberger.
 de = Auf dem anderen: Link-Kabel, dann Hosten.
 ja = もう一台で：通信ケーブル、次にホスト。
 it = Sull'altro: Cavo Link, poi Ospita.
+vi = Trên máy kia: Cáp\u00a0Link, rồi Làm chủ.
 
 [link.pick]
 note = The large line of the Join page once hosts are found, over the list of them. No full stop.
@@ -149,6 +161,7 @@ fr = Choisissez la console à rejoindre
 de = Wähle den Handheld zum Beitreten
 ja = 参加する本体を選んでください
 it = Scegli la console a cui unirti
+vi = Chọn máy để tham gia
 
 [link.joining]
 note = The large line while this handheld joins the host's network and says hello, %s its name "Pixel 2 7F2A". No full stop.
@@ -160,6 +173,7 @@ fr = Connexion à %s
 de = Verbinde mit %s
 ja = %s に参加しています
 it = Connessione a %s
+vi = Đang kết nối %s
 
 [link.linked_with]
 note = The large line of the page while linked, and the notice's line over the game as the link is made, %s the other handheld's name "Pixel 2 7F2A". No full stop.
@@ -171,6 +185,7 @@ fr = Relié à %s
 de = Verbunden mit %s
 ja = %s と通信中
 it = Collegato a %s
+vi = Đã kết nối với %s
 
 [link.pause_line]
 note = Under link.linked_with: the two games run in step, so while one handheld's menu is open the other's game is paused too, and goes on when the menu closes (link.held over it meanwhile).
@@ -182,6 +197,7 @@ fr = Pendant qu'un menu est ouvert sur l'un, l'autre attend.
 de = Ist auf einem das Menü offen, wartet der andere.
 ja = 片方でメニューを開いている間、もう片方は待機します。
 it = Mentre su uno è aperto il menu, l'altro aspetta.
+vi = Khi một máy mở menu, máy kia sẽ tạm dừng chờ.
 
 [link.held]
 note = The large line over this handheld's paused game while the other handheld's menu is open: a menu on one pauses both games, %s the other handheld's name "Pixel 2 7F2A". No full stop.
@@ -193,6 +209,7 @@ fr = %s a mis son jeu en pause
 de = %s hat sein Spiel pausiert
 ja = %s がゲームを一時停止しました
 it = %s ha messo in pausa il suo gioco
+vi = %s đã tạm dừng game
 
 [link.held_line]
 note = Under link.held: this game goes on by itself as soon as the other one's does; meanwhile X quits it, as the key hint under it says.
@@ -204,6 +221,7 @@ fr = Ce jeu reprend quand l'autre reprend.
 de = Dieses Spiel geht weiter, sobald das andere weitergeht.
 ja = 相手が再開すると、このゲームも再開します。
 it = Questo gioco riprende quando riprende l'altro.
+vi = Game này sẽ tiếp tục khi máy kia tiếp tục.
 
 [link.value_waiting]
 note = A value, begun with a capital: the Link Cable row's while this handheld hosts and the other has not joined.
@@ -215,6 +233,7 @@ fr = En attente
 de = Wartet
 ja = 待機中
 it = In attesa
+vi = Đang chờ
 
 [link.value_linked]
 note = A value, begun with a capital: the Link Cable row's while the two are linked.
@@ -226,6 +245,7 @@ fr = Relié
 de = Verbunden
 ja = 通信中
 it = Collegato
+vi = Đã kết nối
 
 [link.value_lost]
 note = A value, begun with a capital: the Link Cable row's after the link was lost or the other one left; A opens the page to start again.
@@ -237,6 +257,7 @@ fr = Perdu
 de = Getrennt
 ja = 切断
 it = Perso
+vi = Mất kết nối
 
 [link.lost]
 note = The notice's line over the game when the other handheld stopped answering for some seconds (out of range, off); the question link.lost_heading holds the game then. Short, no full stop.
@@ -248,6 +269,7 @@ fr = Liaison perdue
 de = Verbindung verloren
 ja = 通信が切れました
 it = Collegamento perso
+vi = Mất kết nối
 
 [link.left]
 note = The notice's line over the game, under link.row, when the other handheld ended the link (its game ended, or it chose Stop), %s its name "Pixel 2 7F2A". A notice's line: short, no full stop.
@@ -259,6 +281,7 @@ fr = %s est parti
 de = %s ist gegangen
 ja = %s が抜けました
 it = %s è uscito
+vi = %s đã rời
 
 [link.lost_line]
 note = Under the Host and Join tiles after the link was lost or the other one left: either starts it again.
@@ -270,6 +293,7 @@ fr = La liaison a été perdue. Hébergez ou rejoignez à nouveau.
 de = Die Verbindung ist weg. Hoste oder tritt erneut bei.
 ja = 通信が切れました。もう一度ホストか参加をしてください。
 it = Il collegamento si è perso. Ospita o unisciti di nuovo.
+vi = Đã mất kết nối. Hãy Làm chủ hoặc Tham gia lại.
 
 [link.lost_heading]
 note = The heading of the question over this handheld's held game when the other handheld's game went while linked (the cable out, its game ended, out of range or off), so this game is never fed bytes from nobody: Link Again, Keep Playing and Quit under it. Title Case, never a question.
@@ -281,6 +305,7 @@ fr = Liaison perdue
 de = Verbindung verloren
 ja = 通信が切れました
 it = Collegamento perso
+vi = Mất kết nối
 
 [link.again]
 note = A row of link.lost_heading's question, the one the cursor starts on and B's: the Link Cable page opens again over the held game (Host or Join), and once linked the game goes on where it was. A row's name, Title Case.
@@ -292,6 +317,7 @@ fr = Relier à nouveau
 de = Erneut verbinden
 ja = もう一度つなぐ
 it = Collega di nuovo
+vi = Kết nối lại
 
 [link.again_line]
 note = The small line under link.again: host or join once more (link.host, link.join), and the game goes on from where it stopped. One line, two where a language needs them.
@@ -303,6 +329,7 @@ fr = Hébergez ou rejoignez, et le jeu reprend où il était.
 de = Hoste oder tritt bei, und das Spiel geht weiter, wo es war.
 ja = ホストか参加をすると、止まったところから続きます。
 it = Ospita o unisciti, e il gioco riprende da dov'era.
+vi = Làm chủ hoặc Tham gia để chơi tiếp từ chỗ cũ.
 
 [link.alone]
 note = A row of link.lost_heading's question: the link ends and this game goes on by itself, as a Game Boy with no cable. A row's name, Title Case.
@@ -314,6 +341,7 @@ fr = Continuer à jouer
 de = Weiterspielen
 ja = このまま遊ぶ
 it = Continua a giocare
+vi = Chơi tiếp
 
 [link.alone_line]
 note = The small line under link.alone: the game goes on without the other handheld, as a Game Boy with its cable pulled out, where some games stop or go wrong. A handheld, never a model. One line, two where a language needs them.
@@ -325,6 +353,7 @@ fr = Sans l'autre console. Certains jeux s'arrêtent ou se dérèglent.
 de = Ohne den anderen Handheld. Manche Spiele bleiben stehen oder spinnen.
 ja = もう一台なしで続けます。止まったりおかしくなったりするゲームもあります。
 it = Senza l'altra console. Alcuni giochi si fermano o vanno in errore.
+vi = Chơi một mình. Một số game có thể dừng hoặc lỗi.
 
 [link.quit_line]
 note = The small line under Quit (gamemenu.quit) in link.lost_heading's question: the game ends, as from the in-game menu's Quit.
@@ -336,6 +365,7 @@ fr = Le jeu s'arrête.
 de = Das Spiel endet.
 ja = ゲームを終了します。
 it = Il gioco finisce.
+vi = Kết thúc game.
 
 [link.fail_network]
 note = Under the tiles when the Wi-Fi adapter would not make its network or scan: errors say what happened and what to do.
@@ -347,6 +377,7 @@ fr = L'adaptateur Wi-Fi n'a pas démarré. Réessayez.
 de = Der WLAN-Adapter ist nicht gestartet. Versuche es erneut.
 ja = Wi-Fi アダプターが起動しませんでした。もう一度お試しください。
 it = L'adattatore Wi-Fi non si è avviato. Riprova.
+vi = Bộ thu Wi-Fi không khởi động được. Hãy thử lại.
 
 [link.fail_join]
 note = Under the tiles when this handheld could not join the host's network: most likely the code was typed wrong.
@@ -358,6 +389,7 @@ fr = Impossible de rejoindre cette console. Vérifiez le code et réessayez.
 de = Beitritt zu diesem Handheld fehlgeschlagen. Prüfe den Code und versuche es erneut.
 ja = その本体に参加できませんでした。コードを確認して、もう一度お試しください。
 it = Impossibile unirsi a quella console. Controlla il codice e riprova.
+vi = Không thể tham gia máy đó. Kiểm tra mã rồi thử lại.
 
 [link.fail_answer]
 note = Under the tiles when this handheld joined the host's network and the host did not answer (its Link Cable page closed, or its game is not on Gambatte). Two lines at most under the tiles.
@@ -369,6 +401,7 @@ fr = Cette console n'a pas répondu. Laissez sa page ouverte et réessayez.
 de = Dieser Handheld antwortet nicht. Lass seine Seite offen und versuche es erneut.
 ja = その本体が応答しません。画面を開いたまま、もう一度お試しください。
 it = Quella console non ha risposto. Lascia aperta la sua pagina e riprova.
+vi = Máy kia không phản hồi. Hãy giữ trang Cáp\u00a0Link mở rồi thử lại.
 
 [link.fail_busy]
 note = Under the tiles when the host is already linked with a third handheld.
@@ -380,6 +413,7 @@ fr = Cette console est déjà reliée à une autre.
 de = Dieser Handheld ist schon mit einem anderen verbunden.
 ja = その本体はほかの本体と通信中です。
 it = Quella console è già collegata a un'altra.
+vi = Máy đó đang kết nối với một máy khác.
 
 [link.fail_game]
 note = Under the tiles when the game would not take the link's settings (the emulator refused them).
@@ -391,6 +425,7 @@ fr = Ce jeu n'a pas pu démarrer la liaison. Réessayez.
 de = Dieses Spiel konnte die Verbindung nicht starten. Versuche es erneut.
 ja = このゲームでは通信を開始できませんでした。もう一度お試しください。
 it = Questo gioco non ha potuto avviare il collegamento. Riprova.
+vi = Game này không thể bắt đầu kết nối. Hãy thử lại.
 
 [link.stopping]
 note = The large line while the link stops and the Wi-Fi this handheld had comes back, a second or two. No full stop.
@@ -402,6 +437,7 @@ fr = Rétablissement du Wi-Fi
 de = WLAN wird wiederhergestellt
 ja = Wi-Fi を元に戻しています
 it = Ripristino del Wi-Fi
+vi = Đang khôi phục Wi-Fi
 
 [link.code_ask]
 note = The keyboard's title on the joining handheld after a host is chosen: type the code the host's page shows, %s the host's name "Pixel 2 7F2A". A title: no full stop.
@@ -413,6 +449,7 @@ fr = Code affiché sur %s
 de = Code auf %s
 ja = %s に表示されたコード
 it = Codice mostrato su %s
+vi = Mã hiển thị trên %s
 
 [link.fail_code]
 note = Under the tiles when what was typed for the code is not four digits.
@@ -424,6 +461,7 @@ fr = Un code compte quatre chiffres, comme l'affiche l'autre console.
 de = Ein Code hat vier Ziffern, wie der andere Handheld ihn zeigt.
 ja = コードは 4 桁の数字で、もう一台の本体に表示されています。
 it = Un codice ha quattro cifre, come lo mostra l'altra console.
+vi = Mã gồm bốn chữ số hiển thị trên máy kia.
 
 [link.cable_line]
 note = Under the Host and Join tiles on the end of the USB-C cable that gives the power (the other one sees nothing on its port until it is fed): the link goes over the cable, with no code, and this one must choose Join before the other one can choose Host. Join and Host are link.join and link.host as they read in this language.
@@ -435,6 +473,7 @@ fr = Par le câble USB-C : pas de code. D'abord Rejoindre ici, puis Héberger su
 de = Über das USB-C-Kabel: kein Code. Erst hier Beitreten, dann auf dem anderen Hosten.
 ja = USB-C ケーブルで接続：コード不要。先にこちらで参加し、次にもう一台でホストします。
 it = Con il cavo USB-C: nessun codice. Prima Unisciti qui, poi Ospita sull'altro.
+vi = Qua cáp USB-C: không cần mã. Chọn Tham gia ở đây trước, rồi Làm chủ trên máy kia.
 
 [link.cable_line_host]
 note = Under the Host and Join tiles on the end of the USB-C cable that the other one powers (it chose Join): the link goes over the cable, with no code, and this one hosts. Host is link.host as it reads in this language.
@@ -446,6 +485,7 @@ fr = Par le câble USB-C : pas de code. Choisissez Héberger ici.
 de = Über das USB-C-Kabel: kein Code. Hier Hosten wählen.
 ja = USB-C ケーブルで接続：コード不要。こちらでホストを選んでください。
 it = Con il cavo USB-C: nessun codice. Scegli Ospita qui.
+vi = Qua cáp USB-C: không cần mã. Chọn Làm chủ ở đây.
 
 [link.then_join_cable]
 note = Under link.this_one while this handheld hosts on the USB-C cable (no code): what to do on the other. Link Cable and Join are link.row and link.join as they read in this language.
@@ -457,6 +497,7 @@ fr = Sur l'autre : Câble Link, puis Rejoindre.
 de = Auf dem anderen: Link-Kabel, dann Beitreten.
 ja = もう一台で：通信ケーブル、次に参加。
 it = Sull'altro: Cavo Link, poi Unisciti.
+vi = Trên máy kia: Cáp\u00a0Link, rồi Tham gia.
 
 [link.joining_cable]
 note = The large line while this handheld joins the other over the USB-C cable. No full stop.
@@ -468,6 +509,7 @@ fr = Connexion par le câble
 de = Verbinde über das Kabel
 ja = ケーブルで参加しています
 it = Connessione tramite cavo
+vi = Đang kết nối qua cáp
 
 [link.power_line]
 note = Under link.joining_cable: the handheld that joins on the cable powers the other one for as long as they are linked (its battery goes down faster).
@@ -479,6 +521,7 @@ fr = Celui-ci alimente l'autre tant qu'ils sont reliés.
 de = Dieser versorgt den anderen mit Strom, solange sie verbunden sind.
 ja = 通信中は、この本体がもう一台に給電します。
 it = Questo alimenta l'altro finché sono collegati.
+vi = Máy này sẽ cấp nguồn cho máy kia trong lúc kết nối.
 
 [link.fail_cable]
 note = Under the tiles when the link over the USB-C cable did not come, on the end that the other one powers (or with nothing seen on the port): the other one must choose Join first, then this one Host. Join and Host are link.join and link.host as they read in this language. Two lines at most.
@@ -490,6 +533,7 @@ fr = Aucune liaison par le câble. Choisissez Rejoindre sur l'autre Pixel 2, pu
 de = Keine Verbindung per Kabel. Erst Beitreten auf dem anderen Pixel 2, dann hier Hosten.
 ja = ケーブルで通信できません。もう一台の Pixel 2 で参加を選び、こちらでホストしてください。
 it = Nessun collegamento sul cavo. Scegli Unisciti sull'altro Pixel 2, poi Ospita qui.
+vi = Cáp chưa kết nối. Chọn Tham gia trên Pixel\u00a02 kia, rồi Làm chủ ở đây.
 
 [link.fail_cable_join]
 note = Under the tiles when the link over the USB-C cable did not come, on the end that gives the power: this one must choose Join first, then the other one Host. Join and Host are link.join and link.host as they read in this language. Two lines at most.
@@ -501,6 +545,7 @@ fr = Aucune liaison par le câble. Choisissez Rejoindre ici, puis Héberger sur 
 de = Keine Verbindung per Kabel. Hier Beitreten, dann Hosten auf dem anderen Pixel 2.
 ja = ケーブルで通信できません。こちらで参加を選び、もう一台の Pixel 2 でホストしてください。
 it = Nessun collegamento sul cavo. Scegli Unisciti qui, poi Ospita sull'altro Pixel 2.
+vi = Cáp chưa kết nối. Chọn Tham gia ở đây, rồi Làm chủ trên Pixel\u00a02 kia.
 
 [link.gambatte_heading]
 note = The heading of the question the Link Cable row asks on a Game Boy or Game Boy Color game running on mGBA (my decision, 2026-11-27): the link runs on Gambatte, so the game starts again on it. A heading in Title Case, the action, never a question. Gambatte is a core's name, never translated.
@@ -512,6 +557,7 @@ fr = Redémarrer sur Gambatte
 de = Auf Gambatte neu starten
 ja = Gambatte で再起動
 it = Riavvia su Gambatte
+vi = Khởi động lại trên Gambatte
 
 [link.gambatte_ask]
 note = The first sentence of that question, under link.gambatte_heading; link.gambatte_lost follows it (panel.join). The yes is link.gambatte_yes, the cursor on Cancel. Gambatte is a core's name.
@@ -523,6 +569,7 @@ fr = Redémarrer ce jeu sur Gambatte pour le Câble Link ?
 de = Dieses Spiel für das Link-Kabel auf Gambatte neu starten?
 ja = 通信ケーブルのため、このゲームを Gambatte で再起動しますか？
 it = Riavviare questo gioco su Gambatte per il Cavo Link?
+vi = Khởi động lại game này trên Gambatte để dùng Cáp\u00a0Link?
 
 [link.gambatte_lost]
 note = Under link.gambatte_ask: what the restart keeps and loses. The battery save (the game's own save) carries over; play since the game's last own save is lost, as save states are each core's; this game alone keeps Gambatte (its shelf and the shelf's other games do not), and the Core row (sysmenu.core) on its details page (X on the game) changes it back. Wrapped to the panel.
@@ -534,6 +581,7 @@ fr = Votre sauvegarde du jeu est conservée, mais la partie depuis est perdue. L
 de = Dein Spielstand im Spiel bleibt, aber alles danach geht verloren. Das Spiel bleibt bei Gambatte. Ändern unter Core in seinen Details.
 ja = ゲーム内のセーブは引き継がれますが、それ以降の進行は失われます。このゲームは Gambatte のままです。詳細のコアで変更できます。
 it = Il salvataggio nel gioco resta, ma quanto giocato dopo si perde. Il gioco resta su Gambatte. Cambialo in Core, nei suoi dettagli.
+vi = File lưu trong game được giữ lại, nhưng phần chơi sau lần lưu đó sẽ mất. Game sẽ giữ nguyên Gambatte. Bạn có thể đổi lại ở mục Core trong phần chi tiết.
 
 [link.gambatte_yes]
 note = The yes of that question: the game stops and starts again on Gambatte, then the Link Cable page opens. One or two words, an answer's word, in Title Case.
@@ -545,3 +593,4 @@ fr = Redémarrer
 de = Neu starten
 ja = 再起動
 it = Riavvia
+vi = Khởi động lại

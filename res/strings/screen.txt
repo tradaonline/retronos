@@ -14,6 +14,7 @@ fr = Couleurs de l'écran
 de = Bildschirmfarben
 ja = 画面の色
 it = Colori schermo
+vi = Màu màn hình
 
 [screen.look]
 note = A row of the Screen Colors page and the heading of its list: a ready-made set of the five rows under it (Standard, Vivid, Intense, Warm, Cool, Muted); Custom when a row was changed by hand
@@ -25,6 +26,7 @@ fr = Style
 de = Stil
 ja = スタイル
 it = Stile
+vi = Kiểu màu
 
 [screen.standard]
 note = The look that changes nothing: the colors as the game or the shelf draws them (the default)
@@ -36,6 +38,7 @@ fr = Standard
 de = Standard
 ja = 標準
 it = Standard
+vi = Tiêu chuẩn
 
 [screen.vivid]
 note = The look with more contrast, stronger colors and deeper shadows, for a punchier picture
@@ -47,6 +50,7 @@ fr = Vif
 de = Lebendig
 ja = 鮮やか
 it = Vivace
+vi = Sống động
 
 [screen.intense]
 note = A look: much more contrast and saturation than Vivid
@@ -58,6 +62,7 @@ fr = Intense
 de = Intensiv
 ja = 強烈
 it = Intenso
+vi = Rực rỡ
 
 [screen.warm]
 note = A look: a warmer white and a little more color
@@ -69,6 +74,7 @@ fr = Chaud
 de = Warm
 ja = 暖色
 it = Caldo
+vi = Ấm
 
 [screen.cool]
 note = A look: a cooler white and a little more contrast
@@ -80,6 +86,7 @@ fr = Froid
 de = Kühl
 ja = 寒色
 it = Freddo
+vi = Lạnh
 
 [screen.muted]
 note = A look: softer colors and lighter shadows
@@ -91,6 +98,7 @@ fr = Doux
 de = Gedämpft
 ja = 控えめ
 it = Tenue
+vi = Dịu nhẹ
 
 [screen.custom]
 note = The look's value when the player moved one of the rows by hand, so it is none of the ready-made looks
@@ -102,6 +110,7 @@ fr = Personnalisé
 de = Eigene
 ja = カスタム
 it = Personalizzato
+vi = Tùy chỉnh
 
 [screen.temperature]
 note = A row of the Screen Colors page, -10 to +10: the white of the whole screen, cooler (bluer) below 0 and warmer (more orange, the evening's night light) above. The word display menus use for it
@@ -113,6 +122,7 @@ fr = Température
 de = Temperatur
 ja = 色温度
 it = Temperatura
+vi = Nhiệt độ màu
 
 [screen.tint]
 note = A row of the Screen Colors page, -10 to +10: the white of the whole screen, greener below 0 and more magenta above, the other half of a white balance (a panel's green or pink cast). The word TV menus use for it
@@ -124,6 +134,7 @@ fr = Teinte
 de = Farbton
 ja = 色合い
 it = Tinta
+vi = Sắc thái
 
 [screen.contrast]
 note = A row of the Screen Colors page, -10 to +10: below 0 a flatter picture, above 0 darker shadows and brighter highlights (black, white and mid grey stay put)
@@ -135,6 +146,7 @@ fr = Contraste
 de = Kontrast
 ja = コントラスト
 it = Contrasto
+vi = Độ tương phản
 
 [screen.saturation]
 note = A row of the Screen Colors page, -10 to +10: how strong the colors are, half as strong at -10 and half again at +10. Shown only where the system has the display's saturation control
@@ -146,6 +158,7 @@ fr = Saturation
 de = Sättigung
 ja = 彩度
 it = Saturazione
+vi = Độ bão hòa
 
 [screen.gamma]
 note = A row of the Screen Colors page, -10 to +10: the mid-tones darker below 0 and lighter above, black and white kept (for a dark game on a dim screen). The word game settings use for it
@@ -157,6 +170,7 @@ fr = Gamma
 de = Gamma
 ja = ガンマ
 it = Gamma
+vi = Gamma
 
 [screen.standard_note]
 note = Under the Look list's picture while Standard is under the cursor: what the look does, in a few words. A short sentence with its full stop
@@ -168,6 +182,7 @@ fr = L'image telle que le jeu l'a dessinée.
 de = Das Bild, wie das Spiel es zeichnet.
 ja = ゲームが描いたままの画面。
 it = L'immagine come la disegna il gioco.
+vi = Hình ảnh nguyên bản như game hiển thị.
 
 [screen.vivid_note]
 note = Under the Look list's picture while Vivid is under the cursor: what the look does, in a few words. A short sentence with its full stop
@@ -179,6 +194,7 @@ fr = Couleurs et contraste plus forts.
 de = Kräftigere Farben und Kontrast.
 ja = 色とコントラストを強く。
 it = Colori e contrasto più forti.
+vi = Màu sắc và độ tương phản mạnh hơn.
 
 [screen.intense_note]
 note = Under the Look list's picture while Intense is under the cursor: what the look does, in a few words. A short sentence with its full stop
@@ -190,6 +206,7 @@ fr = Couleurs et contraste bien plus forts.
 de = Viel kräftigere Farben und Kontrast.
 ja = 色とコントラストをかなり強く。
 it = Colori e contrasto molto più forti.
+vi = Màu sắc và độ tương phản rực rỡ hơn nhiều.
 
 [screen.warm_note]
 note = Under the Look list's picture while Warm is under the cursor: what the look does, in a few words. A short sentence with its full stop
@@ -201,6 +218,7 @@ fr = Un blanc plus chaud, un peu plus de couleur.
 de = Wärmeres Weiß, etwas mehr Farbe.
 ja = 暖かい白、色は少し強め。
 it = Un bianco più caldo, un po' più di colore.
+vi = Sắc trắng ấm hơn, màu đậm hơn một chút.
 
 [screen.cool_note]
 note = Under the Look list's picture while Cool is under the cursor: what the look does, in a few words. A short sentence with its full stop
@@ -212,6 +230,7 @@ fr = Un blanc plus froid, un peu plus de contraste.
 de = Kühleres Weiß, etwas mehr Kontrast.
 ja = 冷たい白、コントラストは少し強め。
 it = Un bianco più freddo, un po' più di contrasto.
+vi = Sắc trắng lạnh hơn, tương phản cao hơn chút.
 
 [screen.muted_note]
 note = Under the Look list's picture while Muted is under the cursor: what the look does, in a few words. A short sentence with its full stop
@@ -223,6 +242,7 @@ fr = Couleurs plus douces, ombres plus claires.
 de = Sanftere Farben, hellere Schatten.
 ja = 色は控えめ、暗部は明るめ。
 it = Colori più tenui, ombre più chiare.
+vi = Màu sắc dịu hơn, vùng tối sáng hơn.
 
 [screen.custom_note]
 note = Under the Look list's picture while Custom is under the cursor (it is in the list only while it is the look on): the rows as the player set them by hand. A short sentence with its full stop
@@ -234,3 +254,4 @@ fr = Les lignes ci-dessous, telles que vous les avez réglées.
 de = Die Zeilen darunter, wie du sie eingestellt hast.
 ja = 下の各項目を自分で設定した状態。
 it = Le righe qui sotto, come le hai impostate.
+vi = Theo các thông số bạn đã chỉnh bên dưới.

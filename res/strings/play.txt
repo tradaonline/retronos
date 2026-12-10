@@ -17,6 +17,7 @@ fr = Multijoueur
 de = Mehrspieler
 ja = マルチプレイ
 it = Multigiocatore
+vi = Chơi nhiều người
 
 # ---- the status, at the top -----------------------------------------------
 
@@ -30,6 +31,7 @@ fr = Connexion en cours
 de = Verbindung wird hergestellt
 ja = 接続中
 it = Connessione in corso
+vi = Đang kết nối
 
 [play.state.player]
 note = The status, and the browser's tab, once the handheld has taken this browser as a player: %d is its number, 2 to 4 (the handheld is player 1)
@@ -41,6 +43,7 @@ fr = Joueur %d
 de = Spieler %d
 ja = プレイヤー %d
 it = Giocatore %d
+vi = Người chơi %d
 
 [play.state.full]
 note = The status when every player's place is taken by other browsers: this one gets no picture, its pad does nothing, and it tries again every 2 seconds (shown while those tries reach the handheld; "Connecting" once they do not)
@@ -52,6 +55,7 @@ fr = La partie est complète
 de = Das Spiel ist voll
 ja = このゲームは満員です
 it = La partita è al completo
+vi = Game đã đủ người
 
 [play.state.stopped]
 note = The status when the handheld's player turned multiplayer off while the game goes on (the same words for every player's browser): the page keeps trying every 2 seconds and plays again if it is turned on again
@@ -63,6 +67,7 @@ fr = L'hôte a désactivé le multijoueur
 de = Der Host hat den Mehrspielermodus ausgeschaltet
 ja = ホストがマルチプレイをオフにしました
 it = L'host ha disattivato il multigiocatore
+vi = Máy chủ đã tắt chế độ nhiều người chơi
 
 [play.state.ended]
 note = The status when the game on the handheld ended: quit, turned off, or another game started there
@@ -74,6 +79,7 @@ fr = La partie est terminée
 de = Das Spiel ist beendet
 ja = ゲームが終了しました
 it = La partita è finita
+vi = Game đã kết thúc
 
 [play.pin_closed]
 note = On the PIN screen, after 10 wrong PINs in all for this game's code, from any browser: the handheld takes no PIN until its player turns multiplayer off and on again, which makes a new code to scan. "The host" is the handheld's player, as in play.state.stopped
@@ -85,6 +91,7 @@ fr = Trop de PIN incorrects. Demandez à l'hôte de désactiver puis réactiver 
 de = Zu viele falsche PINs. Bitte den Host, den Mehrspielermodus aus- und wieder einzuschalten, um einen neuen Code zu bekommen.
 ja = PIN の誤りが多すぎます。新しいコードをもらうには、ホストにマルチプレイをオフにしてからオンにしてもらってください。
 it = Troppi PIN errati. Chiedi all'host di disattivare e riattivare il multigiocatore per avere un nuovo codice.
+vi = Nhập sai PIN quá nhiều lần. Hãy nhờ máy chủ tắt rồi bật lại chế độ nhiều người chơi để tạo mã mới.
 
 [play.old_browser]
 note = Instead of the game, on a browser that cannot unpack the game's pictures (Safari before 16.4, Chrome before 103). review: zh-Hans says "this app" (应用): the font cut has no 浏 for 浏览器
@@ -96,6 +103,7 @@ fr = Ce navigateur est trop ancien pour afficher le jeu. Mettez-le à jour ou ou
 de = Dieser Browser ist zu alt, um das Spiel anzuzeigen. Aktualisiere ihn oder öffne diese Seite in einem anderen Browser.
 ja = このブラウザは古いため、ゲームを表示できません。ブラウザを更新するか、別のブラウザでこのページを開いてください。
 it = Questo browser è troppo vecchio per mostrare il gioco. Aggiornalo o apri questa pagina in un altro browser.
+vi = Trình duyệt này quá cũ để hiển thị game. Hãy cập nhật hoặc mở trang này bằng trình duyệt khác.
 
 # ---- the pad ----------------------------------------------------------------
 
@@ -109,6 +117,7 @@ fr = Sans image
 de = Ohne Bild
 ja = 画面オフ
 it = Senza immagine
+vi = Tắt hình ảnh
 
 [play.dpad]
 note = The pad's d-pad: read aloud by a screen reader, and in the keys line under the pad on a computer (the arrow keys are the d-pad). As controls.key.dpad
@@ -120,6 +129,7 @@ fr = Croix
 de = Steuerkreuz
 ja = 十字キー
 it = Croce
+vi = D-pad
 
 [play.key.arrows]
 note = The keys line under the pad on a computer: the keyboard's four arrow keys, on a key cap, then the button they are. As controls.key_arrows
@@ -131,6 +141,7 @@ fr = Flèches
 de = Pfeiltasten
 ja = 矢印キー
 it = Frecce
+vi = Phím mũi tên
 
 [play.key.shift]
 note = The keys line: the keyboard's Shift key, on a key cap, as the keyboards of the language print it; it is SELECT
@@ -142,6 +153,7 @@ fr = Maj
 de = Umschalt
 ja = Shift
 it = Maiusc
+vi = Shift
 
 [play.key.enter]
 note = The keys line: the keyboard's Enter key, on a key cap; it is START. As controls.return
@@ -153,3 +165,4 @@ fr = Entrée
 de = Eingabe
 ja = Enter
 it = Invio
+vi = Enter

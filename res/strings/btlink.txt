@@ -12,6 +12,7 @@ fr = Connecté
 de = Verbunden
 ja = 接続済み
 it = Connesso
+vi = Đã kết nối
 
 [btlink.paired]
 note = A headset's value: paired before, not connected now
@@ -23,6 +24,7 @@ fr = Associé
 de = Gekoppelt
 ja = ペアリング済み
 it = Associato
+vi = Đã ghép đôi
 
 [btlink.in_range]
 note = A headset's value: found nearby, never paired
@@ -34,6 +36,7 @@ fr = À portée
 de = In Reichweite
 ja = 近くにあります
 it = Disponibile
+vi = Ở gần
 
 [btlink.pair_refused]
 en = the headset refused the pairing
@@ -44,6 +47,7 @@ fr = le casque a refusé l'association
 de = der Kopfhörer hat das Koppeln abgelehnt
 ja = ヘッドセットに拒否されました
 it = l'auricolare ha rifiutato l'associazione
+vi = tai nghe từ chối ghép đôi
 
 [btlink.pair_failed]
 en = pairing did not complete
@@ -54,6 +58,7 @@ fr = l'association n'a pas abouti
 de = Koppeln nicht abgeschlossen
 ja = ペアリングが完了しませんでした
 it = associazione non completata
+vi = ghép đôi không thành công
 
 [btlink.pair_not_saved]
 note = It paired, but the key that lets it reconnect after a restart was not written
@@ -65,6 +70,7 @@ fr = l'association n'a pas été enregistrée
 de = die Kopplung wurde nicht gespeichert
 ja = ペアリングを保存できませんでした
 it = associazione non salvata
+vi = chưa lưu được thông tin ghép đôi
 
 [btlink.no_connect]
 en = it did not connect
@@ -75,6 +81,7 @@ fr = la connexion a échoué
 de = Verbindung fehlgeschlagen
 ja = 接続できませんでした
 it = connessione non riuscita
+vi = không thể kết nối
 
 [btlink.not_address]
 note = What was asked about is not a Bluetooth address; only a bug reaches it
@@ -86,3 +93,4 @@ fr = adresse non valide
 de = keine Adresse
 ja = アドレスが無効です
 it = non è un indirizzo
+vi = không phải địa chỉ hợp lệ

@@ -13,6 +13,7 @@ fr = Hors ligne
 de = Offline bereit
 ja = オフライン可
 it = Pronti offline
+vi = Sẵn sàng ngoại tuyến
 
 [radl.to_download]
 note = The second tile's name, over how many games were never asked about: a download would ask RetroAchievements for them
@@ -24,6 +25,7 @@ fr = À télécharger
 de = Zu laden
 ja = 取得予定
 it = Da scaricare
+vi = Chờ tải về
 
 [radl.never_checked]
 note = The second tile's small line under its number: those games were never asked about. Lowercase; it stands for the games (plural).
@@ -35,6 +37,7 @@ fr = jamais vérifiés
 de = noch nie geprüft
 ja = 未確認
 it = mai verificati
+vi = chưa kiểm tra
 
 [radl.all_checked]
 note = The same line when there is nothing to download: every game was asked about. Lowercase.
@@ -46,6 +49,7 @@ fr = tout est vérifié
 de = alles geprüft
 ja = すべて確認済み
 it = tutto verificato
+vi = đã kiểm tra hết
 
 [radl.have_none]
 note = A fact on the line over the keys: how many games RetroAchievements has no achievements for (it does not know the copy, or the game has none)
@@ -63,6 +67,7 @@ de.other = %d Spiele ohne Erfolge
 ja = 実績なし %d 本
 it.one = %d gioco senza obiettivi
 it.other = %d giochi senza obiettivi
+vi = %d game không có thành tựu
 
 [radl.sign_in_first]
 note = The line under the page's heading when nobody is signed in to RetroAchievements: signing in comes first
@@ -74,6 +79,7 @@ fr = Connectez-vous pour télécharger
 de = Zum Laden anmelden
 ja = ダウンロードにはサインイン
 it = Accedi per scaricare
+vi = Đăng nhập để tải về
 
 [radl.every_checked]
 note = The line under the heading when there is nothing to download: every game on the card was asked about
@@ -85,6 +91,7 @@ fr = Tous les jeux vérifiés
 de = Alle Spiele geprüft
 ja = 全ゲーム確認済み
 it = Tutti i giochi verificati
+vi = Đã kiểm tra tất cả game
 
 [radl.key_download]
 note = The word beside A on the page: start the download; and the first row of MENU > Downloads, which starts every kind that is in it (src/dl_screen.c)
@@ -96,6 +103,7 @@ fr = Télécharger
 de = Laden
 ja = ダウンロード
 it = Scarica
+vi = Tải về
 
 [radl.key_sign_in]
 note = The word beside A when nobody is signed in: sign in to RetroAchievements
@@ -107,6 +115,7 @@ fr = Se connecter
 de = Anmelden
 ja = サインイン
 it = Accedi
+vi = Đăng nhập
 
 [radl.key_account]
 note = The word beside Y: sign in again, or as somebody else
@@ -118,6 +127,7 @@ fr = Compte
 de = Konto
 ja = アカウント
 it = Account
+vi = Tài khoản
 
 [radl.waiting_wifi]
 note = The line over the keys during a download when the network went: it goes on by itself when Wi-Fi is back
@@ -129,6 +139,7 @@ fr = En attente du Wi-Fi
 de = Warte auf WLAN
 ja = Wi-Fi を待っています
 it = In attesa del Wi-Fi
+vi = Đang chờ Wi-Fi
 
 [radl.paused]
 note = The same line when RetroAchievements asked the handheld to slow down (too many requests); %s is the time left, like 0:42
@@ -140,6 +151,7 @@ fr = RetroAchievements demande une pause · %s
 de = RetroAchievements bittet um eine Pause · %s
 ja = RetroAchievements の要請で一時停止 · %s
 it = RetroAchievements ha chiesto una pausa · %s
+vi = RetroAchievements yêu cầu tạm dừng · %s
 
 [radl.retrying]
 note = The same line when a request got no answer: it is asked again; %s is the time left, like 0:12
@@ -151,6 +163,7 @@ fr = Pas de réponse · nouvel essai dans %s
 de = Keine Antwort · neuer Versuch in %s
 ja = 応答なし · %s 後に再試行
 it = Nessuna risposta · nuovo tentativo tra %s
+vi = Không có phản hồi · thử lại sau %s
 
 [radl.identifying]
 note = The same line while the games new to the card are read to tell which games they are (their RetroAchievements fingerprints): done of all
@@ -162,6 +175,7 @@ fr = Identification des jeux · %d / %d
 de = Spiele werden erkannt · %d / %d
 ja = ゲームを識別中 · %d / %d
 it = Identificazione dei giochi · %d / %d
+vi = Đang nhận diện game · %d / %d
 
 [radl.n_achievements]
 note = Under the set that arrived last, during a download: how many achievements it has
@@ -179,6 +193,7 @@ de.other = %d Erfolge
 ja = 実績 %d 個
 it.one = %d obiettivo
 it.other = %d obiettivi
+vi = %d thành tựu
 
 [radl.sign_in_again]
 note = The heading after a download that stopped because RetroAchievements refused the account (its sign-in ran out): sign in again. A then signs in.
@@ -190,6 +205,7 @@ fr = Reconnectez-vous
 de = Bitte neu anmelden
 ja = 再サインイン
 it = Accedi di nuovo
+vi = Đăng nhập lại
 
 [radl.no_answer]
 note = Under the heading "Stopped" (radl.stopped) when the download stopped because RetroAchievements stopped answering
@@ -201,6 +217,7 @@ fr = RetroAchievements ne répond pas
 de = RetroAchievements antwortet nicht
 ja = RetroAchievements が応答しません
 it = RetroAchievements non risponde
+vi = RetroAchievements không phản hồi
 
 [radl.ready_n]
 note = The line over the keys when the download is over: how many games have their achievements on the card now
@@ -218,6 +235,7 @@ de.other = %d Spiele offline bereit
 ja = オフライン可 %d 本
 it.one = %d gioco pronto offline
 it.other = %d giochi pronti offline
+vi = %d game sẵn sàng ngoại tuyến
 
 [radl.unlocks_n]
 note = The same line's second fact: how many achievements already earned on the RetroAchievements account came to the card, so they show as earned offline too
@@ -235,6 +253,7 @@ de.other = %d auf deinem Konto erhalten
 ja = アカウントで解除済み %d 個
 it.one = %d ottenuto sul tuo account
 it.other = %d ottenuti sul tuo account
+vi = %d đã đạt trên tài khoản
 
 [radl.just_added]
 note = During a download, the line over the badges: the set that arrived last, while the heading already names the next game being asked about. %s is the game's name and its count ("Mega Man 2 · 82 achievements").
@@ -246,6 +265,7 @@ fr = Ajouté à l’instant : %s
 de = Gerade hinzugefügt: %s
 ja = 追加しました：%s
 it = Appena aggiunto: %s
+vi = Vừa thêm: %s
 
 [radl.stopped]
 note = The heading after a download that did not end on its own: B stopped it, or RetroAchievements stopped answering, or the card filled up (the reason is under it)
@@ -257,6 +277,7 @@ fr = Arrêté
 de = Gestoppt
 ja = 停止しました
 it = Interrotto
+vi = Đã dừng
 
 [radl.refused]
 note = Under the heading "Sign in again" (radl.sign_in_again) after a download that stopped because RetroAchievements refused the account: why
@@ -268,3 +289,4 @@ fr = RetroAchievements a refusé le compte
 de = Das Konto wurde abgelehnt
 ja = アカウントが拒否されました
 it = RetroAchievements ha rifiutato l’account
+vi = RetroAchievements đã từ chối tài khoản

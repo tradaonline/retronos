@@ -98,6 +98,7 @@ LANGS = [
     ("de", "Deutsch", "LANG_DE", "n1"),
     ("ja", "日本語", "LANG_JA", "none"),
     ("it", "Italiano", "LANG_IT", "n1"),
+    ("vi", "Tiếng Việt", "LANG_VI", "none"),
 ]
 CODES = [l[0] for l in LANGS]
 RULE = {l[0]: l[3] for l in LANGS}

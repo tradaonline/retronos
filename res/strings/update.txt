@@ -13,6 +13,7 @@ fr = Redémarrer et installer
 de = Neustart für Update
 ja = 再起動で更新
 it = Riavvia e installa
+vi = Khởi động lại để cập nhật
 
 [update.value_restart_back]
 note = MENU's System Update row, its value: going back to the version before waits for a restart. tight: beside sysmenu.update in the panel's 864 units, as update.value_restart_update
@@ -24,6 +25,7 @@ fr = Redémarrer et revenir
 de = Bei Neustart zurück
 ja = 再起動で戻す
 it = Riavvia e torna
+vi = Khởi động lại để quay lại
 
 [update.value_downloading]
 note = MENU's System Update row, its value while an update downloads. tight: beside sysmenu.update in the panel's 864 units
@@ -35,6 +37,7 @@ fr = Téléchargement
 de = Lädt herunter
 ja = ダウンロード中
 it = Download in corso
+vi = Đang tải về
 
 [update.value_available]
 note = MENU's System Update row, its value: %s is the new version ("0.2.0 available"). tight: beside sysmenu.update in the panel's 864 units
@@ -46,6 +49,7 @@ fr = %s disponible
 de = %s verfügbar
 ja = %s が利用可能
 it = %s disponibile
+vi = Có bản %s
 
 [update.unsupported]
 note = The line under the version, on a handheld whose install was made before System Update existed (it may wrap to two lines)
@@ -57,6 +61,7 @@ fr = Ce système a été créé sans mise à jour du système.
 de = Dieses System wurde ohne Systemupdate erstellt.
 ja = このシステムにはシステムアップデートが入っていません。
 it = Questo sistema è stato creato senza Aggiornamento di sistema.
+vi = Hệ thống này được cài trước khi có Cập nhật hệ thống.
 
 [update.unsupported_how]
 note = Where the bar goes, on that handheld: what to do, in up to two lines. One update with the ZyperOS Installer (the computer app that writes a card) switches System Update on
@@ -68,6 +73,7 @@ fr = Mettez à jour une fois avec l'installateur ZyperOS sur un ordinateur pour 
 de = Aktualisiere einmal mit dem ZyperOS Installer an einem Computer, um es einzuschalten. Danach kommen Updates per WLAN.
 ja = パソコンで ZyperOS Installer を使って一度アップデートすると有効になります。以降は Wi-Fi で更新できます。
 it = Aggiorna una volta con l'installer di ZyperOS su un computer per attivarlo. Poi gli aggiornamenti arrivano via Wi-Fi.
+vi = Hãy cập nhật một lần bằng ZyperOS Installer trên máy tính để bật tính năng này. Sau đó, các bản cập nhật sẽ tải qua Wi-Fi.
 
 [update.use_installer]
 note = Where the bar goes: the ZyperOS Installer is the computer app that writes a card
@@ -79,6 +85,7 @@ fr = Utilisez l'installateur ZyperOS.
 de = Nutze den ZyperOS Installer.
 ja = ZyperOS Installer をお使いください。
 it = Usa l'installer di ZyperOS.
+vi = Hãy dùng ZyperOS Installer.
 
 [update.not_looked]
 note = The line under the version before it has ever looked for an update
@@ -90,6 +97,7 @@ fr = Pas encore de recherche de mises à jour
 de = Noch nicht nach Updates gesucht
 ja = まだアップデートを確認していません
 it = Non hai ancora cercato aggiornamenti
+vi = Chưa kiểm tra cập nhật
 
 [update.look]
 note = The A button's label at the foot of the page
@@ -101,6 +109,7 @@ fr = Rechercher des mises à jour
 de = Nach Updates suchen
 ja = アップデートを確認
 it = Cerca aggiornamenti
+vi = Kiểm tra cập nhật
 
 [update.need_wifi_look]
 note = The line under the version, with no network
@@ -112,6 +121,7 @@ fr = Connectez-vous au Wi-Fi pour rechercher des mises à jour.
 de = Verbinde dich mit dem WLAN, um nach Updates zu suchen.
 ja = 確認するには Wi-Fi に接続してください。
 it = Connettiti al Wi-Fi per cercare aggiornamenti.
+vi = Kết nối Wi-Fi để kiểm tra cập nhật.
 
 [update.looking]
 note = The line under the version while it asks the update server
@@ -123,6 +133,7 @@ fr = Recherche de mises à jour…
 de = Suche nach Updates …
 ja = アップデートを確認中…
 it = Ricerca di aggiornamenti…
+vi = Đang kiểm tra cập nhật…
 
 [update.updated_from]
 note = The line under the version just after an update: %s is the version it came from
@@ -134,6 +145,7 @@ fr = Mis à jour depuis %s
 de = Aktualisiert von %s
 ja = %s から更新しました
 it = Aggiornato da %s
+vi = Đã cập nhật từ %s
 
 [update.went_back_from]
 note = review: pt-BR "Revertido de", or "Voltou da versão"? The line under the version just after going back: %s is the version it left
@@ -145,6 +157,7 @@ fr = Retour en arrière depuis %s
 de = Zurückgestuft von %s
 ja = %s から戻しました
 it = Tornato indietro da %s
+vi = Đã quay lại từ %s
 
 [update.up_to_date_checked]
 note = The line under the version: %s is the time it last looked ("9:41 AM")
@@ -156,6 +169,7 @@ fr = À jour · vérifié à %s
 de = Aktuell · geprüft um %s
 ja = 最新です · %s に確認
 it = Aggiornato · verificato alle %s
+vi = Đã là bản mới nhất · kiểm tra lúc %s
 
 [update.up_to_date]
 en = Up to date
@@ -166,6 +180,7 @@ fr = À jour
 de = Aktuell
 ja = 最新です
 it = Aggiornato
+vi = Đã là bản mới nhất
 
 [update.look_again]
 note = The A button's label when it is up to date
@@ -177,6 +192,7 @@ fr = Rechercher à nouveau
 de = Erneut suchen
 ja = もう一度確認
 it = Cerca di nuovo
+vi = Kiểm tra lại
 
 [update.size_system]
 note = The line under the versions for a system update (the system and ZyperOS together): %s is its download size ("120 MB")
@@ -188,6 +204,7 @@ fr = Système et ZyperOS · %s
 de = System und ZyperOS · %s
 ja = システムと ZyperOS · %s
 it = Sistema e ZyperOS · %s
+vi = Hệ thống và ZyperOS · %s
 
 [update.size_both]
 note = The line under the versions: what downloads, then the new version's whole size ("14 MB to download · 168 MB in all")
@@ -199,6 +216,7 @@ fr = %s à télécharger · %s au total
 de = %s Download · %s insgesamt
 ja = ダウンロード %s · 合計 %s
 it = %s da scaricare · %s in totale
+vi = Tải về %s · tổng cộng %s
 
 [update.size_download]
 note = The line under the versions: what downloads ("14 MB to download")
@@ -210,6 +228,7 @@ fr = %s à télécharger
 de = %s Download
 ja = ダウンロード %s
 it = %s da scaricare
+vi = Tải về %s
 
 [update.bytes]
 note = A size under a kilobyte ("950 bytes"); larger ones are KB and MB in every language
@@ -221,6 +240,7 @@ fr = %llu octets
 de = %llu Bytes
 ja = %llu バイト
 it = %llu byte
+vi = %llu byte
 
 [update.download]
 note = The A button's label when an update is there
@@ -232,6 +252,7 @@ fr = Télécharger
 de = Herunterladen
 ja = ダウンロード
 it = Scarica
+vi = Tải về
 
 [update.need_wifi_download]
 note = Where the bar goes, when an update is there but there is no network
@@ -243,6 +264,7 @@ fr = Connectez-vous au Wi-Fi pour télécharger.
 de = Verbinde dich mit dem WLAN, um herunterzuladen.
 ja = ダウンロードには Wi-Fi が必要です。
 it = Connettiti al Wi-Fi per scaricare.
+vi = Kết nối Wi-Fi để tải về.
 
 [update.battery_low]
 note = The problem, said in full: %d%% is the battery's percent ("18%")
@@ -254,6 +276,7 @@ fr = La batterie est à %d %%. Branchez le chargeur pour télécharger la mise 
 de = Der Akku ist bei %d\u00a0%%. Schließe das Ladegerät an, um das Update herunterzuladen.
 ja = バッテリー残量は %d%% です。アップデートをダウンロードするには充電器を接続してください。
 it = La batteria è al %d%%. Collega il caricabatterie per scaricare l'aggiornamento.
+vi = Pin còn %d%%. Hãy cắm sạc để tải bản cập nhật.
 
 [update.preparing]
 note = Left of the bar: the files are being copied before the download
@@ -265,6 +288,7 @@ fr = Préparation
 de = Vorbereitung
 ja = 準備中
 it = Preparazione
+vi = Đang chuẩn bị
 
 [update.files_of]
 note = Right of the bar: files done of files in all ("3 of 301 files")
@@ -276,6 +300,7 @@ fr = %d sur %d fichiers
 de = %d von %d Dateien
 ja = %d / %d ファイル
 it = %d di %d file
+vi = %d / %d tệp
 
 [update.downloading]
 note = Left of the bar
@@ -287,6 +312,7 @@ fr = Téléchargement
 de = Download
 ja = ダウンロード中
 it = Download
+vi = Đang tải về
 
 [update.of_size]
 note = Right of the bar: what has downloaded of the whole ("6.1 of 14 MB"); the first %s is a number, the second a size
@@ -298,6 +324,7 @@ fr = %s sur %s
 de = %s von %s
 ja = %s / %s
 it = %s di %s
+vi = %s / %s
 
 [update.installing]
 note = Left of the bar: the new system written into its slot
@@ -309,6 +336,7 @@ fr = Installation
 de = Installation
 ja = インストール中
 it = Installazione
+vi = Đang cài đặt
 
 [update.checking_files]
 note = Left of the bar: the downloaded files checked
@@ -320,6 +348,7 @@ fr = Vérification des fichiers
 de = Dateiprüfung
 ja = ファイルを確認中
 it = Verifica dei file
+vi = Đang kiểm tra tệp
 
 [update.count_of]
 note = Right of the bar while files are checked ("3 of 301")
@@ -331,6 +360,7 @@ fr = %d sur %d
 de = %d von %d
 ja = %d / %d
 it = %d di %d
+vi = %d / %d
 
 [update.back_goes_on]
 note = The B button's label while System Update downloads (or PortMaster installs, or a Scraper or Achievements run goes): B leaves the page and the work keeps going in the background (2026-11-11: "Voltar, continua" read as unclear). Short: a button hint.
@@ -342,6 +372,7 @@ fr = Continuer en arrière-plan
 de = Im Hintergrund weiter
 ja = バックグラウンドで続行
 it = Continua in background
+vi = Tiếp tục chạy ngầm
 
 [update.stopped]
 note = Left of the bar: a download that was cut short
@@ -353,6 +384,7 @@ fr = Arrêté
 de = Unterbrochen
 ja = 停止
 it = Interrotto
+vi = Đã dừng
 
 [update.continue]
 note = The A button's label: the download that stopped goes on
@@ -364,6 +396,7 @@ fr = Reprendre
 de = Fortsetzen
 ja = 再開
 it = Continua
+vi = Tiếp tục
 
 [update.installed_checked]
 note = The line under the versions: a system update is in its slot and checked
@@ -375,6 +408,7 @@ fr = Installée et vérifiée
 de = Installiert und geprüft
 ja = インストールと確認が完了
 it = Installato e verificato
+vi = Đã cài đặt và kiểm tra
 
 [update.downloaded_checked]
 note = The line under the versions: the update is downloaded and checked
@@ -386,6 +420,7 @@ fr = Téléchargée et vérifiée
 de = Heruntergeladen und geprüft
 ja = ダウンロードと確認が完了
 it = Scaricato e verificato
+vi = Đã tải về và kiểm tra
 
 [update.goes_in_next_start]
 note = Where the bar goes: the update goes in at the next start if not restarted now
@@ -397,6 +432,7 @@ fr = Sinon, elle s'installe au prochain démarrage.
 de = Sonst wird es beim nächsten Start installiert.
 ja = または次回起動時に適用されます。
 it = Oppure si installa al prossimo avvio.
+vi = Hoặc sẽ cài vào lần khởi động sau.
 
 [update.restart_now]
 note = The A button's label
@@ -408,6 +444,7 @@ fr = Redémarrer maintenant
 de = Jetzt neu starten
 ja = 今すぐ再起動
 it = Riavvia ora
+vi = Khởi động lại ngay
 
 [update.later]
 note = The B button's label, beside Restart Now
@@ -419,6 +456,7 @@ fr = Plus tard
 de = Später
 ja = あとで
 it = Più tardi
+vi = Để sau
 
 [update.download_failed]
 note = The problem, said in full
@@ -430,6 +468,7 @@ fr = Le téléchargement n'a pas abouti. Vérifiez le Wi-Fi et réessayez.
 de = Der Download wurde nicht beendet. Prüfe das WLAN und versuche es erneut.
 ja = ダウンロードが完了しませんでした。Wi-Fi を確認して、もう一度お試しください。
 it = Il download non è stato completato. Controlla il Wi-Fi e riprova.
+vi = Tải về chưa hoàn tất. Hãy kiểm tra Wi-Fi và thử lại.
 
 [update.try_again]
 note = The A button's label after a problem
@@ -441,6 +480,7 @@ fr = Réessayer
 de = Erneut versuchen
 ja = もう一度試す
 it = Riprova
+vi = Thử lại
 
 [update.check_again]
 note = The A button's label when the card was too full for the update: it measures the free room again, and downloads if the update fits now
@@ -452,6 +492,7 @@ fr = Vérifier à nouveau
 de = Erneut prüfen
 ja = 再確認
 it = Ricontrolla
+vi = Kiểm tra lại
 
 [update.could_not_look]
 note = The line under the version when the update server did not answer
@@ -463,6 +504,7 @@ fr = Impossible de rechercher les mises à jour
 de = Suche nach Updates fehlgeschlagen
 ja = アップデートを確認できませんでした
 it = Impossibile cercare aggiornamenti
+vi = Không thể kiểm tra cập nhật
 
 [update.no_server]
 note = The problem, said in full
@@ -474,6 +516,7 @@ fr = Impossible de joindre le serveur de mises à jour. Vérifiez le Wi-Fi et r�
 de = Der Updateserver ist nicht erreichbar. Prüfe das WLAN und versuche es erneut.
 ja = アップデートサーバーに接続できませんでした。Wi-Fi を確認して、もう一度お試しください。
 it = Impossibile raggiungere il server degli aggiornamenti. Controlla il Wi-Fi e riprova.
+vi = Không thể kết nối máy chủ cập nhật. Hãy kiểm tra Wi-Fi và thử lại.
 
 [update.card_full]
 note = The problem, said in full
@@ -485,6 +528,7 @@ fr = La carte est trop pleine pour la mise à jour. Libérez de la place, puis r
 de = Die Karte ist zu voll für das Update. Schaffe Platz und versuche es erneut.
 ja = カードの空き容量が足りません。空きを作ってから、もう一度お試しください。
 it = La scheda è troppo piena per l'aggiornamento. Libera spazio, poi riprova.
+vi = Thẻ nhớ không đủ chỗ cho bản cập nhật. Hãy dọn bớt dung lượng rồi thử lại.
 
 [update.card_needs]
 note = The problem, said in full, when the card has too little free room for the update: the first %s is the room it needs free ("410 MB"), the second what is free now ("230 MB"). A then says Check Again.
@@ -496,6 +540,7 @@ fr = La mise à jour demande %s de libre, la carte en a %s. Libérez de la place
 de = Die Karte braucht %s freien Platz für das Update und hat %s. Schaffe Platz und prüfe dann erneut.
 ja = アップデートには、カードに %s の空きが必要です（いまは %s）。空きを作ってから、もう一度確認してください。
 it = La scheda deve avere %s liberi per l'aggiornamento e ne ha %s. Libera spazio, poi ricontrolla.
+vi = Thẻ nhớ cần trống %s để cập nhật nhưng hiện chỉ còn %s. Hãy dọn bớt dung lượng rồi kiểm tra lại.
 
 [update.needs_system]
 note = The line under the versions: %s is the new version, which needs a new system too
@@ -507,6 +552,7 @@ fr = %s modifie aussi le système
 de = %s ändert auch das System
 ja = %s ではシステムも変更されます
 it = %s cambia anche il sistema
+vi = %s cũng thay đổi cả hệ thống
 
 [update.needs_fresh]
 note = The line under the versions: the update is too big for this card's slots
@@ -518,6 +564,7 @@ fr = Nécessite une nouvelle installation
 de = Neuinstallation nötig
 ja = 新規インストールが必要です
 it = Serve un'installazione da zero
+vi = Cần cài đặt mới
 
 [update.too_big]
 note = The problem, said in full: the card's two system slots are smaller than the new system
@@ -529,6 +576,7 @@ fr = Trop volumineuse pour les emplacements système de cette carte. Une nouvell
 de = Zu groß für die Systemslots dieser Karte. Eine Neuinstallation löscht die Karte.
 ja = このカードのシステム領域に収まりません。新規インストールではカードが消去されます。
 it = Troppo grande per gli slot di sistema di questa scheda. Un'installazione da zero cancella la scheda.
+vi = Quá lớn so với phân vùng hệ thống của thẻ. Cài đặt mới sẽ xóa sạch thẻ nhớ.
 
 [update.going_back_to]
 note = The line under the versions: %s is the version it goes back to at the restart
@@ -540,6 +588,7 @@ fr = Retour à %s
 de = Rückkehr zu %s
 ja = %s に戻します
 it = Ritorno a %s
+vi = Sẽ quay lại %s
 
 [update.goes_back_next_start]
 note = Where the bar goes: it goes back at the next start if not restarted now
@@ -551,6 +600,7 @@ fr = Sinon, le retour se fait au prochain démarrage.
 de = Sonst geht es beim nächsten Start zurück.
 ja = または次回起動時に戻ります。
 it = Oppure torna indietro al prossimo avvio.
+vi = Hoặc quay lại vào lần khởi động sau.
 
 [update.back_on]
 note = The line under the version: a new version did not start, and %s is the version it is on again
@@ -562,6 +612,7 @@ fr = De retour sur %s
 de = Wieder auf %s
 ja = %s に戻りました
 it = Di nuovo su %s
+vi = Đã quay lại %s
 
 [update.went_back_itself]
 note = The problem, said in full: the first %s is the version that did not start, the second the one it went back to
@@ -573,6 +624,7 @@ fr = %s n'a pas démarré deux fois, ZyperOS est donc revenu de lui-même à %s.
 de = %s ist zweimal nicht gestartet, daher ist ZyperOS von selbst zu %s zurückgekehrt.
 ja = %s が 2 回起動しなかったため、ZyperOS は自動で %s に戻りました。
 it = %s non si è avviato due volte, quindi ZyperOS è tornato da solo a %s.
+vi = %s không khởi động được hai lần, nên ZyperOS đã tự quay lại %s.
 
 [update.back]
 note = The B button's label at the foot of the page
@@ -584,6 +636,7 @@ fr = Retour
 de = Zurück
 ja = 戻る
 it = Indietro
+vi = Quay lại
 
 [update.roll_back_to]
 note = The Y button's label: %s is the version before this one
@@ -595,6 +648,7 @@ fr = Revenir à %s
 de = Zurückstufen auf %s
 ja = %s に戻す
 it = Torna a %s
+vi = Quay lại %s
 
 [update.resumes]
 note = Under the versions on System Update, a download that was cut short (Wi-Fi gone, the handheld turned off) with no Wi-Fi now: it goes on by itself, from where it stopped, once Wi-Fi is back. Up to two balanced lines.
@@ -606,6 +660,7 @@ fr = Il reprendra là où il s'est arrêté au retour du Wi-Fi.
 de = Es geht dort weiter, wo es aufgehört hat, sobald WLAN wieder da ist.
 ja = Wi-Fi が戻ると、止まったところから続きます。
 it = Riprende da dove si è fermato quando torna il Wi-Fi.
+vi = Quá trình tải sẽ tự tiếp tục từ chỗ đã dừng khi có lại Wi-Fi.
 
 [update.news_available]
 note = Zyper's bubble on the shelf, or a notice over a game, the first time a look finds a new release: %s is its version. Sentence case, no full stop.
@@ -617,6 +672,7 @@ fr = ZyperOS %s est prêt à télécharger
 de = ZyperOS %s kann geladen werden
 ja = ZyperOS %s をダウンロードできます
 it = ZyperOS %s è pronto da scaricare
+vi = ZyperOS %s đã sẵn sàng để tải về
 
 [update.news_ready]
 note = Zyper's bubble on the shelf, or a notice over a game, when a download in the background is done and checked: %s is its version. Sentence case, no full stop.
@@ -628,6 +684,7 @@ fr = ZyperOS %s est prêt à installer
 de = ZyperOS %s kann installiert werden
 ja = ZyperOS %s をインストールできます
 it = ZyperOS %s è pronto da installare
+vi = ZyperOS %s đã sẵn sàng để cài đặt
 
 [update.news_where]
 note = The second line of Zyper's bubble (and of the notice over a game) under update.news_available or update.news_ready: where to go, the MENU row by its name there (sysmenu.update, the short form).
@@ -639,6 +696,7 @@ fr = Ouvrez MENU > Mise à jour.
 de = Öffne MENU > Update.
 ja = MENU > アップデートを開いてください。
 it = Apri MENU > Aggiornamento.
+vi = Mở MENU > Cập nhật hệ thống.
 
 [update.channel]
 note = A MENU row under System Update (DESIGN.md 11.17): which releases System Update offers, Stable or Test. Also About ZyperOS's row while it is Test.
@@ -650,6 +708,7 @@ fr = Canal de mise à jour
 de = Update-Kanal
 ja = アップデートチャンネル
 it = Canale di aggiornamento
+vi = Kênh cập nhật
 
 [update.channel_stable]
 note = update.channel's value: releases only, as it ships. A named choice, begun with a capital.
@@ -661,6 +720,7 @@ fr = Stable
 de = Stabil
 ja = 安定版
 it = Stabile
+vi = Ổn định
 
 [update.channel_test]
 note = update.channel's value: release candidates too, test builds for testers. A named choice, begun with a capital.
@@ -672,6 +732,7 @@ fr = Test
 de = Test
 ja = テスト版
 it = Test
+vi = Thử nghiệm
 
 [update.test_heading]
 note = The heading of the question before Update Channel goes to Test, and its button that does it. Title Case in English, the action, never a question.
@@ -683,6 +744,7 @@ fr = Passer en Test
 de = Zu Test wechseln
 ja = テスト版に切り替え
 it = Passa a Test
+vi = Chuyển sang Thử nghiệm
 
 [update.test_ask]
 note = The question under update.test_heading: what the Test channel means. Release candidates come before a release; the player's logs (Settings' log files) help find their bugs; Stable is the other value of update.channel.
@@ -694,6 +756,7 @@ fr = La mise à jour du système proposera aussi les versions de test, les candi
 de = Das Systemupdate bietet dann auch Testversionen an, die Release-Kandidaten für Tester. Sie können Fehler haben, und deine Protokolle helfen, sie zu beheben. Du kannst jederzeit zu Stabil zurückwechseln.
 ja = システムアップデートでテスト版（テスター向けのリリース候補）も提供されます。不具合がある場合があり、ログが修正に役立ちます。いつでも安定版に戻せます。
 it = Aggiornamento di sistema offrirà anche le versioni di prova, le candidate per chi fa i test. Possono avere errori, e i tuoi log aiutano a correggerli. Puoi tornare a Stabile in qualsiasi momento.
+vi = Cập nhật hệ thống cũng sẽ cung cấp các bản thử nghiệm dành cho người test. Chúng có thể còn lỗi, và nhật ký của bạn sẽ giúp khắc phục chúng. Bạn có thể quay lại kênh Ổn định bất cứ lúc nào.
 
 [update.stable_waits]
 note = Where the bar goes, on Stable with a test build installed (%s, "1.1.1-rc.7"): Stable never goes back to an older version, so updates come again once a stable release is newer than it. A message, with a full stop.
@@ -705,6 +768,7 @@ fr = %s est une version de test. Les mises à jour stables reviennent avec la pr
 de = %s ist eine Testversion. Stabile Updates kommen wieder mit der ersten stabilen Version, die neuer ist.
 ja = %s はテスト版です。これより新しい安定版が出ると、安定版のアップデートが再開します。
 it = %s è una versione di prova. Gli aggiornamenti stabili tornano con la prima versione stabile più recente.
+vi = %s là bản thử nghiệm. Bản cập nhật ổn định sẽ có lại khi có phiên bản Ổn định mới hơn bản này.
 
 [update.on_test]
 note = Where the bar goes, on the Test channel while nothing else is said there. A message, with a full stop.
@@ -716,3 +780,4 @@ fr = Canal de test\u00a0: les versions de test sont aussi proposées.
 de = Testkanal: Testversionen werden auch angeboten.
 ja = テストチャンネル：テスト版も提供されます。
 it = Canale di prova: vengono offerte anche le versioni di prova.
+vi = Kênh Thử nghiệm: các bản thử nghiệm cũng được cung cấp.

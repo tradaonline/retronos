@@ -12,6 +12,7 @@ fr = Démarrage. Cela peut prendre une minute.
 de = Startet. Das kann eine Minute dauern.
 ja = 起動しています。1 分ほどかかる場合があります。
 it = Avvio in corso. Può volerci un minuto.
+vi = Đang khởi chạy. Có thể mất một lúc.
 
 [portload.starting]
 note = The line's first sentence, on its own line when the two do not fit one
@@ -23,6 +24,7 @@ fr = Démarrage.
 de = Startet.
 ja = 起動しています。
 it = Avvio in corso.
+vi = Đang khởi chạy.
 
 [portload.a_minute]
 note = The line's second sentence, on its own line under the first
@@ -34,6 +36,7 @@ fr = Cela peut prendre une minute.
 de = Das kann eine Minute dauern.
 ja = 1 分ほどかかる場合があります。
 it = Può volerci un minuto.
+vi = Có thể mất một lúc.
 
 # The same screen after a minute, when the port still has not taken the
 # display (tools/portkeys.c shows it): it is still starting, it hangs, or it
@@ -52,6 +55,7 @@ fr = La première installation peut durer des heures. Maintenez %s et START pour
 de = Die erste Installation kann Stunden dauern. %s und START halten, um zurückzugehen.
 ja = 初回はインストールに数時間かかる場合があります。%s と START を長押しで戻ります。
 it = La prima installazione può durare ore. Tieni %s e START per tornare.
+vi = Lần đầu có thể cài đặt rất lâu. Giữ %s và START để quay lại.
 
 [portload.still]
 note = The first sentence of the line after a minute, in up to two lines of its own when the two do not fit one: the port may still be starting, and its first start can install or patch it for hours (PortMaster's installer, under this screen), so the wait is not a hang. Short: about 46 Latin letters at most.
@@ -63,6 +67,7 @@ fr = La première installation peut durer des heures.
 de = Die erste Installation kann Stunden dauern.
 ja = 初回はインストールに数時間かかる場合があります。
 it = La prima installazione può durare ore.
+vi = Lần đầu có thể cài đặt rất lâu.
 
 [portload.go_back]
 note = The second sentence of the line after a minute: how to give up and go back to the shelf. MENU and START never translated. %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters.
@@ -74,6 +79,7 @@ fr = Maintenez %s et START pour revenir.
 de = %s und START halten, um zurückzugehen.
 ja = %s と START を長押しで戻ります。
 it = Tieni %s e START per tornare.
+vi = Giữ %s và START để quay lại.
 
 [portload.keep_waiting]
 note = The first row of the in-game menu MENU opens over a port that is still starting (its loading screen behind): it closes the menu and lets the port go on starting. Where Continue is over a running game.
@@ -85,3 +91,4 @@ fr = Continuer d'attendre
 de = Weiter warten
 ja = 待ち続ける
 it = Continua ad aspettare
+vi = Tiếp tục chờ

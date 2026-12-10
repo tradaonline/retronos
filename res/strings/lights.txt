@@ -12,6 +12,7 @@ fr = Barre de charge
 de = Ladebalken
 ja = 充電ゲージ
 it = Barra di carica
+vi = Thanh sạc pin
 
 [lights.low]
 note = A Side Lights row: the lights warn of a low battery
@@ -23,6 +24,7 @@ fr = Batterie faible
 de = Akku schwach
 ja = バッテリー低下
 it = Batteria scarica
+vi = Pin yếu
 
 [lights.battery]
 note = A Side Lights row: the lights show the battery level all the time (the words of the L2+R2 hint, controls.battery)
@@ -34,6 +36,7 @@ fr = Niveau de batterie
 de = Akkustand
 ja = バッテリー残量
 it = Livello batteria
+vi = Mức pin
 
 [lights.level]
 note = A Side Lights row: the lights show the level while it changes
@@ -45,6 +48,7 @@ fr = Volume et luminosité
 de = Lautstärke und Helligkeit
 ja = 音量と明るさ
 it = Volume e luminosità
+vi = Âm lượng và Độ sáng
 
 [lights.done]
 note = review: a Side Lights row: the lights move while files go to or from the card, and flash when a file transfer or a cover fetch ends. Files and covers, with no word for done or moving: the row is both.
@@ -56,6 +60,7 @@ fr = Fichiers et jaquettes
 de = Dateien und Cover
 ja = ファイルと画像
 it = File e copertine
+vi = Tệp và Ảnh bìa
 
 [lights.cheer]
 note = A Side Lights row: the lights flash for an achievement
@@ -67,6 +72,7 @@ fr = Succès
 de = Erfolge
 ja = 実績
 it = Obiettivi
+vi = Thành tích
 
 [lights.all_on]
 note = MENU > Side Lights' value: every part on
@@ -78,6 +84,7 @@ fr = Toutes activées
 de = Alle an
 ja = すべてオン
 it = Tutte attive
+vi = Bật tất cả
 
 [lights.some_on]
 note = MENU > Side Lights' value: how many parts are on, 1 to 4 (es, pt-BR, fr: las luces, as luzes, les lumières). tight: 15 bytes at most. English has one form for both.
@@ -95,3 +102,4 @@ de.other = %d an
 ja = %d 個オン
 it.one = %d attiva
 it.other = %d attive
+vi = Bật %d

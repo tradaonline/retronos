@@ -12,3 +12,4 @@ fr = Voir le tutoriel se trouve dans MENU.
 de = Tutorial ansehen findest du im MENU.
 ja = チュートリアルは MENU にあります。
 it = Trovi Mostra tutorial in MENU.
+vi = Xem hướng dẫn nằm trong MENU.

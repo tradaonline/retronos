@@ -17,6 +17,7 @@ fr = Triches
 de = Cheats
 ja = チート
 it = Trucchi
+vi = Cheat
 
 [cheats.row_on]
 note = The Cheats row's value, and the list's heading after cheats.row and " · ": how many cheats are on now (1 or more). Begun as a value is.
@@ -34,6 +35,7 @@ de.other = %d an
 ja = %d 個オン
 it.one = %d attivo
 it.other = %d attivi
+vi = Đang bật %d
 
 [cheats.none]
 note = The Cheats row's value when no cheat is on, or the game has none. Begun with a capital. As gamemenu.cheevos_none, in the gender of cheats.row.
@@ -45,6 +47,7 @@ fr = Aucune
 de = Keine
 ja = なし
 it = Nessuno
+vi = Không có
 
 [cheats.ach_note]
 note = A quiet line under the heading of the cheat list, in the small face, on one line (keep it short: about 40 characters) while signed in to RetroAchievements and the game has achievements: a cheat that is on stops them.
@@ -56,6 +59,7 @@ fr = Les succès attendent avec une triche activée.
 de = Erfolge pausieren, solange ein Cheat an ist.
 ja = チートがオンの間、実績は止まります。
 it = Gli obiettivi aspettano finché un trucco è attivo.
+vi = Thành tựu sẽ tạm dừng khi có cheat bật.
 
 [cheats.libretro]
 note = The seam over the cheats from libretro's own file for the game, when its name gives no code type. libretro is a name: unchanged in every language.
@@ -67,6 +71,7 @@ fr = libretro
 de = libretro
 ja = libretro
 it = libretro
+vi = libretro
 
 [cheats.untitled]
 note = A cheat its file gives no name: named by its place in the list, %d from 1.
@@ -78,6 +83,7 @@ fr = Triche %d
 de = Cheat %d
 ja = チート %d
 it = Trucco %d
+vi = Cheat %d
 
 [cheats.all_off]
 note = The list's last row: turns every cheat of the game off at once.
@@ -89,6 +95,7 @@ fr = Tout désactiver
 de = Alle ausschalten
 ja = すべてオフ
 it = Disattiva tutti
+vi = Tắt tất cả
 
 [cheats.on_first]
 note = A key's word under the list (X): the cheats that are on move to the top. Short.
@@ -100,6 +107,7 @@ fr = Activées d'abord
 de = Aktive zuerst
 ja = オンを先に
 it = Attivi prima
+vi = Đang bật trước
 
 [cheats.search]
 note = A key's word under the list (Y), and the keyboard's heading it opens: find cheats by a word of their names. Title case, as keyhint.txt's words.
@@ -111,6 +119,7 @@ fr = Rechercher
 de = Suchen
 ja = 検索
 it = Cerca
+vi = Tìm kiếm
 
 [cheats.in_order]
 note = The same key's word while the ones that are on are first: the list goes back to its own order. Short.
@@ -122,6 +131,7 @@ fr = Dans l'ordre
 de = Reihenfolge
 ja = 元の順
 it = In ordine
+vi = Theo thứ tự
 
 [cheats.found]
 note = The list's heading part while it shows a search's matches: %s is what was typed, after cheats.row and " · ". In quotes as the language writes a quotation.
@@ -133,6 +143,7 @@ fr = « %s »
 de = „%s“
 ja = 「%s」
 it = «%s»
+vi = “%s”
 
 [cheats.no_match]
 note = The only line of the list when nothing matches the search.
@@ -144,6 +155,7 @@ fr = Aucune triche ne correspond.
 de = Kein Cheat passt.
 ja = 一致するチートはありません。
 it = Nessun trucco corrisponde.
+vi = Không tìm thấy cheat nào.
 
 [cheats.none_libretro]
 note = The list's first line for a game the Downloads page checked: libretro's cheat list has nothing for it. libretro is a name.
@@ -155,6 +167,7 @@ fr = libretro n'a pas de triches pour ce jeu.
 de = libretro hat keine Cheats für dieses Spiel.
 ja = libretro にはこのゲームのチートがありません。
 it = libretro non ha trucchi per questo gioco.
+vi = libretro không có cheat cho game này.
 
 [cheats.not_checked]
 note = The list's first line for a game with no cheat file on the card, which the Downloads page has not checked yet.
@@ -166,6 +179,7 @@ fr = Aucune triche sur la carte pour ce jeu.
 de = Keine Cheats für dieses Spiel auf der Karte.
 ja = カードにこのゲームのチートがありません。
 it = Nessun trucco sulla scheda per questo gioco.
+vi = Chưa có cheat trên thẻ cho game này.
 
 [cheats.get_downloads]
 note = Under cheats.not_checked: where libretro's cheats come from. %s is MENU's Downloads row (downloads.heading).
@@ -177,6 +191,7 @@ fr = %s dans MENU les récupère chez libretro.
 de = %s im MENU holt sie von libretro.
 ja = MENU の「%s」で libretro から入手できます。
 it = %s nel MENU li prende da libretro.
+vi = %s trong MENU sẽ lấy từ libretro.
 
 [cheats.by_hand]
 note = A line of the list with no cheats: how to add a file by hand. %s is the system's folder ("SNES").
@@ -188,6 +203,7 @@ fr = Mettez un fichier .cht dans Cheats/%s sur la carte,
 de = Lege eine .cht-Datei in Cheats/%s auf der Karte ab,
 ja = カードの Cheats/%s に .cht ファイルを置き、
 it = Metti un file .cht in Cheats/%s sulla scheda,
+vi = Đặt tệp .cht vào Cheats/%s trên thẻ,
 
 [cheats.by_hand_name]
 note = The line under cheats.by_hand: the name the file needs. %s is the game's file name without its extension.
@@ -199,6 +215,7 @@ fr = au nom du jeu : %s.cht.
 de = benannt wie das Spiel: %s.cht.
 ja = ゲームと同じ名前にします：%s.cht。
 it = con il nome del gioco: %s.cht.
+vi = đặt tên theo game: %s.cht.
 
 [cheats.ask_title]
 note = The first sentence of the question the first cheat of a game asks while signed in to RetroAchievements, under cheats.ask_heading; cheats.ask_body follows it (panel.join). The cursor starts on Cancel.
@@ -210,6 +227,7 @@ fr = Activer une triche ?
 de = Einen Cheat einschalten?
 ja = チートをオンにしますか？
 it = Attivare un trucco?
+vi = Bật cheat này?
 
 [cheats.ask_body]
 note = The question's second sentence, after cheats.ask_title: what a cheat does to the game's achievements.
@@ -221,6 +239,7 @@ fr = Les succès s'arrêtent pour ce jeu jusqu'à ce qu'il redémarre avec toute
 de = Erfolge stoppen für dieses Spiel, bis es mit allen Cheats aus neu startet.
 ja = すべてのチートをオフにしてゲームを始め直すまで、このゲームの実績は止まります。
 it = Gli obiettivi si fermano per questo gioco finché non riparte con tutti i trucchi disattivati.
+vi = Thành tựu sẽ dừng cho game này cho đến khi khởi động lại mà không bật cheat nào.
 
 [cheats.ask_yes]
 note = The question's yes: the cheat turns on.
@@ -232,6 +251,7 @@ fr = Activer
 de = Einschalten
 ja = オンにする
 it = Attiva
+vi = Bật
 
 [cheats.ask_heading]
 note = The heading of the question the first cheat of a game asks while signed in to RetroAchievements (cheats.ask_title is its first sentence). A heading, the action.
@@ -243,6 +263,7 @@ fr = Activer une triche
 de = Cheat einschalten
 ja = チートをオン
 it = Attiva trucco
+vi = Bật cheat
 
 [cheats.popup]
 note = The pop-up at the top as a game starts with cheats on, so nobody forgets one: %d of them.
@@ -260,6 +281,7 @@ de.other = %d Cheats an
 ja = チート %d 個オン
 it.one = %d trucco attivo
 it.other = %d trucchi attivi
+vi = %d cheat đang bật
 
 [cheats.shelf_crashed]
 note = On the shelf, after "2 cheats on" (cheats.popup) and " · " in the line under the game's name: the game stopped by itself last time while cheats were on. Lowercase, a part of the line.
@@ -271,6 +293,7 @@ fr = la dernière session s'est terminée par un plantage
 de = die letzte Sitzung endete mit einem Absturz
 ja = 前回のセッションはクラッシュで終了
 it = l'ultima sessione è finita con un crash
+vi = lần trước thoát đột ngột
 
 [cheats.shelf_crashed_line]
 note = The same as cheats.shelf_crashed as a line of its own under "2 cheats on" in the shelf's List view, whose panel is narrow: the game stopped by itself last time while cheats were on. Begun with a capital; as short as it can be.
@@ -282,6 +305,7 @@ fr = Planté la dernière fois
 de = Zuletzt abgestürzt
 ja = 前回クラッシュ
 it = Crash l'ultima volta
+vi = Thoát lỗi lần trước
 
 [cheats.ach_paused]
 note = The in-game Achievements row's value while a cheat has been on in this game: they stop until the next start with every cheat off. Begun with a capital.
@@ -293,6 +317,7 @@ fr = En pause
 de = Pausiert
 ja = 一時停止中
 it = In pausa
+vi = Tạm dừng
 
 [cheats.ach_why]
 note = The Achievements tab's sentence while a cheat has been on in this game.
@@ -304,6 +329,7 @@ fr = Une triche a été activée dans ce jeu : ses succès attendent qu'il redé
 de = In diesem Spiel war ein Cheat an: Seine Erfolge warten, bis es mit allen Cheats aus neu startet.
 ja = このゲームでチートがオンになりました。すべてのチートをオフにして始め直すまで、実績は止まります。
 it = In questo gioco è stato attivo un trucco: i suoi obiettivi aspettano finché non riparte con tutti i trucchi disattivati.
+vi = Game này đã từng bật cheat, nên thành tựu sẽ tạm dừng cho đến khi khởi động lại với mọi cheat đều tắt.
 
 [cheats.crash_title]
 note = The first sentence of the question as a game starts that stopped by itself last time while cheats were on, under cheats.crash_heading; cheats.crash_body follows it (panel.join).
@@ -315,6 +341,7 @@ fr = Ce jeu s'est arrêté la dernière fois avec des triches activées.
 de = Dieses Spiel stoppte zuletzt mit Cheats an.
 ja = このゲームは前回、チートがオンのまま止まりました。
 it = Questo gioco si è fermato l'ultima volta con trucchi attivi.
+vi = Lần trước game này bị thoát khi đang bật cheat.
 
 [cheats.crash_body]
 note = The same question's second sentence, after cheats.crash_title.
@@ -326,6 +353,7 @@ fr = Le lancer sans elles ?
 de = Ohne sie starten?
 ja = チートなしで始めますか？
 it = Avviarlo senza?
+vi = Khởi động game mà không dùng cheat?
 
 [cheats.crash_without]
 note = The question's first answer, where the cursor starts: the game starts with no cheat on this time; they stay set for later.
@@ -337,6 +365,7 @@ fr = Sans triches
 de = Ohne Cheats
 ja = チートなし
 it = Senza trucchi
+vi = Không dùng cheat
 
 [cheats.crash_with]
 note = The question's second answer: the game starts with its cheats on, as they were set.
@@ -348,6 +377,7 @@ fr = Avec triches
 de = Mit Cheats
 ja = チートあり
 it = Con trucchi
+vi = Dùng cheat
 
 [cheats.crash_heading]
 note = The heading of the question as a game starts that stopped by itself last time while cheats were on (cheats.crash_title and cheats.crash_body under it). A heading, the action.
@@ -359,3 +389,4 @@ fr = Lancer le jeu
 de = Spiel starten
 ja = ゲームを始める
 it = Avvia gioco
+vi = Khởi động game

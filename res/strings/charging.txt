@@ -12,6 +12,7 @@ fr = secteur
 de = Netzteil
 ja = コンセント
 it = presa
+vi = củ sạc
 
 [charging.computer]
 note = The charger's kind when the cable goes to a computer
@@ -23,6 +24,7 @@ fr = ordinateur
 de = Computer
 ja = パソコン
 it = computer
+vi = máy tính
 
 [charging.charger]
 note = The charger's kind when it could not be told
@@ -34,6 +36,7 @@ fr = chargeur
 de = Ladegerät
 ja = 充電器
 it = caricabatterie
+vi = bộ sạc
 
 [charging.kept]
 note = Held at the charge limit the player set: %d is the limit, %s the charger's kind. The battery is kept there.
@@ -45,6 +48,7 @@ fr = Maintenue à %d\u00a0%% · %s
 de = Bei %d\u00a0%% gehalten · %s
 ja = %d%% で維持 · %s
 it = Mantenuta al %d%% · %s
+vi = Giữ ở %d%% · %s
 
 [charging.charged]
 note = The battery is full: %s is the charger's kind
@@ -56,6 +60,7 @@ fr = Chargée · %s
 de = Geladen · %s
 ja = 充電完了 · %s
 it = Carica · %s
+vi = Đã đầy · %s
 
 [charging.watts]
 note = Charging: the power in watts (%ld.%ld, one decimal; write the decimal mark your language uses), then the charger's kind
@@ -67,6 +72,7 @@ fr = En charge · %ld,%ld W · %s
 de = Lädt · %ld,%ld W · %s
 ja = 充電中 · %ld.%ld W · %s
 it = In carica · %ld,%ld W · %s
+vi = Đang sạc · %ld,%ld W · %s
 
 [charging.plugged]
 note = The cable is in but no charge goes in (the battery is not taking any): %s is the charger's kind
@@ -78,6 +84,7 @@ fr = Branché · %s
 de = Angeschlossen · %s
 ja = 電源接続中 · %s
 it = Collegato · %s
+vi = Đã cắm sạc · %s
 
 [charging.full]
 note = The second line, smaller, when the battery is full
@@ -89,6 +96,7 @@ fr = Charge complète
 de = Voll geladen
 ja = 充電が完了しました
 it = Carica completa
+vi = Đã sạc đầy
 
 [charging.limit_in_menu]
 note = The second line when the battery is held at the charge limit: where the setting is (Charge Limit, MENU's row)
@@ -100,6 +108,7 @@ fr = Limite de charge dans MENU
 de = Ladelimit im MENU
 ja = 充電上限は MENU で設定
 it = Limite di carica in MENU
+vi = Giới hạn sạc trong MENU
 
 [charging.to_limit_working]
 note = The second line while the time to the charge limit (%d, a percentage) is still being worked out
@@ -111,6 +120,7 @@ fr = Calcul du temps jusqu'à %d\u00a0%%
 de = Zeit bis %d\u00a0%% wird berechnet
 ja = %d%% までの時間を計算中
 it = Calcolo del tempo fino al %d%%
+vi = Đang tính thời gian đạt %d%%
 
 [charging.to_limit_almost]
 note = The second line: a few minutes from the charge limit (%d, a percentage)
@@ -122,6 +132,7 @@ fr = Presque à %d\u00a0%%
 de = Fast bei %d\u00a0%%
 ja = まもなく %d%%
 it = Quasi al %d%%
+vi = Sắp đạt %d%%
 
 [charging.to_limit_min]
 note = The second line: the charge limit (%d, a percentage) in about so many minutes
@@ -133,6 +144,7 @@ fr = %d\u00a0%% dans environ %d min
 de = %d\u00a0%% in etwa %d min
 ja = %d%% まで約 %d 分
 it = %d%% tra circa %d min
+vi = Đạt %d%% sau khoảng %d phút
 
 [charging.to_limit_h]
 note = The second line: the charge limit (%d, a percentage) in about so many hours
@@ -144,6 +156,7 @@ fr = %d\u00a0%% dans environ %d h
 de = %d\u00a0%% in etwa %d h
 ja = %d%% まで約 %d 時間
 it = %d%% tra circa %d h
+vi = Đạt %d%% sau khoảng %d giờ
 
 [charging.to_limit_h_min]
 note = The second line: the charge limit (%d, a percentage) in about so many hours and minutes
@@ -155,6 +168,7 @@ fr = %d\u00a0%% dans environ %d h %d min
 de = %d\u00a0%% in etwa %d h %d min
 ja = %d%% まで約 %d 時間 %d 分
 it = %d%% tra circa %d h %d min
+vi = Đạt %d%% sau khoảng %d giờ %d phút
 
 [charging.to_full_working]
 note = The second line while the time to full is still being worked out
@@ -166,6 +180,7 @@ fr = Calcul du temps de charge
 de = Ladezeit wird berechnet
 ja = 満充電までの時間を計算中
 it = Calcolo del tempo di ricarica
+vi = Đang tính thời gian sạc đầy
 
 [charging.to_full_almost]
 note = The second line: a few minutes from full (the battery)
@@ -177,6 +192,7 @@ fr = Presque pleine
 de = Fast voll
 ja = まもなく満充電
 it = Quasi carica
+vi = Sắp đầy
 
 [charging.to_full_min]
 note = The second line: the battery full in about so many minutes
@@ -188,6 +204,7 @@ fr = Pleine dans environ %d min
 de = Voll in etwa %d min
 ja = 満充電まで約 %d 分
 it = Carica tra circa %d min
+vi = Đầy sau khoảng %d phút
 
 [charging.to_full_h]
 note = The second line: the battery full in about so many hours
@@ -199,6 +216,7 @@ fr = Pleine dans environ %d h
 de = Voll in etwa %d h
 ja = 満充電まで約 %d 時間
 it = Carica tra circa %d h
+vi = Đầy sau khoảng %d giờ
 
 [charging.to_full_h_min]
 note = The second line: the battery full in about so many hours and minutes
@@ -210,6 +228,7 @@ fr = Pleine dans environ %d h %d min
 de = Voll in etwa %d h %d min
 ja = 満充電まで約 %d 時間 %d 分
 it = Carica tra circa %d h %d min
+vi = Đầy sau khoảng %d giờ %d phút
 
 [charging.unplugged]
 note = In place of the first line when the cable comes out; then the handheld turns off
@@ -221,6 +240,7 @@ fr = Débranché
 de = Kabel getrennt
 ja = 電源が外れました
 it = Scollegato
+vi = Đã rút sạc
 
 [charging.y_full]
 note = The hint at the foot of the charging screen while a charge limit is set and the battery is short of full, before "Hold %s to start" with a · between: %s is the Y button, drawn as a glyph, and pressing it charges to 100% this one time. Keep it short.
@@ -232,6 +252,7 @@ fr = %s Charger à 100\u00a0%
 de = %s Auf 100\u00a0% laden
 ja = %s 100% まで充電
 it = %s Carica al 100%
+vi = %s Sạc lên 100%
 
 [charging.full_active]
 note = In the Y hint's place once it was pressed: this charge goes to 100%, and the saved limit is back when the cable comes out or the battery is full. Keep it short.
@@ -243,6 +264,7 @@ fr = Cette fois, jusqu'à 100\u00a0%
 de = Diesmal bis 100\u00a0%
 ja = 今回は 100% まで充電
 it = Stavolta fino al 100%
+vi = Sạc lên 100% lần này
 
 [charging.hold_start]
 note = The hint at the foot: %s is the POWER button, drawn as a glyph
@@ -254,3 +276,4 @@ fr = Maintenez %s pour démarrer
 de = Halte %s zum Starten
 ja = %s 長押しで起動
 it = Tieni %s: accendi
+vi = Giữ %s để bật

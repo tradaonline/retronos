@@ -12,6 +12,7 @@ fr = Ça chauffe
 de = Wird heiß
 ja = 本体が熱くなっています
 it = Si sta scaldando
+vi = Máy đang nóng
 
 [heat.zyper]
 note = Zyper's bubble on the home and the shelves, first line; Zyper is the dog, speaking. The only place a ! belongs. tight: about 550 units at label size.
@@ -23,6 +24,7 @@ fr = J'ai chaud\u00a0!
 de = Mir wird heiß!
 ja = 熱くなってきました！
 it = Ho caldo!
+vi = Mình nóng quá!
 
 [heat.slowing]
 note = Under heat.head over a game, and under heat.zyper in Zyper's bubble: the handheld runs slower until it cools. tight: the bubble has about 550 units at meta size.
@@ -34,3 +36,4 @@ fr = Ralentissement pour refroidir.
 de = Langsamer, um abzukühlen.
 ja = 速度を落として冷却します。
 it = Rallenta per raffreddarsi.
+vi = Đang giảm tốc để hạ nhiệt.

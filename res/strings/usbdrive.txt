@@ -11,6 +11,7 @@ fr = Connecté comme clé USB
 de = Als USB-Stick verbunden
 ja = USBメモリとして接続中
 it = Collegato come chiavetta USB
+vi = Đã kết nối như ổ USB
 
 [usbdrive.eject]
 note = Under the card while the card is the computer's, quieter: what to do to get the handheld back. Up to two balanced lines.
@@ -22,6 +23,7 @@ fr = Éjectez-le sur l'ordinateur pour terminer.
 de = Wirf ihn am Computer aus, um fertig zu werden.
 ja = 終わるときはパソコンで取り出してください。
 it = Espellilo sul computer per finire.
+vi = Ngắt kết nối trên máy tính để hoàn tất.
 
 [usbdrive.finishing]
 note = The heading while the card is being freed for the computer, and again while it comes back after. Sentence case.
@@ -33,6 +35,7 @@ fr = Un instant
 de = Einen Moment
 ja = 少々お待ちください
 it = Un momento
+vi = Chờ một chút
 
 [usbdrive.finishing_body]
 note = Under "One moment": the card is getting ready, for the computer or for the handheld after it.
@@ -44,6 +47,7 @@ fr = La carte se prépare.
 de = Die Karte wird vorbereitet.
 ja = カードを準備しています。
 it = La scheda si sta preparando.
+vi = Thẻ nhớ đang chuẩn bị.
 
 [usbdrive.failed]
 note = The heading when the card could not be freed for the computer (something still used it): nothing was shared, and ZyperOS comes back. Sentence case.
@@ -55,6 +59,7 @@ fr = La carte est occupée
 de = Die Karte wird verwendet
 ja = カードを使用中です
 it = La scheda è occupata
+vi = Thẻ nhớ đang bận
 
 [usbdrive.failed_body]
 note = Under "The card is busy". Up to three balanced lines.
@@ -66,6 +71,7 @@ fr = Elle reste sur la console. Réessayez dans un instant.
 de = Sie bleibt auf dem Gerät. Versuche es gleich noch einmal.
 ja = カードは本体に残ります。少しして、もう一度お試しください。
 it = Resta sulla console. Riprova tra un momento.
+vi = Thẻ vẫn ở trên máy. Hãy thử lại sau giây lát.
 
 [usbdrive.stop]
 note = POWER's button hint at the foot while the card is the computer's: the card is let go safely, then the handheld turns off. Two or three words.
@@ -77,6 +83,7 @@ fr = Arrêter et éteindre
 de = Beenden und ausschalten
 ja = 止めて電源を切る
 it = Interrompi e spegni
+vi = Dừng và tắt nguồn
 
 [usbdrive.decimal]
 note = The decimal mark in the card's numbers (23.4 MB/s): the language's own, one character.
@@ -88,6 +95,7 @@ fr = ,
 de = ,
 ja = .
 it = ,
+vi = ,
 
 [usbdrive.unit_b]
 note = Bytes, the unit after a number ("0 B"). The language's own abbreviation.
@@ -99,6 +107,7 @@ fr = o
 de = B
 ja = B
 it = B
+vi = B
 
 [usbdrive.unit_kb]
 note = Kilobytes (1000 bytes), after a number.
@@ -110,6 +119,7 @@ fr = Ko
 de = KB
 ja = KB
 it = KB
+vi = KB
 
 [usbdrive.unit_mb]
 note = Megabytes, after a number.
@@ -121,6 +131,7 @@ fr = Mo
 de = MB
 ja = MB
 it = MB
+vi = MB
 
 [usbdrive.unit_gb]
 note = Gigabytes, after a number.
@@ -132,6 +143,7 @@ fr = Go
 de = GB
 ja = GB
 it = GB
+vi = GB
 
 [usbdrive.per_second]
 note = After a unit for a speed ("23.4 MB/s").
@@ -143,6 +155,7 @@ fr = /s
 de = /s
 ja = /s
 it = /s
+vi = /s
 
 [usbdrive.to_card]
 note = The left tile's label, beside an arrow down into a tray: data coming in to the card (the computer writes to it). The everyday word for download in the language's own computer use; one word.
@@ -154,6 +167,7 @@ fr = Réception
 de = Download
 ja = ダウンロード
 it = Download
+vi = Tải về
 
 [usbdrive.from_card]
 note = The right tile's label, beside an arrow up out of a tray: data going out of the card (the computer reads it). The everyday word for upload; one word.
@@ -165,6 +179,7 @@ fr = Envoi
 de = Upload
 ja = アップロード
 it = Upload
+vi = Tải lên
 
 [usbdrive.eject_key]
 note = B's button hint at the foot while the card is the computer's, and A's on the question: eject the card from the handheld. One word.
@@ -176,6 +191,7 @@ fr = Éjecter
 de = Auswerfen
 ja = 取り出す
 it = Espelli
+vi = Ngắt kết nối
 
 [usbdrive.keep]
 note = B's hint on the question: do not eject, the card stays the computer's. One word.
@@ -187,6 +203,7 @@ fr = Garder
 de = Behalten
 ja = そのまま
 it = Mantieni
+vi = Giữ lại
 
 [usbdrive.confirm_head]
 note = The question's heading, when B is pressed while the computer wrote to the card in the last five seconds. Sentence case, ends with a question mark.
@@ -198,6 +215,7 @@ fr = Éjecter quand même ?
 de = Trotzdem auswerfen?
 ja = それでも取り出しますか？
 it = Espellere comunque?
+vi = Vẫn ngắt kết nối?
 
 [usbdrive.confirm_body]
 note = Under the question's heading: why it asks. Up to three balanced lines.
@@ -209,3 +227,4 @@ fr = L'ordinateur copie peut-être encore vers la carte.
 de = Der Computer kopiert vielleicht noch auf die Karte.
 ja = パソコンがまだカードにコピー中かもしれません。
 it = Il computer potrebbe ancora copiare sulla scheda.
+vi = Máy tính có thể vẫn đang chép dữ liệu vào thẻ.

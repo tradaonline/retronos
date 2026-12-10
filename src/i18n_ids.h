@@ -16,6 +16,7 @@ typedef enum {
 	LANG_DE,	/* de, Deutsch */
 	LANG_JA,	/* ja, 日本語 */
 	LANG_IT,	/* it, Italiano */
+	LANG_VI,	/* vi, Tiếng Việt */
 	LANG_COUNT
 } lang;
 
@@ -1274,6 +1275,30 @@ typedef enum {
 	S_PORTMASTER_REINSTALL_RESETS,
 	S_PORTMASTER_REINSTALLED,
 	S_PORTMASTER_FAILED,
+	/* res/strings/quick.txt */
+	S_QUICK_TITLE,
+	S_QUICK_PERF,
+	S_QUICK_PERF_QUIET,
+	S_QUICK_PERF_BALANCED,
+	S_QUICK_PERF_HIGH,
+	S_QUICK_PERF_FN,
+	S_QUICK_FAN,
+	S_QUICK_FAN_AUTO,
+	S_QUICK_FAN_OFF,
+	S_QUICK_FAN_LEVEL,
+	S_QUICK_FAN_MAX,
+	S_QUICK_WIFI,
+	S_QUICK_BT,
+	S_QUICK_LEDS,
+	S_QUICK_VIB,
+	S_QUICK_ON,
+	S_QUICK_OFF,
+	S_QUICK_TURNING_ON,
+	S_QUICK_TURNING_OFF,
+	S_QUICK_HINT_TOGGLE,
+	S_QUICK_HINT_HOLD_A,
+	S_QUICK_HINT_SETTINGS,
+	S_QUICK_HINT_CLOSE,
 	/* res/strings/ra.txt */
 	S_RA_SIGN_IN_NEED_BOTH,
 	S_RA_SIGN_IN_NO_NETWORK,
@@ -2079,6 +2104,6 @@ typedef enum {
 } str_id;
 
 /* Whether a language's one form is 0 as well as 1 (French) */
-#define I18N_PLURAL_RULES { 0, 0, 0, 0, 1, 0, 0, 0 }
+#define I18N_PLURAL_RULES { 0, 0, 0, 0, 1, 0, 0, 0, 0 }
 
 #endif

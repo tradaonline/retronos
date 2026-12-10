@@ -12,6 +12,7 @@ fr = Activation…
 de = Wird eingeschaltet ...
 ja = オンにしています…
 it = Attivazione...
+vi = Đang bật...
 
 [bt.turning_off]
 note = A wait panel under the heading "Bluetooth", after A on the toggle row
@@ -23,6 +24,7 @@ fr = Désactivation…
 de = Wird ausgeschaltet ...
 ja = オフにしています…
 it = Disattivazione...
+vi = Đang tắt...
 
 [bt.not_up]
 note = The note under the list when Bluetooth was switched on and its stack did not start
@@ -34,6 +36,7 @@ fr = Le Bluetooth n'a pas démarré
 de = Bluetooth ist nicht gestartet
 ja = Bluetooth を起動できませんでした
 it = Il Bluetooth non si è attivato
+vi = Không bật được Bluetooth
 
 [bt.on]
 note = The note under the list after Bluetooth is switched on
@@ -45,6 +48,7 @@ fr = Activé
 de = Eingeschaltet
 ja = オンにしました
 it = Attivato
+vi = Bật
 
 [bt.off]
 note = The note under the list after Bluetooth is switched off
@@ -56,6 +60,7 @@ fr = Désactivé
 de = Ausgeschaltet
 ja = オフにしました
 it = Disattivato
+vi = Tắt
 
 [bt.disconnecting]
 note = A wait panel: a headset being disconnected
@@ -67,6 +72,7 @@ fr = Déconnexion…
 de = Wird getrennt ...
 ja = 切断中…
 it = Disconnessione...
+vi = Đang ngắt kết nối...
 
 [bt.disconnected]
 note = The note under the list after a headset is disconnected
@@ -78,6 +84,7 @@ fr = Déconnecté
 de = Getrennt
 ja = 切断しました
 it = Disconnesso
+vi = Đã ngắt kết nối
 
 [bt.pairing]
 note = A wait panel: a new headset being paired
@@ -89,6 +96,7 @@ fr = Appairage…
 de = Wird gekoppelt ...
 ja = ペアリング中…
 it = Associazione...
+vi = Đang ghép đôi...
 
 [bt.connecting]
 note = A wait panel: a headset being connected
@@ -100,6 +108,7 @@ fr = Connexion…
 de = Verbindet ...
 ja = 接続中…
 it = Connessione...
+vi = Đang kết nối...
 
 [bt.connected_other_paired]
 note = The note under the list: this headset is connected, and the one connected before it went back to paired (the sound goes to one headset). review: es "audífono" (Latin American) for a headset
@@ -111,6 +120,7 @@ fr = Connecté. L'autre casque est maintenant appairé
 de = Verbunden. Der andere Kopfhörer ist nur noch gekoppelt
 ja = 接続しました。もう一方はペアリング済みです
 it = Connesso. L'altro auricolare ora è solo associato
+vi = Đã kết nối. Tai nghe kia chuyển về đã ghép đôi
 
 [bt.connected]
 note = The note under the list after a headset is connected
@@ -122,6 +132,7 @@ fr = Connecté
 de = Verbunden
 ja = 接続しました
 it = Connesso
+vi = Đã kết nối
 
 [bt.forgetting]
 note = A wait panel: a paired headset being forgotten (unpaired), with X
@@ -133,6 +144,7 @@ fr = Suppression…
 de = Wird entfernt ...
 ja = 登録解除中…
 it = Dissociazione...
+vi = Đang quên...
 
 [bt.forget_heading]
 note = The heading of the question X asks on a paired headset (bt.forget_ask), as Wi-Fi's Forget asks. A heading, the action.
@@ -144,6 +156,7 @@ fr = Supprimer le casque
 de = Kopfhörer entfernen
 ja = ヘッドセットの登録を解除
 it = Dissocia auricolare
+vi = Quên tai nghe
 
 [bt.forget_ask]
 note = The question X asks on a paired headset, under bt.forget_heading: %s is the headset's name. Cancel and bt.forget under it, the cursor on Cancel. Wrapped to the panel.
@@ -155,6 +168,7 @@ fr = Supprimer %s\u00a0? Appairez-le de nouveau pour l'utiliser.
 de = %s entfernen? Zum Verwenden erneut koppeln.
 ja = %s の登録を解除しますか？使うにはもう一度ペアリングします。
 it = Dissociare %s? Associalo di nuovo per usarlo.
+vi = Quên %s? Bạn sẽ cần ghép đôi lại để dùng.
 
 [bt.forget]
 note = The yes of bt.forget_ask: the headset is unpaired, as bt.forgetting says it. A button, short.
@@ -166,6 +180,7 @@ fr = Supprimer
 de = Entfernen
 ja = 登録解除
 it = Dissocia
+vi = Quên
 
 [bt.forgotten]
 note = The note under the list after a headset is forgotten (unpaired)
@@ -177,6 +192,7 @@ fr = Supprimé
 de = Entfernt
 ja = 登録を解除しました
 it = Dissociato
+vi = Đã quên
 
 [bt.not_unpaired]
 note = The note under the list when forgetting a headset failed
@@ -188,3 +204,4 @@ fr = Impossible de le dissocier
 de = Entkoppeln fehlgeschlagen
 ja = 登録を解除できませんでした
 it = Impossibile dissociarlo
+vi = Không thể hủy ghép đôi

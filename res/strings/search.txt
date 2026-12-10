@@ -11,6 +11,7 @@ fr = Rechercher un jeu
 de = Spiele suchen
 ja = ゲームを検索
 it = Cerca giochi
+vi = Tìm kiếm game
 
 [search.heading]
 note = The heading over the list of games found: %s is what was typed
@@ -22,6 +23,7 @@ fr = Recherche\u00a0: %s
 de = Suche: %s
 ja = 検索：%s
 it = Cerca: %s
+vi = Tìm kiếm: %s
 
 [search.found]
 note = The note under the list: how many games were found (all of them are in the list)
@@ -39,6 +41,7 @@ de.other = %d Spiele
 ja = %d 件
 it.one = %d gioco
 it.other = %d giochi
+vi = %d game
 
 [search.some_of]
 note = The note under the list when more games match than it shows: the first %d is how many are shown, the second how many match (always more than one)
@@ -50,6 +53,7 @@ fr = %d jeux sur %d\u00a0: précisez la recherche
 de = %d von %d Spielen: weitertippen zum Eingrenzen
 ja = %d / %d 件：さらに入力して絞り込めます
 it = %d di %d giochi: scrivi altro per restringere
+vi = Hiển thị %d / %d game: nhập thêm để thu hẹp
 
 [search.none]
 note = A message when no game matches: %s is what was typed
@@ -61,3 +65,4 @@ fr = Aucun jeu ne correspond à «\u00a0%s\u00a0»
 de = Kein Spiel passt zu „%s“
 ja = 「%s」に一致するゲームはありません
 it = Nessun gioco corrisponde a "%s"
+vi = Không có game nào khớp "%s"

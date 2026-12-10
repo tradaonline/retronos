@@ -12,6 +12,7 @@ fr = Langue
 de = Sprache
 ja = 言語
 it = Lingua
+vi = Ngôn ngữ
 
 [tour.lang.hello]
 note = Zyper's bubble on the first start's language step, in the language under the cursor. About 468 units at title size.
@@ -23,3 +24,4 @@ fr = Bonjour !
 de = Hallo!
 ja = こんにちは！
 it = Ciao!
+vi = Xin chào!

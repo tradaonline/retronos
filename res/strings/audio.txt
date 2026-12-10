@@ -12,6 +12,7 @@ fr = Haut-parleur
 de = Lautsprecher
 ja = スピーカー
 it = Altoparlante
+vi = Loa ngoài
 
 [audio.wired]
 note = Audio Output's value: headphones on the jack
@@ -23,6 +24,7 @@ fr = Filaire
 de = Kabel
 ja = 有線
 it = Cuffie con filo
+vi = Có dây
 
 [audio.bluetooth]
 note = review: Audio Output's value: a Bluetooth headset. As the glossary writes it: 蓝牙 in zh, where the MENU row keeps Bluetooth; the name's capital elsewhere, where English's value is lowercase.
@@ -34,6 +36,7 @@ fr = Bluetooth
 de = Bluetooth
 ja = Bluetooth
 it = Bluetooth
+vi = Bluetooth
 
 [audio.usb]
 note = Audio Output's value: a USB sound card. The name's capitals, as the glossary writes it
@@ -45,6 +48,7 @@ fr = USB
 de = USB
 ja = USB
 it = USB
+vi = USB
 
 [audio.stereo]
 note = Audio Channels' value
@@ -56,6 +60,7 @@ fr = Stéréo
 de = Stereo
 ja = ステレオ
 it = Stereo
+vi = Stereo
 
 [audio.mono]
 note = Audio Channels' value: both channels as one, in both ears
@@ -67,6 +72,7 @@ fr = Mono
 de = Mono
 ja = モノラル
 it = Mono
+vi = Mono
 
 [audio.mono_left]
 note = Audio Channels' value: mono in the left ear only
@@ -78,6 +84,7 @@ fr = Mono gauche
 de = Mono links
 ja = モノラル（左）
 it = Mono sinistra
+vi = Mono trái
 
 [audio.mono_right]
 note = Audio Channels' value: mono in the right ear only
@@ -89,3 +96,4 @@ fr = Mono droite
 de = Mono rechts
 ja = モノラル（右）
 it = Mono destra
+vi = Mono phải

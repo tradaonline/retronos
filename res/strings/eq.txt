@@ -13,6 +13,7 @@ fr = Égaliseur
 de = Equalizer
 ja = イコライザー
 it = Equalizzatore
+vi = Bộ chỉnh âm
 
 [eq.headphones]
 note = The Equalizer page's first row while the sound goes to headphones (on the jack, a USB-C adapter or a Bluetooth headset): their preset. The speaker's row says audio.speaker.
@@ -24,6 +25,7 @@ fr = Casque
 de = Kopfhörer
 ja = ヘッドホン
 it = Cuffie
+vi = Tai nghe
 
 [eq.bass]
 note = An equalizer preset: more of the low notes. As a phone's equalizer names its bass preset.
@@ -35,6 +37,7 @@ fr = Basses
 de = Bass
 ja = 低音
 it = Bassi
+vi = Bass
 
 [eq.voice]
 note = An equalizer preset: words and singing brought forward (the middle notes). As a phone's equalizer names it.
@@ -46,6 +49,7 @@ fr = Voix
 de = Stimme
 ja = ボーカル
 it = Voce
+vi = Giọng nói
 
 [eq.treble]
 note = An equalizer preset: more of the high notes. As a phone's equalizer names its treble preset.
@@ -57,6 +61,7 @@ fr = Aigus
 de = Höhen
 ja = 高音
 it = Alti
+vi = Treble
 
 [eq.custom]
 note = An equalizer preset: the player's own five bands, set on the page's band rows.
@@ -68,6 +73,7 @@ fr = Personnalisé
 de = Eigene
 ja = カスタム
 it = Personalizzato
+vi = Tùy chỉnh
 
 [eq.note_off]
 note = Under the equalizer's list of presets, for Off: the sound goes out as it is. A sentence.
@@ -79,6 +85,7 @@ fr = Aucun filtre.
 de = Gar kein Filter.
 ja = フィルターなし。
 it = Nessun filtro.
+vi = Không dùng bộ lọc nào.
 
 [eq.note_bass]
 note = Under the equalizer's list of presets, for Bass: more low notes; the handheld's small speaker cannot play the lowest of them, so this preset is for headphones most of all. Two short sentences.
@@ -90,6 +97,7 @@ fr = Plus de basses. Le petit haut-parleur ne les rend pas toutes.
 de = Mehr Bass. Der kleine Lautsprecher kann nicht alles davon spielen.
 ja = 低音を強めます。小さなスピーカーではすべては鳴りません。
 it = Più bassi. L'altoparlante piccolo non li riproduce tutti.
+vi = Tăng âm trầm. Loa nhỏ của máy không phát hết được.
 
 [eq.note_voice]
 note = Under the equalizer's list of presets, for Voice: words and singing come forward. A sentence.
@@ -101,6 +109,7 @@ fr = Les paroles et le chant ressortent.
 de = Sprache und Gesang treten hervor.
 ja = 話し声や歌声が前に出ます。
 it = Parole e canto risaltano.
+vi = Làm rõ giọng nói và giọng hát.
 
 [eq.note_treble]
 note = Under the equalizer's list of presets, for Treble: more of the high notes. A sentence.
@@ -112,6 +121,7 @@ fr = Plus d'aigus.
 de = Mehr Höhen.
 ja = 高音を強めます。
 it = Più alti.
+vi = Tăng âm cao.
 
 [eq.note_custom]
 note = Under the equalizer's list of presets, for Custom: the player's own five bands, set on the rows under it. A sentence.
@@ -123,4 +133,5 @@ fr = Vos cinq bandes à vous.
 de = Deine eigenen fünf Bänder.
 ja = 自分で決めた5つの帯域です。
 it = Le tue cinque bande.
+vi = Năm dải tần tự chỉnh của bạn.
 

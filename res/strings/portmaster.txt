@@ -14,6 +14,7 @@ fr = Installer PortMaster
 de = PortMaster installieren
 ja = PortMaster をインストール
 it = Installa PortMaster
+vi = Cài đặt PortMaster
 
 [portmaster.from]
 note = The line under the big "PortMaster": who makes it, since PortMaster is not part of ZyperOS. tight: one line of the page's small type, about 660 units
@@ -25,6 +26,7 @@ fr = Par l'équipe PortMaster
 de = Vom PortMaster-Team
 ja = PortMaster チーム制作
 it = Dal team di PortMaster
+vi = Bởi nhóm PortMaster
 
 [portmaster.point_store]
 note = The first of the page's two points, at most two lines: what PortMaster is. A port is a PC game made to run on handhelds
@@ -36,6 +38,7 @@ fr = Des jeux PC adaptés aux consoles portables.
 de = PC-Spiele für Handhelds, bereit zum Herunterladen.
 ja = 携帯ゲーム機向けに移植された PC ゲームをダウンロードできます。
 it = Giochi PC adattati alle console portatili, pronti da scaricare.
+vi = Game PC được chuyển hệ cho máy cầm tay, sẵn sàng tải về.
 
 [portmaster.point_files]
 note = The second point, at most two lines: some ports are free, others need the data files of a commercial game the player owns
@@ -47,6 +50,7 @@ fr = Certains portages exigent un jeu que vous possédez.
 de = Manche Ports brauchen Dateien eines eigenen Spiels.
 ja = 一部の移植版には、持っているゲームのファイルが必要です。
 it = Alcuni port richiedono i file di un gioco che possiedi.
+vi = Một số bản port cần tệp dữ liệu từ game bạn sở hữu.
 
 [portmaster.install]
 note = The A button's label on the page, and on the Ports shelf under PortMaster while it is not on the card
@@ -58,6 +62,7 @@ fr = Installer
 de = Installieren
 ja = インストール
 it = Installa
+vi = Cài đặt
 
 [portmaster.from_github]
 note = Where the bar goes, before Install is pressed: where the download comes from
@@ -69,6 +74,7 @@ fr = Il se télécharge depuis GitHub en Wi-Fi.
 de = Es wird über WLAN von GitHub heruntergeladen.
 ja = Wi-Fi で GitHub からダウンロードします。
 it = Si scarica da GitHub tramite Wi-Fi.
+vi = Tải về từ GitHub qua Wi-Fi.
 
 [portmaster.from_card]
 note = Where the bar goes, before Install is pressed, when PortMaster's own release file is on the card (in Roms/Ports/PortMaster-offline, put there by ZyperOS Installer or File Transfer): it installs from that file, with no download and no Wi-Fi
@@ -80,6 +86,7 @@ fr = Il s'installe depuis le fichier PortMaster de la carte.
 de = Es wird aus der PortMaster-Datei auf der Karte installiert.
 ja = カード上の PortMaster ファイルからインストールします。
 it = Si installa dal file di PortMaster sulla scheda.
+vi = Cài đặt từ tệp PortMaster trên thẻ nhớ.
 
 [portmaster.looking]
 note = The line under "PortMaster" while it asks GitHub which release is the newest
@@ -91,6 +98,7 @@ fr = Recherche de la dernière version…
 de = Neueste Version wird gesucht …
 ja = 最新バージョンを探しています…
 it = Ricerca dell'ultima versione…
+vi = Đang tìm bản phát hành mới nhất…
 
 [portmaster.version]
 note = The line under "PortMaster" while it downloads: %s is PortMaster's version, "2026.06.23-0015"
@@ -102,6 +110,7 @@ fr = Version %s
 de = Version %s
 ja = バージョン %s
 it = Versione %s
+vi = Phiên bản %s
 
 [portmaster.checking]
 note = Under the bar, left, while the download is checked against its published checksums
@@ -113,6 +122,7 @@ fr = Vérification du téléchargement
 de = Download wird geprüft
 ja = ダウンロードを確認中
 it = Verifica del download
+vi = Đang kiểm tra tệp tải về
 
 [portmaster.reading]
 note = Under the bar, left, while PortMaster's file on the card is read through and checked, and PortMaster and its runtimes are taken out of it
@@ -124,6 +134,7 @@ fr = Lecture du fichier
 de = Datei wird gelesen
 ja = ファイルを読み込み中
 it = Lettura del file
+vi = Đang đọc tệp
 
 [portmaster.checking_file]
 note = Under the bar, left, while PortMaster, out of the file on the card, is checked whole before it is unpacked
@@ -135,6 +146,7 @@ fr = Vérification du fichier
 de = Datei wird geprüft
 ja = ファイルを確認中
 it = Verifica del file
+vi = Đang kiểm tra tệp
 
 [portmaster.unpacking]
 note = Under the bar, left, while PortMaster is unpacked onto the card
@@ -146,6 +158,7 @@ fr = Décompression
 de = Wird entpackt
 ja = 展開中
 it = Estrazione
+vi = Đang giải nén
 
 [portmaster.installed]
 note = The line under "PortMaster" once it is on the card: %s is its version, "2026.06.23-0015"
@@ -157,6 +170,7 @@ fr = Version %s · installée
 de = Version %s · installiert
 ja = バージョン %s · インストール済み
 it = Versione %s · installata
+vi = Phiên bản %s · đã cài đặt
 
 [portmaster.done_shelf]
 note = The first point once it is installed
@@ -168,6 +182,7 @@ fr = Il est maintenant dans la liste des jeux Ports.
 de = Es ist jetzt in der Spieleliste von Ports.
 ja = Ports のゲーム一覧に追加されました。
 it = Ora è nell'elenco giochi di Ports.
+vi = Đã có trong mục Ports.
 
 [portmaster.done_open]
 note = The second point once it is installed: opening it is how ports are got, and PortMaster updates itself from then on
@@ -179,6 +194,7 @@ fr = Ouvrez-le pour les portages. Il se met à jour seul.
 de = Öffne es, um Ports zu holen. Es aktualisiert sich selbst.
 ja = 開くと移植版を入手できます。自動でアップデートされます。
 it = Aprilo per scaricare i port. Si aggiorna da solo.
+vi = Mở để tải các bản port. Ứng dụng sẽ tự cập nhật.
 
 [portmaster.open]
 note = The A button's label once it is installed: runs PortMaster
@@ -190,6 +206,7 @@ fr = Ouvrir PortMaster
 de = PortMaster öffnen
 ja = PortMaster を開く
 it = Apri PortMaster
+vi = Mở PortMaster
 
 [portmaster.not_installed]
 note = The line under "PortMaster" after a problem, and on the Ports shelf under PortMaster while it is not on the card
@@ -201,6 +218,7 @@ fr = Non installé
 de = Nicht installiert
 ja = 未インストール
 it = Non installato
+vi = Chưa cài đặt
 
 [portmaster.err_network]
 note = The problem, said in full: GitHub, where PortMaster's releases are, did not answer
@@ -212,6 +230,7 @@ fr = Impossible de joindre GitHub. Vérifiez le Wi-Fi et réessayez.
 de = GitHub ist nicht erreichbar. Prüfe das WLAN und versuche es erneut.
 ja = GitHub に接続できませんでした。Wi-Fi を確認して、もう一度お試しください。
 it = Impossibile raggiungere GitHub. Controlla il Wi-Fi e riprova.
+vi = Không thể kết nối GitHub. Hãy kiểm tra Wi-Fi rồi thử lại.
 
 [portmaster.err_checksum]
 note = The problem, said in full: what downloaded is not what PortMaster published (its size or checksum differs), so it was thrown away
@@ -223,6 +242,7 @@ fr = Le téléchargement ne correspond pas à ce que PortMaster a publié\u00a0:
 de = Der Download stimmt nicht mit PortMaster überein, daher wurde nichts installiert. Versuche es erneut.
 ja = ダウンロードしたファイルが PortMaster の公開内容と一致しないため、インストールしませんでした。もう一度お試しください。
 it = Il download non corrisponde a quanto pubblicato da PortMaster, quindi non è stato installato nulla. Riprova.
+vi = Tệp tải về không khớp với bản phát hành của PortMaster nên chưa cài đặt. Hãy thử lại.
 
 [portmaster.err_space]
 note = The problem, said in full: %s is the room PortMaster needs free on the card, "108 MB"
@@ -234,6 +254,7 @@ fr = La carte doit avoir %s de libre pour PortMaster. Libérez de la place, puis
 de = Die Karte braucht %s freien Platz für PortMaster. Schaffe Platz und versuche es erneut.
 ja = PortMaster には、カードに %s の空きが必要です。空きを作ってから、もう一度お試しください。
 it = La scheda deve avere %s liberi per PortMaster. Libera spazio, poi riprova.
+vi = Thẻ nhớ cần trống %s để cài PortMaster. Hãy dọn bớt dung lượng rồi thử lại.
 
 [portmaster.err_unpack]
 note = The problem, said in full: the card refused a write while PortMaster was unpacked onto it
@@ -245,6 +266,7 @@ fr = Impossible d'écrire PortMaster sur la carte. Vérifiez la carte, puis rée
 de = PortMaster konnte nicht auf die Karte geschrieben werden. Prüfe die Karte und versuche es erneut.
 ja = PortMaster をカードに書き込めませんでした。カードを確認してから、もう一度お試しください。
 it = Impossibile scrivere PortMaster sulla scheda. Controlla la scheda, poi riprova.
+vi = Không thể ghi PortMaster vào thẻ nhớ. Hãy kiểm tra thẻ rồi thử lại.
 
 [portmaster.err_archive]
 note = The problem, said in full: PortMaster's file on the card (Roms/Ports/PortMaster-offline) is cut short, damaged or not PortMaster's, so nothing was installed and the PortMaster on the card is as it was; copying the file to the card again fixes it
@@ -256,6 +278,7 @@ fr = Le fichier PortMaster de la carte est incomplet ou abîmé\u00a0: rien n'a 
 de = Die PortMaster-Datei auf der Karte ist unvollständig oder beschädigt, daher wurde nichts installiert. Kopiere sie erneut.
 ja = カード上の PortMaster ファイルが不完全か壊れているため、インストールしませんでした。もう一度コピーしてください。
 it = Il file di PortMaster sulla scheda è incompleto o danneggiato, quindi non è stato installato nulla. Copialo di nuovo.
+vi = Tệp PortMaster trên thẻ nhớ bị thiếu hoặc hỏng nên chưa cài đặt. Hãy chép lại tệp.
 
 [portmaster.err_release]
 note = The problem, said in full: GitHub answered, but PortMaster's list of releases was not what the installer understands
@@ -267,6 +290,7 @@ fr = La liste des versions de PortMaster est illisible. Réessayez plus tard.
 de = Die Versionsliste von PortMaster ist nicht lesbar. Versuche es später erneut.
 ja = PortMaster のバージョン一覧を読み取れませんでした。しばらくしてから、もう一度お試しください。
 it = Impossibile leggere l'elenco delle versioni di PortMaster. Riprova più tardi.
+vi = Danh sách bản phát hành của PortMaster không hợp lệ. Hãy thử lại sau.
 
 [portmaster.err_internal]
 note = The problem, said in full: the installer stopped on an error it has no words for
@@ -278,6 +302,7 @@ fr = L'installation s'est arrêtée sur une erreur. Réessayez.
 de = Die Installation wurde wegen eines Fehlers abgebrochen. Versuche es erneut.
 ja = エラーのためインストールが止まりました。もう一度お試しください。
 it = L'installazione si è interrotta per un errore. Riprova.
+vi = Quá trình cài đặt gặp lỗi. Hãy thử lại.
 
 [portmaster.err_stopped]
 note = The problem, said in full: the install was cut off (the handheld turned off) before it finished
@@ -289,6 +314,7 @@ fr = L'installation s'est arrêtée avant la fin. Réessayez.
 de = Die Installation wurde vor dem Ende abgebrochen. Versuche es erneut.
 ja = インストールが完了する前に止まりました。もう一度お試しください。
 it = L'installazione si è interrotta prima della fine. Riprova.
+vi = Quá trình cài đặt bị dừng trước khi hoàn tất. Hãy thử lại.
 
 [portmaster.needs_system]
 note = The problem, said in full: the card's system is older than the one PortMaster runs on (it has no Python). MENU and System Update are as the menu says them
@@ -300,6 +326,7 @@ fr = PortMaster a besoin d'un système ZyperOS plus récent. Mettez-le à jour d
 de = PortMaster braucht ein neueres ZyperOS-System. Aktualisiere es unter MENU > Update und komm dann zurück.
 ja = PortMaster には新しい ZyperOS システムが必要です。MENU > アップデート で更新してから、もう一度開いてください。
 it = PortMaster richiede un sistema ZyperOS più recente. Aggiornalo in MENU > Aggiornamento, poi torna qui.
+vi = PortMaster cần phiên bản ZyperOS mới hơn. Hãy cập nhật trong MENU > Cập nhật hệ thống rồi quay lại.
 
 # Reinstall PortMaster (pm-install.py --reinstall): the same page, opened from
 # the row on PortMaster's details page (X on its entry), or by itself when
@@ -317,6 +344,7 @@ fr = Réinstaller PortMaster
 de = PortMaster neu installieren
 ja = PortMaster を再インストール
 it = Reinstalla PortMaster
+vi = Cài đặt lại PortMaster
 
 [portmaster.reinstall]
 note = The A button's label on the Reinstall PortMaster page: starts the reinstall
@@ -328,6 +356,7 @@ fr = Réinstaller
 de = Neu installieren
 ja = 再インストール
 it = Reinstalla
+vi = Cài đặt lại
 
 [portmaster.reinstall_keeps]
 note = The first of the Reinstall page's two points, at most two lines: what stays. Ports are the games PortMaster installed; their saves are inside their folders; runtimes are the programs some ports run on (Mono, LÖVE), which PortMaster downloads
@@ -339,6 +368,7 @@ fr = Vos portages, leurs sauvegardes et les runtimes restent.
 de = Deine Ports, ihre Spielstände und die Runtimes bleiben.
 ja = 移植ゲーム、そのセーブデータ、ランタイムは残ります。
 it = I tuoi port, i loro salvataggi e i runtime restano.
+vi = Các bản port, dữ liệu lưu và runtime của bạn vẫn được giữ nguyên.
 
 [portmaster.reinstall_resets]
 note = The second point, at most two lines: PortMaster's own settings (its theme, its release channel, its language) go back to how a new install has them
@@ -350,6 +380,7 @@ fr = Les réglages propres à PortMaster repartent de zéro.
 de = PortMasters eigene Einstellungen fangen neu an.
 ja = PortMaster 自体の設定は最初の状態に戻ります。
 it = Le impostazioni di PortMaster ripartono da zero.
+vi = Cài đặt riêng của PortMaster sẽ đặt lại về mặc định.
 
 [portmaster.reinstalled]
 note = The first point once a reinstall is done, before "Open it to get ports. It updates itself."
@@ -361,6 +392,7 @@ fr = Un PortMaster neuf est sur la carte.
 de = Ein frisches PortMaster ist auf der Karte.
 ja = カードに新しい PortMaster が入りました。
 it = Sulla scheda c'è un PortMaster nuovo.
+vi = Bản PortMaster mới đã được cài lên thẻ nhớ.
 
 [portmaster.failed]
 note = The problem, said in full, when PortMaster closed with an error (often as it started, after its own update): the page offers Reinstall, which keeps the ports and their saves. The line of PortMaster's log that says what went wrong shows under it, in English, as PortMaster wrote it
@@ -372,3 +404,4 @@ fr = PortMaster s'est fermé sur une erreur. Réinstallez-le pour le réparer :
 de = PortMaster wurde mit einem Fehler beendet. Installiere es neu, um es zu reparieren: Deine Ports und ihre Spielstände bleiben.
 ja = PortMaster はエラーで終了しました。再インストールで直せます。移植ゲームとそのセーブデータは残ります。
 it = PortMaster si è chiuso con un errore. Reinstallalo per sistemarlo: i tuoi port e i loro salvataggi restano.
+vi = PortMaster đã đóng do gặp lỗi. Hãy cài đặt lại để khắc phục: các bản port và dữ liệu lưu vẫn được giữ nguyên.
