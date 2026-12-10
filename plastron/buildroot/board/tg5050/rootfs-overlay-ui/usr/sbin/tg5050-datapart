@@ -1,0 +1,227 @@
+#!/bin/sh
+# Retronos TG5050 SD storage partition manager, after upstream Brick's
+# board/brick/rootfs-overlay/etc/init.d/datapart.
+#   1. Verifies the removable SD card via p1 (FAT32 boot-resource, RETROLOG.ID)
+#      mounted read-only at /boot.
+#   2. On first boot (or after an OTA onto a card with free space after p5),
+#      relocates the backup GPT to the card's end and creates a 4 MiB-aligned
+#      exFAT p6 (GPT name retronos, label RETRONOS, 32 KiB clusters) over the
+#      rest of the card.
+#   3. Runs fsck.exfat -p only when exFAT VolumeFlags' dirty bit is set.
+#   4. On legacy 5 GiB p1 cards, moves user data from p1 to p6 once. p6 is only
+#      made when it can hold everything p1 holds; a move is recorded as done
+#      (.retronos-migrated on p6) only after every copy succeeded, and only
+#      then removed from p1. Until then /mnt/SDCARD stays on p1, so a card's
+#      games and saves never disappear from the UI.
+# tools/tg5050-datapart-check.sh sources this with DATAPART_TEST=1.
+set -eu
+
+SYS_ROOT=${TG5050_SYS:-/sys}
+DEV_ROOT=${TG5050_DEV:-/dev}
+BOOT_MNT=${TG5050_BOOT:-/boot}
+SDCARD_MNT=${TG5050_SDCARD:-/mnt/SDCARD}
+KMSG=${KMSG:-/dev/kmsg}
+MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
+GPT_DATA_GUID=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
+# Minimum unallocated tail after p5 to create p6 (256 MiB in 512-byte sectors)
+MIN_P6_SECTORS=524288
+# Free space kept on p6 beyond a legacy p1's contents (64 MiB in KiB)
+MIGRATE_HEADROOM_KB=65536
+MIGRATED=.retronos-migrated
+USER_ITEMS="Roms Saves Bios Music Audiobooks Cheats Screenshots Videos Menu?Music .userdata theme.txt"
+
+log() { echo "tg5050-datapart: $*" > "$KMSG" 2>/dev/null || true; }
+
+led_amber() {
+	[ -w "$SYS_ROOT/class/leds/sunxi_led0r/brightness" ] && printf '180\n' > "$SYS_ROOT/class/leds/sunxi_led0r/brightness" 2>/dev/null || true
+	[ -w "$SYS_ROOT/class/leds/sunxi_led0g/brightness" ] && printf '80\n' > "$SYS_ROOT/class/leds/sunxi_led0g/brightness" 2>/dev/null || true
+}
+
+led_green() {
+	[ -w "$SYS_ROOT/class/leds/sunxi_led0r/brightness" ] && printf '0\n' > "$SYS_ROOT/class/leds/sunxi_led0r/brightness" 2>/dev/null || true
+	[ -w "$SYS_ROOT/class/leds/sunxi_led0g/brightness" ] && printf '160\n' > "$SYS_ROOT/class/leds/sunxi_led0g/brightness" 2>/dev/null || true
+}
+
+# A partition of $1 by its GPT name, as /dev path (upstream datapart's part())
+part_named() {
+	for p in "$SYS_ROOT/class/block/$1"p*; do
+		grep -q "^PARTNAME=$2$" "$p/uevent" 2>/dev/null && { echo "$DEV_ROOT/${p##*/}"; return 0; }
+	done
+	return 1
+}
+
+# 4 MiB-aligned span after the last OS partition (p5, GPT name userdata).
+# Prints "<start> <sectors>" or nothing if unavailable/smaller than $2 sectors.
+compute_p6_span() {
+	disk=$1
+	need=$2
+	p5="$SYS_ROOT/class/block/${disk}p5"
+	[ -r "$p5/start" ] && [ -r "$p5/size" ] && [ -r "$p5/uevent" ] || return 1
+	grep -q '^PARTNAME=userdata$' "$p5/uevent" 2>/dev/null || return 1
+	read -r p5_start < "$p5/start"
+	read -r p5_size < "$p5/size"
+	read -r disk_sz < "$SYS_ROOT/class/block/$disk/size"
+	p5_end=$((p5_start + p5_size))
+	# Align to 4 MiB (8192 512-byte sectors), the card's erase blocks
+	p6_start=$(( (p5_end + 8191) / 8192 * 8192 ))
+	# Leave 33 sectors at the card's end for the relocated backup GPT entries + header
+	avail=$((disk_sz - 33 - p6_start))
+	[ "$avail" -ge "$need" ] || return 1
+	printf '%s %s\n' "$p6_start" "$avail"
+}
+
+repair_exfat_if_dirty() {
+	dev=$1
+	command -v fsck.exfat >/dev/null 2>&1 || return 0
+	state=$(od -An -tu1 -j106 -N1 "$dev" 2>/dev/null | tr -d '[:space:]') || state=0
+	case "$state" in
+		''|*[!0-9]*) return 0 ;;
+	esac
+	if [ $((state & 2)) -ne 0 ]; then
+		log "$dev dirty bit set ($state), running fsck.exfat"
+		led_amber
+		rc=0
+		fsck.exfat -p "$dev" >/tmp/datapart-fsck.log 2>&1 || rc=$?
+		log "fsck.exfat finished with status $rc"
+		led_green
+	fi
+}
+
+# True when p1 still holds user data from the legacy 5 GiB p1 layout
+legacy_data_on_p1() {
+	[ -d "$BOOT_MNT/Roms" ] || [ -d "$BOOT_MNT/.userdata" ]
+}
+
+# KiB used on p1 (statvfs, no tree walk: an upper bound of what would move)
+p1_used_kb() {
+	df -Pk "$BOOT_MNT" 2>/dev/null | awk 'NR==2 {print $3}'
+}
+
+create_p6() {
+	disk=$1
+	need=$MIN_P6_SECTORS
+	if legacy_data_on_p1; then
+		used=$(p1_used_kb)
+		case "$used" in ''|*[!0-9]*) log "cannot read p1 usage; keeping data on p1"; return 1 ;; esac
+		lneed=$(( (used + MIGRATE_HEADROOM_KB) * 2 ))
+		[ "$lneed" -gt "$need" ] && need=$lneed
+	fi
+	span=$(compute_p6_span "$disk" "$need") || {
+		log "no room for p6 on $disk (need $need sectors after p5)"
+		return 1
+	}
+	p6_start=${span% *}
+	card="$DEV_ROOT/$disk"
+
+	log "creating ${disk}p6 (start=$p6_start) over remaining SD space"
+	led_amber
+	rc=0
+	{
+		sfdisk --quiet --relocate gpt-bak-std "$card" &&
+		printf 'start=%s, type=%s, name=retronos\n' "$p6_start" "$GPT_DATA_GUID" |
+			sfdisk --quiet --append --no-reread "$card" &&
+		partx --add --nr 6 "$card" &&
+		mkfs.exfat -c 32K -L RETRONOS "$DEV_ROOT/${disk}p6" >/dev/null
+	} || rc=$?
+	led_green
+	if [ "$rc" -ne 0 ]; then
+		log "failed to create/format ${disk}p6 (rc=$rc)"
+		return 1
+	fi
+	log "${disk}p6 formatted exFAT (label RETRONOS, 32K clusters)"
+	return 0
+}
+
+# Remove moved items from p1 (only those present on p6)
+remove_moved_from_p1() {
+	for item in $USER_ITEMS; do
+		for src in "$BOOT_MNT"/$item; do
+			[ -e "$src" ] || continue
+			[ -e "$SDCARD_MNT/${src##*/}" ] && rm -rf "$src"
+		done
+	done
+	rmdir "$BOOT_MNT/ZyperOS" 2>/dev/null || true
+	sync
+}
+
+# Move legacy p1 user data to p6 (mounted at $SDCARD_MNT). Returns 0 when p6
+# holds the card's user data (moved now or before), 1 when it stays on p1.
+migrate_legacy_p1_to_p6() {
+	legacy_data_on_p1 || return 0
+	mount -o remount,rw "$BOOT_MNT" 2>/dev/null || {
+		[ -f "$SDCARD_MNT/$MIGRATED" ] && return 0
+		log "cannot remount p1 rw; keeping data on p1"
+		return 1
+	}
+	if [ ! -f "$SDCARD_MNT/$MIGRATED" ]; then
+		log "moving user data from p1 to p6"
+		led_amber
+		for item in $USER_ITEMS; do
+			for src in "$BOOT_MNT"/$item; do
+				[ -e "$src" ] || continue
+				cp -a "$src" "$SDCARD_MNT/" || {
+					led_green
+					mount -o remount,ro "$BOOT_MNT" 2>/dev/null || true
+					log "copying $src to p6 failed; keeping data on p1"
+					return 1
+				}
+			done
+		done
+		sync
+		: > "$SDCARD_MNT/$MIGRATED"
+		sync
+		led_green
+	fi
+	# The move is complete; finish removing from p1 (also after a power loss mid-removal)
+	remove_moved_from_p1
+	mount -o remount,ro "$BOOT_MNT" 2>/dev/null || true
+	return 0
+}
+
+# Mount verified p1 read-only at $BOOT_MNT; print the SD disk name
+find_sd_disk() {
+	for part in "$SYS_ROOT"/class/block/mmcblk*p1; do
+		[ -r "$part/partition" ] || continue
+		name=${part##*/}
+		disk=${name%p1}
+		read -r kind < "$SYS_ROOT/class/block/$disk/device/type" 2>/dev/null || continue
+		[ "$kind" = SD ] || continue
+		read -r size < "$part/size" 2>/dev/null || continue
+		[ "$size" -ge 65536 ] 2>/dev/null || continue
+		mount -t vfat -o ro,nosuid,nodev,noexec,noatime "$DEV_ROOT/$name" "$BOOT_MNT" 2>/dev/null || continue
+		marker=""
+		read -r marker < "$BOOT_MNT/RETROLOG.ID" 2>/dev/null || true
+		if [ "$marker" = "$MARKER_EXPECTED" ]; then
+			echo "$disk"
+			return 0
+		fi
+		umount "$BOOT_MNT" 2>/dev/null || true
+	done
+	return 1
+}
+
+main() {
+	mkdir -p "$BOOT_MNT" "$SDCARD_MNT"
+	SD_DISK=$(find_sd_disk) || exit 1
+
+	P6_DEV=$(part_named "$SD_DISK" retronos) || {
+		create_p6 "$SD_DISK" && P6_DEV="$DEV_ROOT/${SD_DISK}p6"
+	} || P6_DEV=""
+
+	if [ -n "$P6_DEV" ]; then
+		repair_exfat_if_dirty "$P6_DEV"
+		if mount -t exfat -o rw,nosuid,nodev,noexec,noatime "$P6_DEV" "$SDCARD_MNT" 2>/dev/null; then
+			[ -f "$SDCARD_MNT/RETROLOG.ID" ] || cp -f "$BOOT_MNT/RETROLOG.ID" "$SDCARD_MNT/RETROLOG.ID" || log "cannot copy RETROLOG.ID to p6"
+			migrate_legacy_p1_to_p6 && exit 0
+			umount "$SDCARD_MNT"
+		else
+			log "mounting $P6_DEV failed"
+		fi
+	fi
+
+	# No usable p6 (small card, or legacy data that could not move): p1 is the card's storage
+	umount "$BOOT_MNT" 2>/dev/null || true
+	mount -t vfat -o rw,nosuid,nodev,noexec,noatime "$DEV_ROOT/${SD_DISK}p1" "$SDCARD_MNT"
+}
+
+[ -n "${DATAPART_TEST:-}" ] || main

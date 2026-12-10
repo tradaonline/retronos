@@ -2,14 +2,12 @@
 # Retronos TG5050 Stage-2 UI launcher startup (fast-boot parallelized).
 # Critical path (runs immediately):
 #   1. Detach p4, load mali_kbase.ko, start trimui_inputd
-#   2. Mount verified SD FAT32 partition 1 at /mnt/SDCARD (never touches eMMC)
+#   2. Expand/repair exFAT p6 (RETRONOS) via tg5050-datapart and mount at /mnt/SDCARD
 #   3. Bind-mount /usr/share/retronos/ZyperOS -> /mnt/SDCARD/ZyperOS
 #   4. Launch resident Diatom + zyperos.elf immediately
 # Parallel background path (never delays first frame):
 #   - Audio mixer defaults, AIC8800 Wi-Fi modules + wpa_supplicant, dropbear SSH,
 #     tg5050-fand (PWM fan + FN switch), and saved Stick LEDs restore.
-
-MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
 
 umount -l /mnt 2>/dev/null || true
 
@@ -40,30 +38,8 @@ fi
 # Start Smart Pro S gamepad daemon immediately
 [ -x /usr/bin/trimui_inputd ] && /usr/bin/trimui_inputd >/tmp/trimui_inputd.log 2>&1 &
 
-# Mount verified removable SD FAT partition 1 at /mnt/SDCARD
-mounted=0
-for part in /sys/class/block/mmcblk*p1; do
-	[ -r "$part/partition" ] || continue
-	name=${part##*/}
-	disk=${name%p1}
-	read -r kind < "/sys/class/block/$disk/device/type" 2>/dev/null || continue
-	[ "$kind" = SD ] || continue
-	read -r start < "$part/start" 2>/dev/null || continue
-	read -r size < "$part/size" 2>/dev/null || continue
-	[ "$start:$size" = 73728:10485760 ] || continue
-	dev="/dev/$name"
-	mount -t vfat -o ro,nosuid,nodev,noexec,noatime "$dev" /mnt/SDCARD 2>/dev/null || continue
-	marker=""
-	read -r marker < /mnt/SDCARD/RETROLOG.ID 2>/dev/null || true
-	if [ "$marker" = "$MARKER_EXPECTED" ] &&
-	   mount -o remount,rw,noatime /mnt/SDCARD 2>/dev/null; then
-		mounted=1
-		break
-	fi
-	umount /mnt/SDCARD 2>/dev/null || true
-done
-
-[ "$mounted" = 1 ] || exit 1
+# Expand/verify SD storage (p6 exFAT RETRONOS on full card, p1 ro at /boot)
+/usr/sbin/tg5050-datapart || exit 1
 
 mkdir -p /mnt/SDCARD/ZyperOS /mnt/SDCARD/.userdata/tg5050 /mnt/SDCARD/.userdata/tg5050/logs \
          /mnt/SDCARD/.userdata/tg5050/wifi /mnt/SDCARD/.userdata/shared \
@@ -223,7 +199,9 @@ mkfifo /tmp/zyperos_ready
 		printf '0\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
 		printf '0\n' > /sys/class/leds/sunxi_led0b/brightness 2>/dev/null || true
 		sync
-		umount -l /mnt/SDCARD/ZyperOS /mnt/SDCARD 2>/dev/null || true
+		umount /mnt/SDCARD/ZyperOS 2>/dev/null || umount -l /mnt/SDCARD/ZyperOS 2>/dev/null || true
+		umount /mnt/SDCARD 2>/dev/null || umount -l /mnt/SDCARD 2>/dev/null || true
+		umount /boot 2>/dev/null || umount -l /boot 2>/dev/null || true
 		sync
 		"$cmd" -f
 	}

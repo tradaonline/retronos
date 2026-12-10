@@ -36,10 +36,29 @@ def boot_id(kernel, ramdisk):
     ).digest()
 
 
+def find_boot_offset(base_path):
+    with base_path.open("rb") as f:
+        f.seek(512)
+        hdr = f.read(512)
+        if hdr[:8] == b"EFI PART":
+            ent_lba, num_ent, ent_sz = struct.unpack_from("<QII", hdr, 72)
+            f.seek(ent_lba * 512)
+            ents = f.read(num_ent * ent_sz)
+            for i in range(num_ent):
+                e = ents[i * ent_sz : (i + 1) * ent_sz]
+                pstart, plast = struct.unpack_from("<QQ", e, 32)
+                if pstart == 0 and plast == 0:
+                    continue
+                name = e[56:128].decode("utf-16le", errors="ignore").rstrip("\x00")
+                if name == "boot":
+                    return pstart * 512
+    return BOOT_PART_OFFSET
+
+
 def extract_template(base_path):
     with base_path.open("rb") as src:
         head = src.read(8)
-        base_off = 0 if head == b"ANDROID!" else BOOT_PART_OFFSET
+        base_off = 0 if head == b"ANDROID!" else find_boot_offset(base_path)
         src.seek(base_off)
         header = bytearray(src.read(PAGE))
         require(len(header) == PAGE and header[:8] == b"ANDROID!",

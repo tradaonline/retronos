@@ -16,9 +16,8 @@ save_plastron_log() {
 		disk=${name%p1}
 		read -r kind < "/sys/class/block/$disk/device/type" 2>/dev/null || continue
 		[ "$kind" = SD ] || continue
-		read -r start < "$part/start" 2>/dev/null || continue
 		read -r size < "$part/size" 2>/dev/null || continue
-		[ "$start:$size" = 73728:10485760 ] || continue
+		[ "$size" -ge 65536 ] 2>/dev/null || continue
 		device=/dev/$name
 		mount -t vfat -o ro,nosuid,nodev,noexec "$device" "$LOGDIR" 2>/dev/null || continue
 		marker=""

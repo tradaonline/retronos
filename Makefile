@@ -2055,6 +2055,9 @@ check-rootswitch:
 check-datapart:
 	@sh tools/datapart-check.sh
 
+check-tg5050-datapart:
+	@sh tools/tg5050-datapart-check.sh
+
 # The card's check as the boot screen is told of it (the splash's
 # cardcheck.sh, which each datapart sources): the measure, the splash's
 # line, the total kept on the boot partition for the same card only

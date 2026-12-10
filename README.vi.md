@@ -59,14 +59,19 @@ File image: `plastron/out/retronos-tg5050.img.xz` (kiểm tra SHA-256 trong `pla
   xzcat plastron/out/retronos-tg5050.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
   ```
 
-### Bố cục 5 phân vùng GPT của thẻ nhớ
+### Bố cục phân vùng GPT của thẻ nhớ
+Image chỉ khoảng 800 MiB. Lần khởi động đầu, phần còn lại của thẻ được tạo thành phân vùng exFAT `RETRONOS` (`p6`, đèn LED màu cam trong lúc tạo).
+
 | Phân vùng | Dung lượng | Định dạng | Chức năng |
 |---|---|---|---|
-| `p1` | 5 GiB | FAT32 (`RETRONOS`) | `RETROLOG.ID`, `bootlogo.bmp`, ROMs, BIOS, Saves, Music, `.userdata/`, `.dev/` |
+| `p1` | 128 MiB | FAT32 (`TG5050BOOT`) | `RETROLOG.ID`, `bootlogo.bmp` (chỉ đọc tại `/boot`) |
 | `p2` | 16 MiB | Raw | Biến môi trường U-Boot |
 | `p3` | 96 MiB | Android boot.img | Linux Kernel 5.15.147 + DTB |
 | `p4` | 8 MiB | ext4 | `init` giai đoạn 1 (khôi phục độ sáng sớm + tự động nạp OTA vào `p5`) |
 | `p5` | 512 MiB | SquashFS (LZ4) | Rootfs Retronos (`tg5050-ui-rootfs.squashfs`) |
+| `p6` | phần còn lại | exFAT (`RETRONOS`) | ROMs, BIOS, Saves, Music, `.userdata/`, `.dev/` (chỗ chứa bản OTA), mount tại `/mnt/SDCARD` |
+
+Thẻ đã ghi bằng v1.0.8 trở về trước (`p1` FAT32 5 GiB) vẫn dùng được: sau khi OTA, `p6` chỉ được tạo khi phần trống sau `p5` chứa đủ toàn bộ dữ liệu trên `p1`, rồi dữ liệu được chuyển sang `p6`; nếu không đủ chỗ thì `p1` vẫn là nơi lưu dữ liệu.
 
 ---
 

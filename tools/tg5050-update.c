@@ -463,6 +463,28 @@ static bool meta_matches_file(const char *path, const char *meta_path, const cha
 	return strcmp(ver, version) == 0 && sz == exp_size && strcmp(sha, exp_sha) == 0;
 }
 
+/* True when /sys/class/block/<name>/uevent carries PARTNAME=<want> (GPT name). */
+static bool sd_part_named(const char *name, const char *want)
+{
+	char path[256], line[160];
+	size_t wlen = strlen(want);
+	bool found = false;
+	FILE *f;
+
+	snprintf(path, sizeof path, "/sys/class/block/%s/uevent", name);
+	f = fopen(path, "r");
+	if (!f) return false;
+	while (fgets(line, sizeof line, f)) {
+		if (strncmp(line, "PARTNAME=", 9) == 0 && strncmp(line + 9, want, wlen) == 0 &&
+		    (line[9 + wlen] == '\n' || line[9 + wlen] == '\0')) {
+			found = true;
+			break;
+		}
+	}
+	fclose(f);
+	return found;
+}
+
 static bool find_verified_sd_p4(char *dev_out, size_t dev_n)
 {
 	DIR *d = opendir("/sys/class/block");
@@ -473,7 +495,7 @@ static bool find_verified_sd_p4(char *dev_out, size_t dev_n)
 		const char *name = de->d_name;
 		size_t nlen = strlen(name);
 		char disk[128], pbuf[256], val[64];
-		unsigned long long start = 0, size = 0;
+		unsigned long long size = 0;
 
 		if (strncmp(name, "mmcblk", 6) != 0 || nlen < 9 || strcmp(name + nlen - 2, "p4") != 0)
 			continue;
@@ -483,13 +505,14 @@ static bool find_verified_sd_p4(char *dev_out, size_t dev_n)
 
 		snprintf(pbuf, sizeof pbuf, "/sys/class/block/%s/device/type", disk);
 		if (!read_first_line(pbuf, val, sizeof val) || strcmp(val, "SD") != 0) continue;
-		snprintf(pbuf, sizeof pbuf, "/sys/class/block/%s/start", name);
-		if (!read_first_line(pbuf, val, sizeof val)) continue;
-		start = strtoull(val, NULL, 10);
+		/* Identify p4 by its GPT name and size, not its start sector: the
+		 * compact layout (128 MiB p1) and the legacy 5 GiB p1 layout place
+		 * the ramdisk partition at different offsets. */
+		if (!sd_part_named(name, "ramdisk")) continue;
 		snprintf(pbuf, sizeof pbuf, "/sys/class/block/%s/size", name);
 		if (!read_first_line(pbuf, val, sizeof val)) continue;
 		size = strtoull(val, NULL, 10);
-		if (start != 10788864ULL || size != 16384ULL) continue;
+		if (size != 16384ULL) continue;
 
 		snprintf(dev_out, dev_n, "/dev/%.*s", (int)(dev_n > 6 ? dev_n - 6 : 0), name);
 		closedir(d);

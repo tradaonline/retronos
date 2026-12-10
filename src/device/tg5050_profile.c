@@ -42,7 +42,7 @@ const device_profile device_profile_tg5050 = {
 	.short_name = "Smart Pro S",
 	.kernel = { "Allwinner", "Smart Pro S" },
 	.userdata = "tg5050",
-	.boot_label = "RETRONOS",
+	.boot_label = "TG5050BOOT",
 	.screen = {
 		.panel_w = 720, .panel_h = 1280, .turn = 270,
 		.active_w_mm = 109.8f, .active_h_mm = 61.8f,

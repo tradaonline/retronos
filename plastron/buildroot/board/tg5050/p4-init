@@ -17,83 +17,31 @@ BOOT_NEED_REBOOT=0
 
 find_sd_part() {
     pnum=$1
-    expected=$2
+    expected_sz=$2
     for part in /sys/class/block/mmcblk*p"$pnum"; do
         [ -r "$part/partition" ] || continue
         name=${part##*/}
         disk=${name%p"$pnum"}
         read -r kind < "/sys/class/block/$disk/device/type" 2>/dev/null || continue
         [ "$kind" = SD ] || continue
-        read -r start < "$part/start" 2>/dev/null || continue
         read -r size < "$part/size" 2>/dev/null || continue
-        [ "$start:$size" = "$expected" ] || continue
+        [ "$size" = "$expected_sz" ] || continue
         printf '/dev/%s\n' "$name"
         return 0
     done
     return 1
 }
 
-flash_part() {
-    upd=$1
-    dev=$2
-    magic=$3
-    mlen=$4
-    maxlen=$5
-    FLASH_BYTES=0
-
-    actual=$($BB dd if="$upd" bs="$mlen" count=1 2>/dev/null || true)
-    set -- $($BB ls -ln "$upd" 2>/dev/null || true)
-    sz=${5:-0}
-    if [ "$actual" != "$magic" ] || [ "$sz" -le 0 ] || [ "$sz" -gt "$maxlen" ] 2>/dev/null; then
-        return 2
-    fi
-
-    # Amber glow while flashing an atomic partition update
-    [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '180\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
-    [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '80\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
-    if $BB dd if="$upd" of="$dev" bs=1M conv=fsync 2>/dev/null &&
-       [ "$($BB dd if="$dev" bs="$mlen" count=1 2>/dev/null)" = "$magic" ]; then
-        $BB rm -f "$upd"
-        FLASH_BYTES=$sz
-        rc=0
-    else
-        rc=1
-    fi
-    [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
-    [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
-    return "$rc"
-}
-
-# Locate removable SD partition 3 (96 MiB kernel boot slot) and partition 5 (512 MiB root slot).
-BOOT_DEV=$(find_sd_part 3 10592256:196608 || true)
-ROOT_DEV=$(find_sd_part 5 10805248:1048576 || true)
-
-# Check verified SD FAT partition 1 for staged Wi-Fi OTA updates
-# (.dev/boot-update.img -> p3, .dev/root-update.squashfs -> p5).
-for part in /sys/class/block/mmcblk*p1; do
-    [ -r "$part/partition" ] || continue
-    name=${part##*/}
-    disk=${name%p1}
-    read -r kind < "/sys/class/block/$disk/device/type" 2>/dev/null || continue
-    [ "$kind" = SD ] || continue
-    read -r start < "$part/start" 2>/dev/null || continue
-    read -r size < "$part/size" 2>/dev/null || continue
-    [ "$start:$size" = 73728:10485760 ] || continue
-    fatdev="/dev/$name"
-    $BB mount -t vfat -o ro,nosuid,nodev,noexec "$fatdev" /mnt 2>/dev/null || continue
-    marker=""
-    read -r marker < /mnt/RETROLOG.ID 2>/dev/null || true
-    if [ "$marker" != RETRONOS-TG5050-PLASTRON-BASE-1 ]; then
-        $BB umount /mnt 2>/dev/null || true
-        continue
-    fi
-    # Apply user's saved brightness immediately at early boot so splash dims early
-    if [ -r /mnt/.userdata/tg5050/boot-brightness ] && [ -w /sys/class/backlight/backlight0/brightness ]; then
-        read -r bl < /mnt/.userdata/tg5050/boot-brightness 2>/dev/null || bl=""
+apply_boot_brightness() {
+    bfile=$1/.userdata/tg5050/boot-brightness
+    if [ -r "$bfile" ] && [ -w /sys/class/backlight/backlight0/brightness ]; then
+        read -r bl < "$bfile" 2>/dev/null || bl=""
         [ -n "$bl" ] && [ "$bl" -ge 15 ] && [ "$bl" -le 255 ] 2>/dev/null && \
             printf '%s\n' "$bl" > /sys/class/backlight/backlight0/brightness 2>/dev/null || true
     fi
-    # Only remount FAT1 rw when an OTA image is actually staged (zero FAT32 writes on normal boots).
+}
+
+process_ota_on_mnt() {
     boot_upd=/mnt/.dev/boot-update.img
     root_upd=/mnt/.dev/root-update.squashfs
     do_boot=0
@@ -136,25 +84,100 @@ for part in /sys/class/block/mmcblk*p1; do
             fi
         fi
     fi
-    if [ -n "$ROOT_DEV" ]; then
-        if MOUNT_ERR=$($BB mount -t squashfs -o ro "$ROOT_DEV" /new_root 2>&1); then
-            if [ -x /new_root/sbin/init ]; then
-                STATUS="mounted_ok"
-            else
-                STATUS="no_sbin_init"
-                $BB umount /new_root 2>/dev/null || true
-            fi
-        else
-            STATUS="mount_failed"
-        fi
+}
+
+flash_part() {
+    upd=$1
+    dev=$2
+    magic=$3
+    mlen=$4
+    maxlen=$5
+    FLASH_BYTES=0
+
+    actual=$($BB dd if="$upd" bs="$mlen" count=1 2>/dev/null || true)
+    set -- $($BB ls -ln "$upd" 2>/dev/null || true)
+    sz=${5:-0}
+    if [ "$actual" != "$magic" ] || [ "$sz" -le 0 ] || [ "$sz" -gt "$maxlen" ] 2>/dev/null; then
+        return 2
     fi
-    if [ "$STATUS" != mounted_ok ] && $BB mount -o remount,rw,sync /mnt 2>/dev/null; then
-        printf 'BOOTP4_STATUS=%s\nROOT_DEV=%s\nMOUNT_ERR=%s\n' "$STATUS" "$ROOT_DEV" "$MOUNT_ERR" > /mnt/BOOTP4.LOG 2>&1
-        $BB sync
+
+    # Amber glow while flashing an atomic partition update
+    [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '180\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
+    [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '80\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
+    if $BB dd if="$upd" of="$dev" bs=1M conv=fsync 2>/dev/null &&
+       [ "$($BB dd if="$dev" bs="$mlen" count=1 2>/dev/null)" = "$magic" ]; then
+        $BB rm -f "$upd"
+        FLASH_BYTES=$sz
+        rc=0
+    else
+        rc=1
     fi
+    [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
+    [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
+    return "$rc"
+}
+
+# Locate removable SD partition 3 (96 MiB kernel boot slot) and partition 5 (512 MiB root slot).
+BOOT_DEV=$(find_sd_part 3 196608 || true)
+ROOT_DEV=$(find_sd_part 5 1048576 || true)
+SD_DISK=""
+SD_FAT=""
+
+# Verify SD card via p1 (RETROLOG.ID), apply early brightness and any staged OTA on p1 or p6.
+for part in /sys/class/block/mmcblk*p1; do
+    [ -r "$part/partition" ] || continue
+    name=${part##*/}
+    disk=${name%p1}
+    read -r kind < "/sys/class/block/$disk/device/type" 2>/dev/null || continue
+    [ "$kind" = SD ] || continue
+    read -r size < "$part/size" 2>/dev/null || continue
+    [ "$size" -ge 65536 ] 2>/dev/null || continue
+    fatdev="/dev/$name"
+    $BB mount -t vfat -o ro,nosuid,nodev,noexec "$fatdev" /mnt 2>/dev/null || continue
+    marker=""
+    read -r marker < /mnt/RETROLOG.ID 2>/dev/null || true
+    if [ "$marker" != RETRONOS-TG5050-PLASTRON-BASE-1 ]; then
+        $BB umount /mnt 2>/dev/null || true
+        continue
+    fi
+    SD_DISK=$disk
+    SD_FAT=$fatdev
+    apply_boot_brightness /mnt
+    process_ota_on_mnt
     $BB umount /mnt 2>/dev/null || true
     break
 done
+
+if [ -n "$SD_DISK" ] && [ -r "/sys/class/block/${SD_DISK}p6/partition" ]; then
+    data_dev="/dev/${SD_DISK}p6"
+    if $BB mount -t exfat -o ro,nosuid,nodev,noexec "$data_dev" /mnt 2>/dev/null ||
+       $BB mount -t vfat -o ro,nosuid,nodev,noexec "$data_dev" /mnt 2>/dev/null; then
+        apply_boot_brightness /mnt
+        process_ota_on_mnt
+        $BB umount /mnt 2>/dev/null || true
+    fi
+fi
+
+if [ -n "$SD_DISK" ] && [ -n "$ROOT_DEV" ]; then
+    if MOUNT_ERR=$($BB mount -t squashfs -o ro "$ROOT_DEV" /new_root 2>&1); then
+        if [ -x /new_root/sbin/init ]; then
+            STATUS="mounted_ok"
+        else
+            STATUS="no_sbin_init"
+            $BB umount /new_root 2>/dev/null || true
+        fi
+    else
+        STATUS="mount_failed"
+    fi
+fi
+
+if [ "$STATUS" != mounted_ok ] && [ -n "$SD_FAT" ]; then
+    if $BB mount -t vfat -o rw,sync,nosuid,nodev,noexec "$SD_FAT" /mnt 2>/dev/null; then
+        printf 'BOOTP4_STATUS=%s\nROOT_DEV=%s\nMOUNT_ERR=%s\n' "$STATUS" "$ROOT_DEV" "$MOUNT_ERR" > /mnt/BOOTP4.LOG 2>&1
+        $BB sync
+        $BB umount /mnt 2>/dev/null || true
+    fi
+fi
 
 if [ "$STATUS" = mounted_ok ]; then
     $BB mount -n -o move /dev /new_root/dev

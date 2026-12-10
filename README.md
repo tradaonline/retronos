@@ -108,16 +108,21 @@ These additions and optimizations are implemented specifically for the **TrimUI 
    ```sh
    xzcat retronos-tg5050.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
    ```
-3. Boot the TrimUI Smart Pro S from the card. Folders (`Roms/`, `Bios/`, `Saves/`, `Music/`, `.userdata/tg5050/`) are initialized automatically.
+3. Boot the TrimUI Smart Pro S from the card. On first boot the rest of the card becomes the exFAT `RETRONOS` storage partition (`p6`, amber LED while it is made), and folders (`Roms/`, `Bios/`, `Saves/`, `Music/`, `.userdata/tg5050/`) are initialized automatically.
 
-#### GPT 5-partition layout
+#### GPT partition layout
+The image is ~800 MiB; `p6` is created on the device's first boot over the remaining card space.
+
 | Partition | Size | Format | Role |
 |---|---|---|---|
-| `p1` | 5 GiB | FAT32 (`RETRONOS`) | `RETROLOG.ID`, `bootlogo.bmp`, ROMs, BIOS, Saves, Music, `.userdata/`, `.dev/` |
+| `p1` | 128 MiB | FAT32 (`TG5050BOOT`) | `RETROLOG.ID`, `bootlogo.bmp` (read-only at `/boot`) |
 | `p2` | 16 MiB | Raw | U-Boot environment |
 | `p3` | 96 MiB | Android boot.img | Linux 5.15.147 kernel + DTB |
 | `p4` | 8 MiB | ext4 | Stage-1 `/init` (early backlight restore + atomic OTA flasher) |
 | `p5` | 512 MiB | SquashFS (LZ4) | Read-only Retronos rootfs (`tg5050-ui-rootfs.squashfs`) |
+| `p6` | rest of card | exFAT (`RETRONOS`) | ROMs, BIOS, Saves, Music, `.userdata/`, `.dev/` (OTA staging), mounted at `/mnt/SDCARD` |
+
+Cards written with v1.0.8 or earlier (5 GiB FAT32 `p1`) keep working: after an OTA, `p6` is made only when the space after `p5` can hold everything on `p1`, and the data then moves to `p6`; otherwise `p1` stays the storage partition.
 
 ### 2. Building from source
 

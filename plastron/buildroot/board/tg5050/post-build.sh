@@ -4,7 +4,7 @@ set -eu
 
 # Mount points needed on a read-only squashfs root.
 mkdir -p "$TARGET_DIR/boot" "$TARGET_DIR/mnt/SDCARD"
-for f in tg5050-bringup-audit tg5050-fand tg5050-ui-start; do
+for f in tg5050-bringup-audit tg5050-datapart tg5050-fand tg5050-ui-start; do
 	[ -f "$TARGET_DIR/usr/sbin/$f" ] && chmod 0755 "$TARGET_DIR/usr/sbin/$f"
 done
 [ -f "$TARGET_DIR/etc/init.d/bluetooth" ] && chmod 0755 "$TARGET_DIR/etc/init.d/bluetooth"

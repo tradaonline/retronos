@@ -34,6 +34,24 @@ fi
 echo "tg5050-image: unpacking base image..."
 xz -d -k -f "$IMG_XZ"
 
+COMPACT_PY="$SCRIPT_DIR/../../tools/compact-tg5050-image.py"
+if [ -f "$COMPACT_PY" ]; then
+	BOOTLOGO_ARG=""
+	[ -f "$RETROX_DIR/tg5050-bootlogo.bmp" ] && BOOTLOGO_ARG="--bootlogo $RETROX_DIR/tg5050-bootlogo.bmp"
+	# shellcheck disable=SC2086
+	python3 "$COMPACT_PY" "$IMG" $BOOTLOGO_ARG
+fi
+
+eval "$(python3 - "$IMG" <<'PY'
+import json, subprocess, sys
+tbl = json.loads(subprocess.check_output(["sfdisk", "--json", sys.argv[1]], text=True))["partitiontable"]
+parts = {p.get("name"): p for p in tbl["partitions"]}
+for k, var in [("env", "P2_SEC"), ("boot", "P3_SEC"), ("ramdisk", "P4_SEC"), ("userdata", "P5_SEC")]:
+    assert k in parts, f"missing GPT partition {k}"
+    print(f"{var}={parts[k]['start']}")
+PY
+)"
+
 if [ "$USE_OPEN_KERNEL" = "1" ] && [ -f "$KERNEL_IMG" ]; then
 	python3 "$SCRIPT_DIR/pack-tg5050-boot.py" "$KERNEL_IMG" "$IMG" "$P3"
 else
@@ -41,41 +59,42 @@ else
 fi
 
 if [ -f "$P2" ]; then
-	echo "tg5050-image: writing p2 ($P2) at sector 10559488..."
-	dd if="$P2" of="$IMG" bs=512 seek=10559488 conv=notrunc status=none
+	echo "tg5050-image: writing p2 ($P2) at sector $P2_SEC..."
+	dd if="$P2" of="$IMG" bs=512 seek="$P2_SEC" conv=notrunc status=none
 fi
 if [ -f "$P3" ]; then
-	echo "tg5050-image: writing p3 ($P3) at sector 10592256..."
-	dd if="$P3" of="$IMG" bs=512 seek=10592256 conv=notrunc status=none
+	echo "tg5050-image: writing p3 ($P3) at sector $P3_SEC..."
+	dd if="$P3" of="$IMG" bs=512 seek="$P3_SEC" conv=notrunc status=none
 elif [ -f "$P3_STOCK" ]; then
-	echo "tg5050-image: writing stock p3 ($P3_STOCK) at sector 10592256..."
-	dd if="$P3_STOCK" of="$IMG" bs=512 seek=10592256 conv=notrunc status=none
+	echo "tg5050-image: writing stock p3 ($P3_STOCK) at sector $P3_SEC..."
+	dd if="$P3_STOCK" of="$IMG" bs=512 seek="$P3_SEC" conv=notrunc status=none
 fi
 if [ -f "$P4" ]; then
-	echo "tg5050-image: writing p4 ($P4) at sector 10788864..."
-	dd if="$P4" of="$IMG" bs=512 seek=10788864 conv=notrunc status=none
+	echo "tg5050-image: writing p4 ($P4) at sector $P4_SEC..."
+	dd if="$P4" of="$IMG" bs=512 seek="$P4_SEC" conv=notrunc status=none
 fi
-echo "tg5050-image: writing p5 ($P5) at sector 10805248..."
-dd if="$P5" of="$IMG" bs=512 seek=10805248 conv=notrunc status=none
+echo "tg5050-image: writing p5 ($P5) at sector $P5_SEC..."
+dd if="$P5" of="$IMG" bs=512 seek="$P5_SEC" conv=notrunc status=none
 
-python3 - "$IMG" "$P3" "$P3_STOCK" <<'PY'
+python3 - "$IMG" "$P3" "$P3_STOCK" "$P2_SEC" "$P3_SEC" "$P4_SEC" "$P5_SEC" <<'PY'
 import os, struct, sys, zlib
 img, p3, p3_stock = sys.argv[1], sys.argv[2], sys.argv[3]
+p2_sec, p3_sec, p4_sec, p5_sec = (int(x) for x in sys.argv[4:8])
 p3_ref = p3 if os.path.isfile(p3) else (p3_stock if os.path.isfile(p3_stock) else "")
 with open(img, "rb") as f:
-    f.seek(10559488 * 512)
+    f.seek(p2_sec * 512)
     p2 = f.read(0x20000)
     assert (zlib.crc32(p2[4:]) & 0xffffffff) == struct.unpack("<I", p2[:4])[0], "p2 CRC32 mismatch"
-    f.seek(10592256 * 512)
+    f.seek(p3_sec * 512)
     assert f.read(8) == b"ANDROID!", "p3 ANDROID! magic mismatch"
     if p3_ref:
-        f.seek(10592256 * 512)
+        f.seek(p3_sec * 512)
         with open(p3_ref, "rb") as pf:
             p3_bytes = pf.read()
         assert f.read(len(p3_bytes)) == p3_bytes, "p3 write verification mismatch"
-    f.seek((10788864 + 2) * 512 + 56)
+    f.seek((p4_sec + 2) * 512 + 56)
     assert struct.unpack("<H", f.read(2))[0] == 0xef53, "p4 ext4 magic mismatch"
-    f.seek(10805248 * 512)
+    f.seek(p5_sec * 512)
     assert f.read(4) == b"hsqs", "p5 squashfs magic mismatch"
 print("tg5050-image: verified p2 CRC32, p3 ANDROID!, p4 ext4 (0xef53), and p5 squashfs (hsqs)")
 PY
