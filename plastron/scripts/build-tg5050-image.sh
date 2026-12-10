@@ -113,10 +113,10 @@ P5_SHA=$(sha256sum "$P5" | awk '{print $1}')
 		printf 'p4_sha256 %s\n' "$P4_SHA"
 		printf 'p4_url tg5050-p4.ext4\n'
 	fi
-	printf 'note Retronos %s cho TrimUI Smart Pro S (TG5050)\n' "$VER"
-	printf 'note Khởi động nhanh, RAM trống 807 MB, Tiếng Việt 100%%, cấu hình HD cho Mali-G57\n'
+	printf 'note Retronos %s for TrimUI Smart Pro S (TG5050)\n' "$VER"
+	printf 'note Fast cold boot, ~807 MB free RAM, Smart Balanced clocks, Mali-G57 HD\n'
 	if [ -f "$P3" ]; then
-		printf 'note Kèm kernel 5.15.147 thử nghiệm với zRAM LZ4\n'
+		printf 'note Experimental open 5.15.147 kernel with zRAM LZ4\n'
 	fi
 } > "$OUT_DIR/retronos-tg5050-update.txt"
 cp -f "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt"

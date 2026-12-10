@@ -3,6 +3,10 @@ Copyright (C) 2026 Tarik Caramanico
 Copyright (C) 2026 Retronos contributors (Retronos changes only)
 Modified 2026-12-06: added TG5050 diagnostic image builders and Retronos
 installation and LAN update documentation. Not an official ZyperOS release.
+Modified 2026-12-07..2026-12-10: ported Stage-2 launcher/OS to TrimUI Smart Pro S
+(TG5050), added native C fan daemon and Wi-Fi OTA updater, Smart Balanced power
+management, full Vietnamese localization, and replaced ZyperOS marks, artwork,
+and infrastructure links with Retronos branding and URLs. Not an official ZyperOS release.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License, version 3, as published by the
