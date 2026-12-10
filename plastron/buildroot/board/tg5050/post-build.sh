@@ -38,9 +38,33 @@ KEYS=$BR2_EXTERNAL_PX2_PATH/../local/authorized_keys
 if [ "${PLASTRON_RELEASE:-0}" = 1 ]; then
 	rm -rf "$TARGET_DIR/root/.ssh"
 	rm -f "$TARGET_DIR/etc/init.d/S50dropbear"
+	# Release builds do not keep an interactive UART login shell resident in RAM
+	[ -f "$TARGET_DIR/etc/inittab" ] && sed -i '/^::respawn:-\/bin\/sh/d' "$TARGET_DIR/etc/inittab"
 elif [ -f "$KEYS" ]; then
 	install -d -m 700 "$TARGET_DIR/root/.ssh"
 	install -m 600 "$KEYS" "$TARGET_DIR/root/.ssh/authorized_keys"
+fi
+
+# Strip DWARF debug info from vendor kernel modules (mali_kbase.ko shrinks from
+# ~30 MiB to ~1.5 MiB while preserving all kernel symbols/relocations).
+STRIP="$HOST_DIR/bin/aarch64-buildroot-linux-gnu-strip"
+if [ -x "$STRIP" ] && [ -d "$TARGET_DIR/lib/modules/5.15.147" ]; then
+	for ko in "$TARGET_DIR"/lib/modules/5.15.147/*.ko; do
+		[ -f "$ko" ] && "$STRIP" --strip-debug "$ko" 2>/dev/null || true
+	done
+fi
+
+# Clean up Stage-1 bring-up leftovers & unused Buildroot init scripts on Stage-2 UI
+if [ -x "$TARGET_DIR/usr/sbin/tg5050-ui-start" ]; then
+	rm -f "$TARGET_DIR/usr/sbin/tg5050-bringup-audit" \
+	      "$TARGET_DIR/etc/init.d/S01syslogd" \
+	      "$TARGET_DIR/etc/init.d/S02klogd" \
+	      "$TARGET_DIR/etc/init.d/S02sysctl" \
+	      "$TARGET_DIR/etc/init.d/S11modules" \
+	      "$TARGET_DIR/etc/init.d/S30dbus-daemon" \
+	      "$TARGET_DIR/etc/init.d/S40bluetoothd" \
+	      "$TARGET_DIR/etc/init.d/S40network" \
+	      "$TARGET_DIR/etc/init.d/S50crond"
 fi
 
 # Pre-generate a dev dropbear host key so SSH connects immediately without

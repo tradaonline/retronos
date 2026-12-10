@@ -79,76 +79,61 @@ for part in /sys/class/block/mmcblk*p1; do
     $BB mount -t vfat -o ro,nosuid,nodev,noexec "$fatdev" /mnt 2>/dev/null || continue
     marker=""
     read -r marker < /mnt/RETROLOG.ID 2>/dev/null || true
-    $BB umount /mnt 2>/dev/null || continue
-    if [ "$marker" = RETRONOS-TG5050-PLASTRON-BASE-1 ] &&
-       $BB mount -t vfat -o rw,sync,nosuid,nodev,noexec "$fatdev" /mnt 2>/dev/null; then
-        # Apply user's saved brightness immediately at early boot so splash dims early
-        if [ -r /mnt/.userdata/tg5050/boot-brightness ] && [ -w /sys/class/backlight/backlight0/brightness ]; then
-            read -r bl < /mnt/.userdata/tg5050/boot-brightness 2>/dev/null || bl=""
-            [ -n "$bl" ] && [ "$bl" -ge 15 ] && [ "$bl" -le 255 ] 2>/dev/null && \
-                printf '%s\\n' "$bl" > /sys/class/backlight/backlight0/brightness 2>/dev/null || true
-        fi
-        upd=/mnt/.dev/root-update.squashfs
-        if [ -n "$ROOT_DEV" ] && [ -f "$upd" ]; then
-            magic=$($BB dd if="$upd" bs=4 count=1 2>/dev/null || true)
-            set -- $($BB ls -ln "$upd" 2>/dev/null || true)
-            usize=${5:-0}
-            if [ "$magic" = hsqs ] && [ "$usize" -gt 0 ] && [ "$usize" -le 536870912 ]; then
-                # Amber glow while flashing rootfs update to p5
-                [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '180\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
-                [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '80\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
-                if $BB dd if="$upd" of="$ROOT_DEV" bs=1M conv=fsync 2>/dev/null &&
-                   [ "$($BB dd if="$ROOT_DEV" bs=4 count=1 2>/dev/null)" = hsqs ]; then
-                    $BB rm -f "$upd"
-                    UPDATE_STATUS="applied_${usize}"
-                else
-                    UPDATE_STATUS="write_failed"
-                fi
-                [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
-                [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
-            else
-                UPDATE_STATUS="invalid_squashfs"
-            fi
-        fi
-        if [ -n "$ROOT_DEV" ]; then
-            if MOUNT_ERR=$($BB mount -t squashfs -o ro "$ROOT_DEV" /new_root 2>&1); then
-                if [ -x /new_root/sbin/init ]; then
-                    STATUS="mounted_ok"
-                else
-                    STATUS="no_sbin_init"
-                    $BB umount /new_root 2>/dev/null || true
-                fi
-            else
-                STATUS="mount_failed"
-            fi
-        fi
-        {
-            printf 'BOOTP4_STATUS=%s\\n' "$STATUS"
-            printf 'UPDATE_STATUS=%s\\n' "$UPDATE_STATUS"
-            printf 'ROOT_DEV=%s\\n' "$ROOT_DEV"
-            printf 'FAT_DEV=%s\\n' "$fatdev"
-            printf 'MOUNT_ERR=%s\\n' "$MOUNT_ERR"
-            printf '\\n=== /proc/cmdline ===\\n'
-            $BB cat /proc/cmdline
-            printf '\\n=== /proc/partitions ===\\n'
-            $BB cat /proc/partitions
-            printf '\\n=== mmc_block ===\\n'
-            for p in /sys/class/block/mmcblk*; do
-                [ -d "$p" ] || continue
-                n=${p##*/}
-                t=$($BB cat "$p/device/type" 2>/dev/null || echo "-")
-                st=$($BB cat "$p/start" 2>/dev/null || echo "-")
-                sz=$($BB cat "$p/size" 2>/dev/null || echo "-")
-                printf '%s: type=%s start=%s size=%s\\n' "$n" "$t" "$st" "$sz"
-            done
-            printf '\\n=== dmesg (tail) ===\\n'
-            $BB dmesg 2>&1 | $BB tail -n 120
-            printf '\\nBOOTP4_LOG_END\\n'
-        } > /mnt/BOOTP4.LOG 2>&1
-        $BB sync
-        $BB umount /mnt
-        break
+    if [ "$marker" != RETRONOS-TG5050-PLASTRON-BASE-1 ]; then
+        $BB umount /mnt 2>/dev/null || true
+        continue
     fi
+    # Apply user's saved brightness immediately at early boot so splash dims early
+    if [ -r /mnt/.userdata/tg5050/boot-brightness ] && [ -w /sys/class/backlight/backlight0/brightness ]; then
+        read -r bl < /mnt/.userdata/tg5050/boot-brightness 2>/dev/null || bl=""
+        [ -n "$bl" ] && [ "$bl" -ge 15 ] && [ "$bl" -le 255 ] 2>/dev/null && \
+            printf '%s\\n' "$bl" > /sys/class/backlight/backlight0/brightness 2>/dev/null || true
+    fi
+    # Only remount FAT1 rw when a Wi-Fi rootfs update is actually staged (zero
+    # FAT32 writes, dmesg dumps, or sync overhead on normal boots).
+    upd=/mnt/.dev/root-update.squashfs
+    if [ -n "$ROOT_DEV" ] && [ -f "$upd" ] &&
+       $BB mount -o remount,rw,sync /mnt 2>/dev/null; then
+        magic=$($BB dd if="$upd" bs=4 count=1 2>/dev/null || true)
+        set -- $($BB ls -ln "$upd" 2>/dev/null || true)
+        usize=${5:-0}
+        if [ "$magic" = hsqs ] && [ "$usize" -gt 0 ] && [ "$usize" -le 536870912 ]; then
+            # Amber glow while flashing rootfs update to p5
+            [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '180\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
+            [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '80\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
+            if $BB dd if="$upd" of="$ROOT_DEV" bs=1M conv=fsync 2>/dev/null &&
+               [ "$($BB dd if="$ROOT_DEV" bs=4 count=1 2>/dev/null)" = hsqs ]; then
+                $BB rm -f "$upd"
+                UPDATE_STATUS="applied_${usize}"
+            else
+                UPDATE_STATUS="write_failed"
+            fi
+            [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
+            [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
+        else
+            UPDATE_STATUS="invalid_squashfs"
+        fi
+        printf 'UPDATE_STATUS=%s\\n' "$UPDATE_STATUS" > /mnt/BOOTP4.LOG 2>&1
+        $BB sync
+    fi
+    if [ -n "$ROOT_DEV" ]; then
+        if MOUNT_ERR=$($BB mount -t squashfs -o ro "$ROOT_DEV" /new_root 2>&1); then
+            if [ -x /new_root/sbin/init ]; then
+                STATUS="mounted_ok"
+            else
+                STATUS="no_sbin_init"
+                $BB umount /new_root 2>/dev/null || true
+            fi
+        else
+            STATUS="mount_failed"
+        fi
+    fi
+    if [ "$STATUS" != mounted_ok ] && $BB mount -o remount,rw,sync /mnt 2>/dev/null; then
+        printf 'BOOTP4_STATUS=%s\\nROOT_DEV=%s\\nMOUNT_ERR=%s\\n' "$STATUS" "$ROOT_DEV" "$MOUNT_ERR" > /mnt/BOOTP4.LOG 2>&1
+        $BB sync
+    fi
+    $BB umount /mnt 2>/dev/null || true
+    break
 done
 
 if [ "$STATUS" = mounted_ok ]; then

@@ -46,6 +46,9 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 		$$(find $(@D)/src/mp4d -maxdepth 1 -name '*.c' | sort) \
 		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/mp4d \
 		-lavformat -lavcodec -lavfilter -lswscale -lswresample -lavutil -lasound -lpthread -lm
+	$(TARGET_MAKE_ENV) $(TARGET_CC) -O2 -mcpu=cortex-a55 -Wall -Wextra -Werror \
+		-std=gnu11 -D_GNU_SOURCE $(@D)/tools/tg5050-fand.c \
+		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/tg5050-fand
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/diatom PORT=tg5050 CC="$(TARGET_CC) -mcpu=cortex-a55"
 endef
 
@@ -54,6 +57,7 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	mkdir -p "$$P/system-icons" "$$P/cores" "$$P/res/loading" "$$P/res/bgm" "$$P/res/tour" "$$P/res/shaderdemo/1280x720" "$$P/res/web"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos.elf "$$P/zyperos.elf"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/mp4d "$$P/mp4d"; \
+	$(INSTALL) -D -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/tg5050-fand "$(TARGET_DIR)/usr/sbin/tg5050-fand"; \
 	$(INSTALL) -m 0755 $(@D)/diatom/build/tg5050/diatom "$$P/diatom"; \
 	$(INSTALL) -m 0644 $(@D)/sd/zyperos/bt-alsa.sh "$$P/bt-alsa.sh"; \
 	cp /zyperos-vendor/cores/*_libretro.so "$$P/cores/"; \

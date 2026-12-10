@@ -1,0 +1,34 @@
+# Retronos TG5050 SquashFS boot-order sort list.
+# Packs critical early-boot binaries, Mali-G57 driver, SDL2, launcher, and fonts
+# at the front of the LZ4 SquashFS image for linear sequential SD reads.
+bin/busybox 32767
+lib/ld-linux-aarch64.so.1 32766
+lib/libc.so.6 32765
+lib/libm.so.6 32764
+lib/libpthread.so.0 32763
+etc/inittab 32762
+etc/fstab 32761
+etc/hostname 32760
+usr/sbin/tg5050-ui-start 32759
+usr/bin/splash 32758
+usr/share/splash/frames.bin 32757
+lib/modules/5.15.147/mali_kbase.ko 32756
+usr/bin/trimui_inputd 32757
+usr/sbin/tg5050-fand 32756
+usr/lib/libmali.so.0.32.0 32755
+usr/lib/libEGL.so.1.4.0 32754
+usr/lib/libGLESv2.so.2.1.0 32753
+usr/lib/libgbm.so.1.0.0 32752
+usr/lib/libdrm.so.2.131.0 32751
+usr/lib/libSDL2-2.0.so.0 32750
+usr/lib/libSDL2_image-2.0.so.0 32749
+usr/lib/libSDL2_ttf-2.0.so.0 32748
+usr/lib/libsqlite3.so.0 32747
+usr/lib/libasound.so.2 32746
+usr/share/retronos/ZyperOS/zyperos.elf 32745
+usr/share/retronos/ZyperOS/diatom 32744
+usr/share/retronos/ZyperOS/systems.cfg 32743
+usr/share/retronos/ZyperOS/menu.ttf 32742
+usr/share/retronos/ZyperOS/title.ttf 32741
+usr/share/retronos/ZyperOS/zyper.png 32740
+usr/share/retronos/ZyperOS/singles.png 32739
