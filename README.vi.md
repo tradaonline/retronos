@@ -27,7 +27,7 @@
   - **Êm ái (`quiet`)**: CPU `schedutil` giới hạn trần `1.032 / 1.200 GHz`, GPU `simple_ondemand` trần `400 MHz`.
   - **Cân bằng (`balanced`)**: tự động nâng xung khi chạy hệ máy nặng 3D (PS1, PSP, Dreamcast, N64, Saturn, NAOMI, Atomiswave, 3DO, NDS) và giữ mát/tiết kiệm pin cho các hệ máy nhẹ 2D.
   - **Hiệu năng cao (`performance` / gạt `FN`)**: CPU `performance` khóa tối đa `1.416 / 2.160 GHz`, GPU `performance` khóa `888 MHz`.
-- **Hỗ trợ Tiếng Việt đầy đủ (`vi`)**: toàn bộ giao diện máy, Quick Controls và trang Web File Transfer, font Lexend hiển thị đầy đủ dấu tiếng Việt.
+- **Hỗ trợ đa ngôn ngữ**: hỗ trợ nhiều ngôn ngữ giao diện ngay trong **MENU → Ngôn ngữ** với font Lexend hiển thị đầy đủ dấu.
 - **Hệ sinh thái game & giải trí hoàn chỉnh**:
   - 35+ core giả lập với autosave/resume, 6 slot lưu, shader CRT/LCD/Sharp-Shimmerless, RetroAchievements.
   - Trình phát nhạc/video **MP3 / MP4 (`mp4d`)** dùng ALSA `dmix` 48 kHz chia sẻ âm thanh mượt mà với tiếng bấm UI.
@@ -43,7 +43,6 @@
 | **Thời gian khởi động** | ~25–35 giây | **~5–6 giây**, boot splash Retronos đồng nhất |
 | **RAM trống khả dụng** | ~650 MB | **~807 MB / 960 MB** |
 | **Giao diện & trải nghiệm** | Cơ bản, ít tùy biến | UI 60fps hiện đại (Light/Dark, 10 màu nhấn, box art + video preview, Quick Controls `HOME`) |
-| **Ngôn ngữ Tiếng Việt** | Không có / thiếu dấu | **Tiếng Việt 100%** |
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800` |
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |
 | **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |

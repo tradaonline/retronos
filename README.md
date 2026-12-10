@@ -35,7 +35,7 @@ Inherited from the ZyperOS base (see [the guide](docs/guide.md) for general usag
 - **Nintendo DS:** [DSperate](https://github.com/beebono/DSperate) with multiple screen layouts, d-pad stylus, and per-game language selection.
 - **Zipped ROMs:** supports Stored, Deflate, and LZMA archives directly.
 - **Pixel-art home:** Spotlight, Gallery, and Grid home styles with Favorites, Recents (including last played timestamps & screenshots), Collections, Search Games, and Random Game.
-- **9 languages:** English, Chinese (Simplified), Spanish, Portuguese (Brazil), French, German, Japanese, Italian, and **Vietnamese** (`vi`, 2,189 translated strings), configurable on first start or in **MENU > Language**.
+- **Multi-language UI:** 9 languages supported out of the box (English, Chinese Simplified, Spanish, Portuguese Brazil, French, German, Japanese, Italian, Vietnamese), configurable on first start or in **MENU > Language**.
 - **Display & shaders:** Light and Dark themes with 10 accent colors, Night Mode, screen color/gamma calibration, Sharp-Shimmerless, CRT, Scanlines, and LCD Grid shaders, plus handheld borders.
 - **Built-in Scraper & Downloads:** fetches covers, video snaps, cheats, and RetroAchievements directly on-device from libretro, ScreenScraper, and SteamGridDB, with offline-queued RetroAchievements support.
 - **Wi-Fi File Transfer & Media Player:** manage ROMs, BIOS, music, and saves from any browser behind a 4-digit PIN, plus an MP3/MP4 (`mp4d`) player with background playback and a 5-band equalizer.
@@ -69,7 +69,6 @@ These additions and optimizations are implemented specifically for the **TrimUI 
   - **Quiet:** CPU `schedutil` capped at `1.032 / 1.200 GHz`, GPU `simple_ondemand` capped at `400 MHz`.
   - **Balanced (Smart):** automatically boosts to full clocks for 3D systems (PS1, PSP, Dreamcast, N64, Saturn, NAOMI, Atomiswave, 3DO, NDS) while keeping 2D consoles cool and efficient.
   - **Performance (or `FN` switch ON):** locks CPU (`1.416 / 2.160 GHz`) and Mali-G57 GPU (`888 MHz`). When `FN` locks Performance or Mute, manual UI overrides explain why and stay synchronized.
-- **Full Vietnamese localization (`vi`):** 2,189 strings across the launcher UI, Quick Controls overlay, and Web File Transfer with full diacritic support in Lexend.
 - **Shared ALSA `dmix` audio & Bluetooth audio:** 48 kHz `dmix` mixing across UI sounds, `mp4d`, and emulators plus seamless speaker / 3.5 mm / Bluetooth switching (`bt-alsa`).
 - **Native Wi-Fi OTA updater (`zyperos-update`):** downloads SquashFS `p5` and optional `p4` updates directly on-device, verifies `hsqs`/`ext4` headers and SHA-256 checksums, stages atomically to `.dev/`, and flashes safely on reboot with orange LED feedback and logging to `BOOTP4.LOG`.
 
@@ -81,7 +80,6 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 | **Cold boot time** | ~25–35 s | **~5–6 s** with unified Retronos boot splash |
 | **Available free RAM** | ~650 MB | **~807 MB / 960 MB** |
 | **Launcher & UX** | Basic stock frontend | 60 fps UI (Light/Dark, box art + video, in-game `HOME` overlay) |
-| **Vietnamese UI** | Partial / broken accents | **100% complete (`vi`)** |
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
 | **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |
 
