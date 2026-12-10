@@ -104,6 +104,9 @@ mkfifo /tmp/zyperos_ready
 	# Start active PWM fan + FN switch daemon
 	[ -x /usr/sbin/tg5050-fand ] && /usr/sbin/tg5050-fand &
 
+	# Record completed OTA result if p4 applied a staged update
+	[ -x /usr/share/retronos/ZyperOS/zyperos-update ] && /usr/share/retronos/ZyperOS/zyperos-update confirm >/dev/null 2>&1 || true
+
 	# Populate PPSSPP assets into Bios/PPSSPP once
 	if [ -d /mnt/SDCARD/ZyperOS/ppsspp ] && [ ! -f /mnt/SDCARD/Bios/PPSSPP/compat.ini ]; then
 		mkdir -p /mnt/SDCARD/Bios/PPSSPP
