@@ -50,7 +50,7 @@ STAMP += -e PLASTRON_CLEAN=$(CLEAN) -e PLASTRON_DEV=$(filter 0 1,$(DEV))
 # on, and the build goes on with nothing waiting for it
 DOCKER_RUN := docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) -v $(VOLUME):/work $(IMAGE)
 
-.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui tg5050-kernel tg5050-image tg5050-ota brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
+.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui tg5050-kernel tg5050-image tg5050-release tg5050-ota brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
 
 all: image
 
@@ -176,6 +176,29 @@ tg5050-kernel: volume
 
 tg5050-image:
 	sh scripts/build-tg5050-image.sh out "$(TG5050_RETROX)"
+
+# The public release, in one step: the UI rootfs built as a release
+# (PLASTRON_RELEASE=1: board/tg5050/post-build.sh takes out root's .ssh, the
+# developer's key and dropbear's start script, so no SSH starts at boot) from
+# an empty output of its own, as every release is (scripts/release.sh says
+# why), then the image, the OTA lists and SHA256SUMS in out/. SSH on such an
+# image is Developer Mode's, with the keys on the card
+# (.userdata/tg5050/ssh/authorized_keys, src/sshlink.h). The everyday
+# development build (make tg5050-ui) keeps its own output and its key.
+TG5050_RELEASE_OUTPUT := /work/release-output-tg5050
+tg5050-release: builder volume
+	@[ -f "$(TG5050_BLOBS)/lib64/libmali.so.0.32.0" ] || { echo "no TG5050 blobs in $(TG5050_BLOBS)" >&2; exit 1; }
+	docker run --rm --user root -v $(VOLUME):/work $(IMAGE) rm -rf $(TG5050_RELEASE_OUTPUT)
+	docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) \
+		-v $(TG5050_BLOBS):/tg5050-blobs:ro -v $(VOLUME):/work $(IMAGE) \
+		env PLASTRON_RELEASE=1 PLASTRON_DEV= PLASTRON_CLEAN= FLAVOR=tg5050-ui \
+		PLASTRON_OUTPUT=$(TG5050_RELEASE_OUTPUT) sh /src/scripts/build.sh
+	mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \
+		sh -c 'cp $(TG5050_RELEASE_OUTPUT)/images/rootfs.squashfs /out/tg5050-ui-rootfs.squashfs && \
+		chown $(shell id -u):$(shell id -g) /out/tg5050-ui-rootfs.squashfs'
+	@if unsquashfs -l out/tg5050-ui-rootfs.squashfs | grep -qE "/etc/init.d/S50dropbear$$|/root/.ssh"; then \
+		echo "tg5050-release: the rootfs still starts SSH or carries a key" >&2; exit 1; fi
+	TG5050_LAN_DIR=/nonexistent sh scripts/build-tg5050-image.sh out "$(TG5050_RETROX)"
 
 HOST ?= retronos.local
 tg5050-ota:

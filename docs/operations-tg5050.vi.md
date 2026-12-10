@@ -84,8 +84,13 @@ File `retronos-tg5050-update.txt` nêu phiên bản, kích thước và SHA-256 
 
 ## 4. SSH và chế độ nhà phát triển
 
-- Image phát hành hiện là bản phát triển: SSH (dropbear, cổng 22, người dùng `root`) bật cùng Wi-Fi, **chỉ nhận khoá**, không có mật khẩu. Khoá được phép là `plastron/local/authorized_keys` của người build image. Build khi không có file đó thì image không bật SSH (không có `/etc/init.d/S50dropbear`).
-- Tắt SSH: **Cài đặt > Kết nối > Chế độ nhà phát triển > Tắt** (ghi `0` vào `.userdata/tg5050/developer`).
+Có hai loại image:
+
+- **Bản phát hành** (`make -C plastron tg5050-release`): không bật SSH lúc khởi động và không kèm khoá nào. Muốn dùng SSH thì bật **Cài đặt > Kết nối > Chế độ nhà phát triển**, và đặt khoá công khai của bạn vào `.userdata/tg5050/ssh/authorized_keys` trên thẻ. SSH khi đó chỉ nhận khoá, không nhận mật khẩu. Khoá nằm trên `p6` nên OTA không xoá.
+- **Bản phát triển** (`make -C plastron tg5050-ui`): dropbear bật cùng Wi-Fi ở cổng 22 và cho `root` đăng nhập **không cần mật khẩu** (`dropbear -B`). Chỉ dùng trong mạng nhà, không phát hành công khai. Tắt bằng Chế độ nhà phát triển > Tắt (ghi `0` vào `.userdata/tg5050/developer`).
+
+Các bản công khai v1.0.10 trở về trước là bản phát triển. Nếu đang dùng các bản đó ở mạng không tin cậy, hãy tắt Chế độ nhà phát triển hoặc cập nhật lên bản mới hơn.
+
 - Khoá định danh của máy lưu tại `.userdata/tg5050/ssh/` trên thẻ, nên không đổi qua các lần khởi động lại và OTA.
 - Địa chỉ: `retronos.local` (mDNS) hoặc IP hiện trong Cài đặt > Kết nối.
 - Log: `/tmp/UI.LOG` (launcher và Diatom), `dmesg`, `.userdata/tg5050/logs/wifi.log`.
@@ -97,8 +102,9 @@ Cần Docker. Blob và image gốc của TrimUI nằm ngoài repo, ở `../retro
 
 ```bash
 make -C plastron tg5050-ui            # rootfs: plastron/out/tg5050-ui-rootfs.squashfs (khoảng 3 phút)
-make -C plastron tg5050-ui CLEAN=1    # build sạch từ đầu (khoảng 1 giờ); dùng trước khi phát hành
-TG5050_LAN_DIR=/nonexistent make -C plastron tg5050-image
+make -C plastron tg5050-ui CLEAN=1    # build sạch từ đầu (khoảng 1 giờ)
+TG5050_LAN_DIR=/nonexistent make -C plastron tg5050-image   # đóng gói bản phát triển để thử
+make -C plastron tg5050-release       # bản phát hành công khai, một bước: rootfs không SSH + image + manifest
 ```
 
 `tg5050-image` đóng gói vào `plastron/out/`: `retronos-tg5050.img.xz`, `tg5050-ui-rootfs.squashfs`, `tg5050-p4.ext4`, hai file manifest OTA và `SHA256SUMS`. Nó dùng `retronos-tg5050.img.xz` của lần build trước làm nền, và giữ `tg5050-p4.ext4` nguyên từng byte khi `p4-init` không đổi. Đặt `TG5050_LAN_DIR=/nonexistent` để không chép bản build sang máy chủ file trong LAN.
@@ -118,7 +124,7 @@ Script chép rootfs vào `.dev/` trên máy, kiểm tra SHA-256, rồi khởi đ
 
 1. Tăng số trong `config/tg5050-version`.
 2. Viết `docs/releases/v<phiên bản>-tg5050.md`.
-3. Build lại rootfs và image (mục 5), rồi kiểm tra `sha256sum -c SHA256SUMS` trong `plastron/out/`.
+3. Chạy `make -C plastron tg5050-release` (build từ thư mục trống, lâu hơn build thường), rồi kiểm tra `sha256sum -c SHA256SUMS` trong `plastron/out/`.
 4. Đẩy lên một máy thật bằng `tg5050-wifi-push.sh` và kiểm tra: vào được menu, `BOOTP4.LOG` báo `applied`, chạy thử một game, Wi-Fi và SSH hoạt động.
 5. Đẩy code: `git push origin retronos:main`.
 6. Tạo bản phát hành, kèm đủ 6 file trong `plastron/out/`:
