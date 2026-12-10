@@ -50,7 +50,7 @@ STAMP += -e PLASTRON_CLEAN=$(CLEAN) -e PLASTRON_DEV=$(filter 0 1,$(DEV))
 # on, and the build goes on with nothing waiting for it
 DOCKER_RUN := docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) -v $(VOLUME):/work $(IMAGE)
 
-.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui tg5050-image tg5050-ota brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
+.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui tg5050-kernel tg5050-image tg5050-ota brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
 
 all: image
 
@@ -158,6 +158,18 @@ tg5050-ui: builder volume
 		chown $(shell id -u):$(shell id -g) /out/tg5050-ui-rootfs.squashfs' && ls -lh out/tg5050-ui-rootfs.squashfs)
 
 TG5050_RETROX ?= $(abspath $(CURDIR)/../../retrox)
+TG5050_KERNEL_SRC ?= $(TG5050_RETROX)/kernel-src/linux-t527
+tg5050-kernel: volume
+	docker build -q -t $(BRICK_KERNEL_IMAGE) docker/brick-kernel
+	docker run --rm --init -v $(CURDIR):/src:ro \
+		$(if $(wildcard $(TG5050_KERNEL_SRC)/.git),-v $(TG5050_KERNEL_SRC):/tg5050-kernel-src:ro,) \
+		-v $(VOLUME):/work $(BRICK_KERNEL_IMAGE) \
+		sh /src/scripts/build-tg5050-kernel.sh
+	rm -rf out/tg5050-kernel && mkdir -p out/tg5050-kernel
+	docker run --rm -v $(VOLUME):/work:ro $(BRICK_KERNEL_IMAGE) \
+		tar -C /work/tg5050-kernel/images -cf - . | tar -C out/tg5050-kernel -xf -
+	@ls -lh out/tg5050-kernel out/tg5050-kernel/modules/5.15.147
+
 tg5050-image:
 	sh scripts/build-tg5050-image.sh out "$(TG5050_RETROX)"
 
