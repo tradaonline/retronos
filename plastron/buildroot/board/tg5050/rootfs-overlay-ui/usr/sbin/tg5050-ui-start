@@ -121,9 +121,11 @@ mkfifo /tmp/zyperos_ready
 			KEY=$USERDATA_PATH/ssh/dropbear_ed25519_host_key
 			if [ ! -f "$KEY" ]; then
 				mkdir -p "$USERDATA_PATH/ssh"
-				rm -f "$KEY.new"
+				rm -f "$KEY.new" "$KEY.new.pub"
+				# dropbearkey also writes <file>.pub; it goes along with the key
 				/usr/bin/dropbearkey -t ed25519 -f "$KEY.new" >/tmp/dropbear.log 2>&1 &&
 					mv -f "$KEY.new" "$KEY" && sync
+				[ -f "$KEY.new.pub" ] && mv -f "$KEY.new.pub" "$KEY.pub"
 			fi
 		fi
 		/usr/sbin/dropbear -B -r "$KEY" -p 22 >>/tmp/dropbear.log 2>&1
