@@ -9,7 +9,7 @@
 #include "tg5050_input.h"
 #include "../sidelights.h"
 
-extern const dev_default dev_coreopts_pixel2[];
+extern const dev_default dev_coreopts_tg5050[];
 
 static const dev_button tg5050_buttons[] = {
 	{ IN_UP,     "UP",     DEV_CAP_DPAD,     DEV_ICON_NONE, 0 },
@@ -65,7 +65,7 @@ const device_profile device_profile_tg5050 = {
 	.gpu_shaders = true,
 	.gpu_frames = true,
 	.fn_switch = true,
-	.coreopts = dev_coreopts_pixel2,
+	.coreopts = dev_coreopts_tg5050,
 	.speaker_mono = false,
 	.rumble = false,
 	.stick_gains = false,

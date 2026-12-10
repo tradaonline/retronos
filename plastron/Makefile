@@ -50,7 +50,7 @@ STAMP += -e PLASTRON_CLEAN=$(CLEAN) -e PLASTRON_DEV=$(filter 0 1,$(DEV))
 # on, and the build goes on with nothing waiting for it
 DOCKER_RUN := docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) -v $(VOLUME):/work $(IMAGE)
 
-.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
+.PHONY: gauge-check charge-limit-check start-soc-check push all builder volume cores image base qemu sdk brick brick-fetch brick-inputs brick-kernel smartpro smartpro-kernel tg5050-base tg5050-ui tg5050-image brick-bootloader smartpro-bootloader brick-probe r36s r36s-kernel bootloader shell linux-rebuild copy-out clean-output release release-pixel2 release-brick release-qemu third-party
 
 all: image
 
@@ -156,6 +156,10 @@ tg5050-ui: builder volume
 	$(if $(TG5050_TARGET),,mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \
 		sh -c 'cp /work/output-tg5050-ui/images/rootfs.squashfs /out/tg5050-ui-rootfs.squashfs && \
 		chown $(shell id -u):$(shell id -g) /out/tg5050-ui-rootfs.squashfs' && ls -lh out/tg5050-ui-rootfs.squashfs)
+
+TG5050_RETROX ?= $(abspath $(CURDIR)/../../retrox)
+tg5050-image:
+	sh scripts/build-tg5050-image.sh out "$(TG5050_RETROX)"
 
 # ZyperOS on the R36S, a test card (ZyperOS's docs/devices/r36s.md): the
 # Pixel 2's system with the R36S's kernel, device trees, card and launcher
