@@ -26,7 +26,7 @@ const char *bt_menu_footer(const bt_ui *u)
 	/* No adapter means the stack was never started, which only launch.sh can
 	 * do and only at boot. A toggle is still worth offering - it saves the
 	 * preference - but it must not promise anything for right now. */
-	if (u->state == BT_NO_ADAPTER)  return legend(T(S_KEYHINT_TURN_ON_BOOT), NULL, NULL);
+	if (u->state == BT_NO_ADAPTER)  return legend(T(S_KEYHINT_TURN_ON), NULL, NULL);
 	if (u->state == BT_POWERED_OFF) return legend(T(S_KEYHINT_TURN_ON), NULL, NULL);
 	if (u->scanning)                return T(S_BTMENU_SEARCHING);
 	if (u->n == 0)                  return legend(NULL, T(S_KEYHINT_SEARCH), NULL);
@@ -56,8 +56,7 @@ int bt_menu_build(const bt_ui *u, menu_row *out, int max, int visible)
 	 * only thing that can start the stack. Drawn quiet while the footer said
 	 * to press it would have been the screen contradicting itself. */
 	out[nrows++] = (menu_row){ "Bluetooth",
-	                           u->state == BT_NO_ADAPTER ? T(S_BTMENU_NO_ADAPTER)
-	                           : u->state == BT_READY ? T(S_MENU_ON_TITLE) : T(S_MENU_OFF_TITLE),
+	                           u->state == BT_READY ? T(S_MENU_ON_TITLE) : T(S_MENU_OFF_TITLE),
 	                           true };
 
 	for (i = u->top; i < u->n && nrows < max - 2 && i < u->top + visible; i++)

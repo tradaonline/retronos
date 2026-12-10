@@ -7,7 +7,7 @@
 RETRONOS_TG5050_UI_VERSION = local
 RETRONOS_TG5050_UI_SITE = /zyperos
 RETRONOS_TG5050_UI_SITE_METHOD = local
-RETRONOS_TG5050_UI_DEPENDENCIES = sdl2 sdl2_image sdl2_ttf sqlite alsa-lib zlib xz mali-tg5050
+RETRONOS_TG5050_UI_DEPENDENCIES = sdl2 sdl2_image sdl2_ttf sqlite alsa-lib zlib xz ffmpeg mali-tg5050
 RETRONOS_TG5050_UI_LICENSE = GPL-3.0-only
 RETRONOS_TG5050_UI_REDISTRIBUTE = NO
 RETRONOS_TG5050_UI_OVERRIDE_SRCDIR_RSYNC_EXCLUSIONS = \
@@ -40,6 +40,12 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 		$(@D)/src/device/pixel2_coreopts.c \
 		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos.elf \
 		-lSDL2 -lSDL2_image -lSDL2_ttf -lsqlite3 -lz -llzma -lasound -lpthread -lm
+	$(TARGET_MAKE_ENV) $(TARGET_CC) -O2 -mcpu=cortex-a55 -Wall -Wextra -Wno-unused-parameter \
+		-std=gnu11 -D_GNU_SOURCE -I$(STAGING_DIR)/usr/include -I$(@D)/src \
+		-L$(STAGING_DIR)/usr/lib -Wl,-rpath-link,$(STAGING_DIR)/usr/lib \
+		$$(find $(@D)/src/mp4d -maxdepth 1 -name '*.c' | sort) \
+		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/mp4d \
+		-lavformat -lavcodec -lavfilter -lswscale -lswresample -lavutil -lasound -lpthread -lm
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/diatom PORT=tg5050 CC="$(TARGET_CC) -mcpu=cortex-a55"
 endef
 
@@ -47,7 +53,9 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	P=$(TARGET_DIR)/usr/share/retronos/ZyperOS; \
 	mkdir -p "$$P/system-icons" "$$P/cores" "$$P/res/loading" "$$P/res/bgm" "$$P/res/tour" "$$P/res/shaderdemo/1280x720" "$$P/res/web"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos.elf "$$P/zyperos.elf"; \
+	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/mp4d "$$P/mp4d"; \
 	$(INSTALL) -m 0755 $(@D)/diatom/build/tg5050/diatom "$$P/diatom"; \
+	$(INSTALL) -m 0644 $(@D)/sd/zyperos/bt-alsa.sh "$$P/bt-alsa.sh"; \
 	cp /zyperos-vendor/cores/*_libretro.so "$$P/cores/"; \
 	if [ -d /zyperos-vendor/ppsspp ]; then mkdir -p "$$P/ppsspp" && cp -R /zyperos-vendor/ppsspp/* "$$P/ppsspp/"; fi; \
 	cp $(@D)/config/systems.cfg "$$P/"; \

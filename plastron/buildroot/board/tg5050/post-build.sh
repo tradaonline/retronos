@@ -25,6 +25,9 @@ if [ -x "$TARGET_DIR/usr/sbin/wpa_supplicant" ]; then
 		"$TARGET_DIR/etc/init.d/wpa_supplicant"
 	sed -i 's|/mnt/SDCARD/.userdata/pixel2|/mnt/SDCARD/.userdata/tg5050|g' \
 		"$TARGET_DIR/etc/init.d/wpa_supplicant"
+	# Lazy-load AIC8800 Wi-Fi kernel modules on demand when wpa_supplicant starts
+	sed -i '/^start() {/a\	if [ ! -d /sys/class/net/wlan0 ]; then [ -f /lib/modules/5.15.147/aic8800_bsp.ko ] && insmod /lib/modules/5.15.147/aic8800_bsp.ko 2>/dev/null || true; [ -f /lib/modules/5.15.147/aic8800_fdrv.ko ] && insmod /lib/modules/5.15.147/aic8800_fdrv.ko 2>/dev/null || true; i=0; while [ "$i" -lt 25 ] && [ ! -d /sys/class/net/wlan0 ]; do sleep 0.2; i=$((i+1)); done; fi' \
+		"$TARGET_DIR/etc/init.d/wpa_supplicant"
 	install -D -m 0755 "$BR2_EXTERNAL_PX2_PATH/board/px2/rootfs-overlay/usr/lib/zyperos/wifi-dhcp" \
 		"$TARGET_DIR/usr/lib/zyperos/wifi-dhcp"
 fi

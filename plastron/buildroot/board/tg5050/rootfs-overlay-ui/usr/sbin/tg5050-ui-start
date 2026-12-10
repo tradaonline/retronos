@@ -51,6 +51,10 @@ mkdir -p /mnt/SDCARD/ZyperOS /mnt/SDCARD/.userdata/tg5050 /mnt/SDCARD/.userdata/
 
 mount --bind /usr/share/retronos/ZyperOS /mnt/SDCARD/ZyperOS
 export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
+# Name .asoundrc in ALSA_CONFIG_PATH so alsa-lib reloads Bluetooth PCMs added
+# after Diatom/zyperos start (matching upstream sd/brick/device.sh).
+[ -f "$USERDATA_PATH/.asoundrc" ] || : > "$USERDATA_PATH/.asoundrc"
+export ALSA_CONFIG_PATH=/usr/share/alsa/alsa.conf:$USERDATA_PATH/.asoundrc
 
 # Parallel background bring-up: audio mixer, Wi-Fi, SSH, fan/FN daemon, PPSSPP assets, Stick LEDs
 (
@@ -77,9 +81,18 @@ export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
 		cp -R /mnt/SDCARD/ZyperOS/ppsspp/* /mnt/SDCARD/Bios/PPSSPP/ 2>/dev/null || true
 	fi
 
-	# Bring up loopback + instant dropbear SSH (using pre-generated host key)
+	# Bring up loopback + dropbear SSH only on dev images (/etc/init.d/S50dropbear
+	# present) when Developer Mode has not been turned off (.userdata/tg5050/developer).
+	# Release images keep SSH off until Developer Mode is unlocked in About.
 	ifconfig lo 127.0.0.1 up 2>/dev/null || true
-	if [ -x /usr/sbin/dropbear ]; then
+	DEV_SSH=0
+	if [ -e /etc/init.d/S50dropbear ]; then
+		DEV_SSH=1
+		if [ -r "$USERDATA_PATH/developer" ] && [ "$(cat "$USERDATA_PATH/developer" 2>/dev/null)" = "0" ]; then
+			DEV_SSH=0
+		fi
+	fi
+	if [ "$DEV_SSH" = "1" ] && [ -x /usr/sbin/dropbear ]; then
 		mkdir -p /var/run
 		KEY=/etc/dropbear/dropbear_ed25519_host_key
 		if [ ! -f "$KEY" ]; then
@@ -89,10 +102,8 @@ export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
 		/usr/sbin/dropbear -B -r "$KEY" -p 22 >>/tmp/dropbear.log 2>&1
 	fi
 
-	# Load AIC8800 Wi-Fi drivers, then restore last Wi-Fi & Bluetooth state from
-	# ZyperOS's boot.env (both default to OFF if unset or previously turned off).
-	[ -f /lib/modules/5.15.147/aic8800_bsp.ko ] && insmod /lib/modules/5.15.147/aic8800_bsp.ko 2>/dev/null || true
-	[ -f /lib/modules/5.15.147/aic8800_fdrv.ko ] && insmod /lib/modules/5.15.147/aic8800_fdrv.ko 2>/dev/null || true
+	# Restore last Wi-Fi & Bluetooth state from ZyperOS's boot.env (both default to
+	# OFF; AIC8800 Wi-Fi modules are lazy-loaded only when Wi-Fi is actually turned on).
 	BOOT_WIFI=0
 	BOOT_BT=0
 	if [ -r "$USERDATA_PATH/boot.env" ]; then
@@ -106,15 +117,25 @@ export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
 		/etc/init.d/bluetooth start >/tmp/bt-boot.log 2>&1 &
 	fi
 
-	# Keep bottom-center power LED lit + restore saved Stick LEDs with 20ms pacing
-	[ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
-	if [ -r "$USERDATA_PATH/stick_leds" ] && [ "$(cat "$USERDATA_PATH/stick_leds" 2>/dev/null)" = "on" ]; then
-		for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
-			printf '40\n'  > "/sys/class/leds/sunxi_led${i}r/brightness" 2>/dev/null || true; sleep 0.02
-			printf '115\n' > "/sys/class/leds/sunxi_led${i}g/brightness" 2>/dev/null || true; sleep 0.02
-			printf '105\n' > "/sys/class/leds/sunxi_led${i}b/brightness" 2>/dev/null || true; sleep 0.02
-		done
+	# Keep bottom-center power LED lit + restore saved Stick LEDs via TrimUI's
+	# /sys/class/led_anim/ kernel driver (static effect 4 = solid ON, 0 = OFF).
+	if [ -d /sys/class/led_anim ]; then
+		printf '1\n' > /sys/class/led_anim/enable 2>/dev/null || true
+		printf '30\n' > /sys/class/led_anim/max_scale 2>/dev/null || true
+		printf '1\n' > /sys/class/led_anim/effect_enable 2>/dev/null || true
+		if [ -r "$USERDATA_PATH/stick_leds" ] && [ "$(cat "$USERDATA_PATH/stick_leds" 2>/dev/null)" = "on" ]; then
+			printf '287369 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
+			printf '%s\n' '-1' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
+			printf '1000\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
+			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
+		else
+			printf '000000 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
+			printf '1\n' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
+			printf '100\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
+			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
+		fi
 	fi
+	[ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
 ) &
 
 # Run Retronos/ZyperOS UI in a clean loop handling poweroff/reboot/restart
@@ -148,11 +169,15 @@ export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
 		rmmod aic8800_fdrv 2>/dev/null || true
 		rmmod aic8800_bsp 2>/dev/null || true
 		rmmod aic8800_btlpm 2>/dev/null || true
-		for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
-			printf '0\n' > "/sys/class/leds/sunxi_led${i}r/brightness" 2>/dev/null || true
-			printf '0\n' > "/sys/class/leds/sunxi_led${i}g/brightness" 2>/dev/null || true
-			printf '0\n' > "/sys/class/leds/sunxi_led${i}b/brightness" 2>/dev/null || true
-		done
+		if [ -d /sys/class/led_anim ]; then
+			printf '000000 \n' > /sys/class/led_anim/effect_rgb_hex_lr 2>/dev/null || true
+			printf '1\n' > /sys/class/led_anim/effect_cycles_lr 2>/dev/null || true
+			printf '100\n' > /sys/class/led_anim/effect_duration_lr 2>/dev/null || true
+			printf '4\n' > /sys/class/led_anim/effect_lr 2>/dev/null || true
+		fi
+		printf '0\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
+		printf '0\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
+		printf '0\n' > /sys/class/leds/sunxi_led0b/brightness 2>/dev/null || true
 		sync
 		umount -l /mnt/SDCARD/ZyperOS /mnt/SDCARD 2>/dev/null || true
 		sync

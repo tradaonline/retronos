@@ -122,6 +122,9 @@ void game_reset_ask(app *a);
  * locked as on every screen, over the paused frame as the in-game menu is,
  * then the game again (src/menukeys.h) */
 void game_lock(app *a);
+/* Hardware HOME button over a paused game (PAUSED for=quick): opens Quick
+ * Controls over the paused frame, then resumes the game on close. */
+void game_quick_overlay(app *a);
 /* Next Shader (`shader`) or Next Display, the hotkeys, while the game runs:
  * stepped, kept and sent; the name now on into out, for the pop-up */
 void gm_hotkey_step(app *a, bool shader, char *out, size_t n);

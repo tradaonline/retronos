@@ -82,6 +82,12 @@ for part in /sys/class/block/mmcblk*p1; do
     $BB umount /mnt 2>/dev/null || continue
     if [ "$marker" = RETRONOS-TG5050-PLASTRON-BASE-1 ] &&
        $BB mount -t vfat -o rw,sync,nosuid,nodev,noexec "$fatdev" /mnt 2>/dev/null; then
+        # Apply user's saved brightness immediately at early boot so splash dims early
+        if [ -r /mnt/.userdata/tg5050/boot-brightness ] && [ -w /sys/class/backlight/backlight0/brightness ]; then
+            read -r bl < /mnt/.userdata/tg5050/boot-brightness 2>/dev/null || bl=""
+            [ -n "$bl" ] && [ "$bl" -ge 15 ] && [ "$bl" -le 255 ] 2>/dev/null && \
+                printf '%s\\n' "$bl" > /sys/class/backlight/backlight0/brightness 2>/dev/null || true
+        fi
         upd=/mnt/.dev/root-update.squashfs
         if [ -n "$ROOT_DEV" ] && [ -f "$upd" ]; then
             magic=$($BB dd if="$upd" bs=4 count=1 2>/dev/null || true)

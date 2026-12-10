@@ -3178,6 +3178,19 @@ void game_lock(app *a)
 	if (frame) SDL_DestroyTexture(frame);
 }
 
+void game_quick_overlay(app *a)
+{
+	const char *pv = plat_resident_last_preview();
+	SDL_Texture *frame = pv && *pv ? IMG_LoadTexture(a->r, pv) : NULL;
+
+	quick_overlay_over(a, frame);
+	if (want_quit || !a->running)
+		plat_resident_line("STOP");
+	else
+		gm_resume(a, frame);
+	if (frame) SDL_DestroyTexture(frame);
+}
+
 /* MENU's lock chord over a program of its own (src/portmenu.h's
  * PORT_MENU_LOCK_ARG): portkeys stopped it and started this process for the
  * lock alone, which is game_lock's over a Diatom game. Over the frame it

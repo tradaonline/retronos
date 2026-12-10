@@ -65,6 +65,13 @@ saved_vol=45
 saved_gov="schedutil"
 perf_on=0
 
+wifi_rfkill() {
+	for r in /sys/class/rfkill/rfkill*; do
+		[ -r "$r/type" ] && [ "$(cat "$r/type" 2>/dev/null)" = "wlan" ] && \
+			printf '%s\n' "$1" > "$r/state" 2>/dev/null || true
+	done
+}
+
 apply_fn_off() {
 	case "$fn_active_mode" in
 		mute)
@@ -73,9 +80,10 @@ apply_fn_off() {
 			;;
 		performance)
 			perf_on=0
+			printf '0\n' > /tmp/tg5050_fn_perf
 			;;
 		wifi)
-			rfkill unblock wifi >/dev/null 2>&1 || true
+			wifi_rfkill 1
 			ifconfig wlan0 up >/dev/null 2>&1 || true
 			;;
 	esac
@@ -93,11 +101,12 @@ apply_fn_on() {
 			;;
 		performance)
 			perf_on=1
+			printf '1\n' > /tmp/tg5050_fn_perf
 			fn_active_mode="performance"
 			;;
 		wifi)
 			ifconfig wlan0 down >/dev/null 2>&1 || true
-			rfkill block wifi >/dev/null 2>&1 || true
+			wifi_rfkill 0
 			fn_active_mode="wifi"
 			;;
 		off)
@@ -212,6 +221,35 @@ while true; do
 		if [ "$target" != "$cur" ]; then
 			printf '%s\n' "$target" > "$FAN" 2>/dev/null || true
 			cur=$target
+		fi
+	fi
+	# 3. Auto-idle Wi-Fi power-save (every 30s): if wlan0 is up with < 16 KiB
+	# traffic for 10 continuous minutes and no active SSH session, turn Wi-Fi off.
+	if [ $((tick % 30)) -eq 0 ]; then
+		if [ -r /sys/class/net/wlan0/operstate ] &&
+		   [ "$(cat /sys/class/net/wlan0/operstate 2>/dev/null)" = "up" ]; then
+			rx=0; tx=0
+			read -r rx < /sys/class/net/wlan0/statistics/rx_bytes 2>/dev/null || rx=0
+			read -r tx < /sys/class/net/wlan0/statistics/tx_bytes 2>/dev/null || tx=0
+			tot=$((rx + tx))
+			diff=$((tot - ${last_wifi_bytes:-0}))
+			last_wifi_bytes=$tot
+			# Keep Wi-Fi on while an active SSH child (dropbear -2) is connected
+			ssh_busy=$(ps | grep -c 'dropbear.* -2 ' 2>/dev/null || echo 0)
+			if [ "$diff" -ge 16384 ] || [ "$ssh_busy" -gt 0 ]; then
+				wifi_idle_s=0
+			else
+				wifi_idle_s=$(( ${wifi_idle_s:-0} + 30 ))
+				if [ "$wifi_idle_s" -ge 600 ]; then
+					[ -x /etc/init.d/wpa_supplicant ] && /etc/init.d/wpa_supplicant stop >/dev/null 2>&1 || true
+					ifconfig wlan0 down >/dev/null 2>&1 || true
+					wifi_rfkill 0
+					wifi_idle_s=0
+				fi
+			fi
+		else
+			wifi_idle_s=0
+			last_wifi_bytes=0
 		fi
 	fi
 	tick=$((tick + 1))

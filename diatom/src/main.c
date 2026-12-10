@@ -3932,6 +3932,13 @@ static int run_session_inner(const diatom_session *sn)
 			}
 		}
 
+		/* Hardware HOME button pauses the game for the launcher's Quick
+		 * Controls overlay (PAUSED for=quick) and resumes on close. */
+		if (((buttons & ~prev_buttons) & DIATOM_BIT(DIATOM_BTN_HOME)) && diatom_proto_active()) {
+			snprintf(g_pause_for, sizeof g_pause_for, "%s", "quick");
+			g_pause_requested = true;
+		}
+
 		/* MENU is Diatom's own key and the ports no longer act on it, because
 		 * what it means is host policy: standalone it ends the session, under
 		 * the launcher it opens the launcher's menu. On release, and only for a

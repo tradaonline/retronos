@@ -786,6 +786,7 @@ int sysmenu_build(void *ctx, menu_row *rows, int max,
                   const char **heading);
 void album_art_screen(app *a);
 void quick_overlay(app *a);
+void quick_overlay_over(app *a, SDL_Texture *bg);
 
 /* ---- what src/ingame_screen.c calls of the launcher's; each is described where it
  * is defined ---- */

@@ -7,6 +7,7 @@
  *   Row 2: Bluetooth, Audio (Mute/Volume %), Vibration (On/Off + haptic buzz) */
 #include "panel.h"
 #include "bt.h"
+#include "bt_screen.h"
 #include "db.h"
 #include "wifi.h"
 #include "ds/panel.h"
@@ -96,9 +97,9 @@ static void vibrator_pulse(void)
 				memset(&eff, 0, sizeof eff);
 				eff.type = FF_RUMBLE;
 				eff.id = -1;
-				eff.u.rumble.strong_magnitude = 0xC000;
-				eff.u.rumble.weak_magnitude = 0xC000;
-				eff.replay.length = 90;
+				eff.u.rumble.strong_magnitude = 0xFFFF;
+				eff.u.rumble.weak_magnitude = 0xFFFF;
+				eff.replay.length = 120;
 				if (ioctl(fd, EVIOCSFF, &eff) == 0) {
 					vib_fd = fd;
 					vib_id = eff.id;
@@ -116,46 +117,93 @@ static void vibrator_pulse(void)
 	if (write(vib_fd, &play, sizeof play) < 0) { /* ignore */ }
 }
 
-static pthread_mutex_t g_led_mx = PTHREAD_MUTEX_INITIALIZER;
-
-static void *stick_leds_thread(void *arg)
+static void write_sysfs(const char *path, const char *val)
 {
-	bool on = (arg != NULL);
-	const ds_theme *thm = theme();
-	int r = on ? (int)(thm->accent.r * 55 / 100) : 0;
-	int g = on ? (int)(thm->accent.g * 55 / 100) : 0;
-	int b = on ? (int)(thm->accent.b * 55 / 100) : 0;
-	char path[64];
+	FILE *f = fopen(path, "w");
 
-	/* 20 ms per channel write proven ZERO_ERRORS on TG5050 sunxi_ledc
-	 * (3 ms caused sunxi_ledc_complete led xfer timeout). */
-	pthread_mutex_lock(&g_led_mx);
-	for (int i = 1; i <= 16; i++) {
-		static const char ch[3] = { 'r', 'g', 'b' };
-		int val[3] = { r, g, b };
-
-		for (int c = 0; c < 3; c++) {
-			FILE *f;
-
-			snprintf(path, sizeof path, "/sys/class/leds/sunxi_led%d%c/brightness", i, ch[c]);
-			f = fopen(path, "w");
-			if (f) {
-				fprintf(f, "%d\n", val[c]);
-				fclose(f);
-			}
-			usleep(20000);
-		}
+	if (f) {
+		fputs(val, f);
+		fclose(f);
 	}
-	pthread_mutex_unlock(&g_led_mx);
-	return NULL;
 }
 
 static void stick_leds_apply(bool on)
 {
+	/* Use TrimUI's kernel /sys/class/led_anim/ driver (effect 4 = static,
+	 * 0 = disable). Writing individual sunxi_led1..16 sysfs nodes collides
+	 * with led_anim and triggers sunxi_ledc_complete led xfer timeout. */
+	if (on) {
+		const ds_theme *thm = theme();
+		char hex[16];
+
+		snprintf(hex, sizeof hex, "%02X%02X%02X \n",
+		         (unsigned)thm->accent.r, (unsigned)thm->accent.g, (unsigned)thm->accent.b);
+		write_sysfs("/sys/class/led_anim/enable", "1\n");
+		write_sysfs("/sys/class/led_anim/max_scale", "30\n");
+		write_sysfs("/sys/class/led_anim/effect_enable", "1\n");
+		write_sysfs("/sys/class/led_anim/effect_rgb_hex_lr", hex);
+		write_sysfs("/sys/class/led_anim/effect_cycles_lr", "-1\n");
+		write_sysfs("/sys/class/led_anim/effect_duration_lr", "1000\n");
+		write_sysfs("/sys/class/led_anim/effect_lr", "4\n");
+	} else {
+		/* effect_lr=0 only pauses animation without clearing latched WS2812
+		 * pixels; push static black (000000 ) for 1 cycle to turn them off. */
+		write_sysfs("/sys/class/led_anim/effect_rgb_hex_lr", "000000 \n");
+		write_sysfs("/sys/class/led_anim/effect_cycles_lr", "1\n");
+		write_sysfs("/sys/class/led_anim/effect_duration_lr", "100\n");
+		write_sysfs("/sys/class/led_anim/effect_lr", "4\n");
+	}
+}
+
+static bool fn_perf_active(void)
+{
+	FILE *f = fopen("/tmp/tg5050_fn_perf", "r");
+	int ch = 0;
+
+	if (!f) return false;
+	ch = fgetc(f);
+	fclose(f);
+	return ch == '1';
+}
+
+static volatile int g_wifi_busy;   /* 0 idle, 1 turning on, -1 turning off */
+static volatile int g_bt_busy;     /* 0 idle, 1 turning on, -1 turning off */
+
+static void *wifi_toggle_thread(void *arg)
+{
+	if (arg) wifi_up();
+	else wifi_down();
+	g_wifi_busy = 0;
+	return NULL;
+}
+
+static void *bt_toggle_thread(void *arg)
+{
+	if (arg) bt_up();
+	else bt_down();
+	g_bt_busy = 0;
+	return NULL;
+}
+
+static void start_radio_toggle(bool is_bt, bool turn_on)
+{
 	pthread_t tid;
 
-	if (pthread_create(&tid, NULL, stick_leds_thread, on ? (void *)1 : NULL) == 0)
-		pthread_detach(tid);
+	if (is_bt) {
+		if (g_bt_busy) return;
+		g_bt_busy = turn_on ? 1 : -1;
+		if (pthread_create(&tid, NULL, bt_toggle_thread, turn_on ? (void *)1 : NULL) == 0)
+			pthread_detach(tid);
+		else
+			g_bt_busy = 0;
+	} else {
+		if (g_wifi_busy) return;
+		g_wifi_busy = turn_on ? 1 : -1;
+		if (pthread_create(&tid, NULL, wifi_toggle_thread, turn_on ? (void *)1 : NULL) == 0)
+			pthread_detach(tid);
+		else
+			g_wifi_busy = 0;
+	}
 }
 
 static bool bt_is_up(void)
@@ -233,7 +281,7 @@ static void draw_quick_panel(SDL_Renderer *r, const menu_row *rows, const int *m
 	                gy + rows_n * th + (rows_n - 1) * gap + 22 + KEYHINTS_ROW / 2);
 }
 
-void quick_overlay(app *a)
+void quick_overlay_over(app *a, SDL_Texture *bg)
 {
 	enum { QO_PERF = 0, QO_FAN = 1, QO_WIFI = 2, QO_BT = 3, QO_LEDS = 4, QO_VIB = 5, QO_N = 6 };
 	static const int marks[QO_N] = {
@@ -245,37 +293,71 @@ void quick_overlay(app *a)
 		UI_GLYPH_HEART,
 	};
 	static const char *const ONOFF_KEYS[] = { "on", "off" };
-	char wifi_sub[64], bt_sub[32], legend[128];
+	char wifi_sub[64], bt_sub[32], legend[160];
 	menu_row rows[QO_N];
-	int sel = 0, lv;
+	int sel = 0, lv, open_settings = 0; /* 1 = wifi, 2 = bt */
 	bool wifi_on = false, bt_on = false, leds_on = false, vib_on = true, dirty = true;
+	bool hold_active = false;
+	Uint32 hold_start = 0, last_poll = 0;
+	int prev_sel = -1;
 	float k;
-
-	keyhints_pack((const key_hint[]){
-	                  { "A", "Toggle" },
-	                  { "B", "Close"  },
-	              }, 2, legend, sizeof legend);
 
 	lv = panel_open();
 	while (a->running) {
-		if (dirty) {
+		Uint32 now = plat_now_ms();
+
+		if (dirty || now - last_poll >= 400) {
 			int perf_i = read_key_index("perf_mode", PERF_KEYS, 3, 1);
 			int fan_i  = read_key_index("fan_mode",  FAN_KEYS,  6, 0);
+			bool fn_perf = fn_perf_active();
 
 			leds_on = read_key_index("stick_leds",  ONOFF_KEYS, 2, 1) == 0;
 			vib_on  = read_key_index("rumble_mode", ONOFF_KEYS, 2, 0) == 0;
-			wifi_on = wifi_is_up(wifi_sub, sizeof wifi_sub);
-			bt_on = bt_is_up();
-			snprintf(bt_sub, sizeof bt_sub, "%s",
-			         !plat_has_bluetooth() ? "Off" : (bt_on ? "On" : "Off"));
+			if (g_wifi_busy > 0) {
+				snprintf(wifi_sub, sizeof wifi_sub, "Turning on...");
+				wifi_on = true;
+			} else if (g_wifi_busy < 0) {
+				snprintf(wifi_sub, sizeof wifi_sub, "Turning off...");
+				wifi_on = false;
+			} else {
+				wifi_on = wifi_is_up(wifi_sub, sizeof wifi_sub);
+			}
+			if (g_bt_busy > 0) {
+				snprintf(bt_sub, sizeof bt_sub, "Turning on...");
+				bt_on = true;
+			} else if (g_bt_busy < 0) {
+				snprintf(bt_sub, sizeof bt_sub, "Turning off...");
+				bt_on = false;
+			} else {
+				bt_on = bt_is_up();
+				snprintf(bt_sub, sizeof bt_sub, "%s",
+				         !plat_has_bluetooth() ? "Off" : (bt_on ? "On" : "Off"));
+			}
 
-			rows[QO_PERF] = (menu_row){ "Performance", PERF_LABELS[perf_i],   true };
+			rows[QO_PERF] = (menu_row){ "Performance", fn_perf ? "Performance (FN)" : PERF_LABELS[perf_i], true };
 			rows[QO_FAN]  = (menu_row){ "Fan",         FAN_LABELS[fan_i],     true };
 			rows[QO_WIFI] = (menu_row){ "Wi-Fi",       wifi_sub,              true };
 			rows[QO_BT]   = (menu_row){ "Bluetooth",   bt_sub,                plat_has_bluetooth() };
 			rows[QO_LEDS] = (menu_row){ "Stick LEDs",  leds_on ? "On" : "Off", true };
 			rows[QO_VIB]  = (menu_row){ "Vibration",   vib_on ? "On" : "Off", true };
 			dirty = false;
+			last_poll = now;
+		}
+
+		if (sel != prev_sel) {
+			if (sel == QO_WIFI || sel == QO_BT) {
+				keyhints_pack((const key_hint[]){
+				                  { "A",      "Toggle"   },
+				                  { "HOLD A", "Settings" },
+				                  { "B",      "Close"    },
+				              }, 3, legend, sizeof legend);
+			} else {
+				keyhints_pack((const key_hint[]){
+				                  { "A", "Toggle" },
+				                  { "B", "Close"  },
+				              }, 2, legend, sizeof legend);
+			}
+			prev_sel = sel;
 		}
 
 		plat_input_poll(&a->in);
@@ -298,6 +380,7 @@ void quick_overlay(app *a)
 
 			moved_sound(a, b);
 			sel = row_base + col;
+			hold_active = false;
 		}
 		int ud = in_repeat_axis(&a->in, IN_UP, IN_DOWN);
 		if (ud) {
@@ -306,9 +389,47 @@ void quick_overlay(app *a)
 
 			moved_sound(a, b);
 			sel = to;
+			hold_active = false;
 		}
 
-		if (a->in.pressed[IN_ACCEPT]) {
+		/* Wi-Fi & Bluetooth: short press A toggles non-blockingly; hold A
+		 * (~650 ms) jumps straight into the full Settings screen to scan/pair. */
+		if (sel == QO_WIFI || sel == QO_BT) {
+			if (a->in.pressed[IN_ACCEPT]) {
+				hold_active = true;
+				hold_start = now;
+			}
+			if (hold_active && a->in.down[IN_ACCEPT] && now - hold_start >= 650) {
+				hold_active = false;
+				uisound_play(DS_SOUND_ACCEPT);
+				open_settings = (sel == QO_WIFI) ? 1 : 2;
+				break;
+			}
+			if (hold_active && !a->in.down[IN_ACCEPT]) {
+				hold_active = false;
+				if (sel == QO_WIFI) {
+					if (!g_wifi_busy) {
+						bool next_on = !wifi_on;
+
+						uisound_play(DS_SOUND_ACCEPT);
+						db_set_int(db_dev(), "wifi", next_on ? 1 : 0);
+						db_write_boot_env();
+						start_radio_toggle(false, next_on);
+						dirty = true;
+					}
+				} else if (!plat_has_bluetooth()) {
+					uisound_play(DS_SOUND_DENY);
+				} else if (!g_bt_busy) {
+					bool next_on = !bt_on;
+
+					uisound_play(DS_SOUND_ACCEPT);
+					db_set_int(db_dev(), "bluetooth", next_on ? 1 : 0);
+					db_write_boot_env();
+					start_radio_toggle(true, next_on);
+					dirty = true;
+				}
+			}
+		} else if (a->in.pressed[IN_ACCEPT]) {
 			if (sel == QO_PERF) {
 				int nxt = (read_key_index("perf_mode", PERF_KEYS, 3, 1) + 1) % 3;
 
@@ -322,24 +443,6 @@ void quick_overlay(app *a)
 				write_key("fan_mode", FAN_KEYS[nxt]);
 				fan_write_pwm(FAN_PWMS[nxt]);
 				dirty = true;
-			} else if (sel == QO_WIFI) {
-				uisound_play(DS_SOUND_ACCEPT);
-				if (wifi_on) wifi_down();
-				else wifi_up();
-				db_set_int(db_dev(), "wifi", wifi_on ? 0 : 1);
-				db_write_boot_env();
-				dirty = true;
-			} else if (sel == QO_BT) {
-				if (!plat_has_bluetooth()) {
-					uisound_play(DS_SOUND_DENY);
-				} else {
-					uisound_play(DS_SOUND_ACCEPT);
-					if (bt_on) bt_down();
-					else bt_up();
-					db_set_int(db_dev(), "bluetooth", bt_on ? 0 : 1);
-					db_write_boot_env();
-					dirty = true;
-				}
 			} else if (sel == QO_LEDS) {
 				uisound_play(DS_SOUND_ACCEPT);
 				leds_on = !leds_on;
@@ -358,7 +461,13 @@ void quick_overlay(app *a)
 		if (!panel_frame(a, lv, &k)) continue;
 		tick_tint(a);
 		tick_theme(a);
-		draw_shelf(a);
+		if (bg) {
+			SDL_SetRenderDrawColor(a->r, 0, 0, 0, 255);
+			SDL_RenderClear(a->r);
+			SDL_RenderCopy(a->r, bg, NULL, NULL);
+		} else {
+			draw_shelf(a);
+		}
 		ui_scrim_k(a->r, 0, k);
 		draw_quick_panel(a->r, rows, marks, QO_N, sel, legend);
 		plat_draw_osd(a->r);
@@ -367,4 +476,13 @@ void quick_overlay(app *a)
 	}
 	panel_close(a, lv, !a->running);
 	plat_input_flush();
+	if (a->running) {
+		if (open_settings == 1) wifi_screen(a);
+		else if (open_settings == 2) bt_screen(a);
+	}
+}
+
+void quick_overlay(app *a)
+{
+	quick_overlay_over(a, NULL);
 }

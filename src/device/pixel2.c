@@ -1208,9 +1208,11 @@ static void backlight_level(int raw)
  * the buttons */
 static void backlight_watch(void)
 {
+#if !RK_BL_SKIP_POWER
 	pthread_mutex_lock(&backlight_mx);
 	px2bl_watch(&backlight, backlight_ms(), stderr);
 	pthread_mutex_unlock(&backlight_mx);
+#endif
 }
 
 static int mixer_fd = -1;
@@ -1719,13 +1721,17 @@ static void clocks_line(bool dark)
 	        cpu > 0 ? cpu / 1000 : -1, cpu_switches, ram_for_sound ? "held" : "not held");
 }
 
+#ifndef RK_DIM_FLOOR
+#define RK_DIM_FLOOR PANELGAMMA_FLOOR
+#endif
+
 void plat_backlight_dim(bool dim)
 {
 	if (cur_bright < 0) return;
 	/* Dim is the backlight's floor, and a rung under it stays as it is: its
 	 * table is already on the display, and the floor would be brighter */
-	backlight_level(dim && bright_ladder[cur_bright] > PANELGAMMA_FLOOR ? PANELGAMMA_FLOOR
-	                                                                    : bright_ladder[cur_bright]);
+	backlight_level(dim && bright_ladder[cur_bright] > RK_DIM_FLOOR ? RK_DIM_FLOOR
+	                                                                : bright_ladder[cur_bright]);
 }
 
 void plat_display_plain(void)
