@@ -274,57 +274,94 @@ static bool wifi_is_up(char *sub, size_t n)
 	return false;
 }
 
+/* Copy `src` into `dst` (size `cap`), truncating cleanly on a UTF-8 codepoint
+ * boundary with ASCII "..." so rendered text stays within `max_w` pixels. */
+static void fit_text_ellipsis(TTF_Font *f, const char *src, int max_w, char *dst, size_t cap)
+{
+	size_t len;
+
+	if (!cap) return;
+	snprintf(dst, cap, "%s", src ? src : "");
+	if (!f || max_w <= 0 || ui_text_width(f, dst) <= max_w) return;
+	len = strlen(dst);
+	while (len > 0) {
+		size_t prev = len - 1;
+
+		while (prev > 0 && ((unsigned char)dst[prev] & 0xC0) == 0x80) prev--;
+		len = prev;
+		if (len + 4 <= cap) {
+			memcpy(dst + len, "...", 4);
+			if (ui_text_width(f, dst) <= max_w) return;
+		}
+	}
+	dst[0] = '\0';
+}
+
 static void draw_quick_panel(SDL_Renderer *r, const menu_row *rows, const int *marks,
                              int n, int sel, const char *legend)
 {
 	const ds_theme *thm = theme();
-	TTF_Font *fh = ui_font(UI_F_MENU), *fl = ui_font(UI_F_MENU), *fs = ui_font(UI_F_META);
-	const int lh = ui_font_line(UI_F_MENU), ll = ui_font_line(UI_F_MENU), ls = ui_font_line(UI_F_META);
+	TTF_Font *fh = ui_font(UI_F_LABEL), *fm = ui_font(UI_F_MENU), *fs = ui_font(UI_F_META);
+	const int lh = ui_font_line(UI_F_LABEL), lm = ui_font_line(UI_F_MENU), ls = ui_font_line(UI_F_META);
 	const int cols = 3, rows_n = 2;
-	const int pad = 32, gap = 18, th = 166;
+	const int pad_x = 32, pad_top = 28, pad_bot = 28;
+	const int head_rule_gap = 16, grid_gap_y = 24, card_gap = 20, th = 200;
 	SDL_Rect panel;
 	int inner, tw, y, gx, gy;
 
 	panel.w = ZYPEROS_SCREEN_W - 120;
-	inner = panel.w - 2 * pad;
-	tw = (inner - (cols - 1) * gap) / cols;
-	panel.h = 22 + lh + 14 + DS_RULE + 22 + rows_n * th + (rows_n - 1) * gap + 22 + KEYHINTS_ROW + 20;
+	inner = panel.w - 2 * pad_x;
+	tw = (inner - (cols - 1) * card_gap) / cols;
+	panel.h = pad_top + lh + head_rule_gap + DS_RULE + grid_gap_y
+	        + rows_n * th + (rows_n - 1) * card_gap
+	        + grid_gap_y + KEYHINTS_ROW + pad_bot;
 	panel.x = (ZYPEROS_SCREEN_W - panel.w) / 2;
 	panel.y = (ZYPEROS_SCREEN_H - panel.h) / 2;
 
 	ds_panel_slab(r, &panel, CFG_NO_COLOR, true);
 	SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
 
-	y = panel.y + 22;
-	ui_text(r, fh, T(S_QUICK_TITLE), panel.x + panel.w / 2, ui_line_y(UI_F_MENU, y), 0, UI_TEXT_SOFT);
-	y += lh + 14;
-	ds_panel_rule(r, panel.x + pad, y, inner, ui_col(thm->edge, 255));
-	gy = y + DS_RULE + 22;
-	gx = panel.x + pad;
+	y = panel.y + pad_top;
+	ui_text(r, fh, T(S_QUICK_TITLE), panel.x + panel.w / 2, ui_line_y(UI_F_LABEL, y), 0, UI_TEXT_SOFT);
+	y += lh + head_rule_gap;
+	ds_panel_rule(r, panel.x + pad_x, y, inner, ui_col(thm->edge, 255));
+	gy = y + DS_RULE + grid_gap_y;
+	gx = panel.x + pad_x;
 
 	for (int i = 0; i < n; i++) {
 		int col = i % cols, row = i / cols;
-		SDL_Rect card = { gx + col * (tw + gap), gy + row * (th + gap), tw, th };
+		SDL_Rect card = { gx + col * (tw + card_gap), gy + row * (th + card_gap), tw, th };
 		bool on = (i == sel);
+		SDL_Color icon_col = on ? ui_col(thm->on_accent, 255) : UI_TEXT_SOFT;
 		SDL_Color ink = on ? ui_col(thm->on_accent, 255) : UI_TEXT;
 		SDL_Color sub_col = on ? ui_col(thm->on_accent, 220) : UI_TEXT_DIM;
 		const char *lab = rows[i].label ? rows[i].label : "";
 		const char *val = rows[i].value ? rows[i].value : "";
-		TTF_Font *fn = ui_text_width(fl, lab) <= tw - 24 ? fl : fs;
-		ui_font_role fn_role = fn == fl ? UI_F_MENU : UI_F_META;
+		const int max_w = tw - 28;
+		bool small_lab = ui_text_width(fm, lab) > max_w;
+		TTF_Font *fn = small_lab ? fs : fm;
+		ui_font_role fn_role = small_lab ? UI_F_META : UI_F_MENU;
+		int lab_h = small_lab ? ls : lm;
+		const int glyph_sz = 48, gap_icon = 14, gap_text = 6;
+		int stack_h = glyph_sz + gap_icon + lab_h + gap_text + ls;
+		int top0 = (card.h - stack_h) / 2;
+		int ly = card.y + top0 + glyph_sz + gap_icon;
+		int vy = ly + lab_h + gap_text;
+		char lab_fit[96], val_fit[96];
+
+		fit_text_ellipsis(fn, lab, max_w, lab_fit, sizeof lab_fit);
+		fit_text_ellipsis(fs, val, max_w, val_fit, sizeof val_fit);
 
 		ui_round_rect(r, &card, DS_RADIUS_CARD,
 		              ui_col(on ? thm->accent : thm->raised, 255));
-		ui_glyph_draw(r, (ui_glyph)marks[i], card.x + card.w / 2, card.y + 42, 40, ink);
-		ui_text(r, fn, lab, card.x + card.w / 2,
-		        ui_line_y(fn_role, card.y + 76), 0, ink);
-		ui_text(r, fs, val, card.x + card.w / 2,
-		        ui_line_y(UI_F_META, card.y + 76 + ll + 6), 0, sub_col);
-		(void)ls;
+		ui_glyph_draw(r, (ui_glyph)marks[i], card.x + card.w / 2,
+		              card.y + top0 + glyph_sz / 2, glyph_sz, icon_col);
+		ui_text(r, fn, lab_fit, card.x + card.w / 2, ui_line_y(fn_role, ly), 0, ink);
+		ui_text(r, fs, val_fit, card.x + card.w / 2, ui_line_y(UI_F_META, vy), 0, sub_col);
 	}
 
-	ds_panel_legend(r, legend, panel.x + pad, panel.x + panel.w - pad,
-	                gy + rows_n * th + (rows_n - 1) * gap + 22 + KEYHINTS_ROW / 2);
+	ds_panel_legend(r, legend, panel.x + pad_x, panel.x + panel.w - pad_x,
+	                gy + rows_n * th + (rows_n - 1) * card_gap + grid_gap_y + KEYHINTS_ROW / 2);
 }
 
 void quick_overlay_over(app *a, SDL_Texture *bg)
