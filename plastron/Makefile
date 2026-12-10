@@ -149,11 +149,12 @@ tg5050-base: builder volume
 # External vendor blobs are mounted read-only from TG5050_BLOBS.
 TG5050_BLOBS ?= $(abspath $(CURDIR)/../../retrox/tg5050-blobs)
 TG5050_KMODS := $(CURDIR)/out/tg5050-kernel/modules/5.15.147
+TG5050_USE_OPEN_KERNEL ?= 0
 tg5050-ui: builder volume
 	@[ -f "$(TG5050_BLOBS)/lib64/libmali.so.0.32.0" ] || { echo "no TG5050 blobs in $(TG5050_BLOBS)" >&2; exit 1; }
 	docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) \
 		-v $(TG5050_BLOBS):/tg5050-blobs:ro \
-		$(if $(wildcard $(TG5050_KMODS)/*.ko),-v $(TG5050_KMODS):/tg5050-kmods:ro,) \
+		$(if $(filter 1,$(TG5050_USE_OPEN_KERNEL)),$(if $(wildcard $(TG5050_KMODS)/*.ko),-v $(TG5050_KMODS):/tg5050-kmods:ro,),) \
 		-v $(VOLUME):/work $(IMAGE) \
 		env FLAVOR=tg5050-ui sh /src/scripts/build.sh $(TG5050_TARGET)
 	$(if $(TG5050_TARGET),,mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \

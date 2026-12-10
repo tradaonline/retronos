@@ -23,13 +23,14 @@ done
 # Keep mmcblk0 read_ahead_kb at Linux's 128 KiB default (exact match to
 # SquashFS -b 128K).
 
-# Select kernel modules matching the running p3 kernel: open Retronos builds carry
-# Linux vermagic without TRIMUIDEV; legacy stock p3 kernels carry TRIMUIDEV.
-mkdir -p /run
-if [ -d /lib/modules/5.15.147-retronos ] && ! grep -q TRIMUIDEV /proc/version 2>/dev/null; then
-	ln -sfn /lib/modules/5.15.147-retronos /run/kmods
-else
-	ln -sfn /lib/modules/5.15.147-stock /run/kmods
+# Select kernel modules when an experimental open-kernel build ships dual trees.
+if [ -d /lib/modules/5.15.147-retronos ]; then
+	mkdir -p /run
+	if ! grep -q TRIMUIDEV /proc/version 2>/dev/null; then
+		ln -sfn /lib/modules/5.15.147-retronos /run/kmods
+	else
+		ln -sfn /lib/modules/5.15.147-stock /run/kmods
+	fi
 fi
 
 # Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)

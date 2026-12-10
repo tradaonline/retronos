@@ -48,13 +48,16 @@ define MALI_TG5050_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/lib/modules/5.15.147 \
 		$(TARGET_DIR)/lib/modules/5.15.147-stock \
 		$(TARGET_DIR)/lib/modules/5.15.147-retronos
-	mkdir -p $(TARGET_DIR)/lib/modules/5.15.147-stock $(TARGET_DIR)/lib/firmware
-	cp -a $(@D)/modules/5.15.147/*.ko $(TARGET_DIR)/lib/modules/5.15.147-stock/
+	mkdir -p $(TARGET_DIR)/lib/firmware
 	if [ -d /tg5050-kmods ]; then \
-		mkdir -p $(TARGET_DIR)/lib/modules/5.15.147-retronos; \
+		mkdir -p $(TARGET_DIR)/lib/modules/5.15.147-stock $(TARGET_DIR)/lib/modules/5.15.147-retronos; \
+		cp -a $(@D)/modules/5.15.147/*.ko $(TARGET_DIR)/lib/modules/5.15.147-stock/; \
 		cp -a /tg5050-kmods/*.ko $(TARGET_DIR)/lib/modules/5.15.147-retronos/; \
+		ln -sfn /run/kmods $(TARGET_DIR)/lib/modules/5.15.147; \
+	else \
+		mkdir -p $(TARGET_DIR)/lib/modules/5.15.147; \
+		cp -a $(@D)/modules/5.15.147/*.ko $(TARGET_DIR)/lib/modules/5.15.147/; \
 	fi
-	ln -sfn /run/kmods $(TARGET_DIR)/lib/modules/5.15.147
 	cp -a $(@D)/firmware/* $(TARGET_DIR)/lib/firmware/
 	$(INSTALL) -D -m 0755 $(@D)/bin/trimui_inputd $(TARGET_DIR)/usr/bin/trimui_inputd
 	$(INSTALL) -D -m 0755 $(@D)/bin/aic_hciattach $(TARGET_DIR)/usr/bin/aic_hciattach
