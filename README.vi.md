@@ -13,6 +13,17 @@
 
 ---
 
+## RomM có sẵn trong launcher
+
+Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong launcher**: hai hàng ở cuối **MENU › Games › Downloads**. Không phải cài thêm, không phải dùng một app riêng với giao diện và cách bấm khác. Ở các firmware khác cho máy cầm tay, RomM là một app cài thêm riêng; ROM gốc của TG5050 thì không có.
+
+- **Ghép nối một lần, không gõ mật khẩu:** nhập địa chỉ server, rồi duyệt mã 8 ký tự (hoặc quét QR) trên trang thiết bị của RomM bằng điện thoại.
+- **Cả thư viện trên máy:** các hệ máy kèm số game đã có trên thẻ, danh sách game của từng hệ kèm ảnh bìa game đang chọn, và tìm trên mọi hệ máy, kết quả hiện ngay khi gõ. Danh mục được lưu trên thẻ, nên mở được cả khi offline.
+- **Bấm một nút là tải:** A đưa game vào hàng đợi; game vào đúng thư mục `Roms/` (kèm BIOS) và hiện ngay trên shelf. Tải một tệp một lúc cho game mượt và máy mát; tải dở thì tải tiếp, mất Wi-Fi thì tự chạy lại khi có mạng.
+- **Đồng bộ save:** lấy save mới nhất trước khi chơi, gửi lên khi thoát, giữ 5 bản sao lưu mỗi game trong `Saves/.romm-backup`. Chỉ hỏi khi cả hai bên cùng đổi. Server chậm hay không trả lời cũng không bao giờ chặn game.
+- **Báo lỗi rõ ràng:** Wi-Fi, DNS, hết thời gian chờ, chứng chỉ, lỗi server, hay ghép nối đã bị gỡ trên web.
+- Bố cục cho màn 16:9, 4:3 và 3:2, đủ 9 ngôn ngữ. Đã thử với RomM 5.5.2.
+
 ## Tính năng quan trọng & Cải tiến nổi bật
 
 - **Khởi động cực nhanh (~5–6 giây)** với splash **Retronos**: tắt `slub_debug=UFPZ` & `earlycon` (`loglevel=1 quiet`) trong U-Boot `p2`, strip gọn `mali_kbase.ko`, sắp xếp khối SquashFS (`squashfs-sort`), ép xung `performance` + `rcu_expedited=1` trong lúc boot, và hoãn nạp Wi-Fi/Bluetooth/SSH sang ngay sau khung hình UI đầu tiên qua FIFO `/tmp/zyperos_ready`.
@@ -46,6 +57,7 @@
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800` |
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |
 | **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |
+| **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save |
 
 ---
 

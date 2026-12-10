@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/tradaonline/retronos/releases/latest"><b>Releases</b></a> &nbsp;·&nbsp;
+  <a href="#romm-built-in">RomM</a> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#supported-systems">Systems</a> &nbsp;·&nbsp;
   <a href="#retronos-enhancements--tg5050-port">TG5050 Enhancements</a> &nbsp;·&nbsp;
@@ -24,6 +25,17 @@
 ---
 
 **Retronos** is an open-source fork of **[ZyperOS](https://github.com/tarikbc/ZyperOS)** (originally created by **Tarik Caramanico**), maintained here to support and optimize the **TrimUI Smart Pro S (`TG5050`)**. It runs 100% from a microSD card and never writes to the handheld's internal eMMC: remove the card and the device boots its stock firmware normally.
+
+## RomM, built in
+
+Retronos has a **[RomM](https://github.com/rommapp/romm) client inside the launcher itself**: two rows at the end of **MENU › Games › Downloads**. Nothing to install, no separate app with its own look and controls. On other handheld firmwares RomM comes as a separate add-on app; the stock TG5050 firmware has none.
+
+- **Pair once, never type a password:** enter your server's address, then approve the 8-character code (or scan the QR) on RomM's device page from your phone.
+- **Your whole library on the handheld:** systems with what is already on the card, each system's games with the selected game's cover, and search across every system that filters as you type. The catalog is kept on the card, so the library opens offline too.
+- **One press to download:** A queues a game; it lands in the right `Roms/` folder (with its BIOS) and shows on the shelf at once. One file at a time to keep games smooth and the device cool; partial downloads resume, and the queue continues by itself when Wi-Fi returns.
+- **Save Sync:** the newest battery save is fetched before you play and sent back when you quit, with 5 backups per game in `Saves/.romm-backup`. Only when both sides changed does it ask which to keep. A slow or unreachable server never holds a game back.
+- **Errors that say what broke:** Wi-Fi, DNS, timeout, certificate, a server error, or a pairing removed on the web.
+- Laid out for the launcher's 16:9, 4:3 and 3:2 screens, in all 9 languages. Tested with RomM 5.5.2.
 
 ## Features
 
@@ -82,6 +94,7 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 | **Launcher & UX** | Basic stock frontend | 60 fps UI (Light/Dark, box art + video, in-game `HOME` overlay) |
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
 | **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |
+| **RomM** | None | **Built into the launcher:** browse, download, and save sync |
 
 ### TG5050 Hardware Support
 
