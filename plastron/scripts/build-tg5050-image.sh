@@ -13,8 +13,10 @@ RETROX_DIR="${2:-../../retrox}"
 IMG_XZ="$OUT_DIR/retronos-tg5050.img.xz"
 IMG="$OUT_DIR/retronos-tg5050.img"
 P2="$RETROX_DIR/tg5050-p2-fast.bin"
+P3_STOCK="$RETROX_DIR/tg5050-p3-stock.img"
 KERNEL_IMG="$OUT_DIR/tg5050-kernel/Image"
 P3="$OUT_DIR/tg5050-p3-boot.img"
+USE_OPEN_KERNEL="${TG5050_USE_OPEN_KERNEL:-0}"
 P4_BASE="$RETROX_DIR/tg5050-p4.ext4"
 P4_INIT="$BOARD_DIR/p4-init"
 P4="$OUT_DIR/tg5050-p4.ext4"
@@ -32,8 +34,10 @@ fi
 echo "tg5050-image: unpacking base image..."
 xz -d -k -f "$IMG_XZ"
 
-if [ -f "$KERNEL_IMG" ]; then
+if [ "$USE_OPEN_KERNEL" = "1" ] && [ -f "$KERNEL_IMG" ]; then
 	python3 "$SCRIPT_DIR/pack-tg5050-boot.py" "$KERNEL_IMG" "$IMG" "$P3"
+else
+	rm -f "$P3"
 fi
 
 if [ -f "$P2" ]; then
@@ -43,6 +47,9 @@ fi
 if [ -f "$P3" ]; then
 	echo "tg5050-image: writing p3 ($P3) at sector 10592256..."
 	dd if="$P3" of="$IMG" bs=512 seek=10592256 conv=notrunc status=none
+elif [ -f "$P3_STOCK" ]; then
+	echo "tg5050-image: writing stock p3 ($P3_STOCK) at sector 10592256..."
+	dd if="$P3_STOCK" of="$IMG" bs=512 seek=10592256 conv=notrunc status=none
 fi
 if [ -f "$P4" ]; then
 	echo "tg5050-image: writing p4 ($P4) at sector 10788864..."
@@ -51,18 +58,20 @@ fi
 echo "tg5050-image: writing p5 ($P5) at sector 10805248..."
 dd if="$P5" of="$IMG" bs=512 seek=10805248 conv=notrunc status=none
 
-python3 - "$IMG" "$P3" <<'PY'
+python3 - "$IMG" "$P3" "$P3_STOCK" <<'PY'
 import os, struct, sys, zlib
-img, p3 = sys.argv[1], sys.argv[2]
+img, p3, p3_stock = sys.argv[1], sys.argv[2], sys.argv[3]
+p3_ref = p3 if os.path.isfile(p3) else (p3_stock if os.path.isfile(p3_stock) else "")
 with open(img, "rb") as f:
     f.seek(10559488 * 512)
     p2 = f.read(0x20000)
     assert (zlib.crc32(p2[4:]) & 0xffffffff) == struct.unpack("<I", p2[:4])[0], "p2 CRC32 mismatch"
     f.seek(10592256 * 512)
     assert f.read(8) == b"ANDROID!", "p3 ANDROID! magic mismatch"
-    if os.path.isfile(p3):
+    if p3_ref:
         f.seek(10592256 * 512)
-        p3_bytes = open(p3, "rb").read()
+        with open(p3_ref, "rb") as pf:
+            p3_bytes = pf.read()
         assert f.read(len(p3_bytes)) == p3_bytes, "p3 write verification mismatch"
     f.seek((10788864 + 2) * 512 + 56)
     assert struct.unpack("<H", f.read(2))[0] == 0xef53, "p4 ext4 magic mismatch"
@@ -105,8 +114,10 @@ P5_SHA=$(sha256sum "$P5" | awk '{print $1}')
 		printf 'p4_url tg5050-p4.ext4\n'
 	fi
 	printf 'note Retronos %s cho TrimUI Smart Pro S (TG5050)\n' "$VER"
-	printf 'note Kernel 5.15.147 nguồn mở với zRAM LZ4 và tắt bật LED chuẩn\n'
-	printf 'note Wi-Fi + Bluetooth + Mali-G57 đồng bộ cùng bản cập nhật\n'
+	printf 'note Khởi động nhanh, RAM trống 807 MB, Tiếng Việt 100%%, cấu hình HD cho Mali-G57\n'
+	if [ -f "$P3" ]; then
+		printf 'note Kèm kernel 5.15.147 thử nghiệm với zRAM LZ4\n'
+	fi
 } > "$OUT_DIR/retronos-tg5050-update.txt"
 cp -f "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt"
 
