@@ -38,6 +38,7 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
   - **Êm ái (`quiet`)**: CPU `schedutil` giới hạn trần `1.032 / 1.200 GHz`, GPU `simple_ondemand` trần `400 MHz`.
   - **Cân bằng (`balanced`)**: tự động nâng xung khi chạy hệ máy nặng 3D (PS1, PSP, Dreamcast, N64, Saturn, NAOMI, Atomiswave, 3DO, NDS) và giữ mát/tiết kiệm pin cho các hệ máy nhẹ 2D.
   - **Hiệu năng cao (`performance` / gạt `FN`)**: CPU `performance` khóa tối đa `1.416 / 2.160 GHz`, GPU `performance` khóa `888 MHz`. Khi gạt `FN` ở chế độ Hiệu năng cao, xung chỉ khóa tối đa lúc đang chơi game; ở màn hình chính và menu máy về mức Quiet để không nóng và quạt không quay liên tục.
+- **PSP chạy Vulkan như ROM gốc**: PPSSPP mặc định vẽ bằng Vulkan của Mali-G57 (vẫn chọn OpenGL ES được trong Core Settings của từng game), và được build riêng cho Cortex-A55. Ở một cảnh nặng của God of War: Ghost of Sparta, Vulkan chạy 0.93x tốc độ thật, OpenGL ES chỉ 0.61x. Vulkan chỉ được nạp khi mở game PSP, và trình giả lập trả lại RAM khi thoát game.
 - **Hỗ trợ đa ngôn ngữ**: hỗ trợ nhiều ngôn ngữ giao diện ngay trong **MENU → Ngôn ngữ** với font Lexend hiển thị đầy đủ dấu.
 - **Hệ sinh thái game & giải trí hoàn chỉnh**:
   - 35+ core giả lập với autosave/resume, 6 slot lưu, shader CRT/LCD/Sharp-Shimmerless, RetroAchievements.
@@ -58,6 +59,7 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |
 | **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |
 | **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save |
+| **Đồ họa PSP** | Vulkan hoặc OpenGL ES | **Mặc định Vulkan**, chọn OpenGL ES theo từng game |
 
 ---
 

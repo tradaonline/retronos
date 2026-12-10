@@ -81,6 +81,7 @@ These additions and optimizations are implemented specifically for the **TrimUI 
   - **Quiet:** CPU `schedutil` capped at `1.032 / 1.200 GHz`, GPU `simple_ondemand` capped at `400 MHz`.
   - **Balanced (Smart):** automatically boosts to full clocks for 3D systems (PS1, PSP, Dreamcast, N64, Saturn, NAOMI, Atomiswave, 3DO, NDS) while keeping 2D consoles cool and efficient.
   - **Performance (or `FN` switch ON):** locks CPU (`1.416 / 2.160 GHz`) and Mali-G57 GPU (`888 MHz`). With `FN` in High Performance the lock applies while a game runs; the shelf and menus drop to Quiet clocks so the switch left on does not keep the fan spinning. When `FN` locks Performance or Mute, manual UI overrides explain why and stay synchronized.
+- **PSP on Vulkan, as on the stock firmware:** PPSSPP draws with the Mali-G57's Vulkan by default (OpenGL ES stays a choice in each game's Core Settings), built for the Cortex-A55. God of War: Ghost of Sparta runs a heavy scene at 0.93x on Vulkan against 0.61x on OpenGL ES. Nothing of Vulkan loads until a PSP game asks for it, and the emulator hands a game's memory back when it ends.
 - **Shared ALSA `dmix` audio & Bluetooth audio:** 48 kHz `dmix` mixing across UI sounds, `mp4d`, and emulators plus seamless speaker / 3.5 mm / Bluetooth switching (`bt-alsa`).
 - **Native Wi-Fi OTA updater (`zyperos-update`):** downloads SquashFS `p5` and optional `p4` updates directly on-device, verifies `hsqs`/`ext4` headers and SHA-256 checksums, stages atomically to `.dev/`, and flashes safely on reboot with orange LED feedback and logging to `BOOTP4.LOG`.
 
@@ -95,12 +96,13 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
 | **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |
 | **RomM** | None | **Built into the launcher:** browse, download, and save sync |
+| **PSP renderer** | Vulkan or OpenGL ES | **Vulkan by default**, OpenGL ES per game |
 
 ### TG5050 Hardware Support
 
 | Subsystem | Support Details |
 |---|---|
-| **SoC & GPU** | Allwinner A523/T527 (4× A55 `1.416 GHz` + 4× A55 `2.160 GHz`) + Mali-G57 MC1 (`888 MHz`, KMSDRM/GBM/EGL/GLES2) |
+| **SoC & GPU** | Allwinner A523/T527 (4× A55 `1.416 GHz` + 4× A55 `2.160 GHz`) + Mali-G57 MC1 (`888 MHz`, KMSDRM/GBM/EGL/GLES2, Vulkan 1.2 for PSP) |
 | **Display & Backlight** | 1280×720 IPS 60 Hz VSync; early brightness restore in `p4 /init`; screen lock via `MENU + L2` |
 | **Active Cooling Fan** | PWM `/sys/class/hwmon/hwmon0/pwm1` curve across `thermal_zone0..2` or manual levels `0..4` |
 | **Wi-Fi 6 & Bluetooth 5.4** | AIC8800 (`aic8800_bsp` / `aic8800_fdrv` / BlueSleep LPM) with rfkill & BT game audio |
