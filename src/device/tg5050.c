@@ -18,5 +18,6 @@
 #define RK_BATT_VOLT_FILE "/sys/class/power_supply/axp2202-battery/voltage_now"
 #define RK_CHARGER_ONLINE "/sys/class/power_supply/axp2202-usb/online"
 #define RK_JACK           1
+#define RK_WIFI_BUILTIN   1
 
 #include "pixel2.c"

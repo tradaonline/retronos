@@ -9,6 +9,7 @@
 #include "bt.h"
 #include "bt_screen.h"
 #include "db.h"
+#include "rumble.h"
 #include "wifi.h"
 #include "ds/panel.h"
 
@@ -159,11 +160,15 @@ static void stick_leds_apply(bool on)
 		write_sysfs("/sys/class/led_anim/effect_lr", "4\n");
 	} else {
 		/* effect_lr=0 only pauses animation without clearing latched WS2812
-		 * pixels; push static black (000000 ) for 1 cycle to turn them off. */
+		 * pixels; push static black (000000 ) for 1 cycle, then disable
+		 * effect_enable so gauge's frame_hex owns Side Lights cleanly. */
 		write_sysfs("/sys/class/led_anim/effect_rgb_hex_lr", "000000 \n");
 		write_sysfs("/sys/class/led_anim/effect_cycles_lr", "1\n");
 		write_sysfs("/sys/class/led_anim/effect_duration_lr", "100\n");
 		write_sysfs("/sys/class/led_anim/effect_lr", "4\n");
+		write_sysfs("/sys/class/led_anim/effect_enable", "0\n");
+		if (plat_side_light_parts())
+			plat_side_lights_set(plat_side_lights());
 	}
 }
 
@@ -326,9 +331,12 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 	bool wifi_on = false, bt_on = false, leds_on = false, vib_on = true, dirty = true;
 	bool hold_active = false;
 	Uint32 hold_start = 0, last_poll = 0;
+	rumble_level last_vib = RUMBLE_FULL;
 	int prev_sel = -1;
 	float k;
 
+	if (plat_has_rumble() && rumble_menu() != RUMBLE_OFF)
+		last_vib = rumble_menu();
 	lv = panel_open();
 	while (a->running) {
 		Uint32 now = plat_now_ms();
@@ -340,7 +348,9 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 
 			fan_label(fan_i, fan_sub, sizeof fan_sub);
 			leds_on = read_key_index("stick_leds",  ONOFF_KEYS, 2, 1) == 0;
-			vib_on  = read_key_index("rumble_mode", ONOFF_KEYS, 2, 0) == 0;
+			vib_on  = plat_has_rumble()
+			        ? (rumble_menu() != RUMBLE_OFF)
+			        : (read_key_index("rumble_mode", ONOFF_KEYS, 2, 0) == 0);
 			if (g_wifi_busy > 0) {
 				snprintf(wifi_sub, sizeof wifi_sub, "%s", T(S_QUICK_TURNING_ON));
 				wifi_on = true;
@@ -485,9 +495,24 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 				dirty = true;
 			} else if (sel == QO_VIB) {
 				uisound_play(DS_SOUND_ACCEPT);
-				vib_on = !vib_on;
-				write_key("rumble_mode", vib_on ? "on" : "off");
-				if (vib_on) vibrator_pulse();
+				if (plat_has_rumble()) {
+					rumble_level cur = rumble_menu();
+					if (cur != RUMBLE_OFF) {
+						last_vib = cur;
+						vib_on = false;
+						rumble_menu_set(RUMBLE_OFF);
+						write_key("rumble_mode", "off");
+					} else {
+						vib_on = true;
+						rumble_menu_set(last_vib != RUMBLE_OFF ? last_vib : RUMBLE_FULL);
+						write_key("rumble_mode", "on");
+						plat_rumble_buzz((float)rumble_level_pct(rumble_menu()) / 100.0f, RUMBLE_BUZZ_MS);
+					}
+				} else {
+					vib_on = !vib_on;
+					write_key("rumble_mode", vib_on ? "on" : "off");
+					if (vib_on) vibrator_pulse();
+				}
 				dirty = true;
 			}
 		}

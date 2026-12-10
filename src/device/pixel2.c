@@ -2600,6 +2600,62 @@ void plat_brightness_set(int level)
 	levels_save();
 }
 
+#if defined(RK_WIFI_BUILTIN) && RK_WIFI_BUILTIN
+/* Built-in Wi-Fi radio (e.g. TG5050 AIC8800): modules load lazily on Wi-Fi On
+ * and unload on Wi-Fi Off, so no wlan0 means the radio is off, not absent. */
+bool plat_has_wifi(void) { return true; }
+
+#define RK_WIFI_SCRIPT "/etc/init.d/wpa_supplicant"
+#define RK_RADIO_S     20
+static long g_radio_pid;
+static unsigned g_radio_t0;
+static int g_radio_on;
+
+static int radio_ended(int rc)
+{
+	g_radio_pid = 0;
+	if (rc != 0 || access("/sys/class/net/wlan0", F_OK) != 0) {
+		fprintf(stderr, "wifi: the radio did not come on for the hotspot (%d)\n", rc);
+		return g_radio_on = -1;
+	}
+	fprintf(stderr, "wifi: the radio on for the hotspot, no supplicant, in %u ms\n",
+	        plat_now_ms() - g_radio_t0);
+	return g_radio_on = 1;
+}
+
+int plat_wifi_radio_on(void)
+{
+	char *argv[] = { (char *)RK_WIFI_SCRIPT, (char *)"radio", NULL };
+	int rc = -1;
+
+	if (g_radio_on) return g_radio_on;
+	if (!g_radio_pid) {
+		g_radio_t0 = plat_now_ms();
+		g_radio_pid = spawn_child(argv);
+		if (g_radio_pid <= 0) return radio_ended(-1);
+		return 0;
+	}
+	if (spawn_ended(g_radio_pid, &rc)) return radio_ended(rc);
+	if (plat_now_ms() - g_radio_t0 < RK_RADIO_S * 1000u) return 0;
+	kill((pid_t)g_radio_pid, SIGKILL);
+	waitpid((pid_t)g_radio_pid, NULL, 0);
+	return radio_ended(-2);
+}
+
+void plat_wifi_radio_off(void)
+{
+	char *argv[] = { (char *)RK_WIFI_SCRIPT, (char *)"stop", NULL };
+
+	while (g_radio_pid > 0 && g_radio_on == 0) {
+		struct timespec nap = { 0, 20 * 1000000L };
+
+		if (plat_wifi_radio_on() != 0) break;
+		nanosleep(&nap, NULL);
+	}
+	g_radio_on = 0;
+	spawn_capture(argv, NULL, 0, RK_RADIO_S);
+}
+#else
 /* No radio on the board. Wi-Fi is a USB adapter, there while one is plugged
  * in: plastron loads its driver then (usbrole), and wlan0 is the sign. Asked
  * as menus are built, and one access() is all it costs. No Bluetooth. */
@@ -2608,6 +2664,7 @@ bool plat_has_wifi(void)      { return access("/sys/class/net/wlan0", F_OK) == 0
  * nothing to wait for */
 int  plat_wifi_radio_on(void)  { return plat_has_wifi() ? 1 : -1; }
 void plat_wifi_radio_off(void) { }
+#endif
 /* Bluetooth, the GPU's shaders, one speaker, brightness on FUNCTION with a
  * volume key (key_event), the side lights and Player 2: its profile's
  * (src/device/pixel2_profile.c). */
