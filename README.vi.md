@@ -85,6 +85,8 @@ make -C plastron tg5050-image    # đóng gói retronos-tg5050.img.xz + retronos
 - **OTA qua Wi-Fi trực tiếp trên máy**: bật Wi-Fi → **MENU → Cập nhật hệ thống** (mặc định kiểm tra manifest từ GitHub Releases `tradaonline/retronos`; hoặc trỏ sang URL riêng qua `.userdata/tg5050/update/source`).
 - **Đẩy nhanh qua Wi-Fi từ PC**: `make -C plastron tg5050-ota HOST=retronos.local`.
 
+Hướng dẫn vận hành đầy đủ (cài đặt, bố cục thẻ, OTA, SSH, phát hành): [docs/operations-tg5050.vi.md](docs/operations-tg5050.vi.md).
+
 ---
 
 ## Giấy phép (License)
