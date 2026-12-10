@@ -25,7 +25,7 @@
 # The source is PPSSPP's git tree at the release's commit with its
 # submodules, at the commits the tree records: git checks every object by its
 # hash, so the commit names all of it. The build itself reads nothing from
-# the network. Fourteen patches of ours, and mk/core-stamp.sh holds the core
+# the network. Fifteen patches of ours, and mk/core-stamp.sh holds the core
 # to them (each patch says why):
 #   mk/patches/ppsspp-serialize-size.patch  the emulation thread runs again
 #                                           after the core measures a state,
@@ -84,6 +84,11 @@
 #   mk/patches/ppsspp-gl3-fallback.patch    with them missing, an ES 3
 #                                           context is used as ES 2.0 (a fix
 #                                           of PPSSPP's own, backported)
+# and Vulkan's device on the TrimUI Smart Pro S's Mali-G57, which refused it:
+#   mk/patches/ppsspp-vk-device-features.patch
+#                                           the features go in the device's
+#                                           VkPhysicalDeviceFeatures2 alone,
+#                                           not in pEnabledFeatures as well
 #
 # In mk/cmake-cores.Dockerfile, Debian bullseye's g++ 10 and CMake.
 # SOURCE_DATE_EPOCH is the release's date: the libpng PPSSPP bundles writes
@@ -122,7 +127,7 @@ WORK=${1:-/tmp/zyperos-ppsspp}
 PIN=fa50bb1976065c4f8b1b47af227d367fe9771555   # hrydgard/ppsspp v1.20.4
 EPOCH=1778934711                               # v1.20.4's commit time
 SHA=8ae353e0c3f005077259b44d388a450834992edfe83f972fb1ac4b4e537cd089
-SHA_TG5050=06bf2e444cae82757428238ee20c516f12616df5941fb59878b095f803c836d3
+SHA_TG5050=765c8926391d46ecea468e1c89bd7cc0cb021d85db41873d9b9c673423e66faf
 DATA_SHA=28710ec72df453e824376c055b49d33197bb91bf4245c7c2fda6b59b287f4b30
 # What the libretro core builds from (OpenXR's SDK and miniupnp for their
 # headers alone: Common/VR and Core/Util/PortManager.h include them on every
@@ -136,11 +141,17 @@ command -v docker >/dev/null || { echo "need docker" >&2; exit 1; }
 command -v git    >/dev/null || { echo "need git" >&2; exit 1; }
 if [ $TG5050 = 1 ]; then
 	[ "$(uname -m)" = x86_64 ] || { echo "!! --tg5050 builds on an x86_64 host" >&2; exit 1; }
-	IMAGE=zyperos-cmake-cores-cross PLATFORM=linux/amd64 CPU=cortex-a55 SHA=$SHA_TG5050
+	# Vulkan's KMS surface on: in the libretro core it only names the
+	# surface Diatom hands over (Common/GPU/Vulkan/VulkanContext.cpp's
+	# WINDOWSYSTEM_DISPLAY under __LIBRETRO__ asks the frontend's
+	# vkCreateDisplayPlaneSurfaceKHR, libretro/libretro_vulkan.cpp), and
+	# without a platform the core makes no surface and its swapchain has none:
+	# Diatom's Vulkan frames (diatom/src/hw_vk.c)
+	IMAGE=zyperos-cmake-cores-cross PLATFORM=linux/amd64 CPU=cortex-a55 SHA=$SHA_TG5050 VKDISPLAY=ON
 	DEST=$ROOT/vendor/tg5050
 	docker build --platform $PLATFORM -q -f "$ROOT/mk/cmake-cores-cross.Dockerfile" -t $IMAGE "$ROOT/mk" >/dev/null
 else
-	IMAGE=zyperos-cmake-cores PLATFORM=linux/arm64 CPU=cortex-a35
+	IMAGE=zyperos-cmake-cores PLATFORM=linux/arm64 CPU=cortex-a35 VKDISPLAY=OFF
 	DEST=$ROOT/vendor
 	docker build --platform $PLATFORM -q -f "$ROOT/mk/cmake-cores.Dockerfile" -t $IMAGE "$ROOT/mk" >/dev/null
 fi
@@ -168,9 +179,10 @@ git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-frontend-frameskip.patch"
 git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-boot-unload.patch"
 git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-gl3-frontend-procs.patch"
 git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-gl3-fallback.patch"
+git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-vk-device-features.patch"
 
 docker run --rm --platform $PLATFORM -v "$SRC:/src" -e SOURCE_DATE_EPOCH="$EPOCH" \
-	-e CPU=$CPU $IMAGE bash -c '
+	-e CPU=$CPU -e VKDISPLAY=$VKDISPLAY $IMAGE bash -c '
 set -e
 FLAGS="-Ofast -fno-tree-slp-vectorize -mno-outline-atomics -mcpu=$CPU"
 CROSS=
@@ -185,7 +197,7 @@ mkdir -p /tmp/b && cd /tmp/b
 cmake /src $CROSS -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON -DFORCED_CPU=aarch64 \
 	-DCMAKE_C_FLAGS="$FLAGS" -DCMAKE_CXX_FLAGS="$FLAGS" \
 	-DUSING_GLES2=ON -DUSING_FBDEV=ON -DUSING_EGL=OFF \
-	-DVULKAN=OFF -DUSE_VULKAN_DISPLAY_KHR=OFF -DUSING_X11_VULKAN=OFF -DUSE_WAYLAND_WSI=OFF \
+	-DVULKAN=OFF -DUSE_VULKAN_DISPLAY_KHR=$VKDISPLAY -DUSING_X11_VULKAN=OFF -DUSE_WAYLAND_WSI=OFF \
 	-DUSE_FFMPEG=ON -DUSE_SYSTEM_FFMPEG=OFF -DBUILD_SHARED_LIBS=OFF \
 	-DANDROID=OFF -DWIN32=OFF -DAPPLE=OFF -DUSING_QT_UI=OFF -DUNITTEST=OFF \
 	-DSIMULATOR=OFF -DHEADLESS=OFF -DUSE_DISCORD=OFF -DUSE_MINIUPNPC=OFF \

@@ -1,0 +1,32 @@
+diff --git a/libretro/libretro_vulkan.cpp b/libretro/libretro_vulkan.cpp
+index 8fb6700030..4464b464b8 100644
+--- a/libretro/libretro_vulkan.cpp
++++ b/libretro/libretro_vulkan.cpp
+@@ -125,12 +125,22 @@ static VKAPI_ATTR VkResult VKAPI_CALL vkCreateDevice_libretro(VkPhysicalDevice p
+       next = (const VkBaseOutStructure *)next->pNext;
+    }
+ 
+-   if (newInfo.pEnabledFeatures) {
+-      placeholderEnabledFeatures = *newInfo.pEnabledFeatures;
+-   }
++   // ZyperOS: the features go in VkPhysicalDeviceFeatures2 where the chain
++   // has one, and pEnabledFeatures stays null then: Vulkan allows one or the
++   // other (VUID-VkDeviceCreateInfo-pNext-00373). PPSSPP chains
++   // VkPhysicalDeviceFeatures2 wherever the GPU has
++   // VK_KHR_get_physical_device_properties2, and with both set the
++   // Mali-G57's driver (TrimUI Smart Pro S) failed vkCreateDevice with
++   // VK_ERROR_INITIALIZATION_FAILED, so Vulkan never started; without
++   // pEnabledFeatures it made the device.
++   if (originalFeaturePointers.empty()) {
++      if (newInfo.pEnabledFeatures) {
++         placeholderEnabledFeatures = *newInfo.pEnabledFeatures;
++      }
+ 
+-   newInfo.pEnabledFeatures = &placeholderEnabledFeatures;
+-   originalFeaturePointers.try_emplace((VkPhysicalDeviceFeatures *)newInfo.pEnabledFeatures, *newInfo.pEnabledFeatures);
++      newInfo.pEnabledFeatures = &placeholderEnabledFeatures;
++      originalFeaturePointers.try_emplace((VkPhysicalDeviceFeatures *)newInfo.pEnabledFeatures, *newInfo.pEnabledFeatures);
++   }
+ 
+    for (const auto& pair : originalFeaturePointers) {
+       for (uint32_t i = 0; i < sizeof(VkPhysicalDeviceFeatures) / sizeof(VkBool32); i++) {
