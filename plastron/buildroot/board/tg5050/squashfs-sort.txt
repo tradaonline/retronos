@@ -12,7 +12,8 @@ etc/hostname 32760
 usr/sbin/tg5050-ui-start 32759
 usr/bin/splash 32758
 usr/share/splash/frames.bin 32757
-lib/modules/5.15.147/mali_kbase.ko 32756
+lib/modules/5.15.147-retronos/mali_kbase.ko 32756
+lib/modules/5.15.147-stock/mali_kbase.ko 32755
 usr/bin/trimui_inputd 32757
 usr/sbin/tg5050-fand 32756
 usr/lib/libmali.so.0.32.0 32755
