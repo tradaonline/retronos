@@ -451,6 +451,18 @@ static bool env_cb(unsigned cmd, void *data)
 	case MASK(RETRO_ENVIRONMENT_SET_HW_RENDER):
 		/* A core that draws with the GPU. See hw.c. */
 		return data && diatom_hw_request(data, g_caps);
+	case MASK(RETRO_ENVIRONMENT_SET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE):
+		/* A Vulkan core's way to make its own device (hw_vk.c). Taken on a
+		 * port with Vulkan alone: elsewhere the core has none to make */
+		return g_caps && g_caps->vulkan && diatom_hw_vk_negotiation(data);
+	case MASK(RETRO_ENVIRONMENT_GET_HW_RENDER_INTERFACE): {
+		/* The Vulkan core's half of its frames, once its context is up */
+		const void *iface = diatom_hw_vk_interface();
+
+		if (!iface || !data) return false;
+		*(const void **)data = iface;
+		return true;
+	}
 	case MASK(RETRO_ENVIRONMENT_GET_PERF_INTERFACE): {
 		struct retro_perf_callback *p = data;
 

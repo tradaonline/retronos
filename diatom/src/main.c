@@ -2704,7 +2704,7 @@ static void present_frame(bool fresh)
 	bool cur = g_dual && sty_on() && g_frame && g_frame_w > 0;
 
 	if (diatom_hw_active()) {
-		if (fresh) diatom_port_present_gpu(g_frame_w, g_frame_h, g_dst, g_filter);
+		if (fresh) diatom_hw_present(g_frame_w, g_frame_h, g_dst, g_filter);
 		return;
 	}
 	if (cur) sty_stamp(g_frame, g_frame_pitch, bpp, g_frame_w, g_frame_h);

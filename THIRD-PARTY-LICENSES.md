@@ -34,6 +34,10 @@ Diatom and for plastron, the Linux system under ZyperOS, and ZyperOS's own
   RetroArch team's notice, and so is the part of RetroAchievements' rcheevos
   it carries. The LZ4 it packs save states with is Yann Collet's, under the
   BSD 2-Clause License, its notice in Diatom's own (`Licenses/Diatom.md`).
+  For Vulkan cores it carries libretro's `libretro_vulkan.h` (MIT, the
+  RetroArch team's) and the Khronos Group's Vulkan headers (Apache-2.0 OR
+  MIT, and Apache-2.0 for `vk_icd.h` and `vk_video/`); it links no Vulkan
+  library.
 - ZyperOS starts it as a process of its own and talks to it through a Unix
   socket. The launcher does not link to it.
 - **The Shader rows' shaders**, ported to OpenGL ES 3.0 in

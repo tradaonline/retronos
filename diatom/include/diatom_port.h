@@ -94,6 +94,7 @@ typedef struct {
 	int  audio_buffer_frames;   /* capacity; DRC needs this, not just queued */
 	bool present_blocks;        /* does present() wait for vblank? */
 	bool gpu;                   /* can draw a core's GPU frames (diatom_port_gpu_begin) */
+	bool vulkan;                /* and a Vulkan core's (diatom_port_vk_get_instance_proc_addr) */
 	bool rumble;                /* has a motor diatom_port_rumble can run */
 	/* The panel's refresh rate from its mode, Hz; 0 where the port does not
 	 * know it. A core within 1% of it runs at it, one frame a refresh (the
@@ -308,6 +309,22 @@ void *diatom_port_gpu_proc(const char *name);
  * way up (bottom row first) unless the spec said top_down. Shown like a
  * present's, into `dst`. */
 void  diatom_port_present_gpu(int w, int h, diatom_rect dst, diatom_filter filter);
+/* Vulkan frames: a core that draws with Vulkan, on a port whose caps say
+ * vulkan. The Vulkan is the host's (src/hw_vk.c), on the driver this hands
+ * out as its vkGetInstanceProcAddr (NULL: none here), asked at each Vulkan
+ * game's start, before any Vulkan call. The frames still go
+ * through the GPU frames above: begin makes the slots, target picks this
+ * frame's (gpu_slot names it), and gpu_buffer gives each slot's storage as a
+ * linear dma-buf (the format a DRM fourcc, at the slots' size; its offset and
+ * pitch out; -1 for none), which the host imports and copies the core's
+ * frames into, on the host thread; the caller closes the fd.
+ * present_gpu_fenced presents the slot as present_gpu does, with the copy's
+ * end as a sync file, which it takes. */
+void *diatom_port_vk_get_instance_proc_addr(void);
+int   diatom_port_gpu_slot(void);
+int   diatom_port_gpu_buffer(int slot, uint32_t fourcc, uint32_t *offset, uint32_t *pitch);
+void  diatom_port_present_gpu_fenced(int w, int h, diatom_rect dst, diatom_filter filter,
+                                     int sync_fd);
 /* The last frame presented, read back as XRGB8888, top row first, w * 4 bytes
  * a row, for the host's previews and shots. False with no GPU frame yet. */
 bool  diatom_port_gpu_read(void *xrgb, int *w, int *h, size_t cap);

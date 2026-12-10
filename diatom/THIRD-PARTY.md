@@ -18,6 +18,27 @@ interface between them carries no copyleft.
 
 Full text is at the top of the file.
 
+## `src/libretro_vulkan.h`
+
+libretro's Vulkan API header, for cores that draw with Vulkan
+(`src/hw_vk.c`), from libretro-common as PPSSPP v1.20.4 carries it.
+
+- **Copyright (C) 2010-2020 The RetroArch team**
+- **MIT-style permissive license**, the same as `src/libretro.h`'s; full text
+  is at the top of the file.
+
+## `vendor/vulkan/`
+
+The Khronos Group's Vulkan API headers, for the same Vulkan frames. Diatom
+links no Vulkan library; the headers are all the build reads.
+
+- **Copyright 2015-2025 The Khronos Group Inc.** (and Valve Corporation and
+  LunarG, Inc. for `vk_icd.h`)
+- **Apache-2.0 OR MIT** (`vulkan.h`, `vulkan_core.h`, `vk_platform.h`) and
+  **Apache-2.0** (`vk_icd.h`, `vk_video/`), as each file's header says.
+- From https://github.com/KhronosGroup/Vulkan-Headers as PPSSPP v1.20.4
+  carries them (VK_HEADER_VERSION 321); `vendor/vulkan/README.md` lists them.
+
 ## `vendor/rcheevos/`
 
 RetroAchievements' implementation of their achievement condition language,

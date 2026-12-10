@@ -12,5 +12,10 @@
 #define RK_AUTO_GAIN_SCALE 1
 #define RK_TG5050_POWER    1
 #define RK_FB_FORMAT     DRM_FORMAT_XRGB8888
+/* The Mali-G57's driver has Vulkan 1.2 (an installable client driver: the
+ * same libmali as its EGL and GLES), with dma-buf import and sync files,
+ * which Diatom's Vulkan frames need (src/hw_vk.c). Checked on the device
+ * 2026-12-10. */
+#define RK_VULKAN_ICD    "libmali.so.1"
 
 #include "pixel2.c"

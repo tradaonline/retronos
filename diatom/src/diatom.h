@@ -248,6 +248,14 @@ void diatom_hw_load_begin(void);
 bool diatom_hw_start(diatom_core *c);
 void diatom_hw_unload(void);
 bool diatom_hw_active(void);
+void diatom_hw_present(int w, int h, diatom_rect dst, diatom_filter filter);
+/* hw_vk.c, a core's Vulkan: env.c's SET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE
+ * and GET_HW_RENDER_INTERFACE, hw.c's start, frame and end */
+bool        diatom_hw_vk_negotiation(const void *iface);
+const void *diatom_hw_vk_interface(void);
+bool        diatom_hw_vk_start(int w, int h);
+void        diatom_hw_vk_present(int w, int h, diatom_rect dst, diatom_filter filter);
+void        diatom_hw_vk_end(void);
 /* main.c, for env.c: whether frames are being run faster than they are
  * shown; and whether a core's own sound thread may be held for the speaker
  * (false while the core ends its threads, RetroArch's clear-waits). */

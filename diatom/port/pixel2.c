@@ -77,6 +77,7 @@
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <GLES3/gl3.h>
+#include <GLES2/gl2ext.h>
 #include <drm_fourcc.h>
 #include <gbm.h>
 #include <xf86drm.h>
@@ -1090,6 +1091,8 @@ static void gl_stop(void)
 #define PRESENT_SWAP()   eglSwapBuffers(g_egl_display, g_egl_surface)
 #define PORT_FN(n)       diatom_port_##n
 
+/* GPU slots as GBM buffers, for Vulkan frames (gles_gpu.h) */
+#define GLES_GPU_GBM 1
 #include "gles_present.h"
 
 /* ---------- underruns, one line a burst -------------------------------------- */
@@ -1955,6 +1958,49 @@ static bool kms_find(void)
 	return g_crtc_id != 0;
 }
 
+/* Vulkan, for a core that draws with it (src/hw_vk.c): the driver's own
+ * vkGetInstanceProcAddr, with no loader between. A port names its driver
+ * (RK_VULKAN_ICD), whose Vulkan is an installable client driver's: the
+ * loader's handshake first (the Vulkan loader-ICD interface, version 5 at
+ * most), then its vk_icdGetInstanceProcAddr gives every call. Opened at the
+ * first Vulkan game, not at start: a Diatom that never runs one holds none of
+ * it. NULL on a port with none. */
+void *diatom_port_vk_get_instance_proc_addr(void)
+{
+#ifdef RK_VULKAN_ICD
+	static void *gipa;
+	typedef int32_t (*negotiate_fn)(uint32_t *);
+	void *h;
+	negotiate_fn negotiate;
+	uint32_t version = 5;
+
+	/* The display first: the driver's Vulkan opens /dev/dri/card0 for its
+	 * own (VK_KHR_display), and an open while nobody holds master makes that
+	 * open master (as Diatom's own at start, diatom_port_init), after which
+	 * Diatom's take_display failed with EBUSY at every frame and the game ran
+	 * with nothing on the panel. The launcher has given the display up by
+	 * the time a game loads, so it is Diatom's now, as at the first frame. */
+	if (!take_display()) return NULL;
+	if (gipa) return gipa;
+	if (!(h = dlopen(RK_VULKAN_ICD, RTLD_NOW | RTLD_LOCAL))) {
+		port_logf(DIATOM_LOG_ERROR, RK_PORT ": no Vulkan driver (%s)", dlerror());
+		return NULL;
+	}
+	negotiate = (negotiate_fn)dlsym(h, "vk_icdNegotiateLoaderICDInterfaceVersion");
+	gipa = dlsym(h, "vk_icdGetInstanceProcAddr");
+	if (!negotiate || !gipa || negotiate(&version) != 0) {
+		port_logf(DIATOM_LOG_ERROR, RK_PORT ": %s is no Vulkan driver Diatom can use", RK_VULKAN_ICD);
+		gipa = NULL;
+		return NULL;
+	}
+	port_logf(DIATOM_LOG_INFO, RK_PORT ": Vulkan from %s, its interface version %u",
+	          RK_VULKAN_ICD, version);
+	return gipa;
+#else
+	return NULL;
+#endif
+}
+
 bool diatom_port_init(diatom_port_caps *out)
 {
 	g_input_debug   = getenv("DIATOM_INPUT_DEBUG") != NULL;
@@ -2029,6 +2075,9 @@ bool diatom_port_init(diatom_port_caps *out)
 	out->audio_buffer_frames = AUDIO_BUFFER_FRAMES;   /* open or not yet */
 	out->present_blocks      = false;
 	out->gpu                 = true;
+#ifdef RK_VULKAN_ICD
+	out->vulkan              = true;
+#endif
 	/* The mode's own rate: 25 MHz over 570 x 730 on the Pixel 2, 60.08 Hz */
 	out->refresh_hz          = g_mode.htotal && g_mode.vtotal
 	                         ? g_mode.clock * 1000.0 / ((double)g_mode.htotal * g_mode.vtotal) : 0;

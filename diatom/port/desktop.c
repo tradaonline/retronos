@@ -1120,3 +1120,10 @@ void      diatom_port_present_gpu(int w, int h, diatom_rect dst, diatom_filter f
 { (void)w; (void)h; (void)dst; (void)filter; }
 bool      diatom_port_gpu_read(void *xrgb, int *w, int *h, size_t cap)
 { (void)xrgb; (void)w; (void)h; (void)cap; return false; }
+void     *diatom_port_vk_get_instance_proc_addr(void) { return NULL; }
+int       diatom_port_gpu_slot(void) { return -1; }
+int       diatom_port_gpu_buffer(int slot, uint32_t fourcc, uint32_t *offset, uint32_t *pitch)
+{ (void)slot; (void)fourcc; (void)offset; (void)pitch; return -1; }
+void      diatom_port_present_gpu_fenced(int w, int h, diatom_rect dst, diatom_filter filter,
+                                         int sync_fd)
+{ (void)w; (void)h; (void)dst; (void)filter; if (sync_fd >= 0) close(sync_fd); }

@@ -2319,6 +2319,14 @@ void *diatom_port_gpu_proc(const char *name)
 	return egl ? dlsym(egl, name) : NULL;
 }
 
+/* No Vulkan on the Brick's PowerVR GE8300 driver */
+void *diatom_port_vk_get_instance_proc_addr(void) { return NULL; }
+int diatom_port_gpu_buffer(int slot, uint32_t fourcc, uint32_t *offset, uint32_t *pitch)
+{
+	(void)slot; (void)fourcc; (void)offset; (void)pitch;
+	return -1;
+}
+
 /* Whether the last frame on the panel was the GPU's: a shader's frame, or a
  * GPU core's (present_gpu, counted in g_gpu_seq), since the CPU's last */
 static unsigned g_gpu_seq_seen;

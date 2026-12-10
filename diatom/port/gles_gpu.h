@@ -196,20 +196,46 @@ void *diatom_port_gpu_proc(const char *name)
 	return (void *)eglGetProcAddress(name);
 }
 
-void diatom_port_present_gpu(int w, int h, diatom_rect dst, diatom_filter filter)
+/* present_gpu's and present_gpu_fenced's: sync_fd < 0, the core drew on
+ * this thread's OpenGL ES context, and its end is fenced here; else the frame
+ * was put in the slot by another API (Vulkan: src/hw_vk.c), and sync_fd is
+ * its end, a sync file this takes */
+static void present_gpu_slot(int w, int h, diatom_rect dst, diatom_filter filter, int sync_fd)
 {
 	mailbox_frame *f;
-	EGLSyncKHR fence, throttle;
+	EGLSyncKHR fence, throttle = EGL_NO_SYNC_KHR;
 	int i;
 
-	if (g_gpu_ctx == EGL_NO_CONTEXT || w <= 0 || h <= 0 || !g_thread_running) return;
+	if (g_gpu_ctx == EGL_NO_CONTEXT || w <= 0 || h <= 0 || !g_thread_running) {
+		if (sync_fd >= 0) close(sync_fd);
+		return;
+	}
 	pthread_mutex_lock(&g_mx);
 	i = g_gpu_drawing;
 	pthread_mutex_unlock(&g_mx);
-	if (i < 0) return;              /* nothing drawn since the last one */
+	if (i < 0) {                    /* nothing drawn since the last one */
+		if (sync_fd >= 0) close(sync_fd);
+		return;
+	}
 	if (w > g_gpu_w) w = g_gpu_w;
 	if (h > g_gpu_h) h = g_gpu_h;
 
+	if (sync_fd >= 0) {
+		/* The other API's end of the frame as an EGL fence, which the
+		 * thread waits for on the GPU as it does for a core's own
+		 * (gpu_frame_ready). EGL owns the file from here, made or not. */
+		const EGLint attr[] = { EGL_SYNC_NATIVE_FENCE_FD_ANDROID, sync_fd, EGL_NONE };
+
+		fence = p_create_sync(g_egl_display, EGL_SYNC_NATIVE_FENCE_ANDROID, attr);
+		if (fence == EGL_NO_SYNC_KHR) {
+			port_logf(DIATOM_LOG_ERROR, PORT_NAME ": the frame's sync file is no EGL fence (0x%x)",
+			          eglGetError());
+			close(sync_fd);
+			return;
+		}
+		/* The throttle is the other API's (it waits for its own last frame) */
+		goto queued;
+	}
 	/* Into the core's command stream after its drawing, and flushed: the
 	 * thread's wait flushes only its own context. */
 	fence = p_create_sync(g_egl_display, EGL_SYNC_FENCE_KHR, NULL);
@@ -243,6 +269,7 @@ void diatom_port_present_gpu(int w, int h, diatom_rect dst, diatom_filter filter
 	}
 	g_gpu_throttle = throttle;
 
+queued:
 	{
 		static int lw = -1, lh = -1;
 
@@ -282,6 +309,115 @@ void diatom_port_present_gpu(int w, int h, diatom_rect dst, diatom_filter filter
 	pthread_cond_signal(&g_cv);
 	pthread_mutex_unlock(&g_mx);
 }
+
+void diatom_port_present_gpu(int w, int h, diatom_rect dst, diatom_filter filter)
+{
+	present_gpu_slot(w, h, dst, filter, -1);
+}
+
+void diatom_port_present_gpu_fenced(int w, int h, diatom_rect dst, diatom_filter filter, int sync_fd)
+{
+	present_gpu_slot(w, h, dst, filter, sync_fd);
+}
+
+int diatom_port_gpu_slot(void)
+{
+	int i;
+
+	pthread_mutex_lock(&g_mx);
+	i = g_gpu_drawing;
+	pthread_mutex_unlock(&g_mx);
+	return i;
+}
+
+#ifdef GLES_GPU_GBM
+/* A slot's texture made the image in a dma-buf another API draws into
+ * (EGL_EXT_image_dma_buf_import): the texture's storage is the buffer's from
+ * here, until gpu_end deletes the texture. The EGL image goes at once, as the
+ * texture keeps the buffer. On the core's context, current on this thread. */
+static bool gpu_import(int slot, int fd, uint32_t fourcc, int w, int h,
+                       uint32_t offset, uint32_t pitch)
+{
+	static PFNEGLCREATEIMAGEKHRPROC create_image;
+	static PFNEGLDESTROYIMAGEKHRPROC destroy_image;
+	static PFNGLEGLIMAGETARGETTEXTURE2DOESPROC target_texture;
+	const EGLint attr[] = {
+		EGL_WIDTH, w, EGL_HEIGHT, h, EGL_LINUX_DRM_FOURCC_EXT, (EGLint)fourcc,
+		EGL_DMA_BUF_PLANE0_FD_EXT, fd, EGL_DMA_BUF_PLANE0_OFFSET_EXT, (EGLint)offset,
+		EGL_DMA_BUF_PLANE0_PITCH_EXT, (EGLint)pitch, EGL_NONE
+	};
+	EGLImageKHR img;
+	GLenum err;
+
+	if (g_gpu_ctx == EGL_NO_CONTEXT || slot < 0 || slot >= MAILBOX_FRAMES ||
+	    w != g_gpu_w || h != g_gpu_h)
+		return false;
+	if (!create_image) {
+		create_image   = (PFNEGLCREATEIMAGEKHRPROC)eglGetProcAddress("eglCreateImageKHR");
+		destroy_image  = (PFNEGLDESTROYIMAGEKHRPROC)eglGetProcAddress("eglDestroyImageKHR");
+		target_texture = (PFNGLEGLIMAGETARGETTEXTURE2DOESPROC)eglGetProcAddress("glEGLImageTargetTexture2DOES");
+	}
+	if (!create_image || !destroy_image || !target_texture) {
+		diatom_port_log(DIATOM_LOG_ERROR, PORT_NAME ": no EGL images from dma-bufs here");
+		return false;
+	}
+	img = create_image(g_egl_display, EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, NULL, attr);
+	if (img == EGL_NO_IMAGE_KHR) {
+		port_logf(DIATOM_LOG_ERROR, PORT_NAME ": slot %d's dma-buf is no EGL image (0x%x)",
+		          slot, eglGetError());
+		return false;
+	}
+	glBindTexture(GL_TEXTURE_2D, g_gpu_tex[slot]);
+	target_texture(GL_TEXTURE_2D, (GLeglImageOES)img);
+	err = glGetError();
+	glBindTexture(GL_TEXTURE_2D, 0);
+	destroy_image(g_egl_display, img);
+	if (err != GL_NO_ERROR) {
+		port_logf(DIATOM_LOG_ERROR, PORT_NAME ": slot %d's texture took no EGL image (0x%x)",
+		          slot, err);
+		return false;
+	}
+	/* The framebuffer held the slot's old storage */
+	if (g_gpu_attached == slot) g_gpu_attached = -1;
+	return true;
+}
+
+/* A slot's buffer for another API to draw into: a linear GBM buffer object
+ * of the slot's size, which the slot's texture is made the image of
+ * (gpu_import), handed out as a dma-buf for the caller to import (and to
+ * close). The buffer object goes at once: the texture's image and the
+ * caller's import each hold the dma-buf. The Mali-G57's Vulkan exports no
+ * dma-buf of its own memory (vkGetMemoryFdKHR gives fd -1 for every type,
+ * checked on the device 2026-12-10) but imports one, as its Wayland and X11
+ * presentation do. -1 where there is none. */
+int diatom_port_gpu_buffer(int slot, uint32_t fourcc, uint32_t *offset, uint32_t *pitch)
+{
+	struct gbm_bo *bo;
+	int fd;
+
+	if (g_gpu_ctx == EGL_NO_CONTEXT || slot < 0 || slot >= MAILBOX_FRAMES) return -1;
+	bo = gbm_bo_create(g_gbm, (uint32_t)g_gpu_w, (uint32_t)g_gpu_h, fourcc,
+	                   GBM_BO_USE_RENDERING | GBM_BO_USE_LINEAR);
+	if (!bo) {
+		port_logf(DIATOM_LOG_ERROR, PORT_NAME ": no %dx%d buffer for slot %d (%s)",
+		          g_gpu_w, g_gpu_h, slot, strerror(errno));
+		return -1;
+	}
+	fd = gbm_bo_get_fd(bo);
+	*offset = gbm_bo_get_offset(bo, 0);
+	*pitch = gbm_bo_get_stride(bo);
+	gbm_bo_destroy(bo);
+	if (fd < 0) {
+		port_logf(DIATOM_LOG_ERROR, PORT_NAME ": slot %d's buffer gave no dma-buf", slot);
+		return -1;
+	}
+	if (!gpu_import(slot, fd, fourcc, g_gpu_w, g_gpu_h, *offset, *pitch)) {
+		close(fd);
+		return -1;
+	}
+	return fd;
+}
+#endif
 
 bool diatom_port_gpu_read(void *xrgb, int *w, int *h, size_t cap)
 {
