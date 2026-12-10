@@ -11,6 +11,9 @@
  */
 #include <dlfcn.h>
 #include <errno.h>
+#ifdef __linux__
+#include <sys/prctl.h>
+#endif
 #include <pthread.h>
 #include <time.h>
 #include <stdio.h>
@@ -581,9 +584,34 @@ bool diatom_core_start(diatom_core *c, const char *rom_path)
 
 	if (!c->initialized) {
 		double t0 = dbg_now_ms();
+#ifdef __linux__
+		/* The thread is Diatom's, and so is its name. PPSSPP's retro_init
+		 * names the thread that calls it "Main" (libretro/libretro.cpp,
+		 * SetCurrentThreadName), and this thread is the process's first, so
+		 * /proc/PID/comm said Main for the rest of Diatom's life: the start
+		 * scripts (diatom_running) and the launcher (resident.c), which know
+		 * a resident Diatom by that name, took it for gone after any PSP game
+		 * and started another beside it, each holding its cores' memory
+		 * (three on a TG5050, 2026-12-10). */
+		char name[16] = "";
+
+		prctl(PR_GET_NAME, name, 0, 0, 0);
+#endif
 
 		c->init();
 		c->initialized = true;
+#ifdef __linux__
+		{
+			char now[16] = "";
+
+			prctl(PR_GET_NAME, now, 0, 0, 0);
+			if (name[0] && strcmp(now, name)) {
+				prctl(PR_SET_NAME, name, 0, 0, 0);
+				fprintf(stderr, "diatom: %s named this thread %s; named %s again\n",
+				        dbg_base(c->path), now, name);
+			}
+		}
+#endif
 		fprintf(stderr, "diatom: retro_init %-25s %6.1f ms\n",
 		        dbg_base(c->path), dbg_now_ms() - t0);
 	}
