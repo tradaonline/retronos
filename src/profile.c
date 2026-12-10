@@ -69,6 +69,7 @@ bool plat_gpu_frames(void)           { return active->gpu_frames; }
 bool plat_speaker_mono(void)         { return active->speaker_mono; }
 int plat_boost_vol_cells(void)       { return active->boost_vol_cells; }
 bool plat_has_mute_switch(void)      { return active->mute_switch; }
+bool plat_has_fn_switch(void)        { return active->fn_switch; }
 bool plat_has_rumble(void)           { return active->rumble; }
 bool plat_brightness_on_volume(void) { return active->chords.bright == DEV_BRIGHT_MENU_VOL; }
 bool plat_battery_lights(void)       { return active->chords.battery_chord; }

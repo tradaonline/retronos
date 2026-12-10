@@ -243,7 +243,9 @@ struct dm_ctl_elem_value {
 #define DM_CTL_ELEM_READ   _IOWR('U', 0x12, struct dm_ctl_elem_value)
 #define DM_CTL_ELEM_WRITE  _IOWR('U', 0x13, struct dm_ctl_elem_value)
 
+#ifndef GAIN_CTL
 #define GAIN_CTL     "Master Playback Volume"
+#endif
 #define GAIN_LEVELS  20         /* what the USER moves in: 20 steps of 5% */
 
 /* The windows the twenty levels spread over, as ATTENUATION from the
@@ -298,7 +300,9 @@ static int  g_level = -1;           /* the position last read or written; -1 non
  * display's gamma table takes the light to 9/17 and 13/17 of it
  * (port/panelgamma.h; display_gamma sets it). The rungs are equal ratios from
  * 9 to 255, since brightness is perceived in ratios (spike 2026-08-26). */
+#ifndef BACKLIGHT
 #define BACKLIGHT "/sys/class/backlight/backlight/brightness"
+#endif
 static const unsigned char bright_ladder[] = {
 	9, 13, 17, 23, 31, 42, 57, 77, 103, 140, 189, 255
 };
@@ -457,12 +461,52 @@ static int ctl_io(const char *name, long *val, int write)
 
 static int gain_io(long *val, int write) { return ctl_io(GAIN_CTL, val, write); }
 
+#ifdef RK_AUTO_GAIN_SCALE
+struct dm_ctl_elem_info {
+	struct dm_ctl_elem_id id;
+	int type;
+	unsigned int access;
+	unsigned int count;
+	int owner;
+	union {
+		struct { long min, max, step; } integer;
+		unsigned char reserved[128];
+	} value;
+	unsigned char reserved[64];
+};
+#define DM_CTL_ELEM_INFO _IOWR('U', 0x11, struct dm_ctl_elem_info)
+
+static long dm_auto_gain_raw(int level)
+{
+	static long cmin = -1, cmax = -1;
+	struct dm_ctl_elem_info info;
+
+	if (cmax < 0 && g_mixer_fd >= 0) {
+		memset(&info, 0, sizeof info);
+		info.id.iface = 2;
+		snprintf((char *)info.id.name, sizeof info.id.name, "%s", GAIN_CTL);
+		if (ioctl(g_mixer_fd, DM_CTL_ELEM_INFO, &info) == 0 && info.value.integer.max > info.value.integer.min) {
+			cmin = info.value.integer.min;
+			cmax = info.value.integer.max;
+		}
+	}
+	if (level <= 0) return cmin >= 0 ? cmin : 0;
+	if (cmax > cmin)
+		return cmin + ((cmax - cmin) * (long)(50 + level * 5 / 2)) / 100;
+	return (long)(level * 8);
+}
+#endif
+
 static int g_jack_was = -1;         /* jack state at the last write; -1 = never */
 
 static void gain_apply(void)
 {
 	bool cut = g_level <= 0 || g_muted;
+#ifdef RK_AUTO_GAIN_SCALE
+	long v   = dm_auto_gain_raw(cut ? 0 : g_level);
+#else
 	long v   = cut ? 0 : level_to_raw(g_level);
+#endif
 	long usb = cut ? 0 : USB_RAW_MAX - ladder_window_raw(g_level, GAIN_LEVELS,
 	                                                     USB_ATT_TOP, USB_ATT_BOTTOM);
 
@@ -621,7 +665,10 @@ static void backlight_write(int raw)
  * XRGB8888, the same bytes with the alpha byte ignored, on a display whose
  * primary plane takes no ARGB8888 - QEMU's virtio-gpu, where plastron's
  * qemu_defconfig stands in for the Pixel 2 (show_frame finds out). */
-static uint32_t g_fb_format = DRM_FORMAT_ARGB8888;
+#ifndef RK_FB_FORMAT
+#define RK_FB_FORMAT DRM_FORMAT_ARGB8888
+#endif
+static uint32_t g_fb_format = RK_FB_FORMAT;
 
 /* A GBM buffer's framebuffer, and the format it was made in */
 struct bo_fb_info {
@@ -1448,8 +1495,22 @@ void diatom_port_input_poll(void)
 				continue;
 			}
 			if (ev[i].type == EV_ABS) {
-				for (k = 0; g_sticks > 0 && k < 4; k++)
-					if (ev[i].code == stick_codes[k]) stick_seen((int)k, ev[i].value);
+				if (ev[i].code == ABS_HAT0X) {
+					uint32_t prev = g_buttons;
+					g_buttons &= ~(DIATOM_BIT(DIATOM_BTN_LEFT) | DIATOM_BIT(DIATOM_BTN_RIGHT));
+					if (ev[i].value < 0) g_buttons |= DIATOM_BIT(DIATOM_BTN_LEFT);
+					else if (ev[i].value > 0) g_buttons |= DIATOM_BIT(DIATOM_BTN_RIGHT);
+					g_pressed |= g_buttons & ~prev;
+				} else if (ev[i].code == ABS_HAT0Y) {
+					uint32_t prev = g_buttons;
+					g_buttons &= ~(DIATOM_BIT(DIATOM_BTN_UP) | DIATOM_BIT(DIATOM_BTN_DOWN));
+					if (ev[i].value < 0) g_buttons |= DIATOM_BIT(DIATOM_BTN_UP);
+					else if (ev[i].value > 0) g_buttons |= DIATOM_BIT(DIATOM_BTN_DOWN);
+					g_pressed |= g_buttons & ~prev;
+				} else {
+					for (k = 0; g_sticks > 0 && k < 4; k++)
+						if (ev[i].code == stick_codes[k]) stick_seen((int)k, ev[i].value);
+				}
 				continue;
 			}
 			if (ev[i].type != EV_KEY || ev[i].value == 2) continue;

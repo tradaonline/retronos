@@ -70,6 +70,8 @@ int sys_menu_zyperos_rows(const sys_ui *u, pm_row *out)
 		if (u->no_rumble && r == PM_RUMBLE) continue;
 		/* Sticks where the driver can scale them */
 		if (u->no_sticks && r == PM_STICKS) continue;
+		/* Configurable FN toggle switch (hidden on devices without one) */
+		if (!u->has_fn_switch && r == PM_FN_SWITCH) continue;
 		out[n++] = (pm_row)r;
 	}
 	return n;
@@ -91,7 +93,7 @@ pm_tab sys_menu_tab_of(pm_row r)
 	case PM_DEVELOPER:
 		return PT_CONNECTIONS;
 	case PM_CLOCK: case PM_HOURS: case PM_LANGUAGE: case PM_HOTKEYS: case PM_STICKS:
-	case PM_POWER: case PM_SLEEP:
+	case PM_FN_SWITCH: case PM_POWER: case PM_SLEEP:
 	case PM_CHARGE: case PM_LIGHTS: case PM_STORAGE: case PM_UPDATE: case PM_CHANNEL:
 		return PT_SYSTEM;
 	case PM_ABOUT: case PM_CONTROLS: case PM_TOUR:
@@ -324,6 +326,7 @@ static const unsigned char PM_SOUND[PM_ROWS] = {
 	[PM_SOUNDS]     = MENU_SND_OWN,
 	[PM_SLEEP]      = MENU_SND_NO_A,
 	[PM_POWER]      = MENU_SND_RING,
+	[PM_FN_SWITCH]  = MENU_SND_RING,
 	[PM_CHARGE]     = MENU_SND_RING,
 	[PM_SAVER]      = MENU_SND_NO_A,
 	[PM_APPEARANCE] = MENU_SND_RING,
@@ -715,6 +718,7 @@ int sys_menu_build(const sys_ui *u, menu_row *out, menu_bufs *b,
 	/* The sticks' calibration, the Controls tab's row (src/stickcal_screen.h):
 	 * A opens it */
 	full[PM_STICKS]       = (menu_row){ T(S_STICKS_ROW), u->sticks ? u->sticks : T(S_CONTROLS_DEFAULT), true };
+	full[PM_FN_SWITCH]    = (menu_row){ "FN Switch", u->fn_switch ? u->fn_switch : "Mute", true };
 	/* Press or Hold: what turns the handheld off (src/powerhold.h) */
 	full[PM_POWER]        = (menu_row){ T(S_SYSMENU_POWER_BUTTON),
 	                                   u->power_hold ? T(S_SYSMENU_POWER_HOLD)

@@ -9189,6 +9189,7 @@ int main(int argc, char *argv[])
 		 * Both handles its own, because there MENU and B mean two different
 		 * menus and the screen cannot say which. */
 		if (a.in.pressed[IN_MENU]) { zyperos_menu(&a); continue; }
+		if (a.in.pressed[IN_HOME]) { quick_overlay(&a); continue; }
 		/* L2/R2, the menu music's tracks, on either screen */
 		song_keys(&a);
 		if (a.screen == SCREEN_SYSTEMS) update_systems(&a);

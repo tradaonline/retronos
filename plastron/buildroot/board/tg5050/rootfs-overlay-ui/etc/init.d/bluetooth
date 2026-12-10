@@ -1,0 +1,101 @@
+#!/bin/sh
+# Retronos TG5050 Bluetooth control script (AIC8800 over ttyAS1 + BlueZ + bluealsa).
+# Follows ZyperOS's /etc/init.d/bluetooth contract (src/bt.c).
+RUN=/var/run
+STATE=/tmp/bt-state
+BACKUP=/mnt/SDCARD/.userdata/tg5050/bt-state.tar
+
+running() {
+	p=$(cat "$1" 2>/dev/null)
+	[ -n "$p" ] && [ -d "/proc/$p" ]
+}
+
+daemon() {
+	n=$1
+	shift
+	running "$RUN/$n.pid" && return 0
+	"$@" >/dev/null 2>&1 &
+	echo $! > "$RUN/$n.pid"
+}
+
+stopd() {
+	p=$(cat "$RUN/$1.pid" 2>/dev/null)
+	if [ -n "$p" ]; then
+		kill "$p" 2>/dev/null || true
+		i=0
+		while [ "$i" -lt 20 ]; do
+			[ -d "/proc/$p" ] || break
+			sleep 0.1
+			i=$((i + 1))
+		done
+	fi
+	rm -f "$RUN/$1.pid"
+}
+
+restore_state() {
+	mkdir -p "$STATE/bluetooth" "$STATE/bluealsa"
+	if [ -f "$BACKUP" ]; then
+		tar -xf "$BACKUP" -C "$STATE" 2>/dev/null || true
+	fi
+}
+
+save_state() {
+	if [ -d "$STATE/bluetooth" ] && [ -d /mnt/SDCARD/.userdata/tg5050 ]; then
+		tar -cf "$BACKUP.tmp" -C "$STATE" bluetooth bluealsa 2>/dev/null && \
+			mv -f "$BACKUP.tmp" "$BACKUP" 2>/dev/null || rm -f "$BACKUP.tmp"
+	fi
+}
+
+attach() {
+	if [ -f /lib/modules/5.15.147/aic8800_btlpm.ko ]; then
+		grep -q "^aic8800_btlpm " /proc/modules || insmod /lib/modules/5.15.147/aic8800_btlpm.ko 2>/dev/null || true
+	fi
+	[ -w /proc/bluetooth/sleep/btwrite ] && echo 1 > /proc/bluetooth/sleep/btwrite 2>/dev/null || true
+	rfkill unblock bluetooth >/dev/null 2>&1 || true
+
+	daemon hciattach /usr/bin/aic_hciattach -n ttyAS1 aic
+	i=0
+	while [ "$i" -lt 40 ]; do
+		[ -d /sys/class/bluetooth/hci0 ] && return 0
+		sleep 0.25
+		i=$((i + 1))
+	done
+	stopd hciattach
+	return 1
+}
+
+start() {
+	mkdir -p "$RUN" /run/dbus
+	restore_state
+	if ! running "$RUN/dbus.pid"; then
+		dbus-uuidgen --ensure >/dev/null 2>&1 || true
+		daemon dbus dbus-daemon --system --nofork --nopidfile
+	fi
+	[ -d /sys/class/bluetooth/hci0 ] || attach || return 1
+	hciconfig hci0 up || return 1
+	daemon bluetoothd /usr/libexec/bluetooth/bluetoothd
+	i=0
+	while [ "$i" -lt 25 ]; do
+		bluetoothctl list 2>/dev/null | grep -q '^Controller ' && break
+		sleep 0.2
+		i=$((i + 1))
+	done
+	daemon bluealsa bluealsa -S -p a2dp-source -p hfp-ag --a2dp-volume
+}
+
+stop() {
+	save_state
+	stopd bluealsa
+	stopd bluetoothd
+	stopd hciattach
+	rm -f /tmp/zyperos_btsink
+	[ -w /proc/bluetooth/sleep/btwrite ] && echo 0 > /proc/bluetooth/sleep/btwrite 2>/dev/null || true
+	rfkill block bluetooth >/dev/null 2>&1 || true
+}
+
+case "${1:-}" in
+	start) start ;;
+	stop) stop ;;
+	restart) stop; start ;;
+	*) echo "usage: $0 start|stop|restart" >&2; exit 1 ;;
+esac

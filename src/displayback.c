@@ -325,15 +325,25 @@ int displayback_relight(int fd, displayback_panel *p)
 	memset(&c, 0, sizeof c);
 	c.crtc_id = p->crtc;
 	if (displayback_ioctl(fd, DB_GETCRTC, &c) != 0) return -1;
-	if (c.mode_valid && c.fb_id) return 0;
-	/* The CRTC still on with no picture keeps its mode; one the kernel
+	format = sdl_format(fd, p);
+	if (c.mode_valid && c.fb_id) {
+		struct db_fb_cmd2 cur;
+
+		if (!format) return 0;
+		memset(&cur, 0, sizeof cur);
+		cur.fb_id = c.fb_id;
+		if (displayback_ioctl(fd, DB_GETFB2, &cur) != 0 ||
+		    !cur.pixel_format || cur.pixel_format == format)
+			return 0;
+	}
+	/* The CRTC still on with no picture (or a picture in another format
+	 * that SDL cannot page-flip from) keeps its mode; one the kernel
 	 * turned off has none, and takes the panel's */
 	if (c.mode_valid) mode = c.mode;
 	else if (panel_mode(fd, p->connector, &mode) != 0) return -1;
 
 	/* SDL's format; with no frame of SDL's to read it from, ARGB8888, and
 	 * XRGB8888 on a display that refuses that (Diatom's order, show_frame) */
-	format = sdl_format(fd, p);
 	if (light(fd, p, &mode, format ? format : DB_ARGB8888) == 0) return 1;
 	if (format || errno != EINVAL) return -1;
 	return light(fd, p, &mode, DB_XRGB8888) == 0 ? 1 : -1;

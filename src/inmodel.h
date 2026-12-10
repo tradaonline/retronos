@@ -84,6 +84,7 @@ static const in_info IN_INFO[] = {
 	{ IN_RS_RIGHT, "RS RIGHT", "rsright",  IK_STICK,    TD_R3     },
 	{ IN_RS_UP,    "RS UP",    "rsup",     IK_STICK,    TD_R3     },
 	{ IN_RS_DOWN,  "RS DOWN",  "rsdown",   IK_STICK,    TD_R3     },
+	{ IN_HOME,     "HOME",     "home",     IK_POWER,    TD_MENU   },
 };
 _Static_assert(sizeof IN_INFO / sizeof IN_INFO[0] == IN_COUNT, "one row for every button");
 

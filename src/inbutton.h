@@ -30,6 +30,8 @@ typedef enum {
 	 * inmodel.h). No screen moves with them; the tutorial answers them. Last,
 	 * so the numbers of the others stand. */
 	IN_RS_LEFT, IN_RS_RIGHT, IN_RS_UP, IN_RS_DOWN,
+	/* Dedicated Home / Quick Controls button (e.g. TG5050 KEY_HOME) */
+	IN_HOME,
 	IN_COUNT,
 	IN_NONE = -1,
 } in_button;

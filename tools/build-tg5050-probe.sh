@@ -14,9 +14,23 @@ ln -s busybox "$root/bin/sh"
 tee "$root/init" >/dev/null <<'INIT'
 #!/bin/sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev || exec /bin/sh
+/bin/busybox mount -t proc proc /proc || exec /bin/sh
+/bin/busybox mount -t sysfs sysfs /sys || exec /bin/sh
+# ponytail: a visible init milestone, not a framebuffer/UI test.
+b=/sys/class/backlight/backlight0/brightness
+if [ -r "$b" ] && [ -w "$b" ] && read -r level < "$b"; then
+    case "$level" in
+        ''|0|*[!0-9]*) ;;  # Don't guess a safe brightness when it starts off.
+        *) for pulse in 1 2 3; do
+               printf '0\n' > "$b" || break
+               /bin/busybox sleep 1
+               printf '%s\n' "$level" > "$b" || break
+               /bin/busybox sleep 1
+           done
+           ;;
+    esac
+fi
 exec </dev/console >/dev/console 2>&1
-/bin/busybox mount -t proc proc /proc
-/bin/busybox mount -t sysfs sysfs /sys
 echo 'Retronos TG5050 probe: RAM only; no storage mounted'
 /bin/busybox cat /proc/cmdline /proc/mounts
 while :; do /bin/sh -i; done

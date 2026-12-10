@@ -1130,6 +1130,42 @@ static void menu_choices(app *a, int sys, bool games)
 	g_pm_choice[PM_LANGUAGE] = (menu_choice){ .n = LANG_COUNT, .cur = (unsigned char)i18n_lang(), .own = true };
 }
 
+static const char *const FN_KEYS[]   = { "mute", "performance", "wifi", "off" };
+static const char *const FN_LABELS[] = { "Mute", "Performance", "Wi-Fi Off", "Off" };
+
+static int fn_mode_index(void)
+{
+	char path[512], buf[32] = "";
+	FILE *f;
+
+	snprintf(path, sizeof path, "%s/fn_mode", P_USERDATA);
+	f = fopen(path, "r");
+	if (f) {
+		if (!fgets(buf, sizeof buf, f)) buf[0] = '\0';
+		fclose(f);
+	}
+	for (int i = 0; i < 4; i++)
+		if (!strncmp(buf, FN_KEYS[i], strlen(FN_KEYS[i]))) return i;
+	return 0;
+}
+
+static const char *fn_mode_label(void) { return FN_LABELS[fn_mode_index()]; }
+
+static void fn_mode_step(int dir)
+{
+	int cur = fn_mode_index();
+	int nxt = (cur + (dir < 0 ? 3 : 1)) % 4;
+	char path[512];
+	FILE *f;
+
+	snprintf(path, sizeof path, "%s/fn_mode", P_USERDATA);
+	f = fopen(path, "w");
+	if (f) {
+		fprintf(f, "%s\n", FN_KEYS[nxt]);
+		fclose(f);
+	}
+}
+
 int menu_build(app *a, screen_id screen, int sys,
                menu_row *out, menu_bufs *b, const char **heading)
 {
@@ -1157,6 +1193,8 @@ int menu_build(app *a, screen_id screen, int sys,
 	u.no_rumble = !plat_has_rumble();
 	u.no_sticks = !plat_stick_tuning_here();
 	u.sticks = stickcal_row_value();
+	u.has_fn_switch = plat_has_fn_switch();
+	u.fn_switch = u.has_fn_switch ? fn_mode_label() : NULL;
 	u.no_screen_colors = !plat_screen_colors_here();
 	u.no_charge_limit = !charge_limit_offered();
 	u.charge_limit = g_charge_limit;
@@ -2778,7 +2816,8 @@ menu_result sysmenu_key(app *a, void *ctx, in_button key, int sel)
 		               .no_shader = !plat_gpu_shaders(),
 		               .no_night = !plat_night_here(),
 		               .no_rumble = !plat_has_rumble(),
-		               .no_sticks = !plat_stick_tuning_here() };
+		               .no_sticks = !plat_stick_tuning_here(),
+		               .has_fn_switch = plat_has_fn_switch() };
 		pm_row ids[PM_ROWS];
 		int n = sys_menu_tab_rows(&dev, (pm_tab)g_tabs.at, ids);
 
@@ -2819,6 +2858,11 @@ menu_result sysmenu_key(app *a, void *ctx, in_button key, int sel)
 	/* Power Button, Press or Hold (src/powerhold.h): two choices, so A
 	 * switches it as Left and Right do. Saved as its word, which portkeys
 	 * reads from the same database as a port starts. */
+	if (sel == PM_FN_SWITCH && (d || key == IN_ACCEPT)) {
+		fn_mode_step(d ? d : +1);
+		redraw_now();
+		return MENU_CHANGED;
+	}
 	if (sel == PM_POWER && (d || key == IN_ACCEPT)) {
 		powerhold_set_mode(!powerhold_mode());
 		db_set_str(db_dev(), POWERHOLD_KEY, powerhold_mode() ? "hold" : "press");
@@ -3108,7 +3152,8 @@ void zyperos_menu_for(app *a, int screen)
 		               .no_shader = !plat_gpu_shaders(),
 		               .no_night = !plat_night_here(),
 		               .no_rumble = !plat_has_rumble(),
-		               .no_sticks = !plat_stick_tuning_here() };
+		               .no_sticks = !plat_stick_tuning_here(),
+		               .has_fn_switch = plat_has_fn_switch() };
 		pm_row ids[PM_ROWS];
 		int n, k;
 

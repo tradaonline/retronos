@@ -1,0 +1,10 @@
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: gbm
+Description: ARM Mali-G57 GBM
+Version: 21.0.0
+Requires.private: libdrm
+Libs: -L${libdir} -lgbm
+Cflags: -I${includedir}
