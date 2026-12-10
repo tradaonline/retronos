@@ -98,13 +98,31 @@
 #                                   ships it as ZyperOS/ppsspp and launch.sh
 #                                   puts it in Bios/PPSSPP
 #
-# Usage: mk/build-ppsspp.sh [work dir]
+# The TrimUI Smart Pro S (tg5050) has its own build of the same source and
+# patches, for its Cortex-A55 (-mcpu=cortex-a55: ARMv8.2's LSE atomics inline
+# instead of LL/SC loops, and the A55's scheduling), installed beside the
+# RK3326's core rather than over it:
+#
+#   vendor/tg5050/cores/ppsspp_libretro.so   plastron's tg5050-ui puts it in
+#                                            place of vendor/cores' one
+#
+# It is built with Debian bullseye's aarch64 cross compiler, the same GCC 10.2
+# and libraries as the native image (mk/cmake-cores-cross.Dockerfile), on an
+# x86_64 host, the host the TG5050's plastron build runs on; its sha256 is
+# that build's (SHA_TG5050). The same source cross-built with -mcpu=cortex-a35
+# asks the device for the same glibc and libstdc++ versions as the native
+# build (GLIBC_2.30, GLIBCXX_3.4.22).
+#
+# Usage: mk/build-ppsspp.sh [--tg5050] [work dir]
 set -e
+TG5050=0
+[ "$1" = --tg5050 ] && { TG5050=1; shift; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${1:-/tmp/zyperos-ppsspp}
 PIN=fa50bb1976065c4f8b1b47af227d367fe9771555   # hrydgard/ppsspp v1.20.4
 EPOCH=1778934711                               # v1.20.4's commit time
 SHA=8ae353e0c3f005077259b44d388a450834992edfe83f972fb1ac4b4e537cd089
+SHA_TG5050=06bf2e444cae82757428238ee20c516f12616df5941fb59878b095f803c836d3
 DATA_SHA=28710ec72df453e824376c055b49d33197bb91bf4245c7c2fda6b59b287f4b30
 # What the libretro core builds from (OpenXR's SDK and miniupnp for their
 # headers alone: Common/VR and Core/Util/PortManager.h include them on every
@@ -116,7 +134,16 @@ ext/lua ext/freetype ext/nanosvg ext/aemu_postoffice ext/OpenXR-SDK ext/miniupnp
 
 command -v docker >/dev/null || { echo "need docker" >&2; exit 1; }
 command -v git    >/dev/null || { echo "need git" >&2; exit 1; }
-docker build --platform linux/arm64 -q -f "$ROOT/mk/cmake-cores.Dockerfile" -t zyperos-cmake-cores "$ROOT/mk" >/dev/null
+if [ $TG5050 = 1 ]; then
+	[ "$(uname -m)" = x86_64 ] || { echo "!! --tg5050 builds on an x86_64 host" >&2; exit 1; }
+	IMAGE=zyperos-cmake-cores-cross PLATFORM=linux/amd64 CPU=cortex-a55 SHA=$SHA_TG5050
+	DEST=$ROOT/vendor/tg5050
+	docker build --platform $PLATFORM -q -f "$ROOT/mk/cmake-cores-cross.Dockerfile" -t $IMAGE "$ROOT/mk" >/dev/null
+else
+	IMAGE=zyperos-cmake-cores PLATFORM=linux/arm64 CPU=cortex-a35
+	DEST=$ROOT/vendor
+	docker build --platform $PLATFORM -q -f "$ROOT/mk/cmake-cores.Dockerfile" -t $IMAGE "$ROOT/mk" >/dev/null
+fi
 
 SRC="$WORK/ppsspp"
 mkdir -p "$WORK"
@@ -142,12 +169,20 @@ git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-boot-unload.patch"
 git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-gl3-frontend-procs.patch"
 git -C "$SRC" apply "$ROOT/mk/patches/ppsspp-gl3-fallback.patch"
 
-docker run --rm --platform linux/arm64 -v "$SRC:/src" -e SOURCE_DATE_EPOCH="$EPOCH" \
-	zyperos-cmake-cores bash -c '
+docker run --rm --platform $PLATFORM -v "$SRC:/src" -e SOURCE_DATE_EPOCH="$EPOCH" \
+	-e CPU=$CPU $IMAGE bash -c '
 set -e
-FLAGS="-Ofast -fno-tree-slp-vectorize -mno-outline-atomics -mcpu=cortex-a35"
+FLAGS="-Ofast -fno-tree-slp-vectorize -mno-outline-atomics -mcpu=$CPU"
+CROSS=
+STRIP=strip NM=nm READELF=readelf
+if [ "$(uname -m)" != aarch64 ]; then
+	CROSS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64
+	-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++
+	-DCMAKE_FIND_ROOT_PATH=/usr/aarch64-linux-gnu -DCMAKE_LIBRARY_ARCHITECTURE=aarch64-linux-gnu"
+	STRIP=aarch64-linux-gnu-strip NM=aarch64-linux-gnu-nm READELF=aarch64-linux-gnu-readelf
+fi
 mkdir -p /tmp/b && cd /tmp/b
-cmake /src -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON -DFORCED_CPU=aarch64 \
+cmake /src $CROSS -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON -DFORCED_CPU=aarch64 \
 	-DCMAKE_C_FLAGS="$FLAGS" -DCMAKE_CXX_FLAGS="$FLAGS" \
 	-DUSING_GLES2=ON -DUSING_FBDEV=ON -DUSING_EGL=OFF \
 	-DVULKAN=OFF -DUSE_VULKAN_DISPLAY_KHR=OFF -DUSING_X11_VULKAN=OFF -DUSE_WAYLAND_WSI=OFF \
@@ -158,15 +193,15 @@ cmake /src -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON -DFORCED_CPU=aarch64 \
 make -j3 ppsspp_libretro > make.log 2>&1 ||
 	{ grep -E -B2 -A6 "error:|Error [0-9]|undefined reference" make.log | head -60 >&2; exit 1; }
 so=$(find . -name ppsspp_libretro.so | head -1)
-strip --strip-unneeded $so
+$STRIP --strip-unneeded $so
 # OpenGL ES, EGL and zlib functions are unversioned and come from
 # libGLESv2, libEGL and libz, which the core names (NEEDED) and plastron
 # has; anything else would not resolve
 Z=" (gl|egl)[A-Z]| (adler32|crc32|deflate|inflate|gz|compress|uncompress|zError|zlibVersion)"
-[ "$(nm -D -u $so | grep -v " w " | grep -v "@" | grep -Evc "$Z")" = 0 ] \
-  || { nm -D -u $so | grep -v " w " | grep -v "@" | grep -Ev "$Z" >&2;
+[ "$($NM -D -u $so | grep -v " w " | grep -v "@" | grep -Evc "$Z")" = 0 ] \
+  || { $NM -D -u $so | grep -v " w " | grep -v "@" | grep -Ev "$Z" >&2;
        echo "!! undefined symbols - the core will not dlopen" >&2; exit 1; }
-! readelf -d $so | grep -q "libGL\." || { echo "!! $so links desktop OpenGL" >&2; exit 1; }
+! $READELF -d $so | grep -q "libGL\." || { echo "!! $so links desktop OpenGL" >&2; exit 1; }
 cp $so /src/ppsspp_libretro.so
 '
 SO="$SRC/ppsspp_libretro.so"
@@ -180,8 +215,15 @@ if [ "$GOT" != "$SHA" ] || [ "$GOT_DATA" != "$DATA_SHA" ]; then
 	echo "  update SHA and DATA_SHA here." >&2
 	exit 1
 fi
-mkdir -p "$ROOT/vendor/cores"
-cp "$SO" "$ROOT/vendor/cores/ppsspp_libretro.so"
+mkdir -p "$DEST/cores"
+cp "$SO" "$DEST/cores/ppsspp_libretro.so"
+if [ $TG5050 = 1 ]; then
+	# The assets are the same files: vendor/ppsspp, from the RK3326 build
+	echo "  built  ppsspp for the tg5050, -mcpu=$CPU ($PIN)"
+	echo "  sha256 $GOT"
+	sh "$ROOT/mk/core-stamp.sh" write ppsspp "$DEST"
+	exit 0
+fi
 rm -rf "$ROOT/vendor/ppsspp"
 mkdir -p "$ROOT/vendor/ppsspp"
 ( cd "$SRC/assets" && find . -type f ! -name .git | LC_ALL=C sort |

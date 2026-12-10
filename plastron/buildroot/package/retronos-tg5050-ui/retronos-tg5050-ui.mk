@@ -66,6 +66,9 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/diatom PORT=tg5050 CC="$(TARGET_CC) -mcpu=cortex-a55"
 endef
 
+# The PSP's core is this handheld's own build, for its Cortex-A55
+# (mk/build-ppsspp.sh --tg5050, vendor/tg5050/cores), in place of the
+# RK3326's: no image is made without it.
 define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	P=$(TARGET_DIR)/usr/share/retronos/ZyperOS; \
 	mkdir -p "$$P/system-icons" "$$P/cores" "$$P/res/loading" "$$P/res/bgm" "$$P/res/tour" "$$P/res/shaderdemo/1280x720" "$$P/res/web"; \
@@ -80,6 +83,7 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/diatom/build/tg5050/diatom "$$P/diatom"; \
 	$(INSTALL) -m 0644 $(@D)/sd/zyperos/bt-alsa.sh "$$P/bt-alsa.sh"; \
 	cp /zyperos-vendor/cores/*_libretro.so "$$P/cores/"; \
+	cp /zyperos-vendor/tg5050/cores/ppsspp_libretro.so "$$P/cores/" || exit 1; \
 	if [ -d /zyperos-vendor/ppsspp ]; then mkdir -p "$$P/ppsspp" && cp -R /zyperos-vendor/ppsspp/* "$$P/ppsspp/"; fi; \
 	cp $(@D)/config/systems.cfg "$$P/"; \
 	cp $(@D)/config/coreopts-show.cfg "$$P/coreopts-show.cfg"; \
