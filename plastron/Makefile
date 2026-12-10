@@ -137,7 +137,7 @@ smartpro: builder volume brick-inputs cores
 # Retronos TG5050 (TrimUI Smart Pro S — Allwinner T527/A523) Stage-1 Plastron
 # base rootfs (configs/tg5050_base_defconfig), in output-tg5050-base. Produces
 # out/tg5050-base-rootfs.squashfs for SD bring-up with the matched vendor boot
-# chain; no ZyperOS profile or unverified blobs yet (RETRONOS-PLASTRON.md).
+# chain; no ZyperOS profile or unverified blobs yet.
 tg5050-base: builder volume
 	$(DOCKER_RUN) env FLAVOR=tg5050-base sh /src/scripts/build.sh $(TG5050_TARGET)
 	$(if $(TG5050_TARGET),,mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \

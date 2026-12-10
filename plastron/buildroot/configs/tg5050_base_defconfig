@@ -9,7 +9,7 @@
 #
 # No ZyperOS launcher, Diatom, GPU blobs or hardware daemons yet: those join
 # once live hardware audit (vermagic, libmali ABI/backend, evtest, thermal/fan,
-# AXP PMIC) is recorded on a real TG5050 unit (RETRONOS-PLASTRON.md).
+# AXP PMIC) is recorded on a real TG5050 unit.
 
 # CPU and toolchain: aarch64 Cortex-A55 + glibc (for libmali and libretro cores)
 BR2_aarch64=y
