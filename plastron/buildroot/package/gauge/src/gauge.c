@@ -338,6 +338,7 @@ int main(void)
 				}
 				if (si.ssi_signo == SIGHUP) {
 					read_mode(&cfg);
+					shown = -1;
 					read_at = -READ_MS;
 				}
 			}

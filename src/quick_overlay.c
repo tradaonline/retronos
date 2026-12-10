@@ -159,14 +159,19 @@ static void stick_leds_apply(bool on)
 		write_sysfs("/sys/class/led_anim/effect_duration_lr", "1000\n");
 		write_sysfs("/sys/class/led_anim/effect_lr", "4\n");
 	} else {
-		/* effect_lr=0 only pauses animation without clearing latched WS2812
-		 * pixels; push static black (000000 ) for 1 cycle, then disable
-		 * effect_enable so gauge's frame_hex owns Side Lights cleanly. */
-		write_sysfs("/sys/class/led_anim/effect_rgb_hex_lr", "000000 \n");
-		write_sysfs("/sys/class/led_anim/effect_cycles_lr", "1\n");
-		write_sysfs("/sys/class/led_anim/effect_duration_lr", "100\n");
-		write_sysfs("/sys/class/led_anim/effect_lr", "4\n");
+		/* Stop any active kernel effect and clear all 23 latched WS2812
+		 * pixels immediately via frame_hex; triggering effect_lr=4 then
+		 * immediately writing effect_enable=0 cancelled the clear before its
+		 * 100 ms timer ever fired, leaving the rings stuck lit. */
 		write_sysfs("/sys/class/led_anim/effect_enable", "0\n");
+		write_sysfs("/sys/class/led_anim/effect_lr", "0\n");
+		write_sysfs("/sys/class/led_anim/effect_rgb_hex_lr", "000000 \n");
+		write_sysfs("/sys/class/led_anim/max_scale", "60\n");
+		write_sysfs("/sys/class/led_anim/frame_hex",
+		            "000000 000000 000000 000000 000000 000000 000000 "
+		            "000000 000000 000000 000000 000000 000000 000000 "
+		            "000000 000000 000000 000000 000000 000000 000000 "
+		            "000000 000000 \n");
 		if (plat_side_light_parts())
 			plat_side_lights_set(plat_side_lights());
 	}
