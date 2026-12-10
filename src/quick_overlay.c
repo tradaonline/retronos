@@ -169,13 +169,28 @@ static void stick_leds_apply(bool on)
 
 static bool fn_perf_active(void)
 {
-	FILE *f = fopen("/tmp/tg5050_fn_perf", "r");
-	int ch = 0;
+	/* Read hardware truth directly (GPIO 363 active-LOW + fn_mode) so the
+	 * Quick Overlay tile is always 100% in sync with the FN switch OSD pill
+	 * and tg5050-fand with zero daemon-poll lag. */
+	if (plat_has_fn_switch()) {
+		char path[512], mode[32] = "";
+		FILE *f = fopen("/sys/class/gpio/gpio363/value", "r");
+		int ch = 0;
 
-	if (!f) return false;
-	ch = fgetc(f);
-	fclose(f);
-	return ch == '1';
+		if (f) {
+			ch = fgetc(f);
+			fclose(f);
+		}
+		if (ch != '0') return false;
+		snprintf(path, sizeof path, "%s/fn_mode", P_USERDATA);
+		f = fopen(path, "r");
+		if (f) {
+			if (!fgets(mode, sizeof mode, f)) mode[0] = '\0';
+			fclose(f);
+		}
+		return strncmp(mode, "performance", 11) == 0;
+	}
+	return false;
 }
 
 static volatile int g_wifi_busy;   /* 0 idle, 1 turning on, -1 turning off */
@@ -444,11 +459,17 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 			}
 		} else if (a->in.pressed[IN_ACCEPT]) {
 			if (sel == QO_PERF) {
-				int nxt = (read_key_index("perf_mode", PERF_KEYS, 3, 1) + 1) % 3;
+				if (fn_perf_active()) {
+					/* Physical FN switch is forcing Performance ON; refuse silent
+					 * background edits so the displayed tile always matches reality. */
+					uisound_play(DS_SOUND_DENY);
+				} else {
+					int nxt = (read_key_index("perf_mode", PERF_KEYS, 3, 1) + 1) % 3;
 
-				uisound_play(DS_SOUND_ACCEPT);
-				write_key("perf_mode", PERF_KEYS[nxt]);
-				dirty = true;
+					uisound_play(DS_SOUND_ACCEPT);
+					write_key("perf_mode", PERF_KEYS[nxt]);
+					dirty = true;
+				}
 			} else if (sel == QO_FAN) {
 				int nxt = (read_key_index("fan_mode", FAN_KEYS, 6, 0) + 1) % 6;
 

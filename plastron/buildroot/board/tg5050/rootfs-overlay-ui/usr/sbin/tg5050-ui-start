@@ -13,14 +13,10 @@ MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
 
 umount -l /mnt 2>/dev/null || true
 
-# Boost microSD read-ahead to 2 MiB (upstream Brick/Pixel 2 rule) for fast
-# sequential SquashFS boot reads and large PSP/Dreamcast ISO/CHD loading.
-[ -w /sys/block/mmcblk0/queue/read_ahead_kb ] && printf '2048\n' > /sys/block/mmcblk0/queue/read_ahead_kb 2>/dev/null || true
-
-# Start animated DRM boot splash IMMEDIATELY (before mali_kbase.ko / SD mount /
-# zyperos.elf) so the user sees live loading feedback instead of a black screen.
-# zyperos.elf signals SIGUSR1 on its first frame for a tear-free DRM handoff.
-[ -x /usr/bin/splash ] && /usr/bin/splash >/dev/null 2>&1 &
+# Keep mmcblk0 read_ahead_kb at Linux's 128 KiB default (exact match to
+# SquashFS -b 128K). Setting 2048 KiB was proven on TG5050 to cause 40x
+# read-amplification on scattered libmali.so mmap faults (boot:video 12.8s
+# vs 0.32s at 128 KiB).
 
 # Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)
 [ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
@@ -65,8 +61,14 @@ export USERDATA_PATH=/mnt/SDCARD/.userdata/tg5050
 [ -f "$USERDATA_PATH/.asoundrc" ] || : > "$USERDATA_PATH/.asoundrc"
 export ALSA_CONFIG_PATH=/usr/share/alsa/alsa.conf:$USERDATA_PATH/.asoundrc
 
-# Parallel background bring-up: audio mixer, Wi-Fi, SSH, fan/FN daemon, PPSSPP assets, Stick LEDs
+# Deferred background bring-up: waits on /tmp/zyperos_ready FIFO (zero-CPU
+# kernel block, woken by zyperos.elf the instant its first UI frame hits the
+# screen) so zyperos.elf gets 100% of microSD bandwidth & CPU during boot.
+rm -f /tmp/zyperos_ready
+mkfifo /tmp/zyperos_ready
 (
+	read -r _ < /tmp/zyperos_ready 2>/dev/null || true
+	rm -f /tmp/zyperos_ready
 	# Enable Allwinner sun55iw3 audiocodec playback path
 	if command -v amixer >/dev/null 2>&1; then
 		amixer -c 0 sset 'DAC' 200 >/dev/null 2>&1 || true
@@ -208,6 +210,8 @@ export ALSA_CONFIG_PATH=/usr/share/alsa/alsa.conf:$USERDATA_PATH/.asoundrc
 		rm -f /tmp/zyperos_poweroff /tmp/zyperos_reboot /tmp/zyperos_restart
 		/usr/share/retronos/ZyperOS/zyperos.elf >> "$LOG" 2>&1
 		rc=$?
+		# Unblock deferred bring-up (e.g. SSH) if zyperos.elf exited before first frame
+		[ -p /tmp/zyperos_ready ] && : > /tmp/zyperos_ready &
 		printf '=== zyperos.elf exited rc=%s ===\n' "$rc" >> "$LOG"
 		sync
 		if [ -f /tmp/zyperos_reboot ]; then

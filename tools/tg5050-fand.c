@@ -29,6 +29,15 @@
 #define FAN_MODE_FILE  "/mnt/SDCARD/.userdata/tg5050/fan_mode"
 #define FN_PERF_FLAG   "/tmp/tg5050_fn_perf"
 #define GPU_GOV        "/sys/class/devfreq/1800000.gpu/governor"
+#define GPU_MAX_FREQ   "/sys/class/devfreq/1800000.gpu/max_freq"
+/* TG5050 (A523/T527) proven hardware OPP ceilings (kHz for CPU, Hz for GPU):
+ *   policy0 (4x little A55): 408000 .. 1416000 kHz
+ *   policy4 (4x big A55):    408000 .. 2160000 kHz
+ *   1800000.gpu (Mali-G57):  150000000 .. 888000000 Hz */
+#define QUIET_CPU0_MAX "1032000\n"
+#define QUIET_CPU4_MAX "1200000\n"
+#define QUIET_GPU_MAX  "400000000\n"
+#define FULL_GPU_MAX   "888000000\n"
 
 static bool read_line(const char *path, char *buf, size_t n)
 {
@@ -54,6 +63,15 @@ static void write_str(const char *path, const char *s)
 	close(fd);
 }
 
+static void write_file_create(const char *path, const char *s)
+{
+	int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+
+	if (fd < 0) return;
+	if (write(fd, s, strlen(s)) < 0) { /* best effort */ }
+	close(fd);
+}
+
 static long long read_ll(const char *path, long long def)
 {
 	char buf[48];
@@ -62,25 +80,48 @@ static long long read_ll(const char *path, long long def)
 	return strtoll(buf, NULL, 10);
 }
 
-static void set_cpu_gov(const char *gov)
+static void set_cpu_profile(const char *gov, bool quiet_cap)
 {
 	glob_t g;
 	char val[32];
 
 	snprintf(val, sizeof val, "%s\n", gov);
-	if (glob("/sys/devices/system/cpu/cpufreq/policy*/scaling_governor", 0, NULL, &g) == 0) {
-		for (size_t i = 0; i < g.gl_pathc; i++)
-			write_str(g.gl_pathv[i], val);
+	if (glob("/sys/devices/system/cpu/cpufreq/policy*", 0, NULL, &g) == 0) {
+		for (size_t i = 0; i < g.gl_pathc; i++) {
+			char p[300], hwmax[32];
+			const char *cap = NULL;
+
+			snprintf(p, sizeof p, "%s/scaling_governor", g.gl_pathv[i]);
+			write_str(p, val);
+
+			if (quiet_cap) {
+				if (strstr(g.gl_pathv[i], "policy0"))
+					cap = QUIET_CPU0_MAX;
+				else
+					cap = QUIET_CPU4_MAX;
+			} else {
+				snprintf(p, sizeof p, "%s/cpuinfo_max_freq", g.gl_pathv[i]);
+				if (read_line(p, hwmax, sizeof hwmax)) {
+					strncat(hwmax, "\n", sizeof hwmax - strlen(hwmax) - 1);
+					cap = hwmax;
+				}
+			}
+			if (cap) {
+				snprintf(p, sizeof p, "%s/scaling_max_freq", g.gl_pathv[i]);
+				write_str(p, cap);
+			}
+		}
 		globfree(&g);
 	}
 }
 
-static void set_gpu_gov(const char *gov)
+static void set_gpu_profile(const char *gov, const char *max_freq)
 {
 	char val[32];
 
 	snprintf(val, sizeof val, "%s\n", gov);
 	write_str(GPU_GOV, val);
+	if (max_freq) write_str(GPU_MAX_FREQ, max_freq);
 }
 
 static void wifi_rfkill(int state)
@@ -187,7 +228,7 @@ static void apply_fn_off(void)
 		}
 	} else if (fn_active == FN_PERF) {
 		perf_on = false;
-		write_str(FN_PERF_FLAG, "0\n");
+		write_file_create(FN_PERF_FLAG, "0\n");
 	} else if (fn_active == FN_WIFI) {
 		wifi_rfkill(1);
 		run_cmd("ifconfig wlan0 up >/dev/null 2>&1");
@@ -205,7 +246,7 @@ static void apply_fn_on(int mode)
 		fn_active = FN_MUTE;
 	} else if (mode == FN_PERF) {
 		perf_on = true;
-		write_str(FN_PERF_FLAG, "1\n");
+		write_file_create(FN_PERF_FLAG, "1\n");
 		fn_active = FN_PERF;
 	} else if (mode == FN_WIFI) {
 		run_cmd("ifconfig wlan0 down >/dev/null 2>&1");
@@ -234,6 +275,7 @@ int main(void)
 
 	if (access("/sys/class/gpio/gpio" FN_GPIO, F_OK) != 0)
 		write_str("/sys/class/gpio/export", FN_GPIO "\n");
+	write_file_create(FN_PERF_FLAG, "0\n");
 
 	for (;;) {
 		/* 1. Poll FN switch every 1s (GPIO 363 is active-LOW: 0=ON, 1=OFF) */
@@ -257,8 +299,11 @@ int main(void)
 			}
 		}
 
-		/* 2. Performance governor + PWM fan curve every 3s */
-		if ((tick % 3) == 0) {
+		/* 2. Apply performance profile immediately on any change (every 1s):
+		 *    - performance: CPU performance @ full clocks, GPU performance @ 888 MHz
+		 *    - balanced:    CPU schedutil   @ full clocks, GPU simple_ondemand @ 888 MHz
+		 *    - quiet:       CPU schedutil   @ 1.03/1.20 GHz cap, GPU simple_ondemand @ 400 MHz */
+		{
 			char pbuf[32];
 			int eff = 1; /* balanced */
 
@@ -269,17 +314,22 @@ int main(void)
 			if (perf_on) eff = 2;
 			if (eff != cur_eff) {
 				if (eff == 2) {
-					set_cpu_gov("performance");
-					set_gpu_gov("performance");
+					set_cpu_profile("performance", false);
+					set_gpu_profile("performance", FULL_GPU_MAX);
 				} else if (eff == 0) {
-					set_cpu_gov("powersave");
-					set_gpu_gov("simple_ondemand");
+					set_cpu_profile("schedutil", true);
+					set_gpu_profile("simple_ondemand", QUIET_GPU_MAX);
 				} else {
-					set_cpu_gov("schedutil");
-					set_gpu_gov("simple_ondemand");
+					set_cpu_profile("schedutil", false);
+					set_gpu_profile("simple_ondemand", FULL_GPU_MAX);
 				}
 				cur_eff = eff;
 			}
+		}
+
+		/* 3. PWM fan curve every 3s */
+		if ((tick % 3) == 0) {
+			int eff = cur_eff < 0 ? 1 : cur_eff;
 
 			if (access(FAN_PWM, W_OK) == 0) {
 				char fbuf[16] = "auto";
