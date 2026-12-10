@@ -1,5 +1,8 @@
 ZyperOS
 Copyright (C) 2026 Tarik Caramanico
+Copyright (C) 2026 Retronos contributors (Retronos changes only)
+Modified 2026-12-06: added TG5050 diagnostic image builders and Retronos
+installation and LAN update documentation. Not an official ZyperOS release.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License, version 3, as published by the
