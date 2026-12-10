@@ -788,15 +788,28 @@ void plat_overlay_present(SDL_Renderer *r)
 	osd_drawn = false;
 }
 
+static char   fn_osd_msg[160];
+static Uint32 fn_osd_until;
+
+void plat_osd_notice(const char *msg, int ms)
+{
+	if (!msg || !msg[0] || ms <= 0) {
+		fn_osd_msg[0] = '\0';
+		fn_osd_until = 0;
+		return;
+	}
+	snprintf(fn_osd_msg, sizeof fn_osd_msg, "%s", msg);
+	fn_osd_until = SDL_GetTicks() + (Uint32)ms;
+	osd_drawn = false;
+}
+
 static void fn_osd_tick_and_draw(SDL_Renderer *r, Uint32 now)
 {
 	static int fn_fd = -2;
 	static int last_sw = -1;
-	static Uint32 last_poll = 0, show_until = 0;
-	static char msg[48] = "";
+	static Uint32 last_poll = 0;
 
-	if (!plat_has_fn_switch()) return;
-	if (now - last_poll >= 150) {
+	if (plat_has_fn_switch() && now - last_poll >= 150) {
 		char c = '1';
 
 		last_poll = now;
@@ -815,10 +828,10 @@ static void fn_osd_tick_and_draw(SDL_Renderer *r, Uint32 now)
 					fclose(f);
 				}
 				if (!strncmp(mode, "off", 3)) {
-					msg[0] = '\0';
+					fn_osd_msg[0] = '\0';
 				} else if (!strncmp(mode, "performance", 11)) {
 					if (sw) {
-						snprintf(msg, sizeof msg, "FN: %s", T(S_QUICK_PERF_HIGH));
+						snprintf(fn_osd_msg, sizeof fn_osd_msg, "FN: %s", T(S_QUICK_PERF_HIGH));
 					} else {
 						char pmode[32] = "balanced";
 						const char *label = T(S_QUICK_PERF_BALANCED);
@@ -833,26 +846,27 @@ static void fn_osd_tick_and_draw(SDL_Renderer *r, Uint32 now)
 							label = T(S_QUICK_PERF_QUIET);
 						else if (!strncmp(pmode, "performance", 11))
 							label = T(S_QUICK_PERF_HIGH);
-						snprintf(msg, sizeof msg, "FN: %s", label);
+						snprintf(fn_osd_msg, sizeof fn_osd_msg, "FN: %s", label);
 					}
-					show_until = now + 1800;
+					fn_osd_until = now + 1800;
 				} else if (!strncmp(mode, "wifi", 4)) {
-					snprintf(msg, sizeof msg, "FN: %s %s",
+					snprintf(fn_osd_msg, sizeof fn_osd_msg, "FN: %s %s",
 					         T(S_QUICK_WIFI), sw ? T(S_QUICK_OFF) : T(S_QUICK_ON));
-					show_until = now + 1800;
+					fn_osd_until = now + 1800;
 				} else {
-					snprintf(msg, sizeof msg, "%s", sw ? "FN: Muted" : "FN: Unmuted");
-					show_until = now + 1800;
+					snprintf(fn_osd_msg, sizeof fn_osd_msg, "FN: %s",
+					         sw ? T(S_LEVELS_MUTED) : T(S_QUICK_ON));
+					fn_osd_until = now + 1800;
 				}
 			}
 			last_sw = sw;
 		}
 	}
-	if (!msg[0] || (Sint32)(show_until - now) <= 0) return;
+	if (!fn_osd_msg[0] || (Sint32)(fn_osd_until - now) <= 0) return;
 
 	const ds_theme *thm = theme();
 	TTF_Font *f = ui_font(UI_F_MENU);
-	int tw = ui_text_width(f, msg);
+	int tw = ui_text_width(f, fn_osd_msg);
 	int lh = ui_font_line(UI_F_MENU);
 	int pw = tw + 48, ph = lh + 22;
 	SDL_Rect pill = { (ZYPEROS_SCREEN_W - pw) / 2, 28, pw, ph };
@@ -861,7 +875,7 @@ static void fn_osd_tick_and_draw(SDL_Renderer *r, Uint32 now)
 	SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
 	ui_round_rect(r, &pill, ph / 2, ui_col(thm->accent, 255));
 	ui_round_rect(r, &inner_pill, (ph - 4) / 2, ui_col(thm->surface, 242));
-	ui_text(r, f, msg, pill.x + pill.w / 2, ui_line_y(UI_F_MENU, pill.y + 11), 0, UI_TEXT);
+	ui_text(r, f, fn_osd_msg, pill.x + pill.w / 2, ui_line_y(UI_F_MENU, pill.y + 11), 0, UI_TEXT);
 }
 
 void plat_draw_osd(SDL_Renderer *r)

@@ -36,6 +36,10 @@
 #include "spawn.h"
 #include "thermal.h"
 #include "wdog.h"
+#if defined(RK_FN_SWITCH) && RK_FN_SWITCH
+#include "i18n.h"
+#include "pcm_share.h"
+#endif
 
 #include <SDL_syswm.h>
 
@@ -797,11 +801,24 @@ void device_display_release(void)
  * launcher was started again (LocoRoco in PPSSPP, 2026-11-13). */
 #define TAKE_BACK_MS 1000
 
+static void signal_named(const char *target_comm, int sig);
+
 void device_display_take(void)
 {
 	Uint32 t0 = SDL_GetTicks();
 	int err = 0;
 
+#if defined(RK_TG5050_POWER) && RK_TG5050_POWER
+	/* Returning to Shelf or Pause Menu: drop game boost back to Quiet under Smart Balanced. */
+	{
+		int gfd = open("/tmp/tg5050_game_power", O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+		if (gfd >= 0) {
+			if (write(gfd, "idle\n", 5) < 0) { /* best effort */ }
+			close(gfd);
+		}
+		signal_named("tg5050-fand\n", SIGUSR1);
+	}
+#endif
 	if (drm_fd < 0) return;
 	display_lost = !take_back(TAKE_BACK_MS, &err);
 	if (display_lost) {
@@ -993,12 +1010,12 @@ bool plat_rumble_buzz(float scale, int ms)
 
 /* The lights on the side are plastron's gauge's: the launcher only signals it,
  * SIGUSR1 to flash the level and SIGHUP to read MENU > Side Lights again. */
-static void signal_gauge(int sig)
+static void signal_named(const char *target_comm, int sig)
 {
 	DIR *d = opendir("/proc");
 	struct dirent *e;
 
-	if (!d) return;
+	if (!d || !target_comm) return;
 	while ((e = readdir(d))) {
 		char path[48], comm[32];
 		ssize_t n;
@@ -1011,7 +1028,7 @@ static void signal_gauge(int sig)
 		close(fd);
 		if (n <= 0) continue;
 		comm[n] = '\0';
-		if (!strcmp(comm, "gauge\n")) {
+		if (!strcmp(comm, target_comm)) {
 			kill((pid_t)atoi(e->d_name), sig);
 			break;
 		}
@@ -1024,7 +1041,7 @@ static void signal_gauge(int sig)
  * Seen here only outside a game, since in one Diatom has the pad (and on
  * GBA they are mGBA's turbo shoulders), and what a game left queued is
  * thrown away unread. */
-static void ask_gauge(void) { signal_gauge(SIGUSR1); }
+static void ask_gauge(void) { signal_named("gauge\n", SIGUSR1); }
 
 static void poll_fd(int fd, in_state *st)
 {
@@ -1092,6 +1109,7 @@ void plat_input_poll(in_state *st)
 	plat_in_begin(st);
 	/* Whoever pumps input owns the volume; see the Brick's file. */
 	plat_audio_jack_poll();
+	plat_mute_poll(true);
 	while (SDL_PollEvent(&e))
 		if (e.type == SDL_QUIT) st->quit_requested = true;
 	poll_fd(fd_pad, st);
@@ -1300,19 +1318,49 @@ static long ctl_scale_vol(const char *name, int v)
 }
 #endif
 
+#if defined(RK_FN_SWITCH) && RK_FN_SWITCH
+static int fn_gpio_fd = -2;
+static int fn_muted = -1;
+
+static bool fn_mute_active(void)
+{
+	char c = '1', path[320], mode[32] = "";
+	int fd;
+
+	if (fn_gpio_fd == -2)
+		fn_gpio_fd = open("/sys/class/gpio/gpio363/value", O_RDONLY | O_CLOEXEC);
+	if (fn_gpio_fd < 0 || pread(fn_gpio_fd, &c, 1, 0) != 1 || c != '0')
+		return false;
+	snprintf(path, sizeof path, "/mnt/SDCARD/.userdata/%s/fn_mode", RK_ID);
+	fd = open(path, O_RDONLY | O_CLOEXEC);
+	if (fd >= 0) {
+		ssize_t r = read(fd, mode, sizeof mode - 1);
+		close(fd);
+		if (r > 0) mode[r] = '\0';
+	}
+	/* Empty or missing fn_mode defaults to mute (matching tg5050-fand.c). */
+	return mode[0] == '\0' || mode[0] == '\n' || strncmp(mode, "mute", 4) == 0;
+}
+#endif
+
 static void apply_volume(int v)
 {
 	int hp = jack_present();
+	bool cut = v <= 0;
+#if defined(RK_FN_SWITCH) && RK_FN_SWITCH
+	if (fn_muted < 0) fn_muted = fn_mute_active() ? 1 : 0;
+	if (fn_muted == 1) cut = true;
+#endif
 #if RK_AUTO_GAIN_SCALE
-	long raw = ctl_scale_vol(GAIN_CTL, v);
+	long raw = ctl_scale_vol(GAIN_CTL, cut ? 0 : v);
 #else
-	long raw = px2_gain_raw(v, hp);
+	long raw = px2_gain_raw(cut ? 0 : v, hp);
 #endif
 
 	jack_was = hp;
 	cur_vol = v;
 	ctl_write(GAIN_CTL, raw);
-	ctl_write(USB_CTL, px2_usb_raw(v));
+	ctl_write(USB_CTL, px2_usb_raw(cut ? 0 : v));
 }
 
 /* alsa-lib makes the USB control itself the first time something plays
@@ -2546,11 +2594,44 @@ void plat_cable_reconnect(void)
 	gadget_fresh();
 }
 
+#if defined(RK_FN_SWITCH) && RK_FN_SWITCH
+bool plat_mute_poll(bool own_volume)
+{
+	int now = fn_mute_active() ? 1 : 0;
+
+	if (now == fn_muted) return false;
+	fn_muted = now;
+	pcm_share_mute(fn_muted == 1);
+	if (own_volume) {
+		if (cur_vol >= 0) apply_volume(cur_vol);
+		return true;
+	}
+	plat_resident_tell("SETMUTE\ton=%d", fn_muted == 1 ? 1 : 0);
+	if (fn_muted == 1) {
+#if RK_AUTO_GAIN_SCALE
+		ctl_write(GAIN_CTL, ctl_scale_vol(GAIN_CTL, 0));
+#else
+		ctl_write(GAIN_CTL, px2_gain_raw(0, jack_present()));
+#endif
+		ctl_write(USB_CTL, px2_usb_raw(0));
+	}
+	return true;
+}
+
+bool plat_muted(void)
+{
+	if (fn_muted < 0) fn_muted = fn_mute_active() ? 1 : 0;
+	return fn_muted == 1;
+}
+
+void device_levels_forget(void) { jack_was = -1; fn_muted = -1; }
+#else
 /* No mute switch on this device. */
 bool plat_mute_poll(bool own_volume) { (void)own_volume; return false; }
 bool plat_muted(void) { return false; }
 
 void device_levels_forget(void) { jack_was = -1; }
+#endif
 
 int plat_volume_get(void)     { return cur_vol; }
 int plat_brightness_get(void) { return cur_bright; }
@@ -2572,6 +2653,10 @@ void plat_volume_nudge(int delta)
 	levels_save();
 	plat_osd_show(2, cur_vol, VOL_MAX);
 	say_level(true, cur_vol, VOL_MAX);
+#if defined(RK_FN_SWITCH) && RK_FN_SWITCH
+	if (plat_muted())
+		plat_osd_notice(T(S_QUICK_FN_LOCKED), 1800);
+#endif
 }
 
 void plat_brightness_nudge(int delta)
@@ -2696,7 +2781,7 @@ void plat_side_lights_set(side_lights on)
 	if (!f) return;
 	side_lights_line(on, line, sizeof line);
 	fprintf(f, "%s\n", line);
-	if (atomic_commit(f, SIDE_LIGHTS_FILE)) signal_gauge(SIGHUP);
+	if (atomic_commit(f, SIDE_LIGHTS_FILE)) signal_named("gauge\n", SIGHUP);
 }
 
 /* The gauge's FIFO, which it makes at its start (src/sidelights.h) */

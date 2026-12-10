@@ -172,11 +172,12 @@ static void stick_leds_apply(bool on)
 	}
 }
 
-static bool fn_perf_active(void)
+static bool fn_switch_mode(char *out, size_t n)
 {
 	/* Read hardware truth directly (GPIO 363 active-LOW + fn_mode) so the
 	 * Quick Overlay tile is always 100% in sync with the FN switch OSD pill
 	 * and tg5050-fand with zero daemon-poll lag. */
+	if (out && n) out[0] = '\0';
 	if (plat_has_fn_switch()) {
 		char path[512], mode[32] = "";
 		FILE *f = fopen("/sys/class/gpio/gpio363/value", "r");
@@ -193,9 +194,17 @@ static bool fn_perf_active(void)
 			if (!fgets(mode, sizeof mode, f)) mode[0] = '\0';
 			fclose(f);
 		}
-		return strncmp(mode, "performance", 11) == 0;
+		if (out && n) snprintf(out, n, "%s", mode);
+		return true;
 	}
 	return false;
+}
+
+static bool fn_mode_is(const char *want)
+{
+	char mode[32];
+
+	return fn_switch_mode(mode, sizeof mode) && strncmp(mode, want, strlen(want)) == 0;
 }
 
 static volatile int g_wifi_busy;   /* 0 idle, 1 turning on, -1 turning off */
@@ -344,14 +353,18 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 		if (dirty || now - last_poll >= 400) {
 			int perf_i = read_key_index("perf_mode", PERF_KEYS, 3, 1);
 			int fan_i  = read_key_index("fan_mode",  FAN_KEYS,  6, 0);
-			bool fn_perf = fn_perf_active();
+			bool fn_perf = fn_mode_is("performance");
+			bool fn_wifi = fn_mode_is("wifi");
 
 			fan_label(fan_i, fan_sub, sizeof fan_sub);
 			leds_on = read_key_index("stick_leds",  ONOFF_KEYS, 2, 1) == 0;
 			vib_on  = plat_has_rumble()
 			        ? (rumble_menu() != RUMBLE_OFF)
 			        : (read_key_index("rumble_mode", ONOFF_KEYS, 2, 0) == 0);
-			if (g_wifi_busy > 0) {
+			if (fn_wifi) {
+				snprintf(wifi_sub, sizeof wifi_sub, "%s (FN)", T(S_QUICK_OFF));
+				wifi_on = false;
+			} else if (g_wifi_busy > 0) {
 				snprintf(wifi_sub, sizeof wifi_sub, "%s", T(S_QUICK_TURNING_ON));
 				wifi_on = true;
 			} else if (g_wifi_busy < 0) {
@@ -446,7 +459,10 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 			if (hold_active && !a->in.down[IN_ACCEPT]) {
 				hold_active = false;
 				if (sel == QO_WIFI) {
-					if (!g_wifi_busy) {
+					if (fn_mode_is("wifi")) {
+						uisound_play(DS_SOUND_DENY);
+						plat_osd_notice(T(S_QUICK_FN_LOCKED), 2000);
+					} else if (!g_wifi_busy) {
 						bool next_on = !wifi_on;
 
 						uisound_play(DS_SOUND_ACCEPT);
@@ -469,10 +485,11 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 			}
 		} else if (a->in.pressed[IN_ACCEPT]) {
 			if (sel == QO_PERF) {
-				if (fn_perf_active()) {
+				if (fn_mode_is("performance")) {
 					/* Physical FN switch is forcing Performance ON; refuse silent
-					 * background edits so the displayed tile always matches reality. */
+					 * background edits and remind user why it is locked. */
 					uisound_play(DS_SOUND_DENY);
+					plat_osd_notice(T(S_QUICK_FN_LOCKED), 2000);
 				} else {
 					int nxt = (read_key_index("perf_mode", PERF_KEYS, 3, 1) + 1) % 3;
 

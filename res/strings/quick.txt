@@ -275,3 +275,15 @@ de = Schließen
 ja = 閉じる
 it = Chiudi
 vi = Đóng
+
+[quick.fn.locked]
+note = OSD pill shown when a setting is locked by the physical FN switch.
+en = Locked by FN switch — turn FN off to adjust
+zh-Hans = 已被 FN 开关锁定 — 请关闭 FN 后再手动调节
+es = Bloqueado por FN — desactiva FN para ajustar
+pt-BR = Bloqueado por FN — desligue FN para ajustar
+fr = Verrouillé par FN — coupez FN pour régler
+de = Durch FN gesperrt — FN zum Ändern ausschalten
+ja = FNスイッチでロック中 — 解除して調整してください
+it = Bloccato da FN — disattiva FN per regolare
+vi = Đang khóa bởi công tắc FN — hãy tắt FN để chỉnh tay

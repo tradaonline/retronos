@@ -725,6 +725,8 @@ void plat_cable_reconnect(void);   /* optional: nothing */
 #include "usbpeer.h"
 /* kind: 1 = brightness, 2 = volume, 3 = POWER's hold (OSDBAR_*) */
 void plat_osd_show(int kind, int val, int max);   /* shared: platform.c */
+/* Short centered pill notice (e.g. FN switch lock reminder), ms duration */
+void plat_osd_notice(const char *msg, int ms);   /* shared: platform.c */
 /* Out at once rather than after its hold: POWER let go early */
 void plat_osd_fade(void);   /* shared: platform.c */
 void plat_draw_osd(SDL_Renderer *r);   /* shared: platform.c */

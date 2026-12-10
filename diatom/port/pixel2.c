@@ -82,6 +82,7 @@
 #include <xf86drm.h>
 #include <xf86drmMode.h>
 
+#include <dirent.h>
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -90,6 +91,7 @@
 #include <math.h>
 #include <poll.h>
 #include <pthread.h>
+#include <signal.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -570,6 +572,7 @@ static void osd_look_now(osdbar_look *l)
 
 	if (g_osd_kind != 2 && g_osd_look.kind == kind) *l = g_osd_look;
 	else osdbar_look_plain(l, kind, g_osd_level, g_osd_max);
+	l->muted = kind == OSDBAR_VOLUME && g_muted;
 }
 
 /* The hold's segments by now, under g_mx: the bar kept up while they fill,
@@ -742,9 +745,14 @@ static bool take_display(void)
 	return true;
 }
 
+static void tg5050_power_notify(const char *word);
+
 static void give_display(void)
 {
 	if (!g_have_master) return;
+#ifdef RK_TG5050_POWER
+	tg5050_power_notify("idle\n");
+#endif
 	if (drmDropMaster(g_drm_fd) != 0)
 		port_logf(DIATOM_LOG_WARN, RK_PORT ": drop master: %s", strerror(errno));
 	g_have_master = false;
@@ -1734,6 +1742,89 @@ void diatom_port_mute_set(bool on)
 
 bool diatom_port_mute_get(void) { return g_muted; }
 
+#ifdef RK_TG5050_POWER
+#define TG5050_GAME_POWER_FILE "/tmp/tg5050_game_power"
+static const char *g_tg5050_power_sent;
+
+static void tg5050_signal_fand(void)
+{
+	DIR *d = opendir("/proc");
+	struct dirent *e;
+
+	if (!d) return;
+	while ((e = readdir(d))) {
+		char path[48], comm[32];
+		ssize_t n;
+		int fd;
+
+		if (e->d_name[0] < '1' || e->d_name[0] > '9') continue;
+		snprintf(path, sizeof path, "/proc/%.16s/comm", e->d_name);
+		if ((fd = open(path, O_RDONLY | O_CLOEXEC)) < 0) continue;
+		n = read(fd, comm, sizeof comm - 1);
+		close(fd);
+		if (n <= 0) continue;
+		comm[n] = '\0';
+		if (!strcmp(comm, "tg5050-fand\n")) {
+			kill((pid_t)atoi(e->d_name), SIGUSR1);
+			break;
+		}
+	}
+	closedir(d);
+}
+
+static void tg5050_power_notify(const char *word)
+{
+	int fd;
+
+	if (!word || (g_tg5050_power_sent && strcmp(g_tg5050_power_sent, word) == 0))
+		return;
+	fd = open(TG5050_GAME_POWER_FILE, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+	if (fd >= 0) {
+		if (write(fd, word, strlen(word)) < 0) { /* best effort */ }
+		close(fd);
+	}
+	g_tg5050_power_sent = word;
+	tg5050_signal_fand();
+}
+
+void diatom_port_fast_clock(bool cpu, bool gpu)
+{
+	(void)gpu;
+	/* When Fast Forward holds CPU top clock while playing, escalate immediately
+	 * so light/medium games do not stay capped under Smart Balanced. */
+	if (cpu && g_have_master)
+		tg5050_power_notify("full\n");
+}
+
+void diatom_port_power(int level)
+{
+	static int pending = -1;
+	const char *word;
+
+	if (level < DIATOM_POWER_FULL || level > DIATOM_POWER_LIGHT) return;
+	/* Note: Diatom passes DIATOM_POWER_FULL at startup, MENU pause and EXIT
+	 * when g_have_master is false (display not owned). Ignore non-gameplay FULL
+	 * writes when idle so the launcher menu stays in Quiet/Balanced mode;
+	 * RUN/RESUME always sends the game's level right before take_display(). */
+	if (!g_have_master) {
+		if (level != DIATOM_POWER_FULL || pending < 0) {
+			pending = level;
+		} else {
+			return;
+		}
+	} else {
+		pending = level;
+	}
+	word = pending == DIATOM_POWER_LIGHT ? "light\n"
+	     : pending == DIATOM_POWER_MEDIUM ? "medium\n"
+	     : "full\n";
+	tg5050_power_notify(word);
+}
+
+void diatom_port_power_invalidate(void) { g_tg5050_power_sent = NULL; }
+#else
+static void tg5050_power_notify(const char *word) { (void)word; }
+
 /* The ceilings, off this board's own tables: the CPU's steps (1296 MHz at
  * the top), the DDR's three trained rates (194, 328, 1056 MHz) and the GPU's
  * steps (200 to 520 MHz). FULL gives each back its top: the CPU its own
@@ -1811,6 +1902,7 @@ void diatom_port_power(int level)
 }
 
 void diatom_port_power_invalidate(void) { diatom_power_forget(&g_power_memo); }
+#endif
 
 /* ---------- lifecycle ------------------------------------------------------- */
 
