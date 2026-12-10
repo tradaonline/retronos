@@ -21,6 +21,9 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <zlib.h>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 
 #include "cheats.h"
 #include "cheevos.h"
@@ -4321,6 +4324,15 @@ static int run_session_inner(const diatom_session *sn)
 	diatom_core_stop(g_core);
 	/* No dlclose here: only the core that runs one game per load is
 	 * unloaded, by diatom_core_stop itself (core.c). */
+#ifdef __GLIBC__
+	/* What the game freed goes back to the system: glibc keeps freed memory
+	 * in the heap and in the arenas of the core's threads, and returns only
+	 * what sits at a heap's top, so a resident Diatom held it until the next
+	 * game. PPSSPP's God of War on the TG5050 left the resident Diatom at
+	 * 186 MB on OpenGL ES and 242 MB on Vulkan, from 104 MB before the game;
+	 * trimmed here, 148 MB and 157 MB (2026-12-10). */
+	malloc_trim(0);
+#endif
 
 	/* Stop presenting BEFORE saying so. The launcher begins drawing the moment
 	 * it reads EXIT, and until this call returned the flip thread could still
