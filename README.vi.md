@@ -21,6 +21,7 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
 - **Cả thư viện trên máy:** các hệ máy kèm số game đã có trên thẻ, danh sách game của từng hệ kèm ảnh bìa game đang chọn, và tìm trên mọi hệ máy, kết quả hiện ngay khi gõ. Danh mục được lưu trên thẻ, nên mở được cả khi offline.
 - **Bấm một nút là tải:** A đưa game vào hàng đợi; game vào đúng thư mục `Roms/` (kèm BIOS) và hiện ngay trên shelf. Tải một tệp một lúc cho game mượt và máy mát; tải dở thì tải tiếp, mất Wi-Fi thì tự chạy lại khi có mạng.
 - **Đồng bộ save:** lấy save mới nhất trước khi chơi, gửi lên khi thoát, giữ 5 bản sao lưu mỗi game trong `Saves/.romm-backup`. Chỉ hỏi khi cả hai bên cùng đổi. Server chậm hay không trả lời cũng không bao giờ chặn game.
+- **Điểm chơi tiếp giữa các máy:** save state tự động của mỗi game RomM được gửi lên sau khi chơi và tải về máy Retronos kia trước khi game chạy, nên chơi tiếp đúng chỗ đã dừng. Thiết kế nhẹ: không chạy gì trong lúc chơi hay theo hẹn giờ, mỗi lần một tệp và chỉ sau save, mất Wi-Fi thì xếp hàng rồi gửi khi có mạng. Nếu cả hai máy cùng chơi, state mới hơn được giữ, bản bị thay được cất trong `.romm-backup`. State chỉ đi giữa các máy Retronos: trình chơi trên web của RomM dùng bản core khác nên không bao giờ hiện chúng.
 - **Báo lỗi rõ ràng:** Wi-Fi, DNS, hết thời gian chờ, chứng chỉ, lỗi server, hay ghép nối đã bị gỡ trên web.
 - Bố cục cho màn 16:9, 4:3 và 3:2, đủ 9 ngôn ngữ. Đã thử với RomM 5.5.2.
 
@@ -58,7 +59,7 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800` |
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |
 | **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |
-| **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save |
+| **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save và điểm chơi tiếp giữa các máy |
 | **Đồ họa PSP** | Vulkan hoặc OpenGL ES | **Mặc định Vulkan**, chọn OpenGL ES theo từng game |
 
 ---

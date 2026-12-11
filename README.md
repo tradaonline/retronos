@@ -34,6 +34,7 @@ Retronos has a **[RomM](https://github.com/rommapp/romm) client inside the launc
 - **Your whole library on the handheld:** systems with what is already on the card, each system's games with the selected game's cover, and search across every system that filters as you type. The catalog is kept on the card, so the library opens offline too.
 - **One press to download:** A queues a game; it lands in the right `Roms/` folder (with its BIOS) and shows on the shelf at once. One file at a time to keep games smooth and the device cool; partial downloads resume, and the queue continues by itself when Wi-Fi returns.
 - **Save Sync:** the newest battery save is fetched before you play and sent back when you quit, with 5 backups per game in `Saves/.romm-backup`. Only when both sides changed does it ask which to keep. A slow or unreachable server never holds a game back.
+- **Resume points between your handhelds:** each RomM game's auto save state goes up after you play and comes down on your other Retronos handheld before the game starts, so it picks up where you stopped. Light by design: nothing runs during a game or on a timer, one transfer at a time and only after the saves, queued while offline and sent when Wi-Fi is back. When both handhelds played, the newer state wins and the replaced one is kept in `.romm-backup`. States stay between Retronos handhelds: RomM's browser player runs other builds of the cores, so it never offers them.
 - **Errors that say what broke:** Wi-Fi, DNS, timeout, certificate, a server error, or a pairing removed on the web.
 - Laid out for the launcher's 16:9, 4:3 and 3:2 screens, in all 9 languages. Tested with RomM 5.5.2.
 
@@ -95,7 +96,7 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 | **Launcher & UX** | Basic stock frontend | 60 fps UI (Light/Dark, box art + video, in-game `HOME` overlay) |
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
 | **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |
-| **RomM** | None | **Built into the launcher:** browse, download, and save sync |
+| **RomM** | None | **Built into the launcher:** browse, download, save sync and resume points between handhelds |
 | **PSP renderer** | Vulkan or OpenGL ES | **Vulkan by default**, OpenGL ES per game |
 
 ### TG5050 Hardware Support
