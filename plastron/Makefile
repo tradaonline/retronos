@@ -185,13 +185,17 @@ tg5050-image:
 # image is Developer Mode's, with the keys on the card
 # (.userdata/tg5050/ssh/authorized_keys, src/sshlink.h). The everyday
 # development build (make tg5050-ui) keeps its own output and its key.
+# QUICK=1 (make tg5050-release QUICK=1) keeps the release output and builds
+# again only what changed since the last release build, with target/ filled
+# again from empty so no dead file stays (scripts/build.sh); the SSH check
+# below runs either way. About 15 minutes instead of about an hour.
 TG5050_RELEASE_OUTPUT := /work/release-output-tg5050
 tg5050-release: builder volume
 	@[ -f "$(TG5050_BLOBS)/lib64/libmali.so.0.32.0" ] || { echo "no TG5050 blobs in $(TG5050_BLOBS)" >&2; exit 1; }
-	docker run --rm --user root -v $(VOLUME):/work $(IMAGE) rm -rf $(TG5050_RELEASE_OUTPUT)
+	$(if $(filter 1,$(QUICK)),,docker run --rm --user root -v $(VOLUME):/work $(IMAGE) rm -rf $(TG5050_RELEASE_OUTPUT))
 	docker run --rm -t --init $(STAMP) -v $(CURDIR):/src:ro $(SOURCES) \
 		-v $(TG5050_BLOBS):/tg5050-blobs:ro -v $(VOLUME):/work $(IMAGE) \
-		env PLASTRON_RELEASE=1 PLASTRON_DEV= PLASTRON_CLEAN= FLAVOR=tg5050-ui \
+		env PLASTRON_RELEASE=1 PLASTRON_QUICK=$(filter 1,$(QUICK)) PLASTRON_DEV= PLASTRON_CLEAN= FLAVOR=tg5050-ui \
 		PLASTRON_OUTPUT=$(TG5050_RELEASE_OUTPUT) sh /src/scripts/build.sh
 	mkdir -p out && docker run --rm -v $(VOLUME):/work -v $(CURDIR)/out:/out --user root $(IMAGE) \
 		sh -c 'cp $(TG5050_RELEASE_OUTPUT)/images/rootfs.squashfs /out/tg5050-ui-rootfs.squashfs && \
