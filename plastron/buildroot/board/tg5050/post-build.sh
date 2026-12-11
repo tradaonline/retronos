@@ -23,6 +23,10 @@ if [ -x "$TARGET_DIR/usr/sbin/wpa_supplicant" ]; then
 	[ -f "$TARGET_DIR/etc/init.d/wpa_supplicant" ] && chmod 0755 "$TARGET_DIR/etc/init.d/wpa_supplicant"
 	install -D -m 0755 "$BR2_EXTERNAL_PX2_PATH/board/px2/rootfs-overlay/usr/lib/zyperos/wifi-dhcp" \
 		"$TARGET_DIR/usr/lib/zyperos/wifi-dhcp"
+	# The clock from the network on each Wi-Fi lease (busybox ntpd -q, then
+	# hwclock -w -u), as on the Pixel 2 and the Brick: no daemon stays
+	install -D -m 0755 "$BR2_EXTERNAL_PX2_PATH/board/px2/rootfs-overlay/usr/share/udhcpc/default.script.d/ntp" \
+		"$TARGET_DIR/usr/share/udhcpc/default.script.d/ntp"
 fi
 
 # Optional local developer SSH key (same convention as board/brick/post-build.sh).
