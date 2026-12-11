@@ -41,8 +41,30 @@ apply_boot_brightness() {
     fi
 }
 
+# The version of the system in p5 (its /etc/zyperos/system), read with p5
+# mounted for a moment; empty when it cannot be read
+p5_version() {
+    P5_VER=""
+    [ -n "$ROOT_DEV" ] || return 0
+    $BB mount -t squashfs -o ro "$ROOT_DEV" /new_root 2>/dev/null || return 0
+    while read -r k v _; do
+        [ "$k" = version ] && { P5_VER=$v; break; }
+    done < /new_root/etc/zyperos/system 2>/dev/null
+    $BB umount /new_root 2>/dev/null || true
+}
+
+# The system first, then the boot image (p3), and the boot image only for
+# the system that p5 then holds: boot-update.meta beside it names the
+# version, size and SHA-256 System Update downloaded it for
+# (tools/tg5050-update.c), and the file must be that. One for another
+# version (a download cut short and the handheld restarted, or a release
+# cancelled) is removed, never written: on the RG SP port a boot image staged
+# with no system went into the boot partition under the old system
+# (2026-12-11). A system staged that could not be written keeps the boot
+# image for the next start.
 process_ota_on_mnt() {
     boot_upd=/mnt/.dev/boot-update.img
+    boot_meta=/mnt/.dev/boot-update.meta
     root_upd=/mnt/.dev/root-update.squashfs
     do_boot=0
     do_root=0
@@ -50,19 +72,6 @@ process_ota_on_mnt() {
     [ -n "$ROOT_DEV" ] && [ -f "$root_upd" ] && do_root=1
     if [ "$do_boot" = 1 ] || [ "$do_root" = 1 ]; then
         if $BB mount -o remount,rw,sync /mnt 2>/dev/null; then
-            if [ "$do_boot" = 1 ]; then
-                flash_part "$boot_upd" "$BOOT_DEV" "ANDROID!" 8 100663296
-                frc=$?
-                case "$frc" in
-                    0)
-                        $BB rm -f /mnt/.dev/boot-update.meta
-                        BOOT_STATUS="applied_${FLASH_BYTES}"
-                        BOOT_NEED_REBOOT=1
-                        ;;
-                    2) BOOT_STATUS="invalid_boot" ;;
-                    *) BOOT_STATUS="write_failed" ;;
-                esac
-            fi
             if [ "$do_root" = 1 ]; then
                 flash_part "$root_upd" "$ROOT_DEV" "hsqs" 4 536870912
                 frc=$?
@@ -71,6 +80,34 @@ process_ota_on_mnt() {
                     2) UPDATE_STATUS="invalid_squashfs" ;;
                     *) UPDATE_STATUS="write_failed" ;;
                 esac
+            fi
+            if [ "$do_boot" = 1 ] && [ -f "$root_upd" ]; then
+                BOOT_STATUS="waits_for_system"
+            elif [ "$do_boot" = 1 ]; then
+                bver="" bsize="" bsum=""
+                [ -f "$boot_meta" ] && read -r bver bsize bsum _ < "$boot_meta"
+                p5_version
+                set -- $($BB ls -ln "$boot_upd" 2>/dev/null || true)
+                fsize=${5:-0}
+                if [ -z "$bver" ] || [ "$bver" != "$P5_VER" ] || [ "$bsize" != "$fsize" ]; then
+                    $BB rm -f "$boot_upd" "$boot_meta"
+                    BOOT_STATUS="removed_for_${bver:-none}_system_${P5_VER:-unknown}"
+                elif [ "$($BB sha256sum "$boot_upd" | { read -r h _; echo "$h"; })" != "$bsum" ]; then
+                    $BB rm -f "$boot_upd" "$boot_meta"
+                    BOOT_STATUS="removed_sha256_mismatch"
+                else
+                    flash_part "$boot_upd" "$BOOT_DEV" "ANDROID!" 8 100663296
+                    frc=$?
+                    case "$frc" in
+                        0)
+                            $BB rm -f "$boot_meta"
+                            BOOT_STATUS="applied_${FLASH_BYTES}"
+                            BOOT_NEED_REBOOT=1
+                            ;;
+                        2) BOOT_STATUS="invalid_boot" ;;
+                        *) BOOT_STATUS="write_failed" ;;
+                    esac
+                fi
             fi
             {
                 printf 'UPDATE_STATUS=%s\n' "$UPDATE_STATUS"

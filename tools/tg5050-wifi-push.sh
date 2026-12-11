@@ -42,20 +42,6 @@ if [ -n "$P2" ] && [ -f "$P2" ]; then
 	fi
 fi
 
-if [ -n "$P4" ] && [ -f "$P4" ]; then
-	P4_BYTES=$(wc -c < "$P4" | tr -d '[:space:]')
-	P4_SUM=$(sha256sum "$P4" | awk '{print $1}')
-	CUR_P4=$(ssh $SSH_OPTS "root@$HOST" "head -c $P4_BYTES /dev/mmcblk0p4 2>/dev/null | sha256sum | awk '{print \$1}'")
-	if [ "$P4_SUM" != "$CUR_P4" ]; then
-		echo "Updating p4 bootstrap on $HOST..."
-		scp -O $SSH_OPTS "$P4" "root@$HOST:/tmp/p4.ext4"
-		ssh $SSH_OPTS "root@$HOST" 'dd if=/tmp/p4.ext4 of=/dev/mmcblk0p4 bs=1M conv=fsync && rm -f /tmp/p4.ext4 && sync'
-		echo "p4 updated."
-	else
-		echo "p4 already up to date ($P4_SUM)."
-	fi
-fi
-
 echo "Uploading $ROOTFS ($SIZE bytes, sha256 ${WANT_SUM%????????????????????????????????????????????????}...) to $HOST..."
 ssh $SSH_OPTS "root@$HOST" 'mkdir -p /mnt/SDCARD/.dev'
 scp -O $SSH_OPTS "$ROOTFS" "root@$HOST:/mnt/SDCARD/.dev/root-update.squashfs.part"
@@ -71,6 +57,22 @@ if [ "$GOT_SUM" != "$WANT_SUM" ]; then
 	ssh $SSH_OPTS "root@$HOST" 'rm -f /mnt/SDCARD/.dev/root-update.squashfs.part' || true
 	echo "error: SHA-256 mismatch (want $WANT_SUM, got $GOT_SUM)" >&2
 	exit 1
+fi
+
+# p4 (the bootstrap) only once the system it comes with is uploaded and
+# checked: a refused system leaves p4 as it was
+if [ -n "$P4" ] && [ -f "$P4" ]; then
+	P4_BYTES=$(wc -c < "$P4" | tr -d '[:space:]')
+	P4_SUM=$(sha256sum "$P4" | awk '{print $1}')
+	CUR_P4=$(ssh $SSH_OPTS "root@$HOST" "head -c $P4_BYTES /dev/mmcblk0p4 2>/dev/null | sha256sum | awk '{print \$1}'")
+	if [ "$P4_SUM" != "$CUR_P4" ]; then
+		echo "Updating p4 bootstrap on $HOST..."
+		scp -O $SSH_OPTS "$P4" "root@$HOST:/tmp/p4.ext4"
+		ssh $SSH_OPTS "root@$HOST" 'dd if=/tmp/p4.ext4 of=/dev/mmcblk0p4 bs=1M conv=fsync && rm -f /tmp/p4.ext4 && sync'
+		echo "p4 updated."
+	else
+		echo "p4 already up to date ($P4_SUM)."
+	fi
 fi
 
 echo "Staging OTA update and rebooting $HOST..."
