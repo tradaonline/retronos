@@ -23,6 +23,9 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
 - **Đồng bộ save:** lấy save mới nhất trước khi chơi, gửi lên khi thoát, giữ 5 bản sao lưu mỗi game trong `Saves/.romm-backup`. Chỉ hỏi khi cả hai bên cùng đổi. Server chậm hay không trả lời cũng không bao giờ chặn game.
 - **Điểm chơi tiếp giữa các máy:** save state tự động của mỗi game RomM được gửi lên sau khi chơi và tải về máy Retronos kia trước khi game chạy, nên chơi tiếp đúng chỗ đã dừng. Thiết kế nhẹ: không chạy gì trong lúc chơi hay theo hẹn giờ, mỗi lần một tệp và chỉ sau save, mất Wi-Fi thì xếp hàng rồi gửi khi có mạng. Nếu cả hai máy cùng chơi, state mới hơn được giữ, bản bị thay được cất trong `.romm-backup`. State chỉ đi giữa các máy Retronos: trình chơi trên web của RomM dùng bản core khác nên không bao giờ hiện chúng.
 - **Báo lỗi rõ ràng:** Wi-Fi, DNS, hết thời gian chờ, chứng chỉ, lỗi server, hay ghép nối đã bị gỡ trên web.
+- **Đồng bộ theo ý bạn:** mọi lựa chọn của Save Sync đổi được ngay trên trang: trước khi chơi (hỏi RomM hay không), sau khi chơi (gửi hay không), khi cả hai bên cùng đổi (hỏi, giữ bản này, dùng bản RomM), số bản sao lưu (1, 3, 5 hoặc 10), bật tắt điểm chơi tiếp, và được đồng bộ gì khi dùng dữ liệu di động của điện thoại.
+- **RetroAchievements từ tài khoản RomM:** thư viện hiện tiến độ thành tựu của mỗi game theo RomM ("8/43 thành tựu"), không tốn thêm request. Đăng nhập RetroAchievements tự điền tên mà tài khoản RomM đã liên kết, và sau mỗi lần mở khoá RomM được nhắc cập nhật lại tiến độ một lần. (Máy đã ghép nối trước v1.0.13 cần ghép nối lại một lần.)
+- **Giờ đúng để đồng bộ:** đồng hồ được chỉnh theo mạng mỗi lần kết nối Wi-Fi, xong là dừng, không chạy nền.
 - Bố cục cho màn 16:9, 4:3 và 3:2, đủ 9 ngôn ngữ. Đã thử với RomM 5.5.2.
 
 ## Tính năng quan trọng & Cải tiến nổi bật
@@ -59,7 +62,7 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800` |
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |
 | **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |
-| **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save và điểm chơi tiếp giữa các máy |
+| **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save, điểm chơi tiếp giữa các máy, tiến độ RetroAchievements |
 | **Đồ họa PSP** | Vulkan hoặc OpenGL ES | **Mặc định Vulkan**, chọn OpenGL ES theo từng game |
 
 ---

@@ -35,6 +35,9 @@ Retronos has a **[RomM](https://github.com/rommapp/romm) client inside the launc
 - **One press to download:** A queues a game; it lands in the right `Roms/` folder (with its BIOS) and shows on the shelf at once. One file at a time to keep games smooth and the device cool; partial downloads resume, and the queue continues by itself when Wi-Fi returns.
 - **Save Sync:** the newest battery save is fetched before you play and sent back when you quit, with 5 backups per game in `Saves/.romm-backup`. Only when both sides changed does it ask which to keep. A slow or unreachable server never holds a game back.
 - **Resume points between your handhelds:** each RomM game's auto save state goes up after you play and comes down on your other Retronos handheld before the game starts, so it picks up where you stopped. Light by design: nothing runs during a game or on a timer, one transfer at a time and only after the saves, queued while offline and sent when Wi-Fi is back. When both handhelds played, the newer state wins and the replaced one is kept in `.romm-backup`. States stay between Retronos handhelds: RomM's browser player runs other builds of the cores, so it never offers them.
+- **Sync your way:** each Save Sync choice can be changed on its page: before a game (ask RomM or not), after a game (send or not), what to do when both sides changed (ask, keep this one, use RomM's), backups (1, 3, 5 or 10), resume points on or off, and what may sync over a phone's mobile data.
+- **RetroAchievements from your RomM account:** the library shows each game's progress as RomM keeps it ("8/43 achievements"), with no extra request. Signing in to RetroAchievements fills in the name your RomM account has linked, and after an unlock RomM is asked once to bring the progress again. (Pairings made before v1.0.13 need one new pairing for this.)
+- **The right time for sync:** the clock is set from the network each time Wi-Fi connects, then nothing keeps running.
 - **Errors that say what broke:** Wi-Fi, DNS, timeout, certificate, a server error, or a pairing removed on the web.
 - Laid out for the launcher's 16:9, 4:3 and 3:2 screens, in all 9 languages. Tested with RomM 5.5.2.
 
@@ -96,7 +99,7 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 | **Launcher & UX** | Basic stock frontend | 60 fps UI (Light/Dark, box art + video, in-game `HOME` overlay) |
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
 | **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |
-| **RomM** | None | **Built into the launcher:** browse, download, save sync and resume points between handhelds |
+| **RomM** | None | **Built into the launcher:** browse, download, save sync, resume points between handhelds, RetroAchievements progress |
 | **PSP renderer** | Vulkan or OpenGL ES | **Vulkan by default**, OpenGL ES per game |
 
 ### TG5050 Hardware Support
