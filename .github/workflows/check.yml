@@ -109,10 +109,10 @@ jobs:
           name: check-logs-linux
           path: build-native/check-logs/
 
-  # The device files the macOS job never compiles: the launcher's for the
-  # GKD Pixel 2 and the TrimUI Brick with their profiles, and Diatom's ports,
-  # syntax only against Ubuntu's headers (make check-device-compile), so a
-  # device nobody is holding still fails here when it stops building.
+  # The TG5050's files the macOS job never compiles: the launcher with the
+  # TG5050's device files and profile, Diatom's TG5050 port and tg5050-fand,
+  # syntax only against Ubuntu's headers (make check-device-compile), so the
+  # firmware still fails here when it stops building.
   devices:
     runs-on: ubuntu-24.04
     # The compile itself takes under a minute; apt-get alone took over ten

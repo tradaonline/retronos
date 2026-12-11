@@ -53,6 +53,16 @@ CHECKS_LINUX_SKIP :=
 # rest to it (tools/handhelds.py check)
 DEVICE_IDS := $(shell sed -e 's/\#.*//' config/handhelds)
 include $(sort $(wildcard mk/checks/*.mk))
+# Retronos is made for the TrimUI Smart Pro S (TG5050) alone. The checks of
+# the other handhelds' own parts (the Pixel 2's, the Brick's, the Smart Pro's,
+# the R36S's, the QEMU image's) stay in the tree, from ZyperOS, and run by
+# name, but make check and CI leave them out. The shared ones stay in, the
+# launcher's and Diatom's, and gauge and px2-perf, which the TG5050 uses.
+CHECKS_OTHER_DEVICES := check-brick-closed check-brickmotor check-dc-charger \
+	check-px2 check-px2bl check-px2-dmc-boot check-px2-push check-px2sim check-px2-snap \
+	check-qemu-image check-r36s-board check-r36s-dmc check-r36s-levels check-r36s-start \
+	check-smartpro-board check-smartpro-dxrec check-splash-r36s check-usbfed
+CHECKS := $(filter-out $(CHECKS_OTHER_DEVICES),$(CHECKS))
 
 # All of them at once, as many at a time as there are cores (CHECK_JOBS=1 for
 # one after another), each into build-native/check-logs/: tools/check-run.py
@@ -2515,65 +2525,38 @@ build-native/devices-check: tools/devices-check.c src/profile.c src/canvas.c src
 	      -DZYPEROS_PROFILE=device_profile_desktop -DZYPEROS_PROFILES_ALL \
 	      -o $@ tools/devices-check.c src/profile.c src/thermal.c src/ds/button.c src/canvas.c $(DEVICE_PROFILES) $(DEVICE_BUILDS)
 
-# Every device file compiled, the Linux halves the Mac's build never sees (CI
-# job "devices", .github/workflows/check.yml): the launcher's device files
-# (the Smart Pro's are the Brick's platform layer with its own folder) with
-# each one's sticks' reader (ZYDEV_STICKS: src/device/<it>_sticks.c),
-# src/profile.c with each device's profile and model, the Smart Pro's pads
-# reader, Diatom's two ports, and portkeys whole (check-portkeys-flow
-# compiles its reader and loop alone). Syntax
-# only, so it needs the headers and no device. Elsewhere it says it skipped,
-# so it is not in CHECKS (the macOS job would only ever skip it).
+# The TG5050's files compiled, the Linux halves the Mac's build never sees (CI
+# job "devices", .github/workflows/check.yml): the launcher as
+# plastron/buildroot/package/retronos-tg5050-ui builds it (every src/*.c and
+# src/ds/*.c with the TG5050's device files and profile, a call to an
+# undeclared function an error, as the device's GCC makes it), Diatom's
+# TG5050 port (port/tg5050.c, which is port/pixel2.c with the TG5050's
+# table) and tg5050-fand. Syntax only, so it needs the headers and no
+# device. Retronos is made for the TG5050 alone: the other handhelds' files
+# stay in the tree, from ZyperOS, but no check compiles them. Elsewhere it
+# says it skipped, so it is not in CHECKS (the macOS job would only ever
+# skip it).
 .PHONY: check-device-compile
-check-device-compile:
+check-device-compile: src/i18n_tables.c
 	@if [ "$$(uname -s)" != Linux ]; then echo "skipped: device files compile on Linux (CI job devices)"; exit 0; fi; \
 	set -e; F="-std=gnu11 -D_GNU_SOURCE -fsyntax-only -Wall -Wextra -Wno-unused-parameter"; \
 	S="$$(pkg-config --cflags sdl2)"; \
-	for d in $(DEVICE_IDS); do \
-		b=$$(sed -n 's/^ZYDEV_BACKEND = //p' config/device/$$d.mk); \
-		k=$$(sed -n 's/^ZYDEV_STICKS = //p' config/device/$$d.mk); \
-		echo "  launcher: src/device/$$b.c, its hardware report and its sticks' reader, for $$d"; \
-		$(CC) $$F -Isrc $$S -DZYPEROS_DEVICE_ID=\"$$d\" src/device/$$b.c $$(ls src/device/$${b}_hw.c 2>/dev/null) \
-			$${k:+src/device/$${k}_sticks.c}; \
-		echo "  launcher: src/profile.c with src/device/$${d}_profile.c and its model"; \
-		$(CC) $$F -Isrc -DZYPEROS_PROFILE=device_profile_$$d src/profile.c src/device/$${d}_profile.c \
-			src/device/td_model.c $$(ls src/device/$${d}_model.c 2>/dev/null); \
-	done; \
+	B=build-native/device-compile; mkdir -p $$B; \
+	printf '#define SS_DEVID ""\n#define SS_DEVPASS ""\n' > $$B/ss_creds.h; \
+	printf '#include "device/profile.h"\nextern const device_profile device_profile_tg5050;\n' > $$B/tg5050_decl.h; \
+	echo "  launcher: every src/*.c and src/ds/*.c with the TG5050's device files and profile"; \
+	$(CC) $$F -Werror=implicit-function-declaration -Werror=implicit-int \
+		-DZYPEROS_VERSION='"0.0"' -DZYPEROS_PROFILE=device_profile_tg5050 -DZYPEROS_DEVICE_ID=\"tg5050\" \
+		-I$$B -Isrc $$S -include $$B/tg5050_decl.h src/*.c src/ds/*.c \
+		src/device/tg5050.c src/device/tg5050_profile.c src/device/td_model.c src/device/smartpro_model.c \
+		src/device/pixel2_coreopts.c src/device/tg5050_coreopts.c; \
 	D="-Idiatom/include -Idiatom/src -Idiatom/vendor/rcheevos/include -Idiatom/vendor/lz4"; \
-	echo "  diatom: port/brick.c"; \
-	$(CC) $$F $$D $$(pkg-config --cflags sdl2 egl glesv2) \
-		diatom/port/brick.c diatom/port/osdbar.c diatom/port/themefile.c diatom/port/hud.c \
-		diatom/port/panelgamma.c; \
-	echo "  launcher: a test kit's src/device/brick_kit.c and src/device/brick_hw.c (ZYPEROS_KIT_BUILD)"; \
-	$(CC) $$F -DZYPEROS_KIT_BUILD -Isrc $$S src/device/brick_kit.c src/device/brick_hw.c; \
-	echo "  sppad: the Smart Pro's pads reader (tools/sppad.c)"; \
-	$(CC) $$F tools/sppad.c tools/sppad_frame.c tools/sppad_ctl.c; \
-	echo "  diatom: port/pixel2.c"; \
+	echo "  diatom: port/tg5050.c (port/pixel2.c with the TG5050's table)"; \
 	$(CC) $$F $$D $$(pkg-config --cflags sdl2 egl glesv2 gbm libdrm) \
-		diatom/port/pixel2.c diatom/port/rumble_evdev.c diatom/port/panelgamma.c; \
-	echo "  diatom: port/r36s.c (port/pixel2.c with the R36S's keys)"; \
-	$(CC) $$F $$D $$(pkg-config --cflags sdl2 egl glesv2 gbm libdrm) diatom/port/r36s.c; \
-	echo "  portkeys: tools/portkeys.c, whole, for each handheld that carries it (ZYDEV_HELPERS),"; \
-	echo "    with its platform layer's hardware (tools/pkdev_<backend>.c)"; \
-	for d in $(DEVICE_IDS); do \
-		case " $$(sed -n 's/^ZYDEV_HELPERS = //p' config/device/$$d.mk) " in *" portkeys "*) ;; *) continue ;; esac; \
-		b=$$(sed -n 's/^ZYDEV_BACKEND = //p' config/device/$$d.mk); \
-		echo "    for $$d (tools/pkdev_$$b.c)"; \
-		$(CC) $$F -Isrc -Idiatom/src -Idiatom/include -DZYPEROS_PROFILE=device_profile_$$d \
-			tools/portkeys.c tools/pkkeys.c tools/pkfeel.c src/menukeys.c src/hotkeys.c \
-			tools/pkshutter.c src/pcm_out.c tools/pkdev.c tools/pkdev_$$b.c tools/pkfb.c; \
-	done; \
-	echo "  launcher: every src/*.c and src/ds/*.c as a device builds them (mk/cross.mk, no ZYPEROS_DESK),"; \
-	echo "    a call to an undeclared function an error, as plastron's GCC makes it"; \
-	mkdir -p build-native/device-compile; \
-	printf '#define SS_DEVID ""\n#define SS_DEVPASS ""\n' > build-native/device-compile/ss_creds.h; \
-	for d in $(DEVICE_IDS); do \
-		echo "    for $$d"; \
-		$(CC) -std=gnu11 -D_GNU_SOURCE -fsyntax-only -Werror=implicit-function-declaration -Werror=implicit-int \
-			-DZYPEROS_VERSION='"0.0"' -DZYPEROS_PROFILE=device_profile_$$d -DZYPEROS_DEVICE_ID=\"$$d\" \
-			-Ibuild-native/device-compile -Isrc $$S $$(ls src/*.c src/ds/*.c | grep -v '^src/i18n_tables.c$$'); \
-	done; \
-	echo "ok: every device file compiles"
+		diatom/port/tg5050.c diatom/port/rumble_evdev.c diatom/port/panelgamma.c; \
+	echo "  tg5050-fand"; \
+	$(CC) $$F -Werror tools/tg5050-fand.c; \
+	echo "ok: the TG5050's files compile"
 
 # The handhelds' models (src/device/td_model.h): every key once, the GKD
 # Pixel 2's places, views and kept boxes as the drawing had them, and the
