@@ -122,14 +122,14 @@ static void qr(void)
 	char t[160];
 
 	puts("qr text");
-	CHECK(captive_wifi_qr(t, sizeof t, "ZyperOS-7Q2K", "q7mx-3kpa") &&
-	      !strcmp(t, "WIFI:T:WPA;S:ZyperOS-7Q2K;P:q7mx-3kpa;;"), "the plain form");
+	CHECK(captive_wifi_qr(t, sizeof t, "Retronos-7Q2K", "q7mx-3kpa") &&
+	      !strcmp(t, "WIFI:T:WPA;S:Retronos-7Q2K;P:q7mx-3kpa;;"), "the plain form");
 	CHECK(captive_wifi_qr(t, sizeof t, "a;b,c:d\"e\\f", "p;w") &&
 	      !strcmp(t, "WIFI:T:WPA;S:a\\;b\\,c\\:d\\\"e\\\\f;P:p\\;w;;"), "every special escaped");
 	CHECK(captive_wifi_qr(t, sizeof t, "Zyper's Pixel 2", "x") &&
 	      !strcmp(t, "WIFI:T:WPA;S:Zyper's Pixel 2;P:x;;"), "an apostrophe and spaces as they are");
-	CHECK(!captive_wifi_qr(t, 20, "ZyperOS-7Q2K", "q7mx-3kpa") && t[0] == '\0', "too long: nothing");
-	CHECK(captive_wifi_qr(t, 40, "ZyperOS-7Q2K", "q7mx-3kpa") && strlen(t) == 39, "exactly fits");
+	CHECK(!captive_wifi_qr(t, 20, "Retronos-7Q2K", "q7mx-3kpa") && t[0] == '\0', "too long: nothing");
+	CHECK(captive_wifi_qr(t, 41, "Retronos-7Q2K", "q7mx-3kpa") && strlen(t) == 40, "exactly fits");
 }
 
 static void password(void)
@@ -162,15 +162,15 @@ static void ssid(void)
 
 	puts("ssid");
 	captive_ssid(s, sizeof s, "50:3e:aa:12:7a:2b");
-	CHECK(!strcmp(s, "ZyperOS-7A2B"), "the adapter's last two bytes, in capitals");
+	CHECK(!strcmp(s, "Retronos-7A2B"), "the adapter's last two bytes, in capitals");
 	captive_ssid(s, sizeof s, "50:3e:aa:12:7a:2b\n");
-	CHECK(!strcmp(s, "ZyperOS-7A2B"), "as sysfs gives it, with its newline");
+	CHECK(!strcmp(s, "Retronos-7A2B"), "as sysfs gives it, with its newline");
 	captive_ssid(s, sizeof s, NULL);
-	CHECK(!strcmp(s, "ZyperOS"), "no address");
+	CHECK(!strcmp(s, "Retronos"), "no address");
 	captive_ssid(s, sizeof s, "50:3e:aa:12:7g:2b");
-	CHECK(!strcmp(s, "ZyperOS"), "not hex");
+	CHECK(!strcmp(s, "Retronos"), "not hex");
 	captive_ssid(s, sizeof s, "50:3e:aa:12:7a");
-	CHECK(!strcmp(s, "ZyperOS"), "too short");
+	CHECK(!strcmp(s, "Retronos"), "too short");
 }
 
 int main(void)
