@@ -18,6 +18,8 @@ MAGIC=$(dd if="$ROOTFS" bs=4 count=1 2>/dev/null || true)
 
 WANT_SUM=$(sha256sum "$ROOTFS" | awk '{print $1}')
 SIZE=$(wc -c < "$ROOTFS" | tr -d '[:space:]')
+VERSION=$(unsquashfs -cat "$ROOTFS" etc/zyperos/system | awk '$1 == "version" {print $2; exit}')
+case "$VERSION" in ''|*[!0-9.]*) echo "error: invalid rootfs version" >&2; exit 1 ;; esac
 SSH_OPTS="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 
 echo "Waking Wi-Fi on $HOST..."
@@ -76,5 +78,11 @@ if [ -n "$P4" ] && [ -f "$P4" ]; then
 fi
 
 echo "Staging OTA update and rebooting $HOST..."
-ssh $SSH_OPTS "root@$HOST" 'mv -f /mnt/SDCARD/.dev/root-update.squashfs.part /mnt/SDCARD/.dev/root-update.squashfs && sync && reboot' || true
+ssh $SSH_OPTS "root@$HOST" "set -e; cd /mnt/SDCARD/.dev
+printf '%s %s %s\n' '$VERSION' '$SIZE' '$WANT_SUM' > root-update.meta.part
+sync
+mv -f root-update.meta.part root-update.meta
+mv -f root-update.squashfs.part root-update.squashfs
+sync"
+ssh $SSH_OPTS "root@$HOST" 'reboot' || true
 echo "OTA staged and verified ($WANT_SUM). $HOST is rebooting into the new system!"

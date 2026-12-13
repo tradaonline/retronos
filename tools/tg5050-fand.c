@@ -12,6 +12,8 @@
 #endif
 #include <ctype.h>
 #include <dirent.h>
+#include <errno.h>
+#include <limits.h>
 #include <fcntl.h>
 #include <glob.h>
 #include <signal.h>
@@ -57,13 +59,15 @@ static bool read_line(const char *path, char *buf, size_t n)
 	return true;
 }
 
-static void write_str(const char *path, const char *s)
+static bool write_str(const char *path, const char *s)
 {
 	int fd = open(path, O_WRONLY | O_CLOEXEC);
 
-	if (fd < 0) return;
-	if (write(fd, s, strlen(s)) < 0) { /* best effort */ }
+	if (fd < 0) return false;
+	size_t len = strlen(s);
+	bool ok = write(fd, s, len) == (ssize_t)len;
 	close(fd);
+	return ok;
 }
 
 static void write_file_create(const char *path, const char *s)
@@ -77,10 +81,12 @@ static void write_file_create(const char *path, const char *s)
 
 static long long read_ll(const char *path, long long def)
 {
-	char buf[48];
+	char buf[48], *end;
 
 	if (!read_line(path, buf, sizeof buf)) return def;
-	return strtoll(buf, NULL, 10);
+	errno = 0;
+	long long value = strtoll(buf, &end, 10);
+	return errno || end == buf || *end ? def : value;
 }
 
 static void set_cpu_profile(const char *gov, bool quiet_cap)
@@ -334,12 +340,13 @@ int main(void)
 						"/sys/class/thermal/thermal_zone1/temp",
 						"/sys/class/thermal/thermal_zone2/temp",
 					};
-					long long tmax = 0;
+					long long tmax = LLONG_MIN;
 					for (int i = 0; i < 3; i++) {
-						long long t = read_ll(zones[i], 0);
-						if (t > tmax) tmax = t;
+						long long t = read_ll(zones[i], LLONG_MIN);
+						if (t >= -40000 && t <= 150000 && t > tmax) tmax = t;
 					}
-					if (eff == 2) {
+					if (tmax == LLONG_MIN) target = 255;
+					else if (eff == 2) {
 						if (tmax >= 65000) target = 255;
 						else if (tmax >= 54000) target = 185;
 						else if (tmax >= 44000) target = 120;
@@ -358,8 +365,7 @@ int main(void)
 				if (target != cur_pwm) {
 					char out[16];
 					snprintf(out, sizeof out, "%d\n", target);
-					write_str(FAN_PWM, out);
-					cur_pwm = target;
+					if (write_str(FAN_PWM, out)) cur_pwm = target;
 				}
 			}
 		}

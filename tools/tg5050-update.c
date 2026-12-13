@@ -5,7 +5,7 @@
  *
  * Implements zyperos.elf's status/lock/latest-system.txt contract (src/main.c,
  * src/sysupdate.c, src/update_screen.c) and stages verified rootfs SquashFS
- * images to <card>/.dev/root-update.squashfs for p4 /init atomic flashing. */
+ * images to <card>/.dev/root-update.squashfs for p4 /init verified flashing. */
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif

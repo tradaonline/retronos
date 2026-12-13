@@ -66,6 +66,7 @@ process_ota_on_mnt() {
     boot_upd=/mnt/.dev/boot-update.img
     boot_meta=/mnt/.dev/boot-update.meta
     root_upd=/mnt/.dev/root-update.squashfs
+    root_meta=/mnt/.dev/root-update.meta
     do_boot=0
     do_root=0
     [ -n "$BOOT_DEV" ] && [ -f "$boot_upd" ] && do_boot=1
@@ -73,15 +74,20 @@ process_ota_on_mnt() {
     if [ "$do_boot" = 1 ] || [ "$do_root" = 1 ]; then
         if $BB mount -o remount,rw,sync /mnt 2>/dev/null; then
             if [ "$do_root" = 1 ]; then
-                flash_part "$root_upd" "$ROOT_DEV" "hsqs" 4 536870912
+                rver="" rsize="" rsum=""
+                [ -f "$root_meta" ] && read -r rver rsize rsum _ < "$root_meta"
+                flash_part "$root_upd" "$ROOT_DEV" "hsqs" 4 536870912 "$rsum" "$rsize"
                 frc=$?
                 case "$frc" in
-                    0) UPDATE_STATUS="applied_${FLASH_BYTES}" ;;
-                    2) UPDATE_STATUS="invalid_squashfs" ;;
+                    0) $BB rm -f "$root_meta"; UPDATE_STATUS="applied_${FLASH_BYTES}" ;;
+                    2) $BB rm -f "$root_upd" "$root_meta"; UPDATE_STATUS="invalid_squashfs" ;;
                     *) UPDATE_STATUS="write_failed" ;;
                 esac
             fi
-            if [ "$do_boot" = 1 ] && [ -f "$root_upd" ]; then
+            if [ "$do_boot" = 1 ] && [ "$UPDATE_STATUS" = invalid_squashfs ]; then
+                $BB rm -f "$boot_upd" "$boot_meta"
+                BOOT_STATUS="removed_invalid_system"
+            elif [ "$do_boot" = 1 ] && [ -f "$root_upd" ]; then
                 BOOT_STATUS="waits_for_system"
             elif [ "$do_boot" = 1 ]; then
                 bver="" bsize="" bsum=""
@@ -92,11 +98,8 @@ process_ota_on_mnt() {
                 if [ -z "$bver" ] || [ "$bver" != "$P5_VER" ] || [ "$bsize" != "$fsize" ]; then
                     $BB rm -f "$boot_upd" "$boot_meta"
                     BOOT_STATUS="removed_for_${bver:-none}_system_${P5_VER:-unknown}"
-                elif [ "$($BB sha256sum "$boot_upd" | { read -r h _; echo "$h"; })" != "$bsum" ]; then
-                    $BB rm -f "$boot_upd" "$boot_meta"
-                    BOOT_STATUS="removed_sha256_mismatch"
                 else
-                    flash_part "$boot_upd" "$BOOT_DEV" "ANDROID!" 8 100663296
+                    flash_part "$boot_upd" "$BOOT_DEV" "ANDROID!" 8 100663296 "$bsum" "$bsize"
                     frc=$?
                     case "$frc" in
                         0)
@@ -104,7 +107,7 @@ process_ota_on_mnt() {
                             BOOT_STATUS="applied_${FLASH_BYTES}"
                             BOOT_NEED_REBOOT=1
                             ;;
-                        2) BOOT_STATUS="invalid_boot" ;;
+                        2) $BB rm -f "$boot_upd" "$boot_meta"; BOOT_STATUS="invalid_boot" ;;
                         *) BOOT_STATUS="write_failed" ;;
                     esac
                 fi
@@ -129,20 +132,37 @@ flash_part() {
     magic=$3
     mlen=$4
     maxlen=$5
+    want=$6
+    expected_size=$7
     FLASH_BYTES=0
 
     actual=$($BB dd if="$upd" bs="$mlen" count=1 2>/dev/null || true)
     set -- $($BB ls -ln "$upd" 2>/dev/null || true)
     sz=${5:-0}
-    if [ "$actual" != "$magic" ] || [ "$sz" -le 0 ] || [ "$sz" -gt "$maxlen" ] 2>/dev/null; then
+    if [ "$actual" != "$magic" ] || [ "$sz" -le 0 ] || [ "$sz" -gt "$maxlen" ] 2>/dev/null ||
+       [ "$sz" != "$expected_size" ] || [ "${#want}" != 64 ]; then
+        return 2
+    fi
+    got=$($BB sha256sum "$upd") || return 2
+    if [ "${got%% *}" != "$want" ]; then
         return 2
     fi
 
-    # Amber glow while flashing an atomic partition update
+    # ponytail: single slot, keep verified payload for retry; A/B needs a new layout.
     [ -w /sys/class/leds/sunxi_led0r/brightness ] && printf '180\n' > /sys/class/leds/sunxi_led0r/brightness 2>/dev/null || true
     [ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '80\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
     if $BB dd if="$upd" of="$dev" bs=1M conv=fsync 2>/dev/null &&
-       [ "$($BB dd if="$dev" bs="$mlen" count=1 2>/dev/null)" = "$magic" ]; then
+       got=$({
+           # Bootstrap BusyBox head does not support -c. Read whole sectors,
+           # then only the final partial sector if the image is unaligned.
+           sectors=$((sz / 512))
+           tail_bytes=$((sz % 512))
+           $BB dd if="$dev" bs=512 count="$sectors" 2>/dev/null || exit 1
+           if [ "$tail_bytes" -ne 0 ]; then
+               $BB dd if="$dev" bs=512 skip="$sectors" count=1 2>/dev/null |
+                   $BB dd bs=1 count="$tail_bytes" 2>/dev/null
+           fi
+       } | $BB sha256sum) && [ "${got%% *}" = "$want" ]; then
         $BB rm -f "$upd"
         FLASH_BYTES=$sz
         rc=0

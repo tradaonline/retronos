@@ -6,4 +6,6 @@ CHECKS += check-tg5050-update
 #| work and removes what it left. Needs libcurl and OpenSSL's headers.
 
 check-tg5050-update:
+	@python3 tools/tg5050-safety-check.py fan
+	@python3 tools/tg5050-safety-check.py ota
 	@sh tools/tg5050-update-check.sh

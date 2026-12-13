@@ -78,6 +78,7 @@ File `retronos-tg5050-update.txt` nêu phiên bản, kích thước và SHA-256 
 
 ### Khi cập nhật hỏng
 
+- Với bootstrap có kiểm tra đọc lại, `p4` kiểm tra kích thước và SHA-256 theo metadata trước khi ghi `p3`/`p5`, rồi đối chiếu SHA-256 toàn bộ vùng vừa ghi. Nếu đọc lại không khớp, giữ bản chờ để thử lại. Không có A/B hoặc tự khôi phục bản trước: mất điện trong lúc ghi `p3` hoặc `p4` vẫn có thể phải phục hồi thẻ từ máy tính. Thử bản mới trên thẻ phụ trước khi dùng trên thẻ chính.
 - Sau khi ghi, `p4` viết kết quả vào `BOOTP4.LOG` ở gốc `p6` (`UPDATE_STATUS=applied_<số byte>` là thành công).
 - Nếu máy không vào được menu: đèn nền nháy hai lần nghĩa là `p4` không gắn được `p5`; lý do nằm trong `BOOTP4.LOG` trên `p1`. Cách sửa chắc chắn nhất là sao lưu `p6` bằng máy tính rồi ghi lại thẻ bằng image đầy đủ.
 - Rút thẻ ra thì máy luôn khởi động lại được bằng firmware gốc.
@@ -109,7 +110,7 @@ make -C plastron tg5050-release       # bản phát hành công khai, một bư�
 
 `tg5050-image` đóng gói vào `plastron/out/`: `retronos-tg5050.img.xz`, `tg5050-ui-rootfs.squashfs`, `tg5050-p4.ext4`, hai file manifest OTA và `SHA256SUMS`. Nó dùng `retronos-tg5050.img.xz` của lần build trước làm nền, và giữ `tg5050-p4.ext4` nguyên từng byte khi `p4-init` không đổi. Đặt `TG5050_LAN_DIR=/nonexistent` để không chép bản build sang máy chủ file trong LAN.
 
-Kiểm tra trên máy tính: `make check-tg5050-datapart` (logic tạo và chuyển `p6`).
+Kiểm tra trên máy tính: `make check-tg5050-datapart` (logic tạo và chuyển `p6`) và `make check-tg5050-update` (tải OTA, kiểm tra dữ liệu ghi và dự phòng quạt).
 
 ### Đẩy thẳng lên máy qua Wi-Fi
 
