@@ -226,6 +226,94 @@ mkfifo /tmp/zyperos_ready
 		sync
 		"$cmd" -f
 	}
+	# The launcher's tab-separated handoff (launch_port). Keep an empty game
+	# field: shell read with tab in IFS would collapse it into the next field.
+	run_port_request() (
+		IFS= read -r req < /tmp/zyperos_port || req=
+		rm -f /tmp/zyperos_port || exit 1
+		tab=$(printf '\t')
+		case $req in *"$tab"*) ;; *) exit 1 ;; esac
+		port=$(realpath "${req%%"$tab"*}") || exit 1
+		req=${req#*"$tab"}
+		case $req in *"$tab"*"$tab"*) ;; *) exit 1 ;; esac
+		game=${req%%"$tab"*}
+		tag=${req#*"$tab"}
+		tag=${tag%%"$tab"*}
+		case "$port" in
+			/mnt/SDCARD/Roms/Ports/*.[Ss][Hh]) ;;
+			/mnt/SDCARD/Emulators/*.[Ss][Hh]|/usr/share/retronos/ZyperOS/*.[Ss][Hh]) ;;
+			*) exit 1 ;;
+		esac
+		[ -f "$port" ] && [ -r "$port" ] || exit 1
+		if [ -n "$game" ]; then
+			game=$(realpath "$game") || exit 1
+			case "$game" in /mnt/SDCARD/Roms/*) ;; *) exit 1 ;; esac
+			[ -f "$game" ] || exit 1
+		fi
+		cd "${port%/*}" || exit 1
+		if diatom_running; then
+			kill "$dpid" 2>/dev/null || true
+			i=0
+			while diatom_running && [ "$i" -lt 30 ]; do
+				sleep 0.1
+				i=$((i + 1))
+			done
+			diatom_running && exit 1
+		fi
+		case $req in *"$tab"mp4) ;; *) killall -TERM mp4d 2>/dev/null || true ;; esac
+		# p6 is noexec. Invoke its script via sh without remounting the card.
+		set -- "$port" ${game:+"$game"}
+		# portkeys finds the port by its separate session and signals this shell.
+		# Stop children first so a wrapper can clean up its tmpfs and save state.
+		end_port() {
+			[ -n "$port_pid" ] || return 0
+			for p in /proc/[0-9]*/stat; do
+				IFS= read -r stat < "$p" || continue
+				set -- ${stat##*) }
+				pid=${p#/proc/}; pid=${pid%/stat}
+				[ "$3" = "$port_pid" ] && [ "$pid" != "$port_pid" ] && kill -TERM "$pid" 2>/dev/null
+			done 2>/dev/null
+			kill -CONT -"$port_pid" 2>/dev/null || true
+			(
+				sleep 2
+				kill -TERM -"$port_pid" 2>/dev/null || exit 0
+				kill -CONT -"$port_pid" 2>/dev/null || true
+				sleep 2
+				kill -KILL -"$port_pid" 2>/dev/null || true
+			) &
+			ender=$!
+		}
+		port_pid= keys= ender=
+		trap '[ -n "$ender" ] || end_port' USR2
+		trap ': > /tmp/zyperos_poweroff; [ -n "$ender" ] || end_port' USR1
+		setsid sh "$@" &
+		port_pid=$!
+		pk=/usr/share/retronos/ZyperOS/portkeys
+		if [ -x "$pk" ]; then
+			set -- "$USERDATA_PATH/zyperos.db" /mnt/SDCARD/.userdata/shared/.zyperos/library.db
+			[ -z "$tag" ] || set -- --menu /usr/share/retronos/ZyperOS/zyperos.elf "$tag" "${game:-$port}" "$@"
+			"$pk" "$@" &
+			keys=$!
+		fi
+		while :; do
+			wait "$port_pid"
+			rc=$?
+			[ -d "/proc/$port_pid" ] || break
+		done
+		if [ -n "$keys" ]; then
+			kill "$keys" 2>/dev/null || true
+			wait "$keys" 2>/dev/null || true
+		fi
+		if kill -0 -"$port_pid" 2>/dev/null; then
+			[ -n "$ender" ] || end_port
+			wait "$ender" 2>/dev/null || true
+		elif [ -n "$ender" ]; then
+			kill "$ender" 2>/dev/null || true
+			wait "$ender" 2>/dev/null || true
+		fi
+		exit "$rc"
+	)
+	rm -f /tmp/zyperos_port
 	while true; do
 		rm -f /tmp/zyperos_poweroff /tmp/zyperos_reboot /tmp/zyperos_restart
 		/usr/share/retronos/ZyperOS/zyperos.elf >> "$LOG" 2>&1
@@ -234,6 +322,14 @@ mkfifo /tmp/zyperos_ready
 		[ -p /tmp/zyperos_ready ] && : > /tmp/zyperos_ready &
 		printf '=== zyperos.elf exited rc=%s ===\n' "$rc" >> "$LOG"
 		sync
+		if [ "$rc" = 0 ] && [ -f /tmp/zyperos_port ] &&
+		   [ ! -f /tmp/zyperos_reboot ] && [ ! -f /tmp/zyperos_poweroff ] &&
+		   [ ! -f /tmp/zyperos_restart ]; then
+			run_port_request >> "$LOG" 2>&1
+			printf '=== port exited rc=%s ===\n' "$?" >> "$LOG"
+			/usr/share/retronos/ZyperOS/zyperos.elf --port-played >> "$LOG" 2>&1
+		fi
+		rm -f /tmp/zyperos_port
 		if [ -f /tmp/zyperos_reboot ]; then
 			clean_halt reboot
 			break
@@ -243,10 +339,6 @@ mkfifo /tmp/zyperos_ready
 		elif [ -f /tmp/zyperos_restart ]; then
 			start_diatom
 			continue
-		fi
-		if [ "$rc" = 0 ]; then
-			clean_halt poweroff
-			break
 		fi
 		sleep 1
 		start_diatom

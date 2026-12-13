@@ -7,7 +7,7 @@
 RETRONOS_TG5050_UI_VERSION = local
 RETRONOS_TG5050_UI_SITE = /zyperos
 RETRONOS_TG5050_UI_SITE_METHOD = local
-RETRONOS_TG5050_UI_DEPENDENCIES = sdl2 sdl2_image sdl2_ttf sqlite alsa-lib zlib xz ffmpeg mali-tg5050 libcurl openssl
+RETRONOS_TG5050_UI_DEPENDENCIES = sdl2 sdl2_image sdl2_ttf sqlite alsa-lib zlib xz ffmpeg mali-tg5050 libcurl openssl libdrm
 RETRONOS_TG5050_UI_LICENSE = GPL-3.0-only
 RETRONOS_TG5050_UI_REDISTRIBUTE = NO
 RETRONOS_TG5050_UI_OVERRIDE_SRCDIR_RSYNC_EXCLUSIONS = \
@@ -63,6 +63,9 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 		$$(find $(@D)/src/p2d -maxdepth 1 -name '*.c' | sort) \
 		$(@D)/src/httpd.c $(@D)/src/captive.c \
 		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/p2d -lz
+	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) -f mk/cross.mk DEVICE=tg5050 \
+		ZYDEV_BACKEND=tg5050 ZYDEV_MCPU=cortex-a55 BUILD=$(RETRONOS_TG5050_UI_BUILD_DIR) \
+		CC="$(TARGET_CC)" SYSROOT=$(STAGING_DIR) $(RETRONOS_TG5050_UI_BUILD_DIR)/portkeys
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/diatom PORT=tg5050 CC="$(TARGET_CC) -mcpu=cortex-a55"
 endef
 
@@ -73,6 +76,7 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	P=$(TARGET_DIR)/usr/share/retronos/ZyperOS; \
 	mkdir -p "$$P/system-icons" "$$P/cores" "$$P/res/loading" "$$P/res/bgm" "$$P/res/tour" "$$P/res/shaderdemo/1280x720" "$$P/res/web"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos.elf "$$P/zyperos.elf"; \
+	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/portkeys "$$P/portkeys"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/mp4d "$$P/mp4d"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/zyperos-update "$$P/zyperos-update"; \
 	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/p2d "$$P/p2d"; \

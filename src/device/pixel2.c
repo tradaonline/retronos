@@ -1323,36 +1323,19 @@ static long ctl_scale_vol(const char *name, int v)
 	}
 	if (v <= 0) return cached_min >= 0 ? cached_min : 0;
 	if (cached_max > cached_min) {
-		long span = cached_max - cached_min;
 		/* 1..20 spans 50%..100% of DAC range so low steps are audible and 0 is silent */
-		return cached_min + (span * (long)(50 + v * 5 / 2)) / 100;
+		return tg5050_dac_raw(v, cached_min, cached_max);
 	}
 	return (long)(v * 8);
 }
 #endif
 
 #if defined(RK_FN_SWITCH) && RK_FN_SWITCH
-static int fn_gpio_fd = -2;
 static int fn_muted = -1;
 
 static bool fn_mute_active(void)
 {
-	char c = '1', path[320], mode[32] = "";
-	int fd;
-
-	if (fn_gpio_fd == -2)
-		fn_gpio_fd = open("/sys/class/gpio/gpio363/value", O_RDONLY | O_CLOEXEC);
-	if (fn_gpio_fd < 0 || pread(fn_gpio_fd, &c, 1, 0) != 1 || c != '0')
-		return false;
-	snprintf(path, sizeof path, "/mnt/SDCARD/.userdata/%s/fn_mode", RK_ID);
-	fd = open(path, O_RDONLY | O_CLOEXEC);
-	if (fd >= 0) {
-		ssize_t r = read(fd, mode, sizeof mode - 1);
-		close(fd);
-		if (r > 0) mode[r] = '\0';
-	}
-	/* Empty or missing fn_mode defaults to mute (matching tg5050-fand.c). */
-	return mode[0] == '\0' || mode[0] == '\n' || strncmp(mode, "mute", 4) == 0;
+	return tg5050_fn_mute("/mnt/SDCARD/.userdata/" RK_ID);
 }
 #endif
 

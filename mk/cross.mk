@@ -12,12 +12,15 @@ I18N_TABLES := src/i18n_tables.c
 # the baseline its code is built for, the platform layer it runs (its
 # backend: its own, or the one whose board it shares, the Brick's for the
 # Smart Pro) and the helpers its payload carries
+# TG5050's platform build is owned by its dedicated Buildroot recipe.
+ifneq ($(DEVICE),tg5050)
 include config/device/$(DEVICE).mk
+endif
 MCPU := -mcpu=$(ZYDEV_MCPU)
 # and its profile (src/device/profile.h), the one the build is for
 # The profile with what it names: its 3D drawing and the core options
 # measured on it. Plain data, no SDL: portkeys links the same (below)
-PROFILE_SRC := src/device/$(DEVICE)_profile.c src/device/td_model.c $(wildcard src/device/$(DEVICE)_model.c) \
+PROFILE_SRC := src/device/$(DEVICE)_profile.c src/device/td_model.c $(wildcard src/device/$(DEVICE)_model.c) $(if $(filter tg5050,$(DEVICE)),src/device/smartpro_model.c) \
                src/device/pixel2_coreopts.c \
                $(filter-out src/device/pixel2_coreopts.c,$(wildcard src/device/$(ZYDEV_BACKEND)_coreopts.c))
 # and what reads its sticks for the stick calibration, where its build names
@@ -214,7 +217,7 @@ $(BUILD)/portkeys: $(PORTKEYS_SRC) tools/pkkeys.h src/keyrepeat.h tools/pkset.h 
                    src/fileio.h
 	mkdir -p $(BUILD)
 	$(CC) -O2 $(MCPU) -Wall -Wextra -std=gnu11 -Isrc -Idiatom/src -Idiatom/include -I$(SYSROOT)/usr/include \
-	      -DZYPEROS_PROFILE=device_profile_$(DEVICE) $(LDFLAGS) -o $@ $(PORTKEYS_SRC) -lsqlite3 -lz -lasound -lpthread -lm
+	      -D_GNU_SOURCE -DZYPEROS_PROFILE=device_profile_$(DEVICE) $(LDFLAGS) -o $@ $(PORTKEYS_SRC) -lsqlite3 -lz -lasound -lpthread -lm
 
 # Your PICO-8's Shader and Border (src/p8fx.h, DESIGN.md 11.55): a library
 # pico8_64 loads before the system's SDL2 (LD_PRELOAD, sd/zyperos/PICO-8.sh),
