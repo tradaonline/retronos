@@ -88,6 +88,8 @@ BR2_PACKAGE_UTIL_LINUX_PARTX=y
 BR2_PACKAGE_UTIL_LINUX_LSBLK=y
 BR2_PACKAGE_EXFATPROGS=y
 BR2_PACKAGE_DROPBEAR=y
+# OldBits generates Bash launchers; keep the default system shell unchanged.
+BR2_PACKAGE_BASH=y
 
 # Read-only SquashFS LZ4 rootfs
 BR2_TARGET_ROOTFS_SQUASHFS=y
