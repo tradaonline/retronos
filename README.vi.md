@@ -61,7 +61,7 @@ Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong l
 | **Giao diện & trải nghiệm** | Cơ bản, ít tùy biến | UI 60fps hiện đại (Light/Dark, 10 màu nhấn, box art + video preview, Quick Controls `HOME`) |
 | **Quản lý RAM & Pin** | Nhiều tiến trình nền | Daemon C < 300 KiB RAM, lazy-load & auto-idle `aic8800` |
 | **Kiểm soát Hiệu năng & Quạt** | Hạn chế | 3 mức xung CPU/GPU thật + 6 mức quạt PWM (`Tự động` / `0..4`) + `FN` |
-| **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5` |
+| **Chép game & Cập nhật OS** | Tháo thẻ nhớ | Web File Transfer + **OTA Wi-Fi** trực tiếp vào phân vùng `p5`, kiểm tra SHA-256 trước và sau khi ghi, có nút Hủy |
 | **RomM** | Không có | **Có sẵn trong launcher:** duyệt, tải game, đồng bộ save, điểm chơi tiếp giữa các máy, tiến độ RetroAchievements |
 | **Đồ họa PSP** | Vulkan hoặc OpenGL ES | **Mặc định Vulkan**, chọn OpenGL ES theo từng game |
 

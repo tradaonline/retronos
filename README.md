@@ -98,7 +98,7 @@ These additions and optimizations are implemented specifically for the **TrimUI 
 | **Available free RAM** | ~650 MB | **~740 MB / 960 MB** (MemAvailable at the shelf after boot, Wi‑Fi on) |
 | **Launcher & UX** | Basic stock frontend | 60 fps UI (Light/Dark, box art + video, in-game `HOME` overlay) |
 | **Power & thermal control** | Limited | Real CPU/GPU scaling, Smart Balanced, 6-level PWM fan, `FN` sync |
-| **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5` |
+| **Transfers & updates** | Card removal required | Browser File Transfer + **Wi-Fi OTA** to `p5`, checked by SHA-256 before and after writing, with Cancel |
 | **RomM** | None | **Built into the launcher:** browse, download, save sync, resume points between handhelds, RetroAchievements progress |
 | **PSP renderer** | Vulkan or OpenGL ES | **Vulkan by default**, OpenGL ES per game |
 
