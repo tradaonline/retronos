@@ -1,0 +1,18 @@
+# Retronos TG5050 boot read order (resolved by board/zyperos/boot-sort.sh
+# into real files and their transitive NEEDED libraries).
+bin/busybox
+etc/inittab
+etc/fstab
+etc/hostname
+usr/sbin/tg5050-ui-start
+usr/sbin/tg5050-datapart
+usr/bin/trimui_inputd
+lib/modules/5.15.147/mali_kbase.ko
+usr/lib/libmali.so.0.32.0
+usr/share/retronos/ZyperOS/diatom
+usr/share/retronos/ZyperOS/zyperos.elf
+usr/share/retronos/ZyperOS/systems.cfg
+usr/share/retronos/ZyperOS/menu.ttf
+usr/share/retronos/ZyperOS/title.ttf
+usr/share/retronos/ZyperOS/singles.png
+usr/sbin/tg5050-fand

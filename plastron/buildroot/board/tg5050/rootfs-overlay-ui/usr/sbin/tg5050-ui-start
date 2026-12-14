@@ -31,9 +31,12 @@ if [ -d /lib/modules/5.15.147-retronos ]; then
 	fi
 fi
 
-# Load Mali-G57 GPU driver (needed by zyperos.elf KMSDRM/EGL)
-[ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
-[ -w /sys/class/devfreq/1800000.gpu/governor ] && printf 'performance\n' > /sys/class/devfreq/1800000.gpu/governor 2>/dev/null || true
+# Load Mali-G57 GPU driver in background while trimui_inputd and tg5050-datapart run.
+(
+	[ -f /lib/modules/5.15.147/mali_kbase.ko ] && insmod /lib/modules/5.15.147/mali_kbase.ko 2>/dev/null || true
+	[ -w /sys/class/devfreq/1800000.gpu/governor ] && printf 'performance\n' > /sys/class/devfreq/1800000.gpu/governor 2>/dev/null || true
+) &
+MALI_PID=$!
 
 # Start Smart Pro S gamepad daemon immediately
 [ -x /usr/bin/trimui_inputd ] && /usr/bin/trimui_inputd >/tmp/trimui_inputd.log 2>&1 &
@@ -170,6 +173,9 @@ mkfifo /tmp/zyperos_ready
 	[ -x /usr/sbin/gauge ] && /usr/sbin/gauge >/dev/null 2>&1 &
 	[ -w /sys/class/leds/sunxi_led0g/brightness ] && printf '160\n' > /sys/class/leds/sunxi_led0g/brightness 2>/dev/null || true
 ) &
+
+# Ensure Mali GPU module finished loading before Diatom / zyperos.elf open DRM/EGL
+wait "$MALI_PID" 2>/dev/null || true
 
 # Run Retronos/ZyperOS UI in a clean loop handling poweroff/reboot/restart
 (

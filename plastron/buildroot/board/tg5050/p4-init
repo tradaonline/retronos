@@ -53,6 +53,18 @@ p5_version() {
     $BB umount /new_root 2>/dev/null || true
 }
 
+show_updating() {
+    [ -c /dev/fb0 ] || return 0
+    [ -w /sys/class/graphics/fb0/blank ] && printf '0\n' > /sys/class/graphics/fb0/blank 2>/dev/null || true
+    vsz=""
+    read -r vsz < /sys/class/graphics/fb0/virtual_size 2>/dev/null || vsz=""
+    case "$vsz" in
+        1280,*) img=/updating-1280x720.fb.gz ;;
+        *)      img=/updating-720x1280.fb.gz ;;
+    esac
+    [ -f "$img" ] && $BB zcat "$img" > /dev/fb0 2>/dev/null || true
+}
+
 # The system first, then the boot image (p3), and the boot image only for
 # the system that p5 then holds: boot-update.meta beside it names the
 # version, size and SHA-256 System Update downloaded it for
@@ -73,6 +85,7 @@ process_ota_on_mnt() {
     [ -n "$ROOT_DEV" ] && [ -f "$root_upd" ] && do_root=1
     if [ "$do_boot" = 1 ] || [ "$do_root" = 1 ]; then
         if $BB mount -o remount,rw,sync /mnt 2>/dev/null; then
+            show_updating
             if [ "$do_root" = 1 ]; then
                 rver="" rsize="" rsum=""
                 [ -f "$root_meta" ] && read -r rver rsize rsum _ < "$root_meta"
