@@ -289,9 +289,15 @@ wait "$MALI_PID" 2>/dev/null || true
 			) &
 			ender=$!
 		}
+		set_port_power() {
+			printf '%s\n' "$1" > /tmp/tg5050_game_power 2>/dev/null || true
+			killall -USR1 tg5050-fand 2>/dev/null || true
+		}
 		port_pid= keys= ender=
 		trap '[ -n "$ender" ] || end_port' USR2
 		trap ': > /tmp/zyperos_poweroff; [ -n "$ender" ] || end_port' USR1
+		trap 'set_port_power idle' EXIT
+		set_port_power full
 		setsid sh "$@" &
 		port_pid=$!
 		pk=/usr/share/retronos/ZyperOS/portkeys
