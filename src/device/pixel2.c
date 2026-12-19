@@ -670,6 +670,49 @@ done:
 static pthread_t video_thread;
 static bool      video_thread_known;
 
+#if RK_TG5050_POWER
+/* Vendor U-Boot leaves /soc/sunxi-drm/booting-0 and androidboot.mode=charger
+ * when POWER wakes the handheld from offline charge mode after running
+ * panel_dsi_disable (DISPLAY OFF + SLEEP IN + regulators/reset/PWM off).
+ * Resetting the CRTC once before SDL opens KMSDRM clears sunxi-drm's stale
+ * sw_enable state so SDL's first modeset executes cold panel initialization. */
+static void charger_cold_reset_once(void)
+{
+	const char *flag = "/tmp/.tg5050_charger_drm_reset";
+	char cmdline[1024];
+	FILE *f;
+	size_t n;
+	int fd, err = 0;
+	displayback_panel p;
+
+	if (access(flag, F_OK) == 0) return;
+	f = fopen("/proc/cmdline", "r");
+	if (!f) return;
+	n = fread(cmdline, 1, sizeof cmdline - 1, f);
+	fclose(f);
+	cmdline[n] = '\0';
+	if (!displayback_cmdline_has(cmdline, "androidboot.mode=charger")) return;
+
+	fd = open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
+	if (fd < 0) {
+		fprintf(stderr, "tg5050 charger reset: open /dev/dri/card0: %s\n", strerror(errno));
+		return;
+	}
+	if (displayback_master(fd, 500, &err) == -1) {
+		fprintf(stderr, "tg5050 charger reset: master: %s\n", strerror(err));
+		close(fd);
+		return;
+	}
+	if (displayback_find(fd, &p) == 0) {
+		if (displayback_cold_reset(fd, &p) != 0)
+			fprintf(stderr, "tg5050 charger reset: cold_reset: %s\n", strerror(errno));
+		else if ((f = fopen(flag, "w")))
+			fclose(f);
+	}
+	close(fd);
+}
+#endif
+
 bool plat_video_init(void)
 {
 	SDL_DisplayMode mode;
@@ -678,6 +721,9 @@ bool plat_video_init(void)
 
 	video_thread = pthread_self();
 	video_thread_known = true;
+#if RK_TG5050_POWER
+	charger_cold_reset_once();
+#endif
 
 	/* Linear, so the scale from 1024x768 to 640x480 is smooth rather than
 	 * dropping every third line. */

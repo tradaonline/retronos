@@ -93,8 +93,15 @@ bool chv_note_progress(int id, const char *text);
  * nearest level not yet earned is said. Levels are achievements measuring the
  * same value whose conditions differ only in the target, or whose titles
  * differ only in a trailing roman numeral or number. The list keeps every
- * count either way (chv_note_progress). */
+ * count either way (chv_note_progress). With Progress Pop-ups Off, none is. */
 bool chv_progress_said(int id);
+
+/* RetroAchievements > Progress Pop-ups, in the device database: "off" for
+ * Off; anything else, or nothing, is On. Unlocks are said either way. */
+#define CHV_POPUPS_KEY "cheevos.progress"
+bool chv_progress_popups(void);
+void chv_progress_popups_set(bool on);
+void chv_progress_popups_load(void);
 
 int         chv_count(void);
 const cheevo *chv_at(int i);

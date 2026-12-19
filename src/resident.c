@@ -438,13 +438,19 @@ void plat_resident_on_hotkey(void (*fn)(const char *key, const char *path)) { d_
 
 /* What the last PAUSED was for: "reset" or "quit" from a hotkey, "lock"
  * from MENU's lock chord, "link" and "linklost" from the Link Cable's holds,
- * "" for MENU's (plat_resident_paused_for). As long as Diatom's own
+ * "power" for the launcher's own pause for POWER's click with music playing
+ * (d_lock_asked), "" for MENU's (plat_resident_paused_for). As long as Diatom's own
  * (diatom/src/main.c's g_pause_for): at 8 it held "linklost" as "linklos",
  * which no reason matched, and a pulled cable opened the in-game menu
  * instead of the Link Lost question. */
 static char d_pause_for[16];
 
 const char *plat_resident_paused_for(void) { return d_pause_for; }
+
+/* POWER clicked with music playing over the game (src/powerhold.h): the
+ * launcher asked Diatom to pause (PAUSE), and the PAUSED that answers it,
+ * which names no reason of Diatom's own, is the lock's: "power" */
+static bool d_lock_asked;
 
 static void (*d_on_progress)(int id, const char *text, int value, int target);
 
@@ -600,6 +606,7 @@ bool plat_resident_send(const plat_game_run *run)
 	 * menu and the answer must survive those. */
 	d_got_running = 0;
 	d_start_err_set = 0;
+	d_lock_asked = false;
 
 	{
 		char *l;
@@ -1250,8 +1257,12 @@ static int diatom_wait(void)
 	unsigned stop_at = 0, start = plat_now_ms();
 	int autostop_s = getenv("ZYPEROS_AUTOSTOP_S") ? atoi(getenv("ZYPEROS_AUTOSTOP_S")) : 0;
 	/* Stale presses drained; but a hold that comes due here is the hold, and
-	 * one under way goes on, so Diatom is told of it */
-	bool power = device_power_pressed() && powerhold_mode();
+	 * one under way goes on, so Diatom is told of it. A press with music
+	 * playing is a hold in either mode (src/powerhold.h); a click let go
+	 * while nobody read the key is stale too */
+	bool power = device_power_pressed() && (powerhold_mode() || plat_power_by_music());
+
+	(void)plat_power_clicked();
 
 	d_hold_told = false;
 	d_power_hold(power);
@@ -1300,6 +1311,10 @@ static int diatom_wait(void)
 						fl = 0;
 					}
 					snprintf(d_pause_for, sizeof d_pause_for, "%.*s", fl, f ? f + 5 : "");
+					/* The pause the launcher asked for its lock: no reason
+					 * of Diatom's own, so it is that one */
+					if (d_lock_asked && !fl) snprintf(d_pause_for, sizeof d_pause_for, "%s", "power");
+					d_lock_asked = false;
 				}
 				d_rumble_asked = strstr(l, "\trumble=1") != NULL;
 				d_apply_levels();
@@ -1443,6 +1458,12 @@ static int diatom_wait(void)
 			dsend("STOP");
 		}
 		power = false;
+		/* A click with music playing: the game pauses as for MENU's lock
+		 * chord, and the launcher locks over it (PAUSED, "power") */
+		if (plat_power_clicked() && !sent_stop && !d_lock_asked && dsend("PAUSE")) {
+			fprintf(stderr, "resident: POWER clicked with music playing: paused for the lock\n");
+			d_lock_asked = true;
+		}
 		/* The battery about to run out: as the power button, so the game
 		 * saves on its way out rather than the PMIC cutting it off. */
 		if (!sent_stop && d_battery_empty && d_battery_empty()) {

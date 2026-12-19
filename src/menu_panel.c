@@ -986,6 +986,9 @@ void menu_panel(app *a, const char *heading, const menu_row *rows,
 		static unsigned wep;
 		static tween give;
 		unsigned nw = anim_now();
+		/* quick, shorter while a held Up or Down goes faster, so the
+		 * rows are in place before its next repeat (in_glide_ms) */
+		unsigned glide = in_glide_ms(&a->in, DS_MS_QUICK);
 
 		if (wn != n || wep != g_menu_epoch) tween_snap(&give, 0.0f);
 		else if (wfirst != first) {
@@ -1004,7 +1007,7 @@ void menu_panel(app *a, const char *heading, const menu_row *rows,
 				tween_snap(&give, 0.0f);
 			} else {
 				for (j2 = a0; j2 < b0 && (loop || j2 < nl); j2++) d += SLOT_H(j2);
-				tween_kick(&give, (first > wfirst) ? d : -d, DS_MS_QUICK, nw);
+				tween_kick(&give, (first > wfirst) ? d : -d, glide, nw);
 			}
 		}
 		wn = n; wfirst = first; wep = g_menu_epoch;
@@ -1044,6 +1047,10 @@ void menu_panel(app *a, const char *heading, const menu_row *rows,
 		 * slide into it. */
 		int ty_sel = content_y - scroll, jj;
 		unsigned nowp = anim_now();
+		/* and as much shorter as a held Up or Down's repeats are sooner
+		 * than at first (src/keyrepeat.h), so the plate keeps up with a
+		 * list going faster the longer it is held (in_glide_ms) */
+		unsigned glide = in_glide_ms(&a->in, DS_MS_QUICK);
 		float tgt_h = (float)ROW_H(rows[sel]);
 		SDL_Rect plate;
 
@@ -1060,8 +1067,8 @@ void menu_panel(app *a, const char *heading, const menu_row *rows,
 			tween_snap(&pl_h, tgt_h);
 		}
 		pl_n = n; pl_ep = g_menu_epoch;
-		tween_to(&pl_y, (float)ty_sel, DS_MS_QUICK, nowp);
-		tween_to(&pl_h, tgt_h, DS_MS_QUICK, nowp);
+		tween_to(&pl_y, (float)ty_sel, glide, nowp);
+		tween_to(&pl_h, tgt_h, glide, nowp);
 		/* the plate still on its way: moving */
 		if (tween_moving(&pl_y, nowp) || tween_moving(&pl_h, nowp))
 			redraw_now();

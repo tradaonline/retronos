@@ -35,11 +35,24 @@ echo "tg5050-image: unpacking base image..."
 xz -d -k -f "$IMG_XZ"
 
 COMPACT_PY="$SCRIPT_DIR/../../tools/compact-tg5050-image.py"
+CHARGE_BMPS_PY="$SCRIPT_DIR/../../tools/make-tg5050-charge-bmps.py"
 if [ -f "$COMPACT_PY" ]; then
 	BOOTLOGO_ARG=""
 	[ -f "$RETROX_DIR/tg5050-bootlogo.bmp" ] && BOOTLOGO_ARG="--bootlogo $RETROX_DIR/tg5050-bootlogo.bmp"
+	CHARGE_ARG=""
+	TMP_BAT=""
+	if [ -f "$CHARGE_BMPS_PY" ]; then
+		TMP_BAT=$(mktemp -d "${TMPDIR:-/tmp}/tg5050-charge-bmps.XXXXXX")
+		trap 'rm -rf "$TMP_BAT"' EXIT
+		python3 "$CHARGE_BMPS_PY" "$TMP_BAT"
+		CHARGE_ARG="--charge-bmps $TMP_BAT"
+	fi
 	# shellcheck disable=SC2086
-	python3 "$COMPACT_PY" "$IMG" $BOOTLOGO_ARG
+	python3 "$COMPACT_PY" "$IMG" $BOOTLOGO_ARG $CHARGE_ARG
+	if [ -n "$TMP_BAT" ]; then
+		rm -rf "$TMP_BAT"
+		trap - EXIT
+	fi
 fi
 
 eval "$(python3 - "$IMG" <<'PY'

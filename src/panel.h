@@ -658,6 +658,9 @@ void present_ground(app *a);
 bool ds_resume_fresh(const system_cfg *s, const char *romfile, const char *st,
                      char *lang, size_t n);
 bool core_resume_fresh(const system_cfg *s, const char *romfile, const char *st);
+/* A DS game's resume made with another BIOS than this card gives DSperate
+ * (src/dsbios.h): it starts from its own save instead, said */
+bool ds_bios_fresh(const system_cfg *s, const char *romfile, const char *st);
 void ds_resume_record(const char *st, const char *lang, const struct stat *before,
                       bool had);
 bool two_screens(const system_cfg *s);

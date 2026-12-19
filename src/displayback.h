@@ -83,6 +83,17 @@ int displayback_master(int fd, unsigned max_ms, int *err);
  * it; -1 when that failed, errno saying why. */
 int displayback_relight(int fd, displayback_panel *p);
 
+/* With master: force a cold CRTC disable so kernel drivers holding an
+ * inherited boot state (such as sunxi-drm sw_enable=true when vendor U-Boot
+ * shut the panel down after offline charging without clearing disp->enabled)
+ * flush sw_enable_done via one enable commit if needed, tear down the panel/
+ * encoder state via a CRTC disable, and drop any temporary picture. Returns 0
+ * on success, -1 on error (errno preserved). */
+int displayback_cold_reset(int fd, displayback_panel *p);
+
+/* Non-zero if cmdline contains token delimited by start/end or ASCII whitespace. */
+int displayback_cmdline_has(const char *cmdline, const char *token);
+
 /* The boot splash, as this process has dealt with it: told to stop or not */
 typedef struct {
 	int told;

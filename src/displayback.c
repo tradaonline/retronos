@@ -377,3 +377,48 @@ int displayback_give(displayback_splash *s, int fd, void (*tell)(void),
 	if (fd >= 0) displayback_ioctl(fd, DB_DROP_MASTER, NULL);
 	return took;
 }
+
+int displayback_cold_reset(int fd, displayback_panel *p)
+{
+	struct db_crtc crtc, off;
+
+	if (fd < 0 || !p || !p->crtc || !p->connector) { errno = EINVAL; return -1; }
+	memset(&crtc, 0, sizeof crtc);
+	crtc.crtc_id = p->crtc;
+	if (displayback_ioctl(fd, DB_GETCRTC, &crtc) != 0) return -1;
+	/* If nothing has committed an active mode yet, run one modeset first so
+	 * drivers like sunxi-drm signal sw_enable_done before atomic_disable. */
+	if ((!crtc.mode_valid || !crtc.fb_id) && displayback_relight(fd, p) < 0)
+		return -1;
+	memset(&off, 0, sizeof off);
+	off.crtc_id = p->crtc;
+	if (displayback_ioctl(fd, DB_SETCRTC, &off) != 0) return -1;
+	if (p->fb) {
+		uint32_t fb = p->fb, handle = p->handle;
+
+		displayback_ioctl(fd, DB_RMFB, &fb);
+		displayback_ioctl(fd, DB_DESTROY_DUMB, &handle);
+		p->fb = p->handle = p->fb_w = p->fb_h = p->format = 0;
+	}
+	return 0;
+}
+
+int displayback_cmdline_has(const char *cmdline, const char *token)
+{
+	size_t n;
+	const char *s;
+
+	if (!cmdline || !token || !*token) return 0;
+	n = strlen(token);
+	for (s = cmdline; *s; ) {
+		while (*s == ' ' || *s == '\t' || *s == '\n' || *s == '\r') s++;
+		if (!*s) break;
+		if (strncmp(s, token, n) == 0) {
+			char end = s[n];
+			if (end == '\0' || end == ' ' || end == '\t' || end == '\n' || end == '\r')
+				return 1;
+		}
+		while (*s && *s != ' ' && *s != '\t' && *s != '\n' && *s != '\r') s++;
+	}
+	return 0;
+}

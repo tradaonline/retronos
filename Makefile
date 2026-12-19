@@ -1387,6 +1387,23 @@ build-native/tween-check: tools/tween-check.c src/tween.c src/tween.h src/design
 	      -DREPEAT_RATE_MS=$$(sed -n 's/^#define REPEAT_RATE_MS[^0-9]*\([0-9][0-9]*\).*/\1/p' src/keyrepeat.h) \
 	      -o $@ tools/tween-check.c src/tween.c -lm
 
+# A list held (src/keyrepeat.h): Up or Down repeats sooner the longer it is
+# held, the one pace first and three times it past 2 s, stops at the end
+# with the edge sound once and starts slow again after a let-go; the focus
+# fill and the give keep up at every pace, and the game lists keep the one
+# pace. A hold walked a frame at a time through the launcher's own step,
+# sound and glide. No SDL.
+check-listhold: build-native/listhold-check
+	@./build-native/listhold-check
+
+build-native/listhold-check: tools/listhold-check.c src/keyrepeat.h src/menu.c src/menu.h \
+                             src/tween.c src/tween.h src/uisound.c src/uisound.h \
+                             src/audioout.c src/audioout.h src/design.h $(I18N_SRC) FORCE
+	@mkdir -p build-native
+	$(CC) -std=gnu11 -Wall -Wextra -D_GNU_SOURCE -O1 -g \
+	      -o $@ tools/listhold-check.c src/menu.c src/tween.c src/uisound.c src/audioout.c \
+	      $(I18N_SRC) -lm
+
 # Result holds and the real input loop, with a fake clock and no SDL.
 # The source guard also keeps all 13 result sites off blocking delays.
 check-messages: build-native/message-check
@@ -3947,6 +3964,12 @@ check-recents-played: native
 .PHONY: check-lateskip-launch
 check-lateskip-launch: native
 	@python3 tools/lateskip-launch-check.py
+
+# A game starts on a core that opens it (config/systems.cfg's takes lines,
+# src/main.c core_game_get)
+.PHONY: check-core-takes
+check-core-takes: native
+	@python3 tools/core-takes-check.py
 
 # The song's name in the top bar slides when too long, and Now Playing's foot
 # is a row of hints (src/home.c, src/main.c)

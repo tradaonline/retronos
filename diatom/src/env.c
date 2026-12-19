@@ -20,6 +20,7 @@
 #include "cheevos.h"
 #include "diatom.h"
 #include "fdsdisk.h"
+#include "mic.h"
 #include "player2.h"
 #include "stick.h"
 
@@ -770,16 +771,15 @@ static bool env_cb(unsigned cmd, void *data)
 		return true;
 	}
 
-	/* ---- declined, and said so ------------------------------------------ */
+	/* ---- the microphone -------------------------------------------------- */
+	/* No handheld has one, so it is the Microphone hotkey's (src/mic.h): a
+	 * blow while SELECT+Y is held, silence otherwise, the one a desktop
+	 * gets too. dsperate-lr asks once a game, at load, and opens it the
+	 * first time the game reads the DS's microphone; until then, and in a
+	 * game that never listens, nothing changes. Declined until 1.1.2,
+	 * which left a game that asks the player to blow waiting for good. */
 	case MASK(RETRO_ENVIRONMENT_GET_MICROPHONE_INTERFACE):
-		/* No microphone. The GKD Pixel 2 has none to offer, nor the Brick,
-		 * and a desktop's is not worth a port function nobody would use.
-		 * dsperate-lr asks once a game, at load, and on false clears its
-		 * interface and never asks again: a game that listens hears
-		 * silence, the DS's own answer with nobody speaking. Listed here,
-		 * rather than left to the default, so the next person to read the
-		 * environment finds the decision and not an absence. */
-		return false;
+		return diatom_mic_interface(data);
 
 	default:
 		/* Declined on purpose: the 17 commands the inventory found cores

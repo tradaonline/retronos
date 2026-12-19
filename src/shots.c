@@ -1249,7 +1249,7 @@ static int controls_fit_ports(app *a, const char *dev, int *pages)
 		snprintf(path, sizeof path, "%s/%s", dir, name);
 		port_doc_read(path, &doc);
 		g = (ctl_game){ "", "Ports", NULL, "", NULL, "sh", ctl_head_fits, a, true, NULL, &doc, false,
-		                CTL_STICK_TABLE };
+		                CTL_STICK_TABLE, NULL };
 		np = ctl_game_pages(&g);
 		for (p = 0; p < np; p++) {
 			menu_row rows[CTL_MAX_ROWS];
@@ -1312,7 +1312,7 @@ static void controls_fit_report(app *a)
 			for (e = 0; e < 2; e++) for (int st = CTL_STICK_TABLE; st <= CTL_STICK_ON; st++) {
 				ctl_game g = { s->tag, s->name, home_label(s->tag, s->name), s->map,
 				               plat_turbo_map(s->tag), e ? "fds" : "", ctl_head_fits, a,
-				               is_port(s), NULL, NULL, false, CTL_STICK_TABLE };
+				               is_port(s), NULL, NULL, false, CTL_STICK_TABLE, s->core };
 				int np;
 
 				if (e && strcmp(s->tag, "NES")) continue;

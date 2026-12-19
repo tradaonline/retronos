@@ -20,6 +20,7 @@ SYS_ROOT=${TG5050_SYS:-/sys}
 DEV_ROOT=${TG5050_DEV:-/dev}
 BOOT_MNT=${TG5050_BOOT:-/boot}
 SDCARD_MNT=${TG5050_SDCARD:-/mnt/SDCARD}
+BOOT_BAT_SRC=${TG5050_BOOT_BAT_SRC:-/usr/share/retronos/boot/bat}
 KMSG=${KMSG:-/dev/kmsg}
 MARKER_EXPECTED=RETRONOS-TG5050-PLASTRON-BASE-1
 GPT_DATA_GUID=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
@@ -200,9 +201,58 @@ find_sd_disk() {
 	return 1
 }
 
+# Install U-Boot offline charging BMPs (bat/*.bmp) onto p1 when missing or updated.
+# Avoids remounting p1 rw on normal boots once every file matches.
+sync_boot_bat() {
+	dst="$1"
+	remount="$2"
+	[ -d "$BOOT_BAT_SRC" ] || return 0
+	need=0
+	for src in "$BOOT_BAT_SRC"/*.bmp; do
+		[ -f "$src" ] || continue
+		name=${src##*/}
+		if ! [ -f "$dst/bat/$name" ] || ! cmp -s "$src" "$dst/bat/$name"; then
+			need=1
+			break
+		fi
+	done
+	[ "$need" = 1 ] || return 0
+	if [ "$remount" = 1 ]; then
+		mount -o remount,rw "$dst" 2>/dev/null || {
+			log "cannot remount $dst rw to install bat BMPs"
+			return 1
+		}
+	fi
+	if ! mkdir -p "$dst/bat"; then
+		log "cannot create $dst/bat"
+		[ "$remount" = 1 ] && mount -o remount,ro "$dst" 2>/dev/null || true
+		return 1
+	fi
+	ok=1
+	for src in "$BOOT_BAT_SRC"/*.bmp; do
+		[ -f "$src" ] || continue
+		name=${src##*/}
+		if ! [ -f "$dst/bat/$name" ] || ! cmp -s "$src" "$dst/bat/$name"; then
+			if cp -f "$src" "$dst/bat/$name.tmp" && mv -f "$dst/bat/$name.tmp" "$dst/bat/$name"; then
+				log "installed bat/$name on p1"
+			else
+				rm -f "$dst/bat/$name.tmp"
+				log "cannot install $dst/bat/$name"
+				ok=0
+			fi
+		fi
+	done
+	sync
+	if [ "$remount" = 1 ]; then
+		mount -o remount,ro "$dst" 2>/dev/null || log "cannot remount $dst ro"
+	fi
+	[ "$ok" = 1 ]
+}
+
 main() {
 	mkdir -p "$BOOT_MNT" "$SDCARD_MNT"
 	SD_DISK=$(find_sd_disk) || exit 1
+	sync_boot_bat "$BOOT_MNT" 1 || log "bat BMP sync skipped or incomplete"
 
 	P6_DEV=$(part_named "$SD_DISK" retronos) || {
 		create_p6 "$SD_DISK" && P6_DEV="$DEV_ROOT/${SD_DISK}p6"

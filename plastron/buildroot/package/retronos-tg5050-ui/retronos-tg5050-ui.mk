@@ -107,6 +107,7 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	cp $(@D)/res/shaderdemo/1280x720/*.png "$$P/res/shaderdemo/1280x720/"; \
 	cp -R $(@D)/res/web/* "$$P/res/web/" && \
 	rm -f "$$P/res/web/icon.svg" "$$P/res/web/mark"*.svg "$$P/res/web/zyper"*.svg
+	python3 $(@D)/tools/make-tg5050-charge-bmps.py "$(TARGET_DIR)/usr/share/retronos/boot/bat"
 endef
 
 $(eval $(generic-package))

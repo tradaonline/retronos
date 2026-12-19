@@ -2225,6 +2225,19 @@ void plat_night_preview(int warmth) { (void)warmth; }
 bool plat_night_tick(void) { return false; }
 /* The host draws the Pixel 2's page whole, Saturation too, for the shots */
 bool plat_screen_saturation_here(void) { return true; }
+
+/* No settings database on the host, so the config defaults are all there is.
+ * Taken anyway rather than ignored: a shelf rendered by --shot should show the
+ * OSD at the levels the card is configured for. */
+void plat_settings_init(void)
+{
+	/* The host has no codec and no display engine, so the levels above are
+	 * all there is and nothing needs applying to hardware. */
+}
+
+#endif  /* __linux__ */
+
+#ifdef ZYPEROS_DESK
 /* No stick reader here: the profile worn says whether its sticks take gains
  * (stick_gains: the R36S's, the Smart Pro's), so the shots and desk mode show
  * the Sticks row and the tutorial's step where that handheld shows them;
@@ -2238,17 +2251,7 @@ static const stickcal_gains desk_sticks = {
 	.write = desk_sticks_write, .own = desk_sticks_none,
 };
 const stickcal_gains *plat_stick_gains(void) { return &desk_sticks; }
-
-/* No settings database on the host, so the config defaults are all there is.
- * Taken anyway rather than ignored: a shelf rendered by --shot should show the
- * OSD at the levels the card is configured for. */
-void plat_settings_init(void)
-{
-	/* The host has no codec and no display engine, so the levels above are
-	 * all there is and nothing needs applying to hardware. */
-}
-
-#endif  /* __linux__ */
+#endif
 
 /* Called by the transport the moment a game hands input back: whatever this
  * side remembers about the jack and the switch was formed while something

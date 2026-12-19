@@ -21,6 +21,7 @@
 #include <sys/wait.h>
 #include "battempty.h"
 #include "device/pixel2_levels.h"
+#include "eqdsp.h"
 #include "idle.h"
 #include "osdbar.h"
 #include "pkhot.h"
@@ -327,6 +328,10 @@ static int kbd = -1;
 static void menu_fb_checks(void);
 static void menu_waiting_checks(void);
 
+/* portkeys.c's boost, for its shared file (pk_mp4_heard): no file but the
+ * one a case names */
+static pk_boost BO;
+
 #define read mock_read
 #define close mock_close
 #define ioctl mock_ioctl
@@ -448,7 +453,7 @@ static void reset(void)
 	batt_len = batt_i = 0; batt_charging = false; memset(batt_mv_seq, 0, sizeof batt_mv_seq);
 	menu_shows = 0; menu_answer = 1;
 	lowbat_calls = lowbat_pct = 0; lowbat_charging = false; vbl_fd = -1; vbl_reads = 0;
-	powerhold_set_mode(false); PW = (powerhold){ 0 }; pw_shown = false;
+	powerhold_set_mode(false); PW = (powerhold){ 0 }; pw_shown = pw_lock = false;
 	bar_shows = bar_level = bar_fades = 0;
 	plugs = boost_clocks = 0;
 	for (int i = 0; i < 8; i++) { clocks[i] = 1000100; times[i] = 1000; waits[i] = -99; }
@@ -689,6 +694,51 @@ int main(void)
 	put(2, 1000000, EV_KEY, KEY_POWER, 1); put(2, 1000300, EV_KEY, KEY_POWER, 0);
 	run_loop();
 	ck(kills == 0, "Hold: a press let go early ends nothing");
+	/* While MP4 plays behind the port (your PICO-8's: the shared file's
+	 * cut, src/powerhold.h), on Press too: a click of POWER is the
+	 * launcher's lock and ends nothing; POWER held is the turn-off, the bar
+	 * filling; with no cut a press ends the port at once, as before */
+	{
+		char sp[] = "/tmp/portkeys-flow-eqXXXXXX";
+		int sfd = mkstemp(sp);
+		FILE *sf = sfd >= 0 ? fdopen(sfd, "w") : NULL;
+		eq_share sh;
+
+		for (int cut = 1; sf && cut >= 0; cut--) {
+			memset(&sh, 0, sizeof sh);
+			sh.magic = EQ_SHARE_MAGIC;
+			eq_share_cut_put(&sh, cut);
+			rewind(sf);
+			fwrite(&sh, sizeof sh, 1, sf);
+			fflush(sf);
+			pk_boost_free(&BO);
+			BO.share_path = sp;
+			reset(); has_vol[0] = has_menu[1] = true; powfd = 12; ready = 1 << 2; limit = 2;
+			times[0] = 1000; times[1] = 1000 + POWERHOLD_MS + 50;
+			put(2, 1000000, EV_KEY, KEY_POWER, 1);
+			if (cut) put(2, 1000040, EV_KEY, KEY_POWER, 0);
+			run_loop();
+			if (cut)
+				ck(kills == 0 && lock_shows == 1,
+				   "MP4 playing, Press: a click of POWER is the launcher's lock, and ends nothing");
+			else
+				ck(kills == 1 && kill_sig == SIGUSR1 && lock_shows == 0 && bar_shows == 0,
+				   "no MP4, Press: a press ends the port at once, no lock, no bar");
+			if (!cut) break;
+			reset(); has_vol[0] = has_menu[1] = true; powfd = 12; ready = 1 << 2; limit = 3;
+			times[0] = 1000; times[1] = 1000 + POWERHOLD_MS / 2; times[2] = 1000 + POWERHOLD_MS + 50;
+			put(2, 1000000, EV_KEY, KEY_POWER, 1);
+			run_loop();
+			ck(kills == 1 && kill_sig == SIGUSR1 && lock_shows == 0 && bar_shows >= 2 &&
+			   bar_level == OSDBAR_POWER_STEPS,
+			   "MP4 playing, Press: POWER held for its time, the bar filling, is one USR1 to launch.sh");
+		}
+		ck(sf != NULL, "the shared file for the cut made");
+		if (sf) fclose(sf);
+		remove(sp);
+		pk_boost_free(&BO);
+		BO.share_path = NULL;
+	}
 	/* The battery run flat over a port: two readings at BATT_EMPTY_PCT, 5 s
 	 * apart, off the charger, are one USR1, and a third is not a second; on
 	 * the charger, a point above, or one stray reading, nothing */

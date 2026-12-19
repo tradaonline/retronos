@@ -96,6 +96,10 @@ mkfifo /tmp/zyperos_ready
 	# Record completed OTA result if p4 applied a staged update
 	[ -x /usr/share/retronos/ZyperOS/zyperos-update ] && /usr/share/retronos/ZyperOS/zyperos-update confirm >/dev/null 2>&1 || true
 
+	# Keep macOS from indexing the SD card or writing .fseventsd logs (matching launch.sh card_marks)
+	[ -e /mnt/SDCARD/.metadata_never_index ] || { : > /mnt/SDCARD/.metadata_never_index; } 2>/dev/null || true
+	[ -e /mnt/SDCARD/.fseventsd/no_log ] || { mkdir -p /mnt/SDCARD/.fseventsd && : > /mnt/SDCARD/.fseventsd/no_log; } 2>/dev/null || true
+
 	# Populate PPSSPP assets into Bios/PPSSPP once
 	if [ -d /mnt/SDCARD/ZyperOS/ppsspp ] && [ ! -f /mnt/SDCARD/Bios/PPSSPP/compat.ini ]; then
 		mkdir -p /mnt/SDCARD/Bios/PPSSPP

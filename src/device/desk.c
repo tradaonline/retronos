@@ -446,7 +446,10 @@ bool desk_video_init(SDL_Window **win, SDL_Renderer **ren)
 	g_ren = SDL_CreateRenderer(g_win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC |
 	                                      SDL_RENDERER_TARGETTEXTURE);
 	/* No GPU (SDL's dummy window, a check): drawn in software */
-	if (!g_ren) g_ren = SDL_CreateRenderer(g_win, -1, SDL_RENDERER_SOFTWARE | SDL_RENDERER_TARGETTEXTURE);
+	if (!g_ren) {
+		SDL_SetHint(SDL_HINT_RENDER_DRIVER, "software");
+		g_ren = SDL_CreateRenderer(g_win, -1, SDL_RENDERER_SOFTWARE | SDL_RENDERER_TARGETTEXTURE);
+	}
 	if (!g_ren) {
 		fprintf(stderr, "renderer: %s\n", SDL_GetError());
 		return false;

@@ -21,6 +21,9 @@
 #include "ui.h"
 #include "uisound.h"
 #include "zyperdraw.h"
+#ifdef ZYPEROS_DESK
+#include "device/desk.h"
+#endif
 
 int shot_sticks_kept = -1;
 int shot_stickcal_push[3] = { -1, 0, 0 };
@@ -596,6 +599,10 @@ static void try_it(app *a, sc_page *p)
 		read_sticks();
 		try_walk(g_sc.now - was);
 		was = g_sc.now;
+#ifdef ZYPEROS_DESK
+		/* for a desk walk: Try It up, the cursor what the hero is doing */
+		desk_note_focus(T(S_STICKS_TRY_HEADING), (int)g_sc.hero.doing, "");
+#endif
 		if (!panel_frame(a, lv, &k)) continue;
 		tick_theme(a);
 		draw(a, p, k);

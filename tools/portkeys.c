@@ -3501,9 +3501,12 @@ static void idle_tick(long now)
 /* A press, or with MENU > Power Button on Hold a hold of POWERHOLD_MS, as
  * the launcher reads it (src/powerhold.h): PW is the key's state, and the
  * bar shows the hold's power kind for as long as it is under way, full when
- * it is done, gone at once when it is let go early (pw_bar). */
+ * it is done, gone at once when it is let go early (pw_bar). While MP4 plays
+ * behind the port (your PICO-8's, pk_mp4_heard) a press is a hold whatever
+ * the row says, and a click of it is the launcher's lock, as MENU's lock
+ * chord (pw_lock, the loop's lock_show). */
 static powerhold PW;
-static bool pw_shown;
+static bool pw_shown, pw_lock;
 
 static void pw_bar(long now)
 {
@@ -3531,7 +3534,14 @@ static void power_read(void)
 			/* A repeat is neither a press nor a let-go */
 			if (ev[k].type != EV_KEY || ev[k].code != KEY_POWER || ev[k].value == 2)
 				continue;
-			if (!powerhold_key(&PW, ev[k].value == 1, (unsigned)now_ms())) continue;
+			if (!powerhold_key_music(&PW, ev[k].value == 1, (unsigned)now_ms(),
+			                         ev[k].value == 1 && !PW.down && pk_mp4_heard(&BO))) {
+				if (powerhold_clicked(&PW)) {
+					fprintf(stderr, "portkeys: POWER clicked with MP4 playing, the lock\n");
+					pw_lock = true;
+				}
+				continue;
+			}
 			fprintf(stderr, "portkeys: POWER, the port ends\n");
 			end_port();
 		}
@@ -4082,6 +4092,15 @@ int main(int argc, char **argv)
 			 * was pressed while it was locked was the launcher's, as
 			 * after the menu */
 			if ((mk & (1u << MK_LOCK)) && lock_show()) {
+				power_drain();
+				resync_devices(&plugged);
+			}
+		}
+		/* POWER clicked while MP4 plays behind the port (power_read): the
+		 * same lock */
+		if (pw_lock) {
+			pw_lock = false;
+			if (lock_show()) {
 				power_drain();
 				resync_devices(&plugged);
 			}

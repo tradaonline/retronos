@@ -121,10 +121,26 @@ def copy_region(src_f, src_off, dst_f, dst_off, size):
         rem -= len(chunk)
 
 
+def install_charge_bmps(p1_fat: Path, charge_bmps: Path) -> None:
+    bmps = sorted(p for p in charge_bmps.iterdir() if p.is_file() and p.suffix.lower() == ".bmp")
+    if not bmps:
+        raise SystemExit(f"No *.bmp files found in {charge_bmps}")
+    existing = subprocess.run(
+        ["mdir", "-b", "-i", str(p1_fat), "::/bat"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if existing.returncode != 0:
+        subprocess.run(["mmd", "-i", str(p1_fat), "::/bat"], check=True)
+    for bmp in bmps:
+        subprocess.run(["mcopy", "-o", "-i", str(p1_fat), str(bmp), "::/bat/"], check=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image", type=Path, help="TG5050 raw disk image to compact in-place")
     ap.add_argument("--bootlogo", type=Path, default=None, help="Optional bootlogo.bmp override")
+    ap.add_argument("--charge-bmps", type=Path, default=None, help="Optional dir of U-Boot bat/*.bmp assets")
     args = ap.parse_args()
 
     img = args.image.resolve()
@@ -139,6 +155,17 @@ def main():
             == [(s, sz) for _, s, sz in COMPACT_LAYOUT]
             and img.stat().st_size == TOTAL_SECTORS * SECTOR
         ):
+            if args.charge_bmps and args.charge_bmps.is_dir():
+                p1_start, p1_sectors = COMPACT_LAYOUT[0][1], COMPACT_LAYOUT[0][2]
+                with tempfile.TemporaryDirectory(dir=img.parent) as work:
+                    p1_fat = Path(work) / "p1.fat"
+                    with p1_fat.open("wb") as pf:
+                        copy_region(f, p1_start * SECTOR, pf, 0, p1_sectors * SECTOR)
+                    install_charge_bmps(p1_fat, args.charge_bmps)
+                    with p1_fat.open("rb") as pf, img.open("r+b") as out:
+                        copy_region(pf, 0, out, p1_start * SECTOR, p1_sectors * SECTOR)
+                print(f"compact-tg5050-image: updated bat/*.bmp on {img.name} (already compact)")
+                return
             print(f"compact-tg5050-image: {img.name} is already compact ({TOTAL_SECTORS * SECTOR} bytes)")
             return
 
@@ -222,6 +249,8 @@ def main():
                 raise SystemExit("Missing RETROLOG.ID in source boot-resource partition")
             for p in sorted(boot_files.iterdir()):
                 subprocess.run(["mcopy", "-o", "-s", "-i", str(p1_fat), str(p), "::/"], check=True)
+            if args.charge_bmps and args.charge_bmps.is_dir():
+                install_charge_bmps(p1_fat, args.charge_bmps)
 
             with p1_fat.open("rb") as pf, stage.open("r+b") as out:
                 copy_region(pf, 0, out, p1_start * SECTOR, p1_sectors * SECTOR)

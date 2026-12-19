@@ -197,6 +197,7 @@ static const char *const DS_TONE_ID[DS_THEMES][DS_TONES] = {
 #define DS_MS_ZYPER_POP 360
 #define DS_MS_ZYPER_EARS 420
 #define DS_MS_ZYPER_FOLLOW 60
+#define DS_MS_HOME_REST 5000
 #define DS_MS_TOUR_REWARD 1100
 #define DS_MS_TOUR_PULSE 440
 #define DS_MS_HOLD_UNLOCK 2000

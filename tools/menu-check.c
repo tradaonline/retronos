@@ -3074,7 +3074,7 @@ static void ctl_tab(void)
 	ct_pick(&m, RM_A, (rm_choice){ RT_L2, 0 });
 	ck(m.cur.b[RM_L2].to == RT_L2 && m.cur.b[RM_R2].to == RT_R2,
 	   "a swap never lands on them: A given L2 leaves L2 giving its own");
-	nch = ctl_remap_choices("NDS", "nds", "", ch, 32);
+	nch = ctl_remap_choices("NDS", "nds", NULL, "", ch, 32);
 	for (i = 0; i < nch && ch[i].to != RT_L2 && ch[i].to != RT_R2; i++) ;
 	ck(i == nch, "and neither is a choice");
 
@@ -3174,7 +3174,7 @@ static void ctl_tab(void)
 
 	/* The steps, round the choices, and Nothing */
 	ct_ps1(&m);
-	nch = ctl_remap_choices("PS1", "chd", "", ch, 32);
+	nch = ctl_remap_choices("PS1", "chd", NULL, "", ch, 32);
 	ck(nch == 15, "the PlayStation's choices: four faces, six more, four turbos, Nothing");
 	ck(ct_next(&m, ch, nch, RM_A, +1).to == RT_B && ct_next(&m, ch, nch, RM_A, -1).to == RM_NONE,
 	   "Right on A is cross, Left goes round to Nothing");
@@ -3201,7 +3201,7 @@ static void ctl_tab(void)
 		nes.tag = "NES"; nes.ext = "nes"; nes.map = "";
 		ct_table(&nes.def, "x:a~3,y:b~3");
 		nes.cur = nes.base = nes.def;
-		nn = ctl_remap_choices("NES", "nes", "", nc, 32);
+		nn = ctl_remap_choices("NES", "nes", NULL, "", nc, 32);
 		ck(ct_says_nothing(&nes, nes.cur.b[RM_L1]) && ct_choice_at(&nes, nc, nn, nes.cur.b[RM_L1]) == nn - 1,
 		   "an NES game's L1 gives nothing: it reads Nothing");
 		ck(ct_taken(&nes, RM_L1, (rm_choice){ RM_NONE, 0 }).to == RT_L1,
@@ -3222,7 +3222,7 @@ static void ctl_tab(void)
 
 		ct_ps1(&m);
 		rm_set(&m.cur, &m.base, RM_Y, (rm_choice){ RT_B, 0 });
-		nch = ctl_remap_choices("PS1", "chd", "", ch, 32);
+		nch = ctl_remap_choices("PS1", "chd", NULL, "", ch, 32);
 		n = ct_pick_rows(&m, RM_Y, ch, nch, rows, &pb, &sel);
 		ck(n == nch && !strcmp(pb.head, "Y: PlayStation"), "the choices of Y, under \"Y: PlayStation\"");
 		ck(sel == 1 && rows[1].value == MENU_TICK && !strcmp(lbl(&rows[1]), PAD_CROSS),

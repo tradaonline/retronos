@@ -39,6 +39,7 @@
 #include "sgb.h"
 #include "border.h"
 #include "loading.h"
+#include "mic.h"
 
 /* --- the frame the core last handed us ----------------------------------- */
 static void       *g_frame;
@@ -54,7 +55,7 @@ static bool        g_frame_gpu;     /* the last frame handed over was the GPU's 
  * lifecycle comment lives with run_session_inner below, which is what actually
  * runs one. */
 typedef struct diatom_session {
-	const char   *core, *rom, *shot, *state_load, *state_exit;
+	const char   *core, *rom, *saves, *shot, *state_load, *state_exit;
 	const char   *preview;    /* BMP of the frame, written on pause and exit */
 	const char   *card;       /* BMP for the game's card: one frame, a minute
 	                           * into play, if there is none there yet */
@@ -1213,6 +1214,7 @@ static void usage(void)
 	int i;
 	fprintf(stderr,
 		"usage: diatom --core <core.so> --rom <file> [--system <dir>] [--save <dir>]\n"
+		"              [--saves <dir>]     the game's battery save there, not in --save (RUN saves=)\n"
 		"              [--display <mode>] [--filter nearest|sharp|shimmerless]\n"
 		"              [--strength 0-100]  an old screen's filter, percent (crt, scanlines, lcd)\n"
 		"              [--channels stereo|mono|left|right]\n"
@@ -2742,12 +2744,31 @@ static unsigned g_sel_acts;
 static mchord   g_mc;
 static unsigned g_mc_acts;
 
+/* Whether the core had a microphone open at the last poll (src/mic.h): the
+ * Microphone's key is a hotkey only while it does */
+static bool     g_sel_mic;
+
+static void sel_live_update(void);
+
 static uint32_t sel_poll(uint32_t pad, uint32_t pressed, uint32_t *give)
 {
-	const uint32_t view = chord_view(&g_sel, pad, g_sel_pad, pressed, g_sel_live);
-	chord_out o = chord_turn(&g_sel, view, g_sel_was,
-	                         diatom_port_now_us() / 1000, g_sel_live);
-	const uint32_t mine = mchord_poll(&g_mc, pad, pressed, &g_mc_acts);
+	uint32_t view;
+	chord_out o;
+	uint32_t mine;
+
+	/* dsperate-lr opens it inside a retro_run, after that frame's polls,
+	 * the first time the game reads the DS's microphone: the key is the
+	 * Microphone's from the next poll on */
+	if (diatom_mic_listening() != g_sel_mic) {
+		g_sel_mic = !g_sel_mic;
+		sel_live_update();
+	}
+	view = chord_view(&g_sel, pad, g_sel_pad, pressed, g_sel_live);
+	o = chord_turn(&g_sel, view, g_sel_was, diatom_port_now_us() / 1000, g_sel_live);
+	/* Held from its chord until its key is let go: the microphone hears a
+	 * blow for that long, and the core reads it later in this frame */
+	diatom_mic_hold(chord_holding(&g_sel, CHORD_MIC));
+	mine = mchord_poll(&g_mc, pad, pressed, &g_mc_acts);
 
 	g_sel_was = view;
 	g_sel_pad = pad;
@@ -2757,10 +2778,13 @@ static uint32_t sel_poll(uint32_t pad, uint32_t pressed, uint32_t *give)
 	return o.hide | mine;
 }
 
-/* SELECT's keys for each hotkey (chord.h): the shoulders' four unless the
- * launcher said others (RUN hotkeys=, SETHOTKEYS), kept through every
- * sel_reset; and whether this game's core keeps states, without which save
- * and load are no hotkeys and their keys the game's under SELECT */
+/* SELECT's keys for each hotkey (chord.h): the shoulders' four and the
+ * Microphone's Y unless the launcher said others (RUN hotkeys=,
+ * SETHOTKEYS), kept through every sel_reset; and whether this game's core
+ * keeps states, without which save and load are no hotkeys and their keys
+ * the game's under SELECT. The Microphone's key is one only while the core
+ * has a microphone open (src/mic.h): a game that never listens, every
+ * system but the DS's among them, keeps it under SELECT as before. */
 static int  g_hk_key[CHORD_ACTS];
 static bool g_hk_keyed, g_sel_states = true;
 
@@ -2769,6 +2793,8 @@ static void sel_live_update(void)
 	g_sel_live = chord_keys(&g_sel);
 	if (!g_sel_states)
 		g_sel_live &= ~(chord_key_of(&g_sel, CHORD_SAVE) | chord_key_of(&g_sel, CHORD_LOAD));
+	g_sel_mic = diatom_mic_listening();
+	if (!g_sel_mic) g_sel_live &= ~chord_key_of(&g_sel, CHORD_MIC);
 }
 
 /* A fresh start for SELECT: at a game's start and as the menu resumes it,
@@ -2781,6 +2807,7 @@ static void sel_reset(uint32_t pad)
 	g_sel_was = g_sel_pad = pad;
 	g_sel_acts = 0;
 	g_sel_took = 0;
+	diatom_mic_hold(false);
 	mchord_restart(&g_mc, pad);
 	g_mc_acts = 0;
 	diatom_env_poll_hook(sel_poll);
@@ -2821,7 +2848,7 @@ static void hotkeys_set(const char *spec, bool say)
 		g_hk_keyed = true;
 		chord_set_keys(&g_sel, g_hk_key);
 		sel_live_update();
-		printf("diatom: hotkeys %s\n", spec && spec[0] ? spec : "save:r1,load:l1,faster:r2,slower:l2");
+		printf("diatom: hotkeys %s\n", spec && spec[0] ? spec : "save:r1,load:l1,faster:r2,slower:l2,mic:y");
 		fflush(stdout);
 	} else {
 		diatom_port_log(DIATOM_LOG_WARN, "hotkeys: refused, kept as they were");
@@ -3111,7 +3138,7 @@ static int run_session_inner(const diatom_session *sn)
 	 * the launcher asked for one, is layered on top - and a state that fails
 	 * to load is not an error, it just means the game starts normally. That
 	 * fallback is what makes resume-by-default safe across a core update. */
-	diatom_save_init(g_core, g_policy.save_dir, sn->rom);
+	diatom_save_init(g_core, sn->saves ? sn->saves : g_policy.save_dir, sn->rom);
 	/* Not yet for a core that draws with the GPU: flycast2021 runs its
 	 * machine on a thread that starts with the first frame, and refuses a
 	 * state before then, so a game never resumed. Its state goes in after the
@@ -4399,6 +4426,8 @@ int main(int argc, char **argv)
 	 * and is the only thing that has made this loop miss a frame. */
 	const char *display = "stretch", *filter = "nearest";
 	const char *state_load = NULL, *state_exit = NULL, *firmware = NULL, *tap = NULL;
+	/* --saves: the game's battery save's folder, as RUN saves= gives it */
+	const char *saves_dir = NULL;
 	const char *preview_path = NULL, *cheevos_path = NULL, *card_path = NULL;
 	const char *sock = getenv("DIATOM_SOCKET");
 	const char *cores_dir = NULL;
@@ -4424,6 +4453,7 @@ int main(int argc, char **argv)
 		else if (!strcmp(argv[i], "--rom") && i + 1 < argc) rom_path = argv[++i];
 		else if (!strcmp(argv[i], "--system") && i + 1 < argc) g_policy.system_dir = argv[++i];
 		else if (!strcmp(argv[i], "--save") && i + 1 < argc) g_policy.save_dir = argv[++i];
+		else if (!strcmp(argv[i], "--saves") && i + 1 < argc) saves_dir = argv[++i];
 		else if (!strcmp(argv[i], "--language") && i + 1 < argc)
 			g_policy.language = language_from_code(argv[++i]);
 		else if (!strcmp(argv[i], "--frames") && i + 1 < argc) limit = strtol(argv[++i], NULL, 10);
@@ -4705,7 +4735,7 @@ int main(int argc, char **argv)
 		 * moment a field is added in the middle, and this one has grown
 		 * three times. */
 		diatom_session sn = {
-			.core = core_path, .rom = rom_path, .shot = shot_path,
+			.core = core_path, .rom = rom_path, .saves = saves_dir, .shot = shot_path,
 			.state_load = state_load, .state_exit = state_exit,
 			.preview = preview_path, .card = card_path, .firmware = firmware,
 			.cheevos = cheevos_path, .console = console,

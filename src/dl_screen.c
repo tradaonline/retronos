@@ -14,10 +14,12 @@
 #include "ds/mark.h"
 #include "ds/page.h"
 #include "home.h"
+#include "macfiles.h"
 #include "media_screen.h"
 #include "mediatex.h"
 #include "menu_pick.h"
 #include "net.h"
+#include "panel.h"         /* step_sound */
 #include "cardgen.h"
 #include "cheatsdl.h"
 #include "cheevos.h"
@@ -133,6 +135,7 @@ typedef struct {
 	char sys[CFG_STR];       /* a system's games: its folder */
 	int fill_from;           /* the focus fill's glide: from this y, since t0 */
 	unsigned fill_t0;
+	unsigned fill_ms;        /* ...over this long (in_glide_ms) */
 } dl_frame;
 
 typedef struct {
@@ -335,6 +338,7 @@ static void push(dl_view *v, int view)
 	memset(&v->st[v->depth], 0, sizeof v->st[0]);
 	v->st[v->depth].v = view;
 	v->st[v->depth].fill_from = -1;
+	v->st[v->depth].fill_ms = DS_MS_QUICK;
 	v->depth++;
 }
 
@@ -590,9 +594,9 @@ static void rows_draw(dl_view *v, dl_frame *f, const dl_row *rows, int n, int ru
 		if (i == sel) fy = y;
 		y += DL_ROW + (i == rule_after ? DL_RULE_H : 0);
 	}
-	/* the fill glides to its row over quick */
+	/* the fill glides to its row over quick (shorter on a list held long) */
 	if (sel >= 0) {
-		float e = f->fill_from >= 0 ? ease_out((float)(now - f->fill_t0) / DS_MS_QUICK) : 1.0f;
+		float e = f->fill_from >= 0 ? ease_out((float)(now - f->fill_t0) / f->fill_ms) : 1.0f;
 		int yy = f->fill_from >= 0 ? (int)(f->fill_from + (fy - f->fill_from) * e) : fy;
 
 		ui_round_rect(a->r, &(SDL_Rect){ x0, yy, x1 - x0, DL_ROW }, DS_RADIUS_ROW, ui_col(t->accent, 255));
@@ -629,10 +633,13 @@ static void rows_draw(dl_view *v, dl_frame *f, const dl_row *rows, int n, int ru
 	}
 }
 
-static void glide(dl_frame *f, int from_y, unsigned now)
+/* The fill from `from_y` to its row in quick, shorter while a held Up or
+ * Down goes faster, so it is there before the next repeat (in_glide_ms) */
+static void glide(dl_frame *f, const app *a, int from_y, unsigned now)
 {
 	f->fill_from = from_y;
 	f->fill_t0 = now;
+	f->fill_ms = in_glide_ms(&a->in, DS_MS_QUICK);
 }
 
 /* A tile's colour for a game with no picture: a hue of its name, the run's
@@ -1296,7 +1303,7 @@ static char **list_dir(const char *dir, int *n)
 	*n = 0;
 	if (!d) return NULL;
 	while ((e = readdir(d))) {
-		if (e->d_name[0] == '.') continue;
+		if (card_hidden_name(e->d_name)) continue;
 		if (*n == cap) {
 			char **nv = realloc(v, (size_t)(cap = cap ? cap * 2 : 64) * sizeof *v);
 
@@ -1437,7 +1444,7 @@ static void sysgames_draw(dl_view *v, dl_frame *f, unsigned now)
 	if (f->sel < f->win) f->win = f->sel;
 	if (f->sel >= f->win + DL_GAME_ROWS) f->win = f->sel - DL_GAME_ROWS + 1;
 	if (v->ngames) {
-		float e = f->fill_from >= 0 ? ease_out((float)(now - f->fill_t0) / DS_MS_QUICK) : 1.0f;
+		float e = f->fill_from >= 0 ? ease_out((float)(now - f->fill_t0) / f->fill_ms) : 1.0f;
 		int fy = y0 + (f->sel - f->win) * DL_ROW;
 		int yy = f->fill_from >= 0 ? (int)(f->fill_from + (fy - f->fill_from) * e) : fy;
 
@@ -2347,41 +2354,62 @@ static void videos_for(dl_view *v)
 	         vfor_build, vfor_key, &x);
 }
 
-/* RetroAchievements' account: who is signed in, a sign-in again, and a
- * sign-out that asks first (there was none before, anywhere) */
-enum { RA_WHO, RA_AGAIN, RA_OUT, RA_ROWS };
-typedef struct { char who[96]; bool done; } ra_ctx;
+/* RetroAchievements' account: who is signed in, a sign-in again, a
+ * sign-out that asks first, and Progress Pop-ups */
+enum { RA_SIGNIN, RA_WHO, RA_AGAIN, RA_OUT, RA_PROGRESS };
+#define RA_ROWS 4
+typedef struct {
+	char who[96];
+	int ids[RA_ROWS];
+	unsigned char sound[RA_ROWS];
+	bool done;
+} ra_ctx;
 
 static int ra_build(void *ctx, menu_row *rows, int max, const char **heading)
 {
 	ra_ctx *x = ctx;
+	int n = 0;
 
 	(void)max;
 	*heading = "RetroAchievements";
+	memset(x->sound, 0, sizeof x->sound);
 	if (!g_fx_user && !ra_signed_in()) {
-		rows[0] = (menu_row){ T(S_SYSMENU_SIGN_IN), NULL, true };
-		return 1;
+		x->ids[n] = RA_SIGNIN;
+		rows[n++] = (menu_row){ T(S_SYSMENU_SIGN_IN), NULL, true };
+	} else {
+		snprintf(x->who, sizeof x->who, T(S_DOWNLOADS_SIGNED_IN_AS), g_fx_user ? g_fx_user : ra_user());
+		x->ids[n] = RA_WHO;
+		rows[n++] = (menu_row){ x->who, NULL, false };
+		x->ids[n] = RA_AGAIN;
+		rows[n++] = (menu_row){ T(S_DOWNLOADS_SIGN_IN_AGAIN), NULL, true };
+		x->ids[n] = RA_OUT;
+		rows[n++] = (menu_row){ T(S_DOWNLOADS_SIGN_OUT), NULL, true };
 	}
-	snprintf(x->who, sizeof x->who, T(S_DOWNLOADS_SIGNED_IN_AS), g_fx_user ? g_fx_user : ra_user());
-	rows[RA_WHO] = (menu_row){ x->who, NULL, false };
-	rows[RA_AGAIN] = (menu_row){ T(S_DOWNLOADS_SIGN_IN_AGAIN), NULL, true };
-	rows[RA_OUT] = (menu_row){ T(S_DOWNLOADS_SIGN_OUT), NULL, true };
-	return RA_ROWS;
+	x->ids[n] = RA_PROGRESS;
+	x->sound[n] = MENU_SND_RING;
+	rows[n++] = (menu_row){ T(S_SYSMENU_PROGRESS_POPUPS),
+	                       chv_progress_popups() ? T(S_MENU_ON_TITLE) : T(S_MENU_OFF_TITLE), true };
+	return n;
 }
 
 static menu_result ra_key(app *a, void *ctx, in_button key, int sel)
 {
-	(void)ctx;
+	ra_ctx *x = ctx;
+	int id;
+
+	if (sel < 0 || sel >= RA_ROWS) return MENU_STAY;
+	id = x->ids[sel];
+	if (id == RA_PROGRESS && (key == IN_ACCEPT || key == IN_LEFT || key == IN_RIGHT)) {
+		chv_progress_popups_set(!chv_progress_popups());
+		db_set_str(db_dev(), CHV_POPUPS_KEY, chv_progress_popups() ? "on" : "off");
+		return MENU_STAY;
+	}
 	if (key != IN_ACCEPT) return MENU_STAY;
-	if (!ra_signed_in()) {
+	if (id == RA_SIGNIN || id == RA_AGAIN) {
 		ra_signin_screen(a);
 		return MENU_CHANGED;
 	}
-	if (sel == RA_AGAIN) {
-		ra_signin_screen(a);
-		return MENU_CHANGED;
-	}
-	if (sel == RA_OUT) {
+	if (id == RA_OUT) {
 		char q[512];
 
 		cq_text(CQ_RA_SIGN_OUT, q, sizeof q);
@@ -2397,7 +2425,8 @@ static void ra_account(dl_view *v)
 	static ra_ctx x;
 
 	memset(&x, 0, sizeof x);
-	menu_run(v->a, &(menu_style){ .accent = MENU_ZYPEROS, .fixed_w = menu_std_width(v->a), .start_sel = 1 },
+	menu_run(v->a, &(menu_style){ .accent = MENU_ZYPEROS, .fixed_w = menu_std_width(v->a),
+	                           .start_sel = (g_fx_user || ra_signed_in()) ? 1 : 0, .sound = x.sound },
 	         ra_build, ra_key, &x);
 }
 
@@ -2880,12 +2909,11 @@ static bool move_list(app *a, int *sel, int n, bool rep_up, bool rep_dn)
 
 	if (rep_up) to = to > 0 ? to - 1 : a->in.pressed[IN_UP] ? n - 1 : to;
 	if (rep_dn) to = to < n - 1 ? to + 1 : a->in.pressed[IN_DOWN] ? 0 : to;
-	if (to == *sel) {
-		if (rep_up || rep_dn) uisound_play(DS_SOUND_EDGE);
-		return false;
-	}
+	/* heard as every list's step (DESIGN.md 9): a held one at the end plays
+	 * edge once, where it played it on every repeat */
+	if (rep_up || rep_dn) step_sound(a, rep_dn ? IN_DOWN : IN_UP, *sel, to);
+	if (to == *sel) return false;
 	*sel = to;
-	uisound_play(DS_SOUND_MOVE);
 	return true;
 }
 
@@ -2959,14 +2987,14 @@ static void hub_keys(dl_view *v, dl_frame *f, unsigned now)
 		} else if (a->in.pressed[IN_ACCEPT]) {
 			hub_romm(v, f->sel);
 		} else if ((up || dn) && move_list(a, &at, 2, up, dn)) {
-			glide(f, hub_row_y(f, from), now);
+			glide(f, a, hub_row_y(f, from), now);
 			f->sel = HUB_LIB + at;
 		} else if (a->in.pressed[IN_Y] || a->in.pressed[IN_LEFT] || a->in.pressed[IN_RIGHT]) {
 			uisound_play(DS_SOUND_DENY);
 		}
 		return;
 	}
-	if ((up || dn) && move_list(a, &f->sel, HUB_N, up, dn)) glide(f, hub_row_y(f, from), now);
+	if ((up || dn) && move_list(a, &f->sel, HUB_N, up, dn)) glide(f, a, hub_row_y(f, from), now);
 	if (f->sel >= HUB_LIB) {
 		if (a->in.pressed[IN_ACCEPT]) hub_romm(v, f->sel);
 		else if (a->in.pressed[IN_START]) {
@@ -3128,7 +3156,7 @@ static void sysgames_keys(dl_view *v, dl_frame *f, unsigned now)
 
 	if (!v->ngames) return;
 	if ((up || dn) && move_list(a, &f->sel, v->ngames, up, dn)) {
-		if (f->sel >= f->win && f->sel < f->win + DL_GAME_ROWS) glide(f, DS_PAGE_BODY_Y + from * DL_ROW, now);
+		if (f->sel >= f->win && f->sel < f->win + DL_GAME_ROWS) glide(f, a, DS_PAGE_BODY_Y + from * DL_ROW, now);
 	}
 	if (a->in.pressed[IN_ACCEPT]) {
 		const system_cfg *sc = NULL;

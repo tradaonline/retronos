@@ -32,7 +32,7 @@ part mmcblk1 5 userdata 581632 1048576
 
 run() {
 	(
-		DATAPART_TEST=1 TG5050_SYS=$SYS TG5050_DEV=$T/dev TG5050_BOOT=$T/p1 TG5050_SDCARD=$T/p6 KMSG=$T/kmsg
+		DATAPART_TEST=1 TG5050_SYS=$SYS TG5050_DEV=$T/dev TG5050_BOOT=$T/p1 TG5050_SDCARD=$T/p6 TG5050_BOOT_BAT_SRC=${TG5050_BOOT_BAT_SRC:-$T/bat-src} KMSG=$T/kmsg
 		. "$DP"
 		set +e
 		P1_USED_KB=${P1_USED_KB:-0}
@@ -102,6 +102,36 @@ run 'cp() { return 1; }; migrate_legacy_p1_to_p6' && bad "failed copy reported a
 mkdir -p "$T/p6/Roms" && echo r > "$T/p6/Roms/b" && : > "$T/p6/.retronos-migrated"
 run 'migrate_legacy_p1_to_p6' && [ ! -e "$T/p1/Roms" ] && [ -f "$T/p6/Roms/b" ] &&
 	ok "removal cut short is finished next boot" || bad "finish removal"
+
+# U-Boot bat/*.bmp sync: installs missing/changed files with rw->ro remount, skips remount when matching
+mkdir -p "$T/bat-src" "$T/p1"
+printf 'bmp1' > "$T/bat-src/battery_charge.bmp"
+printf 'bmp2' > "$T/bat-src/bat0.bmp"
+rm -f "$T/mnts"
+run 'mount() { echo "mount $*" >> "$T/mnts"; return 0; }; sync_boot_bat "$T/p1" 1' &&
+	cmp -s "$T/bat-src/battery_charge.bmp" "$T/p1/bat/battery_charge.bmp" &&
+	cmp -s "$T/bat-src/bat0.bmp" "$T/p1/bat/bat0.bmp" &&
+	grep -q "remount,rw" "$T/mnts" && grep -q "remount,ro" "$T/mnts" &&
+	ok "bat BMP sync installs missing files and remounts rw then ro" || bad "bat BMP sync install"
+
+rm -f "$T/mnts"
+run 'mount() { echo "mount $*" >> "$T/mnts"; return 0; }; sync_boot_bat "$T/p1" 1' &&
+	[ ! -f "$T/mnts" ] &&
+	ok "bat BMP sync skips remount when files already match" || bad "bat BMP sync idempotent"
+
+printf 'bmp1-new' > "$T/bat-src/battery_charge.bmp"
+rm -f "$T/mnts"
+run 'mount() { echo "mount $*" >> "$T/mnts"; return 0; }; sync_boot_bat "$T/p1" 1' &&
+	cmp -s "$T/bat-src/battery_charge.bmp" "$T/p1/bat/battery_charge.bmp" &&
+	grep -q "remount,rw" "$T/mnts" && grep -q "remount,ro" "$T/mnts" &&
+	ok "bat BMP sync updates changed files" || bad "bat BMP sync update"
+
+printf 'bmp3' > "$T/bat-src/bat_blank.bmp"
+rm -f "$T/mnts"
+run 'mount() { echo "mount $*" >> "$T/mnts"; return 0; }; cp() { return 1; }; sync_boot_bat "$T/p1" 1' &&
+	bad "bat BMP sync failed copy reported success" ||
+	{ [ ! -e "$T/p1/bat/bat_blank.bmp.tmp" ] && grep -q "remount,ro" "$T/mnts" &&
+		ok "bat BMP sync failure cleans .tmp and still remounts ro" || bad "bat BMP sync fail cleanup"; }
 
 rm -rf "$T"
 if [ $fails -gt 0 ]; then

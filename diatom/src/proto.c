@@ -559,6 +559,15 @@ diatom_msg_kind diatom_proto_poll(diatom_msg *out, int timeout_ms, bool running)
 		 * ffwd key. Not for Max: SELECT+R2 past 3x reaches it under any
 		 * launcher, and one that reads x as a number says 0x; the two
 		 * ship together. */
+		/* Later still, the Microphone: an eleventh hotkey, mic, Y from
+		 * the start, held and not pressed: from its chord until its key
+		 * is let go, a core with a microphone open
+		 * (RETRO_ENVIRONMENT_GET_MICROPHONE_INTERFACE, src/mic.h) reads a
+		 * blow, and silence otherwise; nothing is said for it. A launcher
+		 * that leaves the keys at ZyperOS's own sends no hotkeys=, and
+		 * Diatom's own have mic:y; one that sends mic: to an old Diatom
+		 * has the whole string refused and the shoulders' four kept. The
+		 * two ship together. */
 		/* proto=13 moves the speed and adds the quick slot: SELECT+R2 and
 		 * SELECT+L2 step it in halves, so SPEED's x may be "1.5", and MENU+R1
 		 * does nothing; SELECT+R1 and SELECT+L1 send HOTKEY key=save|load,

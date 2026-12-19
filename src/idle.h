@@ -30,9 +30,11 @@ typedef struct {
  *
  * `input` is any button at all, held or tapped, including ones the current
  * screen ignores - somebody mashing a key with no function is still somebody
- * there. `charging` HOLDS the clock rather than blocking the answer, so
- * unplugging starts a whole fresh countdown; gating only the answer is what
- * made an hour on the cable power the device off the moment it came out.
+ * there - and a stick pushed off its dead middle, whether or not the push is
+ * a button where it is read. `charging` HOLDS the clock rather than blocking
+ * the answer, so unplugging starts a whole fresh countdown; gating only the
+ * answer is what made an hour on the cable power the device off the moment it
+ * came out.
  *
  * A gap between calls longer than IDLE_GAP_MS restarts the countdown. Callers
  * are frame loops running at roughly 120 Hz, so a gap means nobody was reading

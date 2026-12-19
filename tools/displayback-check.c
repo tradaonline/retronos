@@ -334,6 +334,15 @@ static int fake_ioctl(int fd, unsigned long request, void *arg)
 		struct mode_crtc *c = arg;
 
 		if (master != US) { errno = EACCES; return -1; }
+		if (c->crtc_id == CRTC_BIG && c->count_connectors == 0 && !c->mode_valid && c->fb_id == 0) {
+			setcrtcs++;
+			last_set = *c;
+			last_set_conn = 0;
+			crtc.fb = 0;
+			crtc.mode_valid = 0;
+			memset(&crtc.mode, 0, sizeof crtc.mode);
+			return 0;
+		}
 		if (c->crtc_id != CRTC_BIG || c->count_connectors != 1 || !c->set_connectors_ptr ||
 		    !c->mode_valid || c->fb_id != black_fb) {
 			errno = EINVAL;
@@ -696,11 +705,57 @@ int main(void)
 		      "  ...and src/device/r36s.c is that file, with the R36S's own lines");
 	}
 
+	/* Charger boot cold reset: active CRTC disabled without extra relight;
+	 * inactive CRTC commits once to flush sw_enable_done then disables and
+	 * frees the temporary black picture. */
+	memset(&p, 0, sizeof p);
+	encoder_lit = 1;
+	master = 0;
+	sdl_fmt = ARGB8888;
+	sdl_nfbs = 0;
+	primary_takes_argb = 1;
+	black_fb = 0;
+	crtc.fb = 40;
+	crtc.mode_valid = 1;
+	crtc.mode = PANEL;
+	setcrtcs = 0;
+	dumbs = 0;
+	rmfbs = 0;
+	displayback_find(3, &p);
+	displayback_master(3, 1000, &err);
+	r = displayback_cold_reset(3, &p);
+	CHECK(r == 0 && setcrtcs == 1 && !crtc.mode_valid && crtc.fb == 0 && dumbs == 0,
+	      "cold reset on active CRTC: disables CRTC directly, no temp fb needed");
+
+	crtc.fb = 0;
+	crtc.mode_valid = 0;
+	memset(&crtc.mode, 0, sizeof crtc.mode);
+	encoder_lit = 0;
+	setcrtcs = 0;
+	dumbs = 0;
+	rmfbs = 0;
+	displayback_find(3, &p);
+	r = displayback_cold_reset(3, &p);
+	CHECK(r == 0 && dumbs == 1 && setcrtcs == 2 && !crtc.mode_valid && crtc.fb == 0 &&
+	      rmfbs == 1 && p.fb == 0 && p.handle == 0,
+	      "cold reset on inactive CRTC: relights once, then disables CRTC and frees temp fb");
+
+	CHECK(displayback_cmdline_has("quiet androidboot.mode=charger root=/dev/mmcblk0p5",
+	                              "androidboot.mode=charger") == 1,
+	      "cmdline token helper: matches exact charger mode token");
+	CHECK(displayback_cmdline_has("androidboot.mode=charger\n", "androidboot.mode=charger") == 1,
+	      "cmdline token helper: matches token with trailing newline");
+	CHECK(displayback_cmdline_has("xandroidboot.mode=charger androidboot.mode=charger2",
+	                              "androidboot.mode=charger") == 0,
+	      "cmdline token helper: rejects substring prefixes/suffixes");
+
 	/* No display */
 	r = displayback_find(-1, &p);
 	CHECK(r == -1 && p.crtc == 0 && p.connector == 0, "no display: no panel found");
 	r = displayback_relight(-1, &p);
 	CHECK(r == -1, "  ...and nothing to light");
+	r = displayback_cold_reset(-1, &p);
+	CHECK(r == -1, "  ...and nothing to cold-reset");
 
 	printf(fails ? "check-displayback: %d FAILED\n" : "check-displayback: all passed\n", fails);
 	return fails != 0;

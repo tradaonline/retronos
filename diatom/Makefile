@@ -34,7 +34,7 @@ LDFLAGS += $(LZMA_LIBS)
 # Objects live under build/$(PORT)/ so host and cross builds cannot collide:
 # a leftover x86 main.o in a device link fails late and confusingly.
 BUILD := build/$(PORT)
-SRC   := src/main.c src/cheevos.c src/cheats.c src/core.c src/env.c src/scale.c src/audio.c src/save.c src/proto.c src/options.c src/zip.c src/levels.c src/screens.c src/chord.c src/stick.c src/hw.c src/hw_vk.c src/now.c src/emumeter.c src/corefail.c src/player2.c src/statefile.c src/pace.c src/flipwatch.c src/fdsdisk.c src/sgb.c src/border.c src/loadpic.c src/loading.c port/$(PORT).c
+SRC   := src/main.c src/cheevos.c src/cheats.c src/core.c src/env.c src/scale.c src/audio.c src/save.c src/proto.c src/options.c src/zip.c src/levels.c src/screens.c src/chord.c src/stick.c src/hw.c src/hw_vk.c src/now.c src/emumeter.c src/corefail.c src/player2.c src/statefile.c src/pace.c src/flipwatch.c src/fdsdisk.c src/sgb.c src/gbclock.c src/border.c src/loadpic.c src/loading.c src/mic.c port/$(PORT).c
 # Expanded where it is used, not here: a port's block below adds its own files
 # to SRC (the Pixel 2's bar, port/osdbar.c), and := took the list before they
 # were in it, so they were never built and the link failed.
@@ -119,7 +119,7 @@ $(BUILD)/%.o: %.c
 # backend exists. Cheap to check, so check it.
 # Mechanical checks, each guarding a rule that decays the moment nothing fails
 # when it is broken: check-seam has held since day one for exactly that reason.
-check: check-seam check-options check-copies check-corefacts check-rates check-cheevos check-screens check-chord check-fdsdisk check-sgb check-fdssgb check-border check-border-e2e check-pace check-emumeter check-corefail check-corefail-e2e check-flipwatch check-stick check-bounds check-zipmethods check-rumble check-statefile check-proto check-port check-power check-power-e2e check-flipwatch-e2e check-fastforward check-lateskip check-stateplane check-resident check-premap check-hotkeys check-coreend check-rtc check-cardframe check-now check-hudspeed check-displaylock check-rumble-e2e check-player2 check-states check-statereads check-cheats check-shotfeel check-loadpic check-loading
+check: check-seam check-options check-copies check-corefacts check-rates check-cheevos check-screens check-chord check-fdsdisk check-sgb check-fdssgb check-border check-border-e2e check-pace check-emumeter check-corefail check-corefail-e2e check-flipwatch check-stick check-bounds check-zipmethods check-rumble check-statefile check-proto check-port check-power check-power-e2e check-flipwatch-e2e check-fastforward check-lateskip check-stateplane check-resident check-premap check-hotkeys check-coreend check-rtc check-gbclock check-savemark check-cardframe check-now check-hudspeed check-displaylock check-rumble-e2e check-player2 check-states check-statereads check-cheats check-shotfeel check-loadpic check-loading check-mic
 
 # A game's loading picture (src/loadpic.h): the launcher's file read, one the
 # wrong size or for another request refused, and its frames - the load-in
@@ -160,7 +160,7 @@ $(CHEEVOS_TEST): test/cheevos_test.c src/cheevos.c $(RC_OBJ)
 	@mkdir -p $(BUILD)
 	$(CC) -std=gnu11 -Wall -Wextra -Wno-unused-parameter -O2 \
 	      -Iinclude -Isrc -I$(RC_DIR)/include -DRC_DISABLE_LUA \
-	      -o $@ test/cheevos_test.c src/cheevos.c $(RC_OBJ)
+	      -o $@ test/cheevos_test.c src/cheevos.c $(RC_OBJ) -lm
 
 # Two screens in one frame (src/screens.h): the DS layouts' rects on the GKD
 # Pixel 2's 640x480, the preview they compose, and the stylus - every one of
@@ -549,6 +549,17 @@ check-hotkeys:
 	@python3 test/hotkeys.py
 .PHONY: check-hotkeys
 
+# The Microphone hotkey (src/mic.h, test/mic.py): the stub core asks for a
+# microphone as dsperate-lr asks for the DS's and opens it at a frame; before
+# that SELECT+Y is the game's, after it SELECT+Y held reads a frame of loud,
+# moving noise every frame until Y is let go and silence every other frame,
+# the game never seeing that SELECT or Y; RUN hotkeys= mic:x moves it, and a
+# core with no microphone keeps SELECT+Y. Skipped unbuilt.
+check-mic:
+	$(FRESH_IF_BUILT)
+	@python3 test/mic.py
+.PHONY: check-mic
+
 # A screenshot felt and heard as it is taken (test/shotfeel.py): one buzz a
 # shot at RUN rumble='s level and none at 0, HOTKEY key=shot as it is taken
 # and before its SHOT path=, the file the core's frame pixel for pixel, and the
@@ -575,6 +586,26 @@ check-rtc:
 	$(FRESH_IF_BUILT)
 	@python3 test/rtc.py
 .PHONY: check-rtc
+
+# A Game Boy cartridge's clock (an MBC3's: Pokemon Gold, Silver, Crystal) in
+# one layout on the card whichever core runs the game (src/gbclock.h), end to
+# end against the stub core as mGBA and as Gambatte hand it over: a footer
+# read by both, Gambatte's base time written as a footer, one written before
+# in Gambatte's layout read by both, the clock carried across a change of
+# core, a .sav's own footer read, and any other cartridge's left as it was
+check-gbclock:
+	$(FRESH_IF_BUILT)
+	@python3 test/gbclock.py
+.PHONY: check-gbclock
+
+# The save mark (src/statefile.h), end to end against the stub core with
+# battery RAM in its states: every state ends with the battery save as the
+# card has it after the way out (the save written first, the state after
+# it), so ZyperOS's launcher can tell a save put in since from its own
+check-savemark:
+	$(FRESH_IF_BUILT)
+	@python3 test/savemark.py
+.PHONY: check-savemark
 
 # The frame for the launcher's card of a game with no art: written once, a
 # minute into play, never over one already there, and not before the minute
