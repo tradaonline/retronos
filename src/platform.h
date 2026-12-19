@@ -208,6 +208,9 @@ void plat_grab_next(void (*done)(SDL_Surface *frame));   /* shared: platform.c *
  * their pushes are no buttons; for the sticks' calibration and its Try It
  * (src/stickcal_screen.h) */
 void plat_sticks_raw(bool on);   /* shared: platform.c */
+/* Developer Tools' button test (src/devtools.h), on or off: every key the
+ * reader sees is passed to `watch` and no chord fires while on. */
+void plat_in_capture(bool on, void (*watch)(int type, int code, int value));   /* shared: platform.c */
 /* Where stick `stick` (DEV_STICK_L, DEV_STICK_R) is now, as the kernel last
  * reported its axes (-1800..1800, STICKCAL_FULL, where the sticks can be
  * calibrated); false where the handheld has no such stick, or before it
@@ -237,6 +240,8 @@ void plat_input_alone(void);   /* optional: nothing, the queues emptied after */
  * chosen (src/rumble.h). True when it buzzed, or `scale` is 0 (Off); false
  * where the handheld has no motor it can run (plat_has_rumble). */
 bool plat_rumble_buzz(float scale, int ms);   /* optional: false, no motor */
+/* Hardware Check's LEDs' 5 V switch (src/devtools_hwcheck.c); optional: true */
+bool plat_lights_power(bool on);   /* optional: true, nothing to power */
 void plat_input_quit(void);   /* required */
 void plat_input_poll(in_state *st);   /* required */
 void plat_input_flush(void);   /* required */

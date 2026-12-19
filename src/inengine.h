@@ -74,6 +74,8 @@ typedef struct {
 	stickpad  stick[DEV_STICKS];
 	/* The sticks read as they are (ie_sticks_raw): no push is a button */
 	bool      raw;
+	/* Developer Tools' button test (ie_capture): no chord fires */
+	bool      capture;
 } inengine;
 
 /* For `p`'s handheld, nothing held */
@@ -117,6 +119,9 @@ void ie_forget(inengine *e);
  * directions they held are let go at the next report's end. Off, the next
  * report says what they hold again. */
 void ie_sticks_raw(inengine *e, bool on);
+/* Developer Tools' button test (src/devtools.h): while on, MENU's chords
+ * and the battery chord fire nothing; every press is said as ever. */
+void ie_capture(inengine *e, bool on);
 /* Whether a hand is on a stick now: either stick off its dead middle, the
  * one a push is measured from (stickpad_centred), raw or not, whether or
  * not the push is a button. A stick resting inside it is not. For Auto

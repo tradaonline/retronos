@@ -245,6 +245,8 @@ static void parse_line(char *line, diatom_msg *out)
 	else if (!strcmp(field, "SETHOTKEYS")) out->kind = DIATOM_MSG_SETHOTKEYS;
 	else if (!strcmp(field, "PLAYER2"))    out->kind = DIATOM_MSG_PLAYER2;
 	else if (!strcmp(field, "SETPLAYER2")) out->kind = DIATOM_MSG_SETPLAYER2;
+	else if (!strcmp(field, "SAME"))       out->kind = DIATOM_MSG_SAME;
+	else if (!strcmp(field, "SETSAME"))    out->kind = DIATOM_MSG_SETSAME;
 	else if (!strcmp(field, "SETPOWERHOLD")) out->kind = DIATOM_MSG_SETPOWERHOLD;
 	else if (!strcmp(field, "SETHUD"))       out->kind = DIATOM_MSG_SETHUD;
 	else if (!strcmp(field, "SETRUMBLE"))    out->kind = DIATOM_MSG_SETRUMBLE;
@@ -584,6 +586,13 @@ diatom_msg_kind diatom_proto_poll(diatom_msg *out, int timeout_ms, bool running)
 		 * system's RetroPad bits) and players= (2 to 4, the guests ports 1
 		 * to players-1), the NES's 0x01FD and 2 when not said, and PLAYER2
 		 * says both while it is on. */
+		/* SETSAME on=1|0: Same Buttons, the handheld's own buttons player
+		 * 2's too (port 1 answers as port 0), for a game played in turns,
+		 * answered SAME on=1|0; on only while a game runs and no guest of
+		 * SETPLAYER2 has port 1, which an on=1 there turns off. Additive,
+		 * so proto stays 14: an old Diatom ignores the verb and never
+		 * answers, so the launcher's ask waits out its half second and
+		 * says it did not turn on. */
 		/* SETPOWERHOLD on=1 ms= at= | on=0 [done=1]: POWER held over a game,
 		 * with the launcher's Power Button on Hold; the port draws the
 		 * settings pill filling on its own clock (diatom_port_power_hold).

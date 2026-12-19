@@ -4575,7 +4575,7 @@ void snap_draw(app *a, mm_pose pose)
 		return;
 	}
 	if (s->kind == PANEL_P2) {
-		p2_panel(a, s->heading, s->rows, s->n, s->accent, pose);
+		p2_panel(a, s->heading, s->rows, s->n, s->sel, s->accent, pose);
 		return;
 	}
 	if (s->kind == PANEL_LINK) {
@@ -4676,7 +4676,7 @@ void panel_show(app *a, int kind, const char *heading,
 	            visits_all, loop_at, heading_note);
 	if (panel_is_tiles(kind)) tiles_panel(a, kind, heading, rows, g_snap->marks, n, sel, f.panel);
 	else if (kind == PANEL_HOT) hot_panel(a, heading, rows, n, f.panel);
-	else if (kind == PANEL_P2) p2_panel(a, heading, rows, n, accent, f.panel);
+	else if (kind == PANEL_P2) p2_panel(a, heading, rows, n, sel, accent, f.panel);
 	else if (kind == PANEL_LINK) link_panel(a, heading, rows, n, sel, accent, f.panel);
 	else if (kind == PANEL_MOVE) move_page(a, heading, rows, n, f.panel);
 	else if (kind == PANEL_CONFIRM) confirm_panel_draw(a, heading, rows, g_snap->marks, sel, fixed_w, true, f.panel);
@@ -7821,6 +7821,9 @@ int main(int argc, char *argv[])
 			if (i + 1 < argc && argv[i + 1][0] >= '0' && argv[i + 1][0] <= '9')
 				shot_dev = atoi(argv[++i]);
 		}
+		else if (!strcmp(argv[i], "--devtools") && i + 1 < argc) {
+			shot_devtools = argv[++i];
+		}
 		else if (!strcmp(argv[i], "--xfer-ask")) {
 			shot_xfer_ask = 0;
 			if (i + 1 < argc && argv[i + 1][0] >= '0' && argv[i + 1][0] <= '9')
@@ -7836,6 +7839,10 @@ int main(int argc, char *argv[])
 			memset(v, 0, sizeof *v);
 			v->st = P2_WAITING;
 			v->link = P2_HOTSPOT;
+			/* The phone's states with the cursor on the phone; the kinds
+			 * below move it to Off or Same Buttons */
+			v->phone = true;
+			v->cur = P2_CHOICE_PHONE;
 			v->other = P2_NO_LINK;          /* no Y: only the network's kinds have one */
 			v->players = 2;
 			v->ssid = "Retronos-7A2B";
@@ -7845,9 +7852,29 @@ int main(int argc, char *argv[])
 			v->url = P2_HOTSPOT_ADDR "/play";
 			if (!strcmp(kind, "connected"))      { v->st = P2_CONNECTED; v->guests = 1; }
 			else if (!strcmp(kind, "cable"))     { v->link = P2_CABLE; v->url = "retronos.local/play"; }
+			else if (!strcmp(kind, "cable-connected")) {
+				v->st = P2_CONNECTED;
+				v->guests = 1;
+				v->link = P2_CABLE;
+				v->url = "retronos.local/play";
+			}
 			else if (!strcmp(kind, "off"))       v->st = P2_OFF;
 			else if (!strcmp(kind, "off-cable")) { v->st = P2_OFF; v->link = P2_CABLE; }
 			else if (!strcmp(kind, "none"))      { v->st = P2_OFF; v->link = P2_NO_LINK; }
+			else if (!strcmp(kind, "pick-off"))  { v->st = P2_OFF; v->cur = P2_CHOICE_OFF; }
+			else if (!strcmp(kind, "pick-same")) { v->st = P2_OFF; v->cur = P2_CHOICE_SAME; }
+			else if (!strcmp(kind, "same"))      { v->st = P2_OFF; v->same = true; v->cur = P2_CHOICE_SAME; }
+			else if (!strcmp(kind, "same-off"))  { v->st = P2_OFF; v->same = true; v->cur = P2_CHOICE_OFF; }
+			else if (!strcmp(kind, "same-phone")) { v->st = P2_OFF; v->same = true; }
+			else if (!strcmp(kind, "taken"))     v->cur = P2_CHOICE_SAME;
+			else if (!strcmp(kind, "off-stops")) v->cur = P2_CHOICE_OFF;
+			else if (!strcmp(kind, "nophone"))   { v->st = P2_OFF; v->phone = false; v->cur = P2_CHOICE_OFF; }
+			else if (!strcmp(kind, "nophone-same")) {
+				v->st = P2_OFF;
+				v->phone = false;
+				v->same = true;
+				v->cur = P2_CHOICE_SAME;
+			}
 			else if (!strcmp(kind, "failed"))    v->st = P2_FAILED;
 			else if (!strcmp(kind, "starting"))  v->starting = true;
 			else if (!strcmp(kind, "closing"))   v->closing = true;

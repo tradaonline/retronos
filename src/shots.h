@@ -108,6 +108,9 @@ extern int shot_hare;
 extern int shot_usb;
 extern int shot_datetime, shot_datetime_mon;
 extern int shot_dev;
+/* --devtools WHAT: Developer Tools' list or one of its pages
+ * (src/devtools_screen.h, devtools_shot); NULL for none */
+extern const char *shot_devtools;
 extern bool shot_usb_dev;
 extern int shot_power;
 extern int shot_usbdrive;

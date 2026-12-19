@@ -119,7 +119,7 @@ $(BUILD)/%.o: %.c
 # backend exists. Cheap to check, so check it.
 # Mechanical checks, each guarding a rule that decays the moment nothing fails
 # when it is broken: check-seam has held since day one for exactly that reason.
-check: check-seam check-options check-copies check-corefacts check-rates check-cheevos check-screens check-chord check-fdsdisk check-sgb check-fdssgb check-border check-border-e2e check-pace check-emumeter check-corefail check-corefail-e2e check-flipwatch check-stick check-bounds check-zipmethods check-rumble check-statefile check-proto check-port check-power check-power-e2e check-flipwatch-e2e check-fastforward check-lateskip check-stateplane check-resident check-premap check-hotkeys check-coreend check-rtc check-gbclock check-savemark check-cardframe check-now check-hudspeed check-displaylock check-rumble-e2e check-player2 check-states check-statereads check-cheats check-shotfeel check-loadpic check-loading check-mic
+check: check-seam check-options check-copies check-corefacts check-rates check-cheevos check-screens check-chord check-fdsdisk check-sgb check-fdssgb check-border check-border-e2e check-pace check-emumeter check-corefail check-corefail-e2e check-flipwatch check-stick check-bounds check-zipmethods check-rumble check-statefile check-proto check-port check-power check-power-e2e check-flipwatch-e2e check-fastforward check-lateskip check-stateplane check-resident check-premap check-hotkeys check-coreend check-rtc check-gbclock check-savemark check-cardframe check-now check-hudspeed check-displaylock check-rumble-e2e check-player2 check-samebuttons check-states check-statereads check-cheats check-shotfeel check-loadpic check-loading check-mic
 
 # A game's loading picture (src/loadpic.h): the launcher's file read, one the
 # wrong size or for another request refused, and its frames - the load-in
@@ -623,6 +623,17 @@ check-player2:
 	$(FRESH_IF_BUILT)
 	@python3 test/player2.py
 .PHONY: check-player2
+
+# Same Buttons end to end (diatom.h's diatom_input_set_same): port 1 reads
+# port 0's buttons and stick, through the same map, from SETSAME on=1 to
+# on=0; port 1 given port 0's device once; refused between games, while a
+# guest of player 2 has port 1 and on a core with one port; player 2's on
+# turns it off; off at every RUN. On check-player2's terms: a few seconds,
+# the stub core, skipped unbuilt.
+check-samebuttons:
+	$(FRESH_IF_BUILT)
+	@python3 test/samebuttons.py
+.PHONY: check-samebuttons
 
 # The port's audio contract: falls back, is idempotent, and ALWAYS returns.
 # The last one is the reason this exists - a close that joins a stuck audio

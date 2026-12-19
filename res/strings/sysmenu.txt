@@ -616,6 +616,18 @@ ja = 開発者モード
 it = Modalità sviluppatore
 vi = Chế độ nhà phát triển
 
+[sysmenu.devtools]
+note = About's last MENU row while Developer Mode is on: the pages for looking inside the handheld. Only the row is translated; its pages stay in English, a tool for people who use SSH
+en = Developer Tools
+zh-Hans = 开发者工具
+es = Herramientas de desarrollador
+pt-BR = Ferramentas do desenvolvedor
+fr = Outils développeur
+de = Entwicklertools
+ja = 開発者ツール
+it = Strumenti sviluppatore
+vi = Công cụ nhà phát triển
+
 [sysmenu.update]
 note = A MENU row, and the heading of the notice over a game that says an update is there. tight: the row's value beside it is the news (update.value_available, update.value_restart_update, update.value_restart_back, update.value_downloading), and a row's label and its value share the panel's 864 units, so the glossary's short form of System Update where the feature's whole name leaves a value no room (es "Actualización del sistema" is 601 units, which leaves 227 for "0.1.1 disponible"'s 358). The page's own heading is updatepage.title, the whole name
 en = System Update

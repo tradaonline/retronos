@@ -121,8 +121,11 @@ static void press(const pk_step *s)
 	pk_apply(NULL, &levels, s, line, sizeof line);
 }
 /* The battery's readings, one per call, the last one repeated: the level,
- * and the voltage (3800 mV, a battery far from empty, unless a test says) */
-static int batt_seq[4], batt_mv_seq[4], batt_len, batt_i;
+ * and the voltage (3800 mV, a battery far from empty, unless a test says),
+ * on the charger throughout (batt_charging) or at the readings whose bit
+ * batt_chg_bits has */
+static int batt_seq[8], batt_mv_seq[8], batt_len, batt_i;
+static unsigned batt_chg_bits;
 static bool batt_charging;
 static bool batt_now(int *pct, bool *charging, int *mv)
 {
@@ -132,9 +135,23 @@ static bool batt_now(int *pct, bool *charging, int *mv)
 	*pct = batt_seq[i];
 	*mv = batt_mv_seq[i] ? batt_mv_seq[i] : 3800;
 	batt_i++;
-	*charging = batt_charging;
+	*charging = batt_charging || ((batt_chg_bits >> i) & 1);
 	return true;
 }
+/* "Battery almost empty" (batt_save_show, batt_save_drop, outside the
+ * extracted code: the notice due up over the program, and one not up yet let
+ * go of on the charger): how often each, the level it was said at, the
+ * reading it was said at, and whether a USR1 had gone before it */
+static int save_shows, save_pct, save_at, save_drops;
+static bool save_after_kill;
+static void batt_save_show(int pct)
+{
+	save_shows++;
+	save_pct = pct;
+	save_at = batt_i;
+	save_after_kill = save_after_kill || kills > 0;
+}
+static void batt_save_drop(void) { save_drops++; }
 /* The in-game menu (menu_show, outside the extracted code): how often it was
  * asked for, what it answers, and the power key's file read after it */
 static int menu_shows, menu_answer;
@@ -451,6 +468,8 @@ static void reset(void)
 	powfd = -1; kills = kill_sig = 0; kill_pid = 0; parent_pid = 4242;
 	batt_next = 0; batt_run = (batt_empty){ 0 }; batt_said = BATT_FINE;
 	batt_len = batt_i = 0; batt_charging = false; memset(batt_mv_seq, 0, sizeof batt_mv_seq);
+	batt_chg_bits = 0; batt_save_said = false;
+	save_shows = save_pct = save_at = save_drops = 0; save_after_kill = false;
 	menu_shows = 0; menu_answer = 1;
 	lowbat_calls = lowbat_pct = 0; lowbat_charging = false; vbl_fd = -1; vbl_reads = 0;
 	powerhold_set_mode(false); PW = (powerhold){ 0 }; pw_shown = pw_lock = false;
@@ -755,7 +774,60 @@ int main(void)
 		   c == 1 ? "on the charger, an empty reading powers nothing off" :
 		   c == 2 ? "a point above empty powers nothing off" :
 		            "one stray empty reading powers nothing off");
+		/* ...with "Battery almost empty" said once at its first reading,
+		 * before the end, off the charger, and never on it */
+		ck(c == 1 ? save_shows == 0 : save_shows == 1 && save_at == 1 && !save_after_kill,
+		   c == 1 ? "on the charger, an empty reading says no save-now notice" :
+		            "an empty battery's first reading says the save-now notice once, before any USR1");
 	}
+	/* "Battery almost empty" (DESIGN.md 11.77) over a port: the first reading
+	 * at the critical level off the charger says it, once, and nothing else
+	 * changes: no USR1, the disc's readings as before (lowbat_reading, over
+	 * your PICO-8: the same reading says both). 8% is low, not critical. */
+	reset(); has_vol[0] = has_menu[1] = true; limit = 3;
+	times[0] = 6000; times[1] = 11000; times[2] = 16000;
+	batt_len = 4; batt_seq[0] = 8; batt_seq[1] = STATUS_BATT_CRITICAL; batt_seq[2] = 4; batt_seq[3] = 3;
+	run_loop();
+	ck(save_shows == 1 && save_pct == STATUS_BATT_CRITICAL && save_at == 2 && save_drops == 0 && kills == 0,
+	   "over a port, the first reading at the critical level says the save-now notice once");
+	ck(waits[0] == 5000 && waits[1] == 0 && waits[2] == 5000,
+	   "the pass after the reading that says it comes at once, to put it up; the battery's 5 s after");
+	ck(lowbat_calls == 4, "and every reading still goes to your PICO-8's disc beside it");
+	/* Low, never critical: nothing */
+	reset(); has_vol[0] = has_menu[1] = true; limit = 3;
+	times[0] = 6000; times[1] = 11000; times[2] = 16000;
+	batt_len = 1; batt_seq[0] = STATUS_BATT_LOW;
+	run_loop();
+	ck(save_shows == 0, "a low battery that is not critical says no save-now notice");
+	/* On the charger at the critical level: nothing, at any reading */
+	reset(); has_vol[0] = has_menu[1] = true; limit = 3;
+	times[0] = 6000; times[1] = 11000; times[2] = 16000;
+	batt_len = 1; batt_seq[0] = 3; batt_charging = true;
+	run_loop();
+	ck(save_shows == 0 && save_drops == 0, "on the charger, a critical battery says no save-now notice");
+	/* Once a crossing: a reading back over the line and down again (a
+	 * gauge's wobble) says it no second time */
+	reset(); has_vol[0] = has_menu[1] = true; limit = 4;
+	times[0] = 6000; times[1] = 11000; times[2] = 16000; times[3] = 21000;
+	batt_len = 5; batt_seq[0] = 6; batt_seq[1] = 5; batt_seq[2] = 6; batt_seq[3] = 5; batt_seq[4] = 4;
+	run_loop();
+	ck(save_shows == 1 && save_at == 2 && batt_i == 5,
+	   "a battery that wobbles over the critical line and back says the save-now notice once");
+	/* ...and again only after the charger came and went: said, then on the
+	 * charger (one not up yet let go of), then off it, still critical */
+	reset(); has_vol[0] = has_menu[1] = true; limit = 4;
+	times[0] = 6000; times[1] = 11000; times[2] = 16000; times[3] = 21000;
+	batt_len = 5; for (int i = 0; i < 5; i++) batt_seq[i] = 4;
+	batt_chg_bits = 1u << 1 | 1u << 2;
+	run_loop();
+	ck(save_shows == 2 && save_at == 4 && save_drops == 1 && kills == 0,
+	   "the charger in and out again says the save-now notice once more, and lets go of one on its way");
+	/* A reading that failed changes nothing: no notice from no reading */
+	reset(); has_vol[0] = has_menu[1] = true; limit = 3;
+	times[0] = 6000; times[1] = 11000; times[2] = 16000;
+	batt_len = 0;
+	run_loop();
+	ck(save_shows == 0 && save_drops == 0, "no battery reading, no save-now notice");
 	/* And by the voltage, whatever the level says (src/battempty.h): three
 	 * readings in a row under the Pixel 2's empty voltage at 50%, off the
 	 * charger, are one USR1; two and then one at the voltage itself, or on

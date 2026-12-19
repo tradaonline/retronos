@@ -238,6 +238,9 @@ static void power_pill(void)
 static bool (*g_power_music)(void);
 static void (*g_power_click)(in_state *st);
 
+static bool g_capture;
+static void (*g_watch)(int type, int code, int value);
+
 void plat_power_on_music(bool (*playing)(void), void (*click)(in_state *st))
 {
 	g_power_music = playing;
@@ -248,8 +251,9 @@ bool plat_power_event(bool down)
 {
 	/* Asked only as it goes down, and not again for a repeat */
 	const bool music = down && !g_power.down && g_power_music && g_power_music();
-	bool off = powerhold_key_music(&g_power, down, SDL_GetTicks(), music);
+	bool off = powerhold_key_music(&g_power, down, SDL_GetTicks(), music || g_capture);
 
+	if (g_capture && !down) powerhold_clicked(&g_power);
 	if (music) fprintf(stderr, "power: music playing: a click locks, a hold turns off\n");
 	power_pill();
 	return off;
@@ -363,6 +367,11 @@ void plat_key(in_state *st, in_button b, bool down)
 {
 	const ie_sink s = sink_of(st);
 
+	if (g_watch) {
+		const int code = dev_code_of(&plat_profile()->input, b);
+
+		if (code >= 0) g_watch(1, code, down);
+	}
 	ie_button(engine(), &s, b, down);
 }
 
@@ -370,12 +379,26 @@ bool plat_in_key(in_state *st, int code, int value)
 {
 	const ie_sink s = sink_of(st);
 
+	if (g_watch) g_watch(1, code, value);
 	return ie_key(engine(), &s, code, value);
+}
+
+void plat_in_capture(bool on, void (*watch)(int type, int code, int value))
+{
+	g_capture = on;
+	g_watch = on ? watch : NULL;
+	ie_capture(engine(), on);
 }
 
 bool plat_in_wants_axis(int code) { return ie_wants_axis(plat_profile(), code); }
 void plat_in_axis(int code, int value, int min, int max, int flat) { ie_axis(engine(), code, value, min, max, flat); }
-void plat_in_abs(int code, int value) { ie_abs(engine(), code, value); }
+void plat_in_abs(int code, int value)
+{
+	if (g_watch) g_watch(3, code, value);
+	ie_abs(engine(), code, value);
+}
+
+__attribute__((weak)) bool plat_lights_power(bool on) { (void)on; return true; }
 void plat_sticks_raw(bool on) { ie_sticks_raw(engine(), on); }
 bool plat_stick_at(int stick, int *x, int *y) { return ie_stick_at(engine(), stick, x, y); }
 bool plat_sticks_pushed(void) { return ie_sticks_pushed(engine()); }

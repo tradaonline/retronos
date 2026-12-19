@@ -73,7 +73,7 @@ static bool chord_edge(inengine *e, in_button b, bool down)
 		e->taken[b] = false;
 		return true;
 	}
-	if (!e->menu || !e->take || !e->take(b)) return false;
+	if (!e->menu || !e->take || e->capture || !e->take(b)) return false;
 	e->taken[b] = true;
 	e->menu_chorded = true;
 	e->due = b;
@@ -94,7 +94,7 @@ static void tap_edge(inengine *e, const ie_sink *s, in_button b, bool down)
 		return;
 	}
 	if (!both && e->lr2[0] && e->lr2[1]) {
-		if (e->p->chords.battery_chord && e->battery) e->battery();
+		if (e->p->chords.battery_chord && e->battery && !e->capture) e->battery();
 		e->lr2_chorded = true;
 	}
 	if (!down && !e->lr2_chorded) {
@@ -322,6 +322,11 @@ void ie_sticks_raw(inengine *e, bool on)
 	if (e->raw == on) return;
 	e->raw = on;
 	e->moved = true;
+}
+
+void ie_capture(inengine *e, bool on)
+{
+	e->capture = on;
 }
 
 bool ie_sticks_pushed(const inengine *e)

@@ -2361,8 +2361,21 @@ static void player2_emit(void)
 		diatom_proto_send("PLAYER2\ton=0");
 }
 
-/* The guests' ports this game has given a joypad (guest_ports) */
-static bool g_guest_port_set[P2S_GUESTS];
+/* The device each of ports 1 to 3 has been given this game, 0 for none yet
+ * (guest_ports, same_port), and port 0's, which the load gave it */
+static unsigned g_port_dev[P2S_GUESTS];
+static unsigned g_port0_dev;
+
+/* Port `port` given `device`, unless it has it already this game or the core
+ * says it has no such port: true when it has it now */
+static bool port_give(unsigned port, unsigned device)
+{
+	if (g_core->ports > 0 && (int)port >= g_core->ports) return false;
+	if (g_port_dev[port - 1] == device) return true;
+	g_core->set_controller_port_device(port, device);
+	g_port_dev[port - 1] = device;
+	return true;
+}
 
 /* Every guest's port a joypad, once a game, as RetroArch gives every port
  * one: Diatom sets port 0 alone as it loads the game, and a core may want
@@ -2371,11 +2384,9 @@ static bool g_guest_port_set[P2S_GUESTS];
 static void guest_ports(void)
 {
 	for (unsigned port = 1; port < p2_players() && port <= P2S_GUESTS; port++) {
-		if (g_guest_port_set[port - 1]) continue;
-		if (g_core->ports > 0 && (int)port >= g_core->ports) continue;
-		g_core->set_controller_port_device(port, RETRO_DEVICE_JOYPAD);
-		g_guest_port_set[port - 1] = true;
-		printf("diatom: player 2: port %u is a joypad\n", port);
+		if (g_port_dev[port - 1] == RETRO_DEVICE_JOYPAD) continue;
+		if (port_give(port, RETRO_DEVICE_JOYPAD))
+			printf("diatom: player 2: port %u is a joypad\n", port);
 	}
 }
 
@@ -2386,6 +2397,14 @@ static void player2_set(bool on, uint32_t buttons, long players)
 		if (on) {
 			printf("diatom: player 2 on, buttons 0x%04X, %u players\n",
 			       (unsigned)p2_buttons(), p2_players());
+			/* The guest has port 1 now: Same Buttons goes, so it does
+			 * not come back by itself when the guest's player 2 stops.
+			 * Said by nothing: the launcher turned it off first (its
+			 * SETSAME on=0, answered), so this is only one owner kept */
+			if (diatom_input_same()) {
+				diatom_input_set_same(false);
+				printf("diatom: same buttons off: player 2's guest has port 1\n");
+			}
 			guest_ports();
 		} else {
 			printf("diatom: player 2 off\n");
@@ -2393,6 +2412,34 @@ static void player2_set(bool on, uint32_t buttons, long players)
 		fflush(stdout);
 	}
 	player2_emit();
+}
+
+/* Same Buttons (diatom.h's diatom_input_set_same), which the launcher's
+ * in-game Player 2 row turns on and off over the paused game, for this play
+ * of the game only */
+static void same_emit(void)
+{
+	diatom_proto_send("SAME\ton=%d", diatom_input_same() ? 1 : 0);
+}
+
+/* On only while a game runs, and never while a guest of player 2 has port
+ * 1: refused then, as player 2's on=1 is between games. Port 1 is given port
+ * 0's device first, as the load gave port 0, so the core reads the same
+ * controller there (the PlayStation's DualShock, not only a pad); a core
+ * that says it has no port 1 cannot have it. */
+static void same_set(bool on)
+{
+	if (g_phase != PHASE_RUNNING || p2_on()) on = false;
+	if (on && !diatom_input_same() && !port_give(1, g_port0_dev)) {
+		printf("diatom: same buttons refused: the core has no port 1\n");
+		on = false;
+	}
+	if (on != diatom_input_same()) {
+		diatom_input_set_same(on);
+		printf("diatom: same buttons %s\n", on ? "on, port 1 is port 0" : "off");
+		fflush(stdout);
+	}
+	same_emit();
 }
 
 /* Socket mode's premap, on its own thread. A signal may land on this thread
@@ -2532,6 +2579,8 @@ static bool state_plane_msg(const diatom_msg *m)
 	case DIATOM_MSG_SETHOTKEYS: ffspeed_set(m->ffspeed); hotkeys_set(m->hotkeys, true); return true;
 	case DIATOM_MSG_PLAYER2:    player2_emit();      return true;
 	case DIATOM_MSG_SETPLAYER2: player2_set(m->on, m->buttons, m->players); return true;
+	case DIATOM_MSG_SAME:       same_emit();         return true;
+	case DIATOM_MSG_SETSAME:    same_set(m->on != 0); return true;
 	case DIATOM_MSG_PREMAP:
 		/* The launcher has drawn: the cores it names and the sound device,
 		 * which both waited so as not to compete with its start. Said again
@@ -3130,9 +3179,11 @@ static int run_session_inner(const diatom_session *sn)
 	 * ROGUE OS set it. Diatom has no core list, so the launcher says, as RUN
 	 * controller=. Digital-only input removes axes, not device types: the
 	 * DualShock's sticks read centered. */
-	g_core->set_controller_port_device(0, sn->controller ? sn->controller : RETRO_DEVICE_JOYPAD);
-	/* The guests' ports are set when player 2 first turns on (guest_ports) */
-	memset(g_guest_port_set, 0, sizeof g_guest_port_set);
+	g_port0_dev = sn->controller ? sn->controller : RETRO_DEVICE_JOYPAD;
+	g_core->set_controller_port_device(0, g_port0_dev);
+	/* The guests' ports are set when player 2 first turns on (guest_ports),
+	 * port 1 for Same Buttons when it first turns on (same_set) */
+	memset(g_port_dev, 0, sizeof g_port_dev);
 
 	/* SRAM first: it is the game's own data and is not optional. A state, if
 	 * the launcher asked for one, is layered on top - and a state that fails
@@ -4237,6 +4288,8 @@ static int run_session_inner(const diatom_session *sn)
 	/* And player 2's file goes now, before EXIT, so it is gone by the time
 	 * the launcher hears the game end (player2.h) */
 	p2_set(false, 0, 0);
+	/* Same Buttons is this play's alone */
+	diatom_input_set_same(false);
 
 	/* A quick save still on its thread is finished and said before EXIT; a
 	 * quick load is not handed to a game that is over. */
@@ -4409,6 +4462,7 @@ static int run_session(const diatom_session *sn)
 	g_phase = PHASE_LOADING;
 	/* Off for every game until the launcher asks (player2.h) */
 	p2_set(false, 0, 0);
+	diatom_input_set_same(false);
 	rc = run_session_inner(sn);
 	diatom_now_end();
 	g_phase = PHASE_IDLE;

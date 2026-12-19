@@ -790,11 +790,15 @@ static void input_log(void)
 			if (input_cb(port, RETRO_DEVICE_JOYPAD, 0, id)) bits[port] |= 1u << id;
 	fprintf(f, "%u %u %u %u %u", (unsigned)frame, bits[0], bits[1], bits[2], bits[3]);
 	/* STUBCORE_INPUT_ANALOG=1 adds a sixth column, port 0's left stick x as
-	 * the core read it (test/hotkeys.py: the d-pad as the stick). Off by
+	 * the core read it (test/hotkeys.py: the d-pad as the stick), and a
+	 * seventh, port 1's (test/samebuttons.py: Same Buttons' sticks). Off by
 	 * default so the readers of the other columns stay as they were. */
 	if (getenv("STUBCORE_INPUT_ANALOG"))
-		fprintf(f, " %d", (int)input_cb(0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT,
-		                                RETRO_DEVICE_ID_ANALOG_X));
+		fprintf(f, " %d %d",
+		        (int)input_cb(0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT,
+		                      RETRO_DEVICE_ID_ANALOG_X),
+		        (int)input_cb(1, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT,
+		                      RETRO_DEVICE_ID_ANALOG_X));
 	fprintf(f, "\n");
 	fflush(f);
 }

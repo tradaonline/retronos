@@ -7,6 +7,7 @@
  *   - Input: trimui_inputd (Smart Pro S controller, SMARTPRO_INPUT layout) */
 #include "profile.h"
 #include "tg5050_input.h"
+#include "tg5050_gpio.h"
 #include "../sidelights.h"
 
 extern const dev_default dev_coreopts_tg5050[];
@@ -78,4 +79,6 @@ const device_profile device_profile_tg5050 = {
 	.wifi = DEV_WIFI_BUILTIN,
 	.thermal_zones = tg5050_zones,
 	.batt_empty_mv = 3400,
+	.gpio = DEV_GPIO(TG5050_GPIO),
+	.usb_5v = NULL,
 };

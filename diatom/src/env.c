@@ -812,6 +812,19 @@ static bool g_polled;
  * the system's players. Neither read nor answered while player 2 is off, so
  * a game without it polls and reads its pads exactly as before it. */
 static uint32_t g_p2_pad[P2S_GUESTS];
+/* Same Buttons (diatom.h): port 1 answers as port 0 while it is on and no
+ * guest has port 1 */
+static bool g_same;
+
+void diatom_input_set_same(bool on)
+{
+	g_same = on;
+}
+
+bool diatom_input_same(void)
+{
+	return g_same;
+}
 
 void diatom_env_frame_begin(void)
 {
@@ -1346,6 +1359,16 @@ static int16_t cb_input_state(unsigned port, unsigned device,
 	}
 	/* A core that asks before it polls, this frame: see cb_input_poll */
 	if (!g_polled) cb_input_poll();
+
+	/* Same Buttons: player 2's joypad and sticks are player 1's, the very
+	 * answer port 0 gets below (the map, turbo, the chords' hidden buttons
+	 * and the stick's d-pad included), so the game hears one pad as both
+	 * controllers. A guest of player 2 has port 1 instead (the phone wins);
+	 * the launcher turns this off before it starts one, and an on while one
+	 * plays is refused (main.c), so this only keeps the one owner. */
+	if (port == 1 && g_same && !p2_on() &&
+	    (device == RETRO_DEVICE_JOYPAD || device == RETRO_DEVICE_ANALOG))
+		port = 0;
 
 	/* The left stick, from the d-pad (RUN stick=dpad), with the same buttons
 	 * hidden and given as the joypad's below; centered while the SELECT rule

@@ -12,10 +12,12 @@
  *   MENU on its own      with --menu (OpenBOR, a port), the in-game menu (menu_show)
  *
  * And over any port, "Getting hot" when the chip passes the kernel's trip, as
- * over a game (heat_check), and POWER and a battery run flat (end_port); over
- * your PICO-8 the low-battery disc and On-Screen Stats too (over_tick), all
- * of it in one frame on the cursor window (scene_put), and the player's
- * hotkeys, SELECT and a button (hot_do), and Auto Off (idle_tick).
+ * over a game (heat_check), "Battery almost empty" before the battery runs
+ * out, as a port keeps no save state (batt_save_note), and POWER and a
+ * battery run flat (end_port); over your PICO-8 the low-battery disc and
+ * On-Screen Stats too (over_tick), all of it in one frame on the cursor
+ * window (scene_put), and the player's hotkeys, SELECT and a button
+ * (hot_do), and Auto Off (idle_tick).
  *
  * WHAT A KEY MEANS is tools/pkkeys.c's, which tools/pkkeys-check.c holds:
  * the events of every device are handled in the order of their times, so
@@ -1027,6 +1029,26 @@ static struct {
 	int own_w, own_h;
 } N;
 
+/* ---- "Battery almost empty" over a port -----------------------------------
+ *
+ * DESIGN.md 11.77. A port keeps no save state: what the player has not saved
+ * in the game itself is lost when the battery runs out and the port ends
+ * (end_port, below). So at the first battery reading at the critical level,
+ * status.h's STATUS_BATT_CRITICAL off the charger (batt_save_note, with the
+ * empty battery's reading), the notice the launcher rendered as it handed
+ * over (src/portmenu.h's PORT_BATT_LIGHT and PORT_BATT_DARK): the battery
+ * mark and "Save your game now.", where the heat notice goes, held
+ * DS_MS_HOLD_SAVE_NOW, over any port and your PICO-8. Once until the charger
+ * has been in. Due until it is up: a program still starting has no display
+ * to show it on, so it goes up once the display has settled, where a heat
+ * notice with nowhere to go is let go (bar_tick_now). It takes no key: a
+ * press in play would take it down before it was read. */
+static struct {
+	uint32_t *px[DS_THEMES];     /* premultiplied ARGB, landscape, panel pixels */
+	int w[DS_THEMES], h[DS_THEMES];
+	bool due;                    /* said by a reading, not up yet */
+} BN;
+
 /* The keys' judge, defined with the devices below */
 static pkkeys K;
 
@@ -1130,6 +1152,8 @@ static size_t notice_bytes(void)
 		size_t n = (size_t)((N.h[t] + 15) / 16 * 16) * 4 * (size_t)N.w[t];
 
 		if (N.px[t] && n > most) most = n;
+		n = (size_t)((BN.h[t] + 15) / 16 * 16) * 4 * (size_t)BN.w[t];
+		if (BN.px[t] && n > most) most = n;
 		shot_notice_size(t, &w, &h);
 		n = (size_t)((h + 15) / 16 * 16) * 4 * (size_t)w;
 		if (n > most) most = n;
@@ -1165,6 +1189,41 @@ static void notice_show(const uint32_t *px, int w, int h, long ms)
 	N.own_h = h;
 	N.live = px && w > 0 && h > 0;
 	N.until = now_ms() + ms;
+}
+
+/* The battery reading that said it (batt_save_note): up at the next frame
+ * that has the program's display, whenever that is */
+static void batt_save_show(int pct)
+{
+	fprintf(stderr, "portkeys: battery %d%%, almost empty; the save-now notice over the port\n", pct);
+	BN.due = true;
+}
+
+/* The charger in: one not up yet is not wanted now */
+static void batt_save_drop(void)
+{
+	if (BN.due) fprintf(stderr, "portkeys: on the charger; the save-now notice not wanted now\n");
+	BN.due = false;
+}
+
+/* With the program's display borrowed: the one due up now, in the theme the
+ * bar would be in at this minute. The overlay plane's fallback has no room
+ * for a notice (bar_tick_now), and a launcher that left no file none to show;
+ * either is said, and it is let go. */
+static void batt_save_up(void)
+{
+	const int t = pkset_bar_theme(appearance_read ? appearance_word : NULL, time(NULL), THEME_FILE);
+
+	BN.due = false;
+	if (!G.cursor) {
+		fprintf(stderr, "portkeys: no cursor window; no save-now notice\n");
+		return;
+	}
+	if (!BN.px[t]) {
+		fprintf(stderr, "portkeys: battery almost empty, but no notice to show\n");
+		return;
+	}
+	notice_show(BN.px[t], BN.w[t], BN.h[t], DS_MS_HOLD_SAVE_NOW);
 }
 
 /* What the bar shows now: the level's as its boost has it (pkkeys.h), which
@@ -1567,7 +1626,7 @@ static int bar_tick_now(void)
 	}
 	ow = over_tick(now, lw, lh);
 	disc = O.allowed && pkover_disc_on(O.lowbat, (uint64_t)now);
-	if (!B.live && !N.live && !over_wanted()) {
+	if (!B.live && !N.live && !BN.due && !over_wanted()) {
 		if (G.fd >= 0) release(false);
 		return -1;
 	}
@@ -1577,17 +1636,21 @@ static int bar_tick_now(void)
 		if (!N.live && now < O.retry) return (int)(O.retry - now);
 		if (!borrow()) {
 			/* A display file not settled yet: looked at again as it
-			 * settles, PK_SETTLE_MS on, and copied only then */
+			 * settles, PK_SETTLE_MS on, and copied only then. The
+			 * battery's notice waits for it (BN); a heat notice
+			 * with no display to go on is let go. */
 			const long w = last_find < 0 ? pk_looks_wait(&LOOKS, now) : -1;
 
-			N.live = false;          /* a notice with no display to go on */
+			N.live = false;
 			O.retry = now + (w >= 0 ? (w < 10 ? 10 : w) : 1000);
-			return over_wanted() ? (int)(O.retry - now) : -1;
+			return over_wanted() || BN.due ? (int)(O.retry - now) : -1;
 		}
 	} else if (!held()) {
 		O.retry = now + 1000;
-		return over_wanted() || N.live ? 200 : -1;
+		return over_wanted() || N.live || BN.due ? 200 : -1;
 	}
+	/* The display is the program's and ours: the battery's notice up */
+	if (BN.due) batt_save_up();
 	if (B.live) {
 		alive = osdbar_envelope((uint32_t)(now - B.shown), (uint32_t)(now - B.changed), &a, &rise);
 		if (!alive) a = 0, rise = 0;
@@ -3481,6 +3544,29 @@ static batt_verdict batt_flat(bool ok, int pct, bool charging, int mv)
 	return was == BATT_FINE ? batt_said : BATT_FINE;
 }
 
+/* Before that, "Battery almost empty" (DESIGN.md 11.77, BN above), over any
+ * port and your PICO-8 alike: at the first reading at the critical level
+ * off the charger, status_batt_level's 2, the one that blinks the corner's
+ * battery and your PICO-8's disc (batt_save_show); once a crossing, so
+ * again only after a reading on the charger, which also lets go of one not
+ * up yet (batt_save_drop). A reading that failed changes nothing. True when
+ * this reading said it: the next pass puts it up (bar_tick), at once. */
+static bool batt_save_said;
+
+static bool batt_save_note(bool ok, int pct, bool charging)
+{
+	if (!ok) return false;
+	if (charging) {
+		if (batt_save_said) batt_save_drop();
+		batt_save_said = false;
+		return false;
+	}
+	if (batt_save_said || status_batt_level(pct, charging) < 2) return false;
+	batt_save_said = true;
+	batt_save_show(pct);
+	return true;
+}
+
 /* Auto Off's look, once a pass of the loop (idle_c, over your PICO-8):
  * whether a key came since the last (key_seen), the charger as the battery
  * was last read. The clock starts again after a gap of more than
@@ -3893,6 +3979,9 @@ int main(int argc, char **argv)
 	heat_init(&H);
 	notice_load(DS_LIGHT, PORT_HEAT_LIGHT);
 	notice_load(DS_DARK, PORT_HEAT_DARK);
+	/* ...and the battery's, the same way (batt_save_up) */
+	BN.px[DS_LIGHT] = dtov_read(PORT_BATT_LIGHT, &BN.w[DS_LIGHT], &BN.h[DS_LIGHT], NULL);
+	BN.px[DS_DARK] = dtov_read(PORT_BATT_DARK, &BN.w[DS_DARK], &BN.h[DS_DARK], NULL);
 	/* The low-battery disc and On-Screen Stats over your PICO-8 (over_tick) */
 	O.allowed = menu_tag && port_menu_overlays(menu_tag);
 	pkover_fps_init(&O.fps);
@@ -4014,6 +4103,9 @@ int main(int argc, char **argv)
 				if (ok) idle_charging = charging;
 				/* The low-battery disc's level (lowbat_reading) */
 				if (ok) lowbat_reading(pct, charging);
+				/* "Battery almost empty" before the end (batt_save_note):
+				 * up at the next pass, which comes at once */
+				if (batt_save_note(ok, pct, charging)) wait = 0;
 				v = batt_flat(ok, pct, charging, mv);
 				if (v == BATT_EMPTY_VOLTAGE)
 					fprintf(stderr, "portkeys: battery %d mV, under %d mV on %d readings in a row, at %d%%; empty, the port ends\n",
