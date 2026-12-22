@@ -50,6 +50,6 @@ fi
 osr="$TARGET_DIR/usr/lib/os-release"
 if [ -e "$TARGET_DIR/bin/bash" ] && [ -f "$osr" ]; then
 	grep -v '^OS_NAME=' "$osr" > "$osr.new" || true
-	echo 'OS_NAME=ZyperOS' >> "$osr.new"
+	echo 'OS_NAME="ZyperOS"' >> "$osr.new"
 	mv "$osr.new" "$osr"
 fi

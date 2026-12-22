@@ -1,0 +1,44 @@
+From: Retronos
+Subject: [PATCH] kmsdrm: skip transposed portrait mode when display is landscape
+
+Some DRM drivers (such as sunxi-drm with hardware G2D rotation on a
+physically portrait panel) advertise both the active landscape mode
+(e.g. 1280x720) and the raw unrotated transposed portrait mode (720x1280)
+on the same connector. SDL_GetClosestDisplayModeForDisplay prefers the
+smaller width (720 < 1280), so any fullscreen app requesting 640x480
+(such as PortMaster 2026.06.23-0015 when a device falls back to unknown)
+switches the CRTC to the unrotated 720x1280 portrait mode.
+
+When SDL_KMSDRM_ROTATION is not set and the display's active mode is
+landscape (hdisplay > vdisplay), skip connector modes whose dimensions
+are the exact transpose (vdisplay x hdisplay).
+---
+--- a/src/video/kmsdrm/SDL_kmsdrmvideo.c
++++ b/src/video/kmsdrm/SDL_kmsdrmvideo.c
+@@ -1374,13 +1374,25 @@
+ /* Read modes from the connector modes, and store them in display->display_modes. */
+ void KMSDRM_GetDisplayModes(_THIS, SDL_VideoDisplay *display)
+ {
++    SDL_VideoData *viddata = (SDL_VideoData *)_this->driverdata;
+     SDL_DisplayData *dispdata = display->driverdata;
+     drmModeConnector *conn = dispdata->connector;
+     SDL_DisplayMode mode;
+     int i;
+ 
+     for (i = 0; i < conn->count_modes; i++) {
+-        SDL_DisplayModeData *modedata = SDL_calloc(1, sizeof(SDL_DisplayModeData));
++        SDL_DisplayModeData *modedata;
++
++        /* Skip a raw transposed portrait mode when the active mode is landscape
++           (e.g. hardware-rotated panel): otherwise SDL_GetClosestDisplayMode
++           picks 720x1280 over 1280x720 for a 640x480 fullscreen request. */
++        if (!viddata->rotation &&
++            dispdata->mode.hdisplay > dispdata->mode.vdisplay &&
++            conn->modes[i].hdisplay == dispdata->mode.vdisplay &&
++            conn->modes[i].vdisplay == dispdata->mode.hdisplay) {
++            continue;
++        }
++        modedata = SDL_calloc(1, sizeof(SDL_DisplayModeData));
+ 
+         if (modedata) {
+             modedata->mode_index = i;
