@@ -13,6 +13,7 @@
 #define RK_BL_SKIP_POWER  1
 #define RK_DIM_FLOOR      50
 #define RK_AUTO_GAIN_SCALE 1
+#define RK_DEFAULT_VOL    10
 #define RK_CABLE_LINK     0
 #define RK_BATT_DIR       "/sys/class/power_supply/axp2202-battery"
 #define RK_BATT_VOLT_FILE "/sys/class/power_supply/axp2202-battery/voltage_now"

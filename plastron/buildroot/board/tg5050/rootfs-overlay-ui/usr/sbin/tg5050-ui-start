@@ -64,9 +64,10 @@ mkfifo /tmp/zyperos_ready
 (
 	read -r _ < /tmp/zyperos_ready 2>/dev/null || true
 	rm -f /tmp/zyperos_ready
-	# Enable Allwinner sun55iw3 audiocodec playback path
+	# Enable Allwinner sun55iw3 audiocodec playback path.
+	# Leave 'DAC' ('DAC Volume', 0..63) alone: zyperos.elf owns it and already
+	# restored the saved level before opening /tmp/zyperos_ready.
 	if command -v amixer >/dev/null 2>&1; then
-		amixer -c 0 sset 'DAC' 200 >/dev/null 2>&1 || true
 		amixer -c 0 sset 'DACL' on >/dev/null 2>&1 || true
 		amixer -c 0 sset 'DACR' on >/dev/null 2>&1 || true
 		amixer -c 0 sset 'LINEOUTL' on >/dev/null 2>&1 || true

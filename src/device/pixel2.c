@@ -1687,7 +1687,11 @@ void plat_settings_init(void)
 		for (i = 1; i <= BRIGHT_MAX; i++)
 			if (abs(bright_ladder[i] - raw) < abs(bright_ladder[b] - raw)) b = i;
 	}
-	cur_vol    = v >= 0 ? clampi(v, 0, VOL_MAX)    : -1;
+#ifdef RK_DEFAULT_VOL
+	cur_vol    = clampi(v >= 0 ? v : RK_DEFAULT_VOL, 0, VOL_MAX);
+#else
+	cur_vol    = v >= 0 ? clampi(v, 0, VOL_MAX) : -1;
+#endif
 	cur_bright = b >= 0 ? clampi(b, 0, BRIGHT_MAX) : BRIGHT_MAX / 2;
 	/* Screen Colors before the first table: written to the file even when
 	 * Standard, so a launcher started again in the same boot leaves no
