@@ -284,6 +284,7 @@ wait "$MALI_PID" 2>/dev/null || true
 		pm_start=
 		case "$port" in
 			/mnt/SDCARD/Roms/Ports/[Pp][Oo][Rr][Tt][Mm][Aa][Ss][Tt][Ee][Rr].[Ss][Hh])
+				export SDL_KMSDRM_ROTATION=270
 				if [ -f "$pm_dir/PortMaster.sh" ]; then
 					cmp -s "$pm_dir/PortMaster.sh" "$port" 2>/dev/null ||
 						cp -f "$pm_dir/PortMaster.sh" "$port"

@@ -8,6 +8,12 @@
 # Safe fallback regardless of CONFIG_VT so "> $CUR_TTY" never creates a file.
 CUR_TTY=/dev/null
 
+# TG5050's DSI panel is 720x1280 portrait mounted turned 270 degrees
+# (src/device/tg5050_profile.c); patched SDL2 turns KMSDRM output onto it.
+# Scoped to PortMaster via device.txt so ports that rotate themselves
+# (OldBits, Jini Games, Zombie Tsunami) are not double-rotated.
+export SDL_KMSDRM_ROTATION=270
+
 # SDL 2.32 passes over a display it cannot become DRM master of while
 # PortMaster's splash still holds it (sd/pixel2/portmaster.txt).
 export SDL_KMSDRM_REQUIRE_DRM_MASTER=0
