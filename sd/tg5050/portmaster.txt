@@ -1,0 +1,39 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+#
+# The TrimUI Smart Pro S (TG5050 / Allwinner A523 + Mali-G57 MC1) as
+# PortMaster's control.txt says it (res/portmaster/control.txt, installed as
+# ZyperOS/portmaster/device.txt).
+
+# Safe fallback regardless of CONFIG_VT so "> $CUR_TTY" never creates a file.
+CUR_TTY=/dev/null
+
+# SDL 2.32 passes over a display it cannot become DRM master of while
+# PortMaster's splash still holds it (sd/pixel2/portmaster.txt).
+export SDL_KMSDRM_REQUIRE_DRM_MASTER=0
+
+# Allow Westonpack's seatd to run without a bound VT.
+export SEATD_VTBOUND=0
+
+# The pad's name for PortMaster's helpers (get_controls' param_device)
+PM_PARAM_DEVICE="trimui-smart-pro"
+
+# Two analog sticks (src/device/tg5050_input.h: ABS_X/ABS_Y and ABS_RX/ABS_RY).
+PM_ANALOG_STICKS=2
+
+# Verified on live TG5050 hardware (trimui_inputd uinput pad).
+# guide:b10 is intentionally omitted so MENU stays portkeys's in-game menu and
+# HOTKEY="back" (SELECT) closes ports.
+PM_SDL_LINE="03000eab5e0400008e02000014010000,TRIMUI Smart Pro S Controller,a:b1,b:b0,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b11,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b12,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b2,platform:Linux,"
+
+pm_device() {
+  DEVICE_NAME="TrimUI Smart Pro S"
+  DEVICE_CPU="a523"
+  GPU_DRIVER="mali"
+  DEVICE_RAM=1
+  DISPLAY_WIDTH=1280
+  DISPLAY_HEIGHT=720
+  ASPECT_X=16
+  ASPECT_Y=9
+  DISPLAY_ORIENTATION=0
+}

@@ -106,7 +106,10 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	cp $(@D)/res/tour/*.png "$$P/res/tour/"; \
 	cp $(@D)/res/shaderdemo/1280x720/*.png "$$P/res/shaderdemo/1280x720/"; \
 	cp -R $(@D)/res/web/* "$$P/res/web/" && \
-	rm -f "$$P/res/web/icon.svg" "$$P/res/web/mark"*.svg "$$P/res/web/zyper"*.svg
+	rm -f "$$P/res/web/icon.svg" "$$P/res/web/mark"*.svg "$$P/res/web/zyper"*.svg && \
+	mkdir -p "$$P/portmaster" && \
+	cp $(@D)/res/portmaster/* "$$P/portmaster/" && \
+	$(INSTALL) -m 0644 $(@D)/sd/tg5050/portmaster.txt "$$P/portmaster/device.txt"
 	python3 $(@D)/tools/make-tg5050-charge-bmps.py "$(TARGET_DIR)/usr/share/retronos/boot/bat"
 endef
 

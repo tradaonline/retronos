@@ -72,6 +72,9 @@ if [ "${PLASTRON_RELEASE:-0}" != 1 ] && [ -x "$HOST_DIR/bin/dropbearkey" ]; then
 		"$HOST_DIR/bin/dropbearkey" -t ed25519 -f "$TARGET_DIR/etc/dropbear/dropbear_ed25519_host_key" >/dev/null 2>&1 || true
 fi
 
+# PortMaster runtime links, /roms -> mnt/SDCARD/Roms, and OS_NAME=ZyperOS.
+sh "$BR2_EXTERNAL_PX2_PATH/board/zyperos/ports-post-build.sh" "$TARGET_DIR"
+
 # Strip macOS metadata if present.
 find "$TARGET_DIR" -name .DS_Store -delete
 

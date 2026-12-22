@@ -260,7 +260,7 @@ main() {
 
 	if [ -n "$P6_DEV" ]; then
 		repair_exfat_if_dirty "$P6_DEV"
-		if mount -t exfat -o rw,nosuid,nodev,noexec,noatime "$P6_DEV" "$SDCARD_MNT" 2>/dev/null; then
+		if mount -t exfat -o rw,nosuid,nodev,exec,noatime "$P6_DEV" "$SDCARD_MNT" 2>/dev/null; then
 			[ -f "$SDCARD_MNT/RETROLOG.ID" ] || cp -f "$BOOT_MNT/RETROLOG.ID" "$SDCARD_MNT/RETROLOG.ID" || log "cannot copy RETROLOG.ID to p6"
 			migrate_legacy_p1_to_p6 && exit 0
 			umount "$SDCARD_MNT"
@@ -271,7 +271,7 @@ main() {
 
 	# No usable p6 (small card, or legacy data that could not move): p1 is the card's storage
 	umount "$BOOT_MNT" 2>/dev/null || true
-	mount -t vfat -o rw,nosuid,nodev,noexec,noatime "$DEV_ROOT/${SD_DISK}p1" "$SDCARD_MNT"
+	mount -t vfat -o rw,nosuid,nodev,exec,noatime "$DEV_ROOT/${SD_DISK}p1" "$SDCARD_MNT"
 }
 
 [ -n "${DATAPART_TEST:-}" ] || main

@@ -4,5 +4,5 @@
 # launcher UI (zyperos.elf). No DEVICE= yet until UI and controls are verified
 # on real hardware (docs/porting.md).
 DEFCONFIG=tg5050_ui_defconfig
-FRAGMENTS=
+FRAGMENTS=zyperos/ports.config
 OUTPUT=/work/output-tg5050-ui

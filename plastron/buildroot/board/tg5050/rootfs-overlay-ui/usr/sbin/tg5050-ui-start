@@ -272,7 +272,28 @@ wait "$MALI_PID" 2>/dev/null || true
 			diatom_running && exit 1
 		fi
 		case $req in *"$tab"mp4) ;; *) killall -TERM mp4d 2>/dev/null || true ;; esac
-		# p6 is noexec. Invoke its script via sh without remounting the card.
+		# Sync ZyperOS's PortMaster control files before each port (matching
+		# sd/zyperos/launch.sh), and keep the shelf's PortMaster.sh in step
+		# with the folder's self-updated copy.
+		pm_dir=/mnt/SDCARD/Roms/Ports/PortMaster
+		if [ -d "$pm_dir" ] && [ -d /usr/share/retronos/ZyperOS/portmaster ]; then
+			cp -f /usr/share/retronos/ZyperOS/portmaster/control.txt "$pm_dir/control.txt"
+			cp -f /usr/share/retronos/ZyperOS/portmaster/libgl_ZyperOS.txt "$pm_dir/libgl_ZyperOS.txt"
+			cp -f /usr/share/retronos/ZyperOS/portmaster/mod_ZyperOS.txt "$pm_dir/mod_ZyperOS.txt"
+		fi
+		pm_start=
+		case "$port" in
+			/mnt/SDCARD/Roms/Ports/[Pp][Oo][Rr][Tt][Mm][Aa][Ss][Tt][Ee][Rr].[Ss][Hh])
+				if [ -f "$pm_dir/PortMaster.sh" ]; then
+					cmp -s "$pm_dir/PortMaster.sh" "$port" 2>/dev/null ||
+						cp -f "$pm_dir/PortMaster.sh" "$port"
+				fi
+				rm -f /tmp/zyperos_pm_ran
+				pm_start=$(date +%s)
+				;;
+		esac
+		port_sh=/bin/sh
+		[ -x /bin/bash ] && port_sh=/bin/bash
 		set -- "$port" ${game:+"$game"}
 		# portkeys finds the port by its separate session and signals this shell.
 		# Stop children first so a wrapper can clean up its tmpfs and save state.
@@ -303,7 +324,7 @@ wait "$MALI_PID" 2>/dev/null || true
 		trap ': > /tmp/zyperos_poweroff; [ -n "$ender" ] || end_port' USR1
 		trap 'set_port_power idle' EXIT
 		set_port_power full
-		setsid sh "$@" &
+		setsid "$port_sh" "$@" &
 		port_pid=$!
 		pk=/usr/share/retronos/ZyperOS/portkeys
 		if [ -x "$pk" ]; then
@@ -317,6 +338,7 @@ wait "$MALI_PID" 2>/dev/null || true
 			rc=$?
 			[ -d "/proc/$port_pid" ] || break
 		done
+		[ -n "$pm_start" ] && echo "$pm_start $(date +%s) $rc" > /tmp/zyperos_pm_ran
 		if [ -n "$keys" ]; then
 			kill "$keys" 2>/dev/null || true
 			wait "$keys" 2>/dev/null || true
