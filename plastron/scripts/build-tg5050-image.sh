@@ -13,6 +13,7 @@ RETROX_DIR="${2:-../../retrox}"
 IMG_XZ="$OUT_DIR/retronos-tg5050.img.xz"
 IMG="$OUT_DIR/retronos-tg5050.img"
 P2="$RETROX_DIR/tg5050-p2-fast.bin"
+P2_OUT="$OUT_DIR/tg5050-p2-fast.bin"
 P3_STOCK="$RETROX_DIR/tg5050-p3-stock.img"
 KERNEL_IMG="$OUT_DIR/tg5050-kernel/Image"
 P3="$OUT_DIR/tg5050-p3-boot.img"
@@ -74,6 +75,7 @@ fi
 if [ -f "$P2" ]; then
 	echo "tg5050-image: writing p2 ($P2) at sector $P2_SEC..."
 	dd if="$P2" of="$IMG" bs=512 seek="$P2_SEC" conv=notrunc status=none
+	cp -f "$P2" "$P2_OUT"
 fi
 if [ -f "$P3" ]; then
 	echo "tg5050-image: writing p3 ($P3) at sector $P3_SEC..."
@@ -116,6 +118,7 @@ echo "tg5050-image: compressing $IMG_XZ..."
 xz -T0 -6 -f "$IMG"
 
 SUM_FILES="retronos-tg5050.img.xz tg5050-ui-rootfs.squashfs"
+[ -f "$P2_OUT" ] && SUM_FILES="$SUM_FILES tg5050-p2-fast.bin"
 [ -f "$P3" ] && SUM_FILES="$SUM_FILES tg5050-p3-boot.img"
 [ -f "$P4" ] && SUM_FILES="$SUM_FILES tg5050-p4.ext4"
 # shellcheck disable=SC2086
@@ -145,6 +148,13 @@ P5_SHA=$(sha256sum "$P5" | awk '{print $1}')
 		printf 'p4_sha256 %s\n' "$P4_SHA"
 		printf 'p4_url tg5050-p4.ext4\n'
 	fi
+	if [ -f "$P2_OUT" ]; then
+		P2_SIZE=$(wc -c < "$P2_OUT" | tr -d '[:space:]')
+		P2_SHA=$(sha256sum "$P2_OUT" | awk '{print $1}')
+		printf 'p2_size %s\n' "$P2_SIZE"
+		printf 'p2_sha256 %s\n' "$P2_SHA"
+		printf 'p2_url tg5050-p2-fast.bin\n'
+	fi
 	printf 'note Retronos %s for TrimUI Smart Pro S (TG5050)\n' "$VER"
 	printf 'note Fast cold boot, ~740 MB available RAM, Smart Balanced clocks, Mali-G57 HD\n'
 	if [ -f "$P3" ]; then
@@ -154,13 +164,13 @@ P5_SHA=$(sha256sum "$P5" | awk '{print $1}')
 cp -f "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt"
 
 ls -lh "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt" \
-	$( [ -f "$P3" ] && echo "$P3" ) $( [ -f "$P4" ] && echo "$P4" )
+	$( [ -f "$P2_OUT" ] && echo "$P2_OUT" ) $( [ -f "$P3" ] && echo "$P3" ) $( [ -f "$P4" ] && echo "$P4" )
 cat "$OUT_DIR/SHA256SUMS"
 
 # Sync release & OTA assets to local LAN filesrv when available (for private-repo dev OTA)
 LAN_DIR="${TG5050_LAN_DIR:-/home/jack/dev/bun/filesrv/files}"
 if [ -d "$LAN_DIR" ]; then
 	cp -f "$IMG_XZ" "$P5" "$OUT_DIR/SHA256SUMS" "$OUT_DIR/retronos-tg5050-update.txt" "$OUT_DIR/retronos-tg5050-test-update.txt" \
-		$( [ -f "$P3" ] && echo "$P3" ) $( [ -f "$P4" ] && echo "$P4" ) "$LAN_DIR/"
+		$( [ -f "$P2_OUT" ] && echo "$P2_OUT" ) $( [ -f "$P3" ] && echo "$P3" ) $( [ -f "$P4" ] && echo "$P4" ) "$LAN_DIR/"
 	echo "tg5050-image: synced OTA & release assets to $LAN_DIR (http://192.168.1.13:8118/files/retronos-tg5050-update.txt)"
 fi

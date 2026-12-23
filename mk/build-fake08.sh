@@ -31,10 +31,13 @@
 #   fit fails the save before anything is written, and a load checks every
 #   size the state claims before restoring any of it.
 #
-# And one of ours, mk/patches/fake08-input-taps.patch (1.0.6): a 30 fps cart
-# lost short taps (btnp) begun on the frame its loop yields on, and a held
-# button's btnp repeat was mostly lost, as the buttons were read twice a
-# frame. The patch says how. SHA below is its build of the four, 2026-11-15.
+# And two of ours: mk/patches/fake08-input-taps.patch (1.0.6), for a 30 fps
+# cart losing short taps and btnp's repeat because buttons were read twice a
+# frame; and mk/patches/fake08-nested-short.patch (tg5050 1.0.27), which turns
+# z8lua's ls->emiteol into a nesting depth counter so nested short while / if / ?
+# statements close together at EOL instead of letting the inner construct eat
+# the single TK_EOL (fromrust_a-4.p8.png lines 92-93 ran in 28 s / 110 s).
+# The patches say how. SHA below is its build of the five.
 #
 # The pin is upstream master on 2026-11-03, unchanged since 2026-06-13 and
 # the commit ROCKNIX ships. z8lua is a submodule.
@@ -52,10 +55,25 @@ set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC=${1:-/tmp/zyperos-fake08}
 PIN=814991a2571ad3970e386cef48f3b148aa1c27b9   # jtothebell/fake-08 master, 2026-06-13
-SHA=3ac703df87444d003876c652ea6c437697fa5cd9f313190b72778a216f978387
+SHA=496bdd406de5608a71d73055af0cfe2c5e89fd0b8e66e4046a7a85329a8e393d
 
 command -v docker >/dev/null || { echo "need docker" >&2; exit 1; }
-docker build --platform linux/arm64 -q -f "$ROOT/mk/fake08.Dockerfile" -t zyperos-fake08 "$ROOT/mk" >/dev/null
+case "$(uname -m)" in
+arm64|aarch64)
+	IMAGE=zyperos-fake08
+	PLATFORM=linux/arm64
+	TOOL_PREFIX=
+	docker image inspect "$IMAGE" >/dev/null 2>&1 || \
+		docker build --platform "$PLATFORM" -q -f "$ROOT/mk/fake08.Dockerfile" -t "$IMAGE" "$ROOT/mk" >/dev/null
+	;;
+*)
+	IMAGE=zyperos-cmake-cores-cross
+	PLATFORM=linux/amd64
+	TOOL_PREFIX=aarch64-linux-gnu-
+	docker image inspect "$IMAGE" >/dev/null 2>&1 || \
+		docker build --platform "$PLATFORM" -q -f "$ROOT/mk/cmake-cores-cross.Dockerfile" -t "$IMAGE" "$ROOT/mk" >/dev/null
+	;;
+esac
 
 if [ ! -d "$SRC/.git" ]; then
 	git clone -q https://github.com/jtothebell/fake-08.git "$SRC"
@@ -68,29 +86,35 @@ git apply "$ROOT/mk/patches/fake08-load.patch"
 git apply "$ROOT/mk/patches/fake08-states.patch"
 git apply "$ROOT/mk/patches/fake08-bound-lua.patch"
 git apply "$ROOT/mk/patches/fake08-input-taps.patch"
+git -C libs/z8lua apply "$ROOT/mk/patches/fake08-nested-short.patch"
 EPOCH=$(git log -1 --format=%ct)
 
 # Flags through the environment: the Makefile appends to CFLAGS and CXXFLAGS.
 # -j3, not nproc: the build shares its host.
 H="-D_FORTIFY_SOURCE=2 -fstack-protector-strong"
-docker run --rm --platform linux/arm64 -v "$SRC:/src" -w /src/platform/libretro \
-	-e SOURCE_DATE_EPOCH="$EPOCH" -e CFLAGS="$H" -e CXXFLAGS="$H" \
-	zyperos-fake08 bash -c '
+docker run --rm --platform "$PLATFORM" -v "$SRC:/src" -w /src/platform/libretro \
+	-e SOURCE_DATE_EPOCH="$EPOCH" -e CFLAGS="$H" -e CXXFLAGS="$H" -e TOOL_PREFIX="$TOOL_PREFIX" \
+	"$IMAGE" bash -c '
 set -e
 make clean >/dev/null 2>&1 || true
-make platform=unix -j3 >/dev/null
+if [ -n "$TOOL_PREFIX" ]; then
+	make platform=unix CXX="${TOOL_PREFIX}g++" AR="${TOOL_PREFIX}ar" -j3 >/dev/null
+else
+	make platform=unix -j3 >/dev/null
+fi
 so=fake08_libretro.so
-strip --strip-unneeded $so
+"${TOOL_PREFIX}strip" --strip-unneeded "$so"
 # Never ship one that cannot load: an unversioned undefined symbol cannot
 # resolve at dlopen.
-[ "$(nm -D -u $so | grep -v " w " | grep -vc "@")" = 0 ] \
+[ "$("${TOOL_PREFIX}nm" -D -u "$so" | grep -v " w " | grep -vc "@")" = 0 ] \
   || { echo "!! undefined symbols - the core will not dlopen" >&2; exit 1; }
-[ "$(objdump -T $so | grep -cE "__stack_chk|_chk$")" -ge 9 ] \
+[ "$("${TOOL_PREFIX}objdump" -T "$so" | grep -cE "__stack_chk|_chk$")" -ge 9 ] \
   || { echo "!! not hardened" >&2; exit 1; }
 '
 SO=platform/libretro/fake08_libretro.so
 GOT=$(shasum -a 256 "$SO" | cut -d' ' -f1)
 git checkout -q -- .   # leave the clone clean for the next run
+git -C libs/z8lua checkout -q -- .
 if [ "$GOT" != "$SHA" ]; then
 	echo "!! fake08 sha256 $GOT, expected $SHA" >&2
 	echo "  The toolchain image or the source changed. Verify the core, then" >&2

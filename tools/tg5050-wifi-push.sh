@@ -83,6 +83,12 @@ printf '%s %s %s\n' '$VERSION' '$SIZE' '$WANT_SUM' > root-update.meta.part
 sync
 mv -f root-update.meta.part root-update.meta
 mv -f root-update.squashfs.part root-update.squashfs
+if [ -f /boot/.ota-clean ]; then
+	mount -o remount,rw /boot
+	rm -f /boot/.ota-clean
+	sync
+	mount -o remount,ro /boot
+fi
 sync"
 ssh $SSH_OPTS "root@$HOST" 'reboot' || true
 echo "OTA staged and verified ($WANT_SUM). $HOST is rebooting into the new system!"

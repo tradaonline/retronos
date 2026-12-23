@@ -24,6 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/file.h>
+#include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <time.h>
@@ -40,6 +41,7 @@
 #define MANIFEST_NAME_TEST   "retronos-tg5050-test-update.txt"
 #define MIN_BATTERY_PCT      25
 #define SPACE_MARGIN_BYTES   (32ULL * 1024ULL * 1024ULL)
+#define P2_ENV_BYTES         131072ULL
 #define UP_PATH_BUF          1024
 #define UP_DIR_BUF           512
 
@@ -54,6 +56,9 @@ typedef struct {
 	unsigned long long p4_size;
 	char p4_sha256[65];
 	char p4_url[1024];
+	unsigned long long p2_size;
+	char p2_sha256[65];
+	char p2_url[1024];
 	char notes[16][256];
 	int nnotes;
 } manifest_t;
@@ -98,6 +103,43 @@ static int mkdir_p(const char *path, mode_t mode)
 	}
 	if (mkdir(tmp, mode) != 0 && errno != EEXIST) return -1;
 	return 0;
+}
+
+static bool clear_boot_ota_clean(char *err, size_t errsz)
+{
+	const char *path = getenv("TG5050_BOOT_OTA_CLEAN");
+	bool is_default = (!path || !path[0]);
+
+	if (is_default) path = "/boot/.ota-clean";
+	if (access(path, F_OK) != 0) {
+		if (errno == ENOENT) return true;
+		snprintf(err, errsz, "cannot stat %s: %s", path, strerror(errno));
+		return false;
+	}
+	if (unlink(path) == 0) {
+		sync();
+		return true;
+	}
+	if (errno == EROFS && is_default) {
+		bool ok = false;
+		if (mount(NULL, "/boot", NULL, MS_REMOUNT, NULL) != 0) {
+			snprintf(err, errsz, "cannot remount /boot rw: %s", strerror(errno));
+			return false;
+		}
+		if (unlink(path) == 0 || errno == ENOENT) {
+			sync();
+			ok = true;
+		} else {
+			snprintf(err, errsz, "cannot remove %s: %s", path, strerror(errno));
+		}
+		if (mount(NULL, "/boot", NULL, MS_REMOUNT | MS_RDONLY, NULL) != 0 && ok) {
+			snprintf(err, errsz, "cannot remount /boot ro: %s", strerror(errno));
+			return false;
+		}
+		return ok;
+	}
+	snprintf(err, errsz, "cannot remove %s: %s", path, strerror(errno));
+	return false;
 }
 
 static bool read_first_line(const char *path, char *buf, size_t n)
@@ -279,6 +321,11 @@ static bool has_p4(const manifest_t *m)
 	return m->p4_size > 0 && valid_sha_hex(m->p4_sha256) && m->p4_url[0];
 }
 
+static bool has_p2(const manifest_t *m)
+{
+	return m->p2_size == P2_ENV_BYTES && valid_sha_hex(m->p2_sha256) && m->p2_url[0];
+}
+
 static bool running_stock_kernel(void)
 {
 	char buf[512] = "";
@@ -336,6 +383,13 @@ static bool parse_manifest(const char *text, const char *manifest_url, manifest_
 			lowercase_hex(m->p4_sha256);
 		} else if (strncmp(line, "p4_url ", 7) == 0) {
 			resolve_asset_url(manifest_url, line + 7, m->p4_url, sizeof m->p4_url);
+		} else if (strncmp(line, "p2_size ", 8) == 0) {
+			m->p2_size = strtoull(line + 8, NULL, 10);
+		} else if (strncmp(line, "p2_sha256 ", 10) == 0) {
+			copy_trunc(m->p2_sha256, sizeof m->p2_sha256, line + 10);
+			lowercase_hex(m->p2_sha256);
+		} else if (strncmp(line, "p2_url ", 7) == 0) {
+			resolve_asset_url(manifest_url, line + 7, m->p2_url, sizeof m->p2_url);
 		} else if (strncmp(line, "note ", 5) == 0 && m->nnotes < 16) {
 			copy_trunc(m->notes[m->nnotes++], sizeof m->notes[0], line + 5);
 		}
@@ -360,6 +414,9 @@ static bool write_latest_system(const manifest_t *m)
 	if (has_p4(m))
 		fprintf(f, "#p4_size %llu\n#p4_sha256 %s\n#p4_url %s\n",
 		        m->p4_size, m->p4_sha256, m->p4_url);
+	if (has_p2(m))
+		fprintf(f, "#p2_size %llu\n#p2_sha256 %s\n#p2_url %s\n",
+		        m->p2_size, m->p2_sha256, m->p2_url);
 	for (int i = 0; i < m->nnotes; i++)
 		fprintf(f, "note %s\n", m->notes[i]);
 	fflush(f);
@@ -399,6 +456,12 @@ static bool load_cached_manifest(manifest_t *m)
 			copy_trunc(m->p4_sha256, sizeof m->p4_sha256, line + 11);
 		else if (strncmp(line, "#p4_url ", 8) == 0)
 			copy_trunc(m->p4_url, sizeof m->p4_url, line + 8);
+		else if (strncmp(line, "#p2_size ", 9) == 0)
+			m->p2_size = strtoull(line + 9, NULL, 10);
+		else if (strncmp(line, "#p2_sha256 ", 11) == 0)
+			copy_trunc(m->p2_sha256, sizeof m->p2_sha256, line + 11);
+		else if (strncmp(line, "#p2_url ", 8) == 0)
+			copy_trunc(m->p2_url, sizeof m->p2_url, line + 8);
 		else if (strncmp(line, "note ", 5) == 0 && m->nnotes < 16)
 			copy_trunc(m->notes[m->nnotes++], sizeof m->notes[0], line + 5);
 	}
@@ -597,6 +660,210 @@ static bool file_sha256_n(const char *path, unsigned long long exact_bytes, char
 	return true;
 }
 
+static uint32_t crc32_ieee(const unsigned char *buf, size_t len)
+{
+	uint32_t crc = 0xffffffffu;
+
+	for (size_t i = 0; i < len; i++) {
+		crc ^= buf[i];
+		for (int b = 0; b < 8; b++)
+			crc = (crc & 1u) ? ((crc >> 1) ^ 0xedb88320u) : (crc >> 1);
+	}
+	return ~crc;
+}
+
+static bool verify_p2_file(const char *path, unsigned long long exp_size, const char *exp_sha,
+                           char *err, size_t errn)
+{
+	unsigned char *buf;
+	struct stat st;
+	int fd;
+	size_t got = 0;
+	uint32_t stored_crc, calc_crc;
+	bool has_bootcmd = false, has_setargs = false;
+	char hex[65];
+
+	if (exp_size != P2_ENV_BYTES) {
+		snprintf(err, errn, "invalid p2 size (%llu)", exp_size);
+		return false;
+	}
+	fd = open(path, O_RDONLY | O_CLOEXEC);
+	if (fd < 0 || fstat(fd, &st) != 0) {
+		if (fd >= 0) close(fd);
+		snprintf(err, errn, "cannot open staged p2");
+		return false;
+	}
+	if ((unsigned long long)st.st_size != P2_ENV_BYTES) {
+		close(fd);
+		snprintf(err, errn, "p2 size mismatch (%llu != %llu)",
+		         (unsigned long long)st.st_size, P2_ENV_BYTES);
+		return false;
+	}
+	buf = malloc(P2_ENV_BYTES);
+	if (!buf) {
+		close(fd);
+		snprintf(err, errn, "out of memory verifying p2");
+		return false;
+	}
+	while (got < P2_ENV_BYTES) {
+		ssize_t r = read(fd, buf + got, P2_ENV_BYTES - got);
+		if (r < 0) {
+			if (errno == EINTR) continue;
+			free(buf);
+			close(fd);
+			snprintf(err, errn, "p2 read failed");
+			return false;
+		}
+		if (r == 0) break;
+		got += (size_t)r;
+	}
+	close(fd);
+	if (got != P2_ENV_BYTES) {
+		free(buf);
+		snprintf(err, errn, "short read verifying p2");
+		return false;
+	}
+	stored_crc = (uint32_t)buf[0] | ((uint32_t)buf[1] << 8) |
+	             ((uint32_t)buf[2] << 16) | ((uint32_t)buf[3] << 24);
+	calc_crc = crc32_ieee(buf + 4, P2_ENV_BYTES - 4);
+	if (stored_crc != calc_crc) {
+		free(buf);
+		snprintf(err, errn, "p2 crc32 mismatch (%08x != %08x)", stored_crc, calc_crc);
+		return false;
+	}
+	size_t pos = 4;
+	while (pos < P2_ENV_BYTES && buf[pos] != 0) {
+		const char *entry = (const char *)(buf + pos);
+		size_t max_rem = P2_ENV_BYTES - pos;
+		size_t elen = strnlen(entry, max_rem);
+		if (elen >= max_rem) break;
+		if (strncmp(entry, "bootcmd=", 8) == 0) has_bootcmd = true;
+		else if (strncmp(entry, "setargs_mmc=", 12) == 0) has_setargs = true;
+		pos += elen + 1;
+	}
+	free(buf);
+	if (!has_bootcmd || !has_setargs) {
+		snprintf(err, errn, "p2 missing bootcmd or setargs_mmc");
+		return false;
+	}
+	if (!file_sha256_n(path, P2_ENV_BYTES, hex, err, errn)) return false;
+	if (strcmp(hex, exp_sha) != 0) {
+		snprintf(err, errn, "p2 sha256 mismatch");
+		return false;
+	}
+	return true;
+}
+
+static bool find_verified_sd_p2(char *dev_out, size_t dev_n)
+{
+	const char *override = getenv("TG5050_P2_DEV");
+	if (override && override[0]) {
+		struct stat st;
+		if (stat(override, &st) == 0 && st.st_size >= (off_t)P2_ENV_BYTES) {
+			copy_trunc(dev_out, dev_n, override);
+			return true;
+		}
+		return false;
+	}
+
+	DIR *d = opendir("/sys/class/block");
+	struct dirent *de;
+
+	if (!d) return false;
+	while ((de = readdir(d)) != NULL) {
+		const char *name = de->d_name;
+		size_t nlen = strlen(name);
+		char disk[128], pbuf[256], val[64];
+		unsigned long long size = 0;
+
+		if (strncmp(name, "mmcblk", 6) != 0 || nlen < 9 || strcmp(name + nlen - 2, "p2") != 0)
+			continue;
+		if (nlen - 2 >= sizeof disk) continue;
+		memcpy(disk, name, nlen - 2);
+		disk[nlen - 2] = '\0';
+
+		snprintf(pbuf, sizeof pbuf, "/sys/class/block/%s/device/type", disk);
+		if (!read_first_line(pbuf, val, sizeof val) || strcmp(val, "SD") != 0) continue;
+		if (!sd_part_named(name, "env")) continue;
+		snprintf(pbuf, sizeof pbuf, "/sys/class/block/%s/size", name);
+		if (!read_first_line(pbuf, val, sizeof val)) continue;
+		size = strtoull(val, NULL, 10);
+		if (size < 256ULL || size > 65536ULL) continue;
+
+		snprintf(dev_out, dev_n, "/dev/%.*s", (int)(dev_n > 6 ? dev_n - 6 : 0), name);
+		closedir(d);
+		return true;
+	}
+	closedir(d);
+	return false;
+}
+
+static bool p2_needs_update(const manifest_t *m, char *dev_out, size_t dev_n)
+{
+	char dev[UP_PATH_BUF] = "", hex[65] = "", dummy[128] = "";
+
+	if (!has_p2(m)) return false;
+	if (!find_verified_sd_p2(dev, sizeof dev)) return false;
+	if (dev_out && dev_n) copy_trunc(dev_out, dev_n, dev);
+	if (!file_sha256_n(dev, m->p2_size, hex, dummy, sizeof dummy)) return true;
+	return strcmp(hex, m->p2_sha256) != 0;
+}
+
+static bool flash_verified_p2(const char *part_path, const char *dev_path, const manifest_t *m,
+                              char *err, size_t errn)
+{
+	int sfd, dfd;
+	unsigned char buf[65536];
+	ssize_t n;
+	unsigned long long written = 0;
+	char hex[65] = "";
+
+	if (dev_is_mounted(dev_path)) {
+		snprintf(err, errn, "p2 busy (mounted)");
+		return false;
+	}
+	sfd = open(part_path, O_RDONLY | O_CLOEXEC);
+	if (sfd < 0) {
+		snprintf(err, errn, "cannot open staged p2");
+		return false;
+	}
+	dfd = open(dev_path, O_WRONLY | O_SYNC | O_CLOEXEC);
+	if (dfd < 0) {
+		close(sfd);
+		snprintf(err, errn, "cannot open %s", dev_path);
+		return false;
+	}
+	while ((n = read(sfd, buf, sizeof buf)) > 0) {
+		size_t off = 0;
+		while (off < (size_t)n) {
+			ssize_t w = write(dfd, buf + off, (size_t)n - off);
+			if (w < 0) {
+				if (errno == EINTR) continue;
+				close(sfd);
+				close(dfd);
+				snprintf(err, errn, "p2 write failed");
+				return false;
+			}
+			off += (size_t)w;
+			written += (unsigned long long)w;
+		}
+	}
+	close(sfd);
+	if (n < 0 || written != P2_ENV_BYTES || fsync(dfd) != 0) {
+		close(dfd);
+		snprintf(err, errn, "p2 sync failed");
+		return false;
+	}
+	close(dfd);
+
+	if (!file_sha256_n(dev_path, m->p2_size, hex, err, errn) ||
+	    strcmp(hex, m->p2_sha256) != 0) {
+		snprintf(err, errn, "p2 readback sha256 mismatch");
+		return false;
+	}
+	return true;
+}
+
 static bool p4_needs_update(const manifest_t *m, char *dev_out, size_t dev_n)
 {
 	char dev[64] = "", hex[65] = "", dummy[128] = "";
@@ -624,7 +891,7 @@ static bool staged_matches(const manifest_t *m, bool need_rootfs, bool need_kern
 		if (!meta_matches_file(p, meta, m->version, m->kernel_size, m->kernel_sha256))
 			return false;
 	}
-	return !p4_needs_update(m, NULL, 0);
+	return !p4_needs_update(m, NULL, 0) && !p2_needs_update(m, NULL, 0);
 }
 
 static void record_applied_result_if_done(void)
@@ -649,10 +916,11 @@ static void record_applied_result_if_done(void)
 }
 
 static unsigned long long calc_update_bytes(const manifest_t *m, bool need_rootfs,
-                                            bool need_kernel, bool need_p4)
+                                            bool need_kernel, bool need_p4, bool need_p2)
 {
 	unsigned long long tot = 0;
 
+	if (need_p2) tot += m->p2_size;
 	if (need_p4) tot += m->p4_size;
 	if (need_kernel) tot += m->kernel_size;
 	if (need_rootfs) tot += m->size;
@@ -663,7 +931,7 @@ static int cmd_check(void)
 {
 	manifest_t m;
 	char err[128] = "";
-	bool need_rootfs, need_kernel, need_p4;
+	bool need_rootfs, need_kernel, need_p4, need_p2;
 	unsigned long long total_sz;
 
 	write_status("checking", "", 0, 0, 0, 0, "");
@@ -673,12 +941,13 @@ static int cmd_check(void)
 	}
 	need_rootfs = su_version_cmp(m.version, g_cfg.installed) > 0;
 	need_kernel = has_kernel(&m) && (need_rootfs || running_stock_kernel());
-	if (!need_rootfs && !need_kernel) {
+	need_p2 = p2_needs_update(&m, NULL, 0);
+	if (!need_rootfs && !need_kernel && !need_p2) {
 		write_status("uptodate", g_cfg.installed, 0, 0, 0, 0, "");
 		return 0;
 	}
 	need_p4 = p4_needs_update(&m, NULL, 0);
-	total_sz = calc_update_bytes(&m, need_rootfs, need_kernel, need_p4);
+	total_sz = calc_update_bytes(&m, need_rootfs, need_kernel, need_p4, need_p2);
 	if (staged_matches(&m, need_rootfs, need_kernel)) {
 		write_status("ready", m.version, total_sz, total_sz, total_sz, 0, "");
 		return 0;
@@ -983,8 +1252,8 @@ static int cmd_download(void)
 	char final_path[UP_PATH_BUF], meta_path[UP_PATH_BUF], pend_path[UP_PATH_BUF];
 	char next_path[UP_PATH_BUF], next_meta[UP_PATH_BUF], boot_path[UP_PATH_BUF];
 	char boot_meta[UP_PATH_BUF];
-	char p4_dev[64] = "";
-	bool need_rootfs, need_kernel, need_p4;
+	char p4_dev[64] = "", p2_dev[UP_PATH_BUF] = "";
+	bool need_rootfs, need_kernel, need_p4, need_p2;
 	unsigned long long total_sz, done_base = 0;
 
 	if (!load_cached_manifest(&m) && !fetch_manifest(&m, err, sizeof err)) {
@@ -993,14 +1262,19 @@ static int cmd_download(void)
 	}
 	need_rootfs = su_version_cmp(m.version, g_cfg.installed) > 0;
 	need_kernel = has_kernel(&m) && (need_rootfs || running_stock_kernel());
-	if (!need_rootfs && !need_kernel) {
+	need_p2 = p2_needs_update(&m, p2_dev, sizeof p2_dev);
+	if (!need_rootfs && !need_kernel && !need_p2) {
 		write_status("uptodate", g_cfg.installed, 0, 0, 0, 0, "");
 		return 0;
 	}
 	need_p4 = p4_needs_update(&m, p4_dev, sizeof p4_dev);
-	total_sz = calc_update_bytes(&m, need_rootfs, need_kernel, need_p4);
+	total_sz = calc_update_bytes(&m, need_rootfs, need_kernel, need_p4, need_p2);
 
 	if (staged_matches(&m, need_rootfs, need_kernel)) {
+		if (!clear_boot_ota_clean(err, sizeof err)) {
+			write_status("error", m.version, total_sz, total_sz, total_sz, 0, err);
+			return 1;
+		}
 		write_status("ready", m.version, total_sz, total_sz, total_sz, 0, "");
 		return 0;
 	}
@@ -1087,6 +1361,55 @@ static int cmd_download(void)
 		done_base += m.p4_size;
 	}
 
+	/* p2 (U-Boot env) is written after rootfs/kernel/p4 are safely staged
+	 * and verified, and checked for exact size, IEEE CRC32, required keys,
+	 * and SHA-256 both before and after flashing. */
+	if (need_p2) {
+		char part_path[UP_PATH_BUF], part_meta[UP_PATH_BUF];
+		bool space_err = false, stopped_err = false;
+		unsigned long long need = 0, sdone = 0;
+
+		snprintf(final_path, sizeof final_path, "%s/.dev/p2-update.bin", g_cfg.card);
+		snprintf(part_path, sizeof part_path, "%s/.dev/p2-update.bin.part", g_cfg.card);
+		snprintf(part_meta, sizeof part_meta, "%s/.dev/p2-update.bin.part.meta", g_cfg.card);
+		if (!download_to_part(m.p2_url, m.p2_size, m.p2_sha256, part_path, part_meta,
+		                      m.version, done_base, total_sz, &space_err, &need,
+		                      &stopped_err, &sdone, err, sizeof err)) {
+			if (space_err)
+				write_status("space", m.version, total_sz, sdone, total_sz, need, "");
+			else if (stopped_err)
+				write_status("stopped", m.version, total_sz, sdone, total_sz, 0, err);
+			else
+				write_status("error", m.version, total_sz, 0, total_sz, 0, err);
+			return 1;
+		}
+		write_status("verifying", m.version, total_sz, done_base + m.p2_size, total_sz, 0, "");
+		if (!verify_p2_file(part_path, m.p2_size, m.p2_sha256, err, sizeof err)) {
+			unlink(part_path);
+			unlink(part_meta);
+			write_status("error", m.version, total_sz, 0, total_sz, 0, err);
+			return 1;
+		}
+		if (rename(part_path, final_path) != 0) {
+			unlink(part_path);
+			unlink(part_meta);
+			write_status("error", m.version, total_sz, 0, total_sz, 0, "p2 rename failed");
+			return 1;
+		}
+		unlink(part_meta);
+		if (!flash_verified_p2(final_path, p2_dev, &m, err, sizeof err)) {
+			unlink(final_path);
+			write_status("error", m.version, total_sz, 0, total_sz, 0, err);
+			return 1;
+		}
+		unlink(final_path);
+		done_base += m.p2_size;
+	}
+
+	if (!clear_boot_ota_clean(err, sizeof err)) {
+		write_status("error", m.version, total_sz, total_sz, total_sz, 0, err);
+		return 1;
+	}
 	sync();
 	write_status("ready", m.version, total_sz, total_sz, total_sz, 0, "");
 	return 0;
@@ -1098,7 +1421,8 @@ static const char *const STAGED_FILES[] = {
 	"root-update.squashfs.part.meta", "root-update.part.meta",
 	"boot-update.img", "boot-update.meta", "boot-update.img.part",
 	"boot-update.img.part.meta", "boot-update.img.next", "boot-update.next.meta",
-	"p4-update.ext4", "p4-update.ext4.part", "p4-update.ext4.part.meta"
+	"p4-update.ext4", "p4-update.ext4.part", "p4-update.ext4.part.meta",
+	"p2-update.bin", "p2-update.bin.part", "p2-update.bin.part.meta"
 };
 
 static void remove_staged(void)
@@ -1121,7 +1445,7 @@ static void remove_staged(void)
 static int cmd_cancel(void)
 {
 	manifest_t m;
-	bool need_rootfs, need_kernel;
+	bool need_rootfs, need_kernel, need_p2;
 	unsigned long long total_sz;
 
 	remove_staged();
@@ -1131,11 +1455,12 @@ static int cmd_cancel(void)
 	}
 	need_rootfs = su_version_cmp(m.version, g_cfg.installed) > 0;
 	need_kernel = has_kernel(&m) && (need_rootfs || running_stock_kernel());
-	if (!need_rootfs && !need_kernel) {
+	need_p2 = p2_needs_update(&m, NULL, 0);
+	if (!need_rootfs && !need_kernel && !need_p2) {
 		write_status("uptodate", g_cfg.installed, 0, 0, 0, 0, "");
 		return 0;
 	}
-	total_sz = calc_update_bytes(&m, need_rootfs, need_kernel, p4_needs_update(&m, NULL, 0));
+	total_sz = calc_update_bytes(&m, need_rootfs, need_kernel, p4_needs_update(&m, NULL, 0), need_p2);
 	write_status("available", m.version, total_sz, 0, total_sz, 0, "");
 	return 0;
 }

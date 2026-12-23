@@ -249,10 +249,17 @@ sync_boot_bat() {
 	[ "$ok" = 1 ]
 }
 
+run_sync_bat() {
+	if [ -f "$BOOT_MNT/RETROLOG.ID" ]; then
+		sync_boot_bat "$BOOT_MNT" 1
+	elif [ -f "$SDCARD_MNT/RETROLOG.ID" ]; then
+		sync_boot_bat "$SDCARD_MNT" 0
+	fi
+}
+
 main() {
 	mkdir -p "$BOOT_MNT" "$SDCARD_MNT"
 	SD_DISK=$(find_sd_disk) || exit 1
-	sync_boot_bat "$BOOT_MNT" 1 || log "bat BMP sync skipped or incomplete"
 
 	P6_DEV=$(part_named "$SD_DISK" retronos) || {
 		create_p6 "$SD_DISK" && P6_DEV="$DEV_ROOT/${SD_DISK}p6"
@@ -274,4 +281,9 @@ main() {
 	mount -t vfat -o rw,nosuid,nodev,exec,noatime "$DEV_ROOT/${SD_DISK}p1" "$SDCARD_MNT"
 }
 
-[ -n "${DATAPART_TEST:-}" ] || main
+if [ -z "${DATAPART_TEST:-}" ]; then
+	case "${1:-}" in
+		--sync-bat) run_sync_bat || log "bat BMP sync skipped or incomplete" ;;
+		*) main ;;
+	esac
+fi

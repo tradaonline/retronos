@@ -133,6 +133,28 @@ run 'mount() { echo "mount $*" >> "$T/mnts"; return 0; }; cp() { return 1; }; sy
 	{ [ ! -e "$T/p1/bat/bat_blank.bmp.tmp" ] && grep -q "remount,ro" "$T/mnts" &&
 		ok "bat BMP sync failure cleans .tmp and still remounts ro" || bad "bat BMP sync fail cleanup"; }
 
+# main() defers sync_boot_bat out of the boot path; run_sync_bat handles p1 and fallback p6
+disk mmcblk1 31116288
+part mmcblk1 1 boot-resource 73728 262144
+part mmcblk1 5 userdata 581632 1048576
+part mmcblk1 6 retronos 1630208 29486047
+mkdir -p "$T/p1" "$T/p6"
+echo RETRONOS-TG5050-PLASTRON-BASE-1 > "$T/p1/RETROLOG.ID"
+rm -f "$T/bat_called" "$T/bat_args" "$T/p6/RETROLOG.ID"
+run 'sync_boot_bat() { echo called > "$T/bat_called"; }; repair_exfat_if_dirty() { return 0; }; main' &&
+	[ ! -f "$T/bat_called" ] &&
+	ok "main() skips sync_boot_bat during boot" || bad "main() called sync_boot_bat"
+run 'sync_boot_bat() { echo "$1 $2" > "$T/bat_args"; }; run_sync_bat' &&
+	[ "$(cat "$T/bat_args" 2>/dev/null)" = "$T/p1 1" ] &&
+	ok "run_sync_bat syncs /boot with remount when p1 RETROLOG.ID exists" ||
+	bad "run_sync_bat p1: $(cat "$T/bat_args" 2>/dev/null)"
+rm -f "$T/p1/RETROLOG.ID" "$T/bat_args"
+echo RETRONOS-TG5050-PLASTRON-BASE-1 > "$T/p6/RETROLOG.ID"
+run 'sync_boot_bat() { echo "$1 $2" > "$T/bat_args"; }; run_sync_bat' &&
+	[ "$(cat "$T/bat_args" 2>/dev/null)" = "$T/p6 0" ] &&
+	ok "run_sync_bat syncs fallback p6 without remount" ||
+	bad "run_sync_bat p6: $(cat "$T/bat_args" 2>/dev/null)"
+
 rm -rf "$T"
 if [ $fails -gt 0 ]; then
 	echo "tg5050-datapart-check: $fails failed"

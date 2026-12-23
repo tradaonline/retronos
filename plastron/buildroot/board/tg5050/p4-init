@@ -192,6 +192,7 @@ BOOT_DEV=$(find_sd_part 3 196608 || true)
 ROOT_DEV=$(find_sd_part 5 1048576 || true)
 SD_DISK=""
 SD_FAT=""
+P6_SKIP_OTA=0
 
 # Verify SD card via p1 (RETROLOG.ID), apply early brightness and any staged OTA on p1 or p6.
 for part in /sys/class/block/mmcblk*p1; do
@@ -214,11 +215,12 @@ for part in /sys/class/block/mmcblk*p1; do
     SD_FAT=$fatdev
     apply_boot_brightness /mnt
     process_ota_on_mnt
+    [ -f /mnt/.ota-clean ] && P6_SKIP_OTA=1
     $BB umount /mnt 2>/dev/null || true
     break
 done
 
-if [ -n "$SD_DISK" ] && [ -r "/sys/class/block/${SD_DISK}p6/partition" ]; then
+if [ "$P6_SKIP_OTA" = 0 ] && [ -n "$SD_DISK" ] && [ -r "/sys/class/block/${SD_DISK}p6/partition" ]; then
     data_dev="/dev/${SD_DISK}p6"
     if $BB mount -t exfat -o ro,nosuid,nodev,noexec "$data_dev" /mnt 2>/dev/null ||
        $BB mount -t vfat -o ro,nosuid,nodev,noexec "$data_dev" /mnt 2>/dev/null; then

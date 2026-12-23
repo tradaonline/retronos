@@ -9,6 +9,17 @@
 #   - Audio mixer defaults, AIC8800 Wi-Fi modules + wpa_supplicant, dropbear SSH,
 #     tg5050-fand (PWM fan + FN switch), and saved Stick LEDs restore.
 
+[ -c /dev/null ] || mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+[ -e /proc/uptime ] || mount -t proc proc /proc 2>/dev/null || true
+[ -d /sys/class ] || mount -t sysfs sysfs /sys 2>/dev/null || true
+mkdir -p /dev/pts /dev/shm /run /tmp
+mount -a 2>/dev/null || true
+ln -sf /proc/self/fd /dev/fd
+ln -sf /proc/self/fd/0 /dev/stdin
+ln -sf /proc/self/fd/1 /dev/stdout
+ln -sf /proc/self/fd/2 /dev/stderr
+hostname -F /etc/hostname 2>/dev/null || true
+
 umount -l /mnt 2>/dev/null || true
 
 # Boot at full CPU clocks + expedited RCU (matching upstream board/brick):
@@ -43,6 +54,12 @@ MALI_PID=$!
 
 # Expand/verify SD storage (p6 exFAT RETRONOS on full card, p1 ro at /boot)
 /usr/sbin/tg5050-datapart || exit 1
+
+if [ -r /mnt/SDCARD/.userdata/tg5050/boot-brightness ] && [ -w /sys/class/backlight/backlight0/brightness ]; then
+	read -r _bl < /mnt/SDCARD/.userdata/tg5050/boot-brightness 2>/dev/null || _bl=""
+	[ -n "$_bl" ] && [ "$_bl" -ge 15 ] && [ "$_bl" -le 255 ] 2>/dev/null && \
+		printf '%s\n' "$_bl" > /sys/class/backlight/backlight0/brightness 2>/dev/null || true
+fi
 
 mkdir -p /mnt/SDCARD/ZyperOS /mnt/SDCARD/.userdata/tg5050 /mnt/SDCARD/.userdata/tg5050/logs \
          /mnt/SDCARD/.userdata/tg5050/wifi /mnt/SDCARD/.userdata/shared \
@@ -96,6 +113,21 @@ mkfifo /tmp/zyperos_ready
 
 	# Record completed OTA result if p4 applied a staged update
 	[ -x /usr/share/retronos/ZyperOS/zyperos-update ] && /usr/share/retronos/ZyperOS/zyperos-update confirm >/dev/null 2>&1 || true
+
+	# Sync U-Boot offline charging BMPs onto p1 after first UI frame
+	/usr/sbin/tg5050-datapart --sync-bat >/dev/null 2>&1 || true
+
+	# Mark p1 clean once .dev has no pending OTA so p4-init skips mounting p6
+	# on subsequent clean boots (cleared by zyperos-update / tg5050-wifi-push.sh).
+	if [ -f /boot/RETROLOG.ID ] && [ ! -f /boot/.ota-clean ] && \
+	   [ ! -f /mnt/SDCARD/.dev/root-update.squashfs ] && \
+	   [ ! -f /mnt/SDCARD/.dev/boot-update.img ]; then
+		if mount -o remount,rw /boot 2>/dev/null; then
+			: > /boot/.ota-clean 2>/dev/null || true
+			sync
+			mount -o remount,ro /boot 2>/dev/null || true
+		fi
+	fi
 
 	# Keep macOS from indexing the SD card or writing .fseventsd logs (matching launch.sh card_marks)
 	[ -e /mnt/SDCARD/.metadata_never_index ] || { : > /mnt/SDCARD/.metadata_never_index; } 2>/dev/null || true
