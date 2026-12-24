@@ -65,7 +65,8 @@ define RETRONOS_TG5050_UI_BUILD_CMDS
 		-o $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/p2d -lz
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) -f mk/cross.mk DEVICE=tg5050 \
 		ZYDEV_BACKEND=tg5050 ZYDEV_MCPU=cortex-a55 BUILD=$(RETRONOS_TG5050_UI_BUILD_DIR) \
-		CC="$(TARGET_CC)" SYSROOT=$(STAGING_DIR) $(RETRONOS_TG5050_UI_BUILD_DIR)/portkeys
+		CC="$(TARGET_CC)" SYSROOT=$(STAGING_DIR) $(RETRONOS_TG5050_UI_BUILD_DIR)/portkeys \
+		$(RETRONOS_TG5050_UI_BUILD_DIR)/p8fx.so
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/diatom PORT=tg5050 CC="$(TARGET_CC) -mcpu=cortex-a55"
 endef
 
@@ -107,6 +108,11 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	cp $(@D)/res/shaderdemo/1280x720/*.png "$$P/res/shaderdemo/1280x720/"; \
 	cp -R $(@D)/res/web/* "$$P/res/web/" && \
 	rm -f "$$P/res/web/icon.svg" "$$P/res/web/mark"*.svg "$$P/res/web/zyper"*.svg && \
+	mkdir -p "$$P/pico8/bin" && \
+	$(INSTALL) -m 0755 $(@D)/sd/zyperos/PICO-8.sh "$$P/pico8/PICO-8.sh" && \
+	$(INSTALL) -m 0755 $(@D)/sd/zyperos/PICO-8-wget.sh "$$P/pico8/bin/wget" && \
+	$(INSTALL) -m 0644 $(@D)/res/pico8/cover-light.png $(@D)/res/pico8/cover-dark.png $(@D)/res/pico8/icon.png "$$P/pico8/" && \
+	$(INSTALL) -m 0755 $(@D)/$(RETRONOS_TG5050_UI_BUILD_DIR)/p8fx.so "$$P/pico8/p8fx.so" && \
 	mkdir -p "$$P/portmaster" && \
 	cp $(@D)/res/portmaster/* "$$P/portmaster/" && \
 	$(INSTALL) -m 0644 $(@D)/sd/tg5050/portmaster.txt "$$P/portmaster/device.txt"

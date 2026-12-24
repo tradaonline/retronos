@@ -30,6 +30,11 @@ static const dev_code TG5050_KEYS[] = {
 	{ true, EVC_ABS_X,  EVC_ABS_Y,  IN_LEFT,    0 }, \
 	{ true, EVC_ABS_RX, EVC_ABS_RY, IN_RS_LEFT, 0 } } }
 
-#define TG5050_SDL_PAD { "060000005452494d554920536d617200", "TRIMUI Smart Pro S Controller", "0000", 11, 0 }
+/* Verified on live TG5050 hardware (sd/tg5050/portmaster.txt):
+ *   - GUID 03000eab5e0400008e02000014010000, CRC-16 ab0e (LE 0eab)
+ *   - a:b1 (A cap), b:b0 (B cap), x:b3, y:b2, L1:b4, R1:b5, L2:b6, R2:b7,
+ *     START:b9, SELECT:b8, D-pad on ABS_HAT0X/Y (h0.1/h0.4/h0.8/h0.2). */
+#define TG5050_SDL_PAD { "03000eab5e0400008e02000014010000", "TRIMUI Smart Pro S Controller", "ab0e", 11, 1, \
+                         true, true, { 1, 0, 3, 2, 4, 5, 6, 7, 9, 8 } }
 
 #endif

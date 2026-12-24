@@ -31,13 +31,17 @@
 #   fit fails the save before anything is written, and a load checks every
 #   size the state claims before restoring any of it.
 #
-# And two of ours: mk/patches/fake08-input-taps.patch (1.0.6), for a 30 fps
+# And three of ours: mk/patches/fake08-input-taps.patch (1.0.6), for a 30 fps
 # cart losing short taps and btnp's repeat because buttons were read twice a
-# frame; and mk/patches/fake08-nested-short.patch (tg5050 1.0.27), which turns
+# frame; mk/patches/fake08-nested-short.patch (tg5050 1.0.27), which turns
 # z8lua's ls->emiteol into a nesting depth counter so nested short while / if / ?
 # statements close together at EOL instead of letting the inner construct eat
-# the single TK_EOL (fromrust_a-4.p8.png lines 92-93 ran in 28 s / 110 s).
-# The patches say how. SHA below is its build of the five.
+# the single TK_EOL (fromrust_a-4.p8.png lines 92-93 ran in 28 s / 110 s); and
+# mk/patches/fake08-clear-globals.patch, which makes p8Bios's toexec/item/ret/
+# err locals, clears menu/per-cart globals in CloseCart() so one cart's
+# menuitem callback cannot leak into the next cart's save state, and starts
+# the fallback default cart when vm_load() fails instead of looping black.
+# The patches say how. SHA below is its build of the six.
 #
 # The pin is upstream master on 2026-11-03, unchanged since 2026-06-13 and
 # the commit ROCKNIX ships. z8lua is a submodule.
@@ -55,7 +59,7 @@ set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC=${1:-/tmp/zyperos-fake08}
 PIN=814991a2571ad3970e386cef48f3b148aa1c27b9   # jtothebell/fake-08 master, 2026-06-13
-SHA=496bdd406de5608a71d73055af0cfe2c5e89fd0b8e66e4046a7a85329a8e393d
+SHA=3522d48345dca731d129bf9adbbd5c357daeba151102ebfe294d0b2a698d840e
 
 command -v docker >/dev/null || { echo "need docker" >&2; exit 1; }
 case "$(uname -m)" in
@@ -87,6 +91,7 @@ git apply "$ROOT/mk/patches/fake08-states.patch"
 git apply "$ROOT/mk/patches/fake08-bound-lua.patch"
 git apply "$ROOT/mk/patches/fake08-input-taps.patch"
 git -C libs/z8lua apply "$ROOT/mk/patches/fake08-nested-short.patch"
+git apply "$ROOT/mk/patches/fake08-clear-globals.patch"
 EPOCH=$(git log -1 --format=%ct)
 
 # Flags through the environment: the Makefile appends to CFLAGS and CXXFLAGS.
