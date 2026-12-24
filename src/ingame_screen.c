@@ -3323,8 +3323,9 @@ void game_quick_overlay(app *a)
 	const char *pv = plat_resident_last_preview();
 	SDL_Texture *frame = pv && *pv ? IMG_LoadTexture(a->r, pv) : NULL;
 
-	quick_overlay_over(a, frame);
-	if (want_quit || !a->running)
+	if (quick_overlay_over(a, frame))
+		gm_power(a, NULL);
+	else if (want_quit || !a->running)
 		plat_resident_line("STOP");
 	else
 		gm_resume(a, frame);
@@ -3347,6 +3348,18 @@ int port_lock(app *a)
 	if (frame) SDL_DestroyTexture(frame);
 	if (off && !want_quit) return PORT_MENU_POWER;
 	return PORT_MENU_CONTINUE;
+}
+
+/* The Quick Controls button over a program of its own (src/portmenu.h's
+ * PORT_MENU_QUICK_ARG): game_quick_overlay's panel, over the frame portkeys
+ * kept as it stopped the program */
+int port_quick(app *a)
+{
+	SDL_Texture *frame = port_still();
+	bool off = quick_overlay_over(a, frame);
+
+	if (frame) SDL_DestroyTexture(frame);
+	return off && !want_quit ? PORT_MENU_POWER : PORT_MENU_CONTINUE;
 }
 
 /* Next Shader and Next Display, the hotkeys (src/hotkeys.h), while the game

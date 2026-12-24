@@ -9,7 +9,10 @@
 #include "bt.h"
 #include "bt_screen.h"
 #include "db.h"
+#include "ingame_screen.h"
 #include "rumble.h"
+#include "spawn.h"
+#include "zyperdraw.h"
 #include "wifi.h"
 #include "ds/panel.h"
 
@@ -231,10 +234,56 @@ static void *bt_toggle_thread(void *arg)
 	return NULL;
 }
 
+/* Over a program of its own this process is the panel's alone and ends with
+ * it (src/portmenu.h), while a radio takes seconds to come up: its script
+ * runs as a process that outlives this one, and a thread here only waits for
+ * it to say what the tile shows. Not first in line when memory runs out, as
+ * this process is (PORT_MENU_OOM) and what it starts would be: the script
+ * starts wpa_supplicant and bluetoothd, which stay. */
+typedef struct { volatile int *busy; long pid; } radio_wait;
+
+static void *radio_wait_thread(void *arg)
+{
+	radio_wait *w = arg;
+	char proc[32];
+
+	snprintf(proc, sizeof proc, "/proc/%ld", w->pid);
+	while (access(proc, F_OK) == 0) usleep(100000);
+	*w->busy = 0;
+	return NULL;
+}
+
+static void start_radio_detached(bool is_bt, bool turn_on)
+{
+	static radio_wait wait[2];
+	volatile int *busy = is_bt ? &g_bt_busy : &g_wifi_busy;
+	char *argv[] = { "/bin/sh", "-c", "echo 0 > /proc/self/oom_score_adj; exec \"$0\" \"$1\"",
+	                 is_bt ? "/etc/init.d/bluetooth" : "/etc/init.d/wpa_supplicant",
+	                 turn_on ? "start" : "stop", NULL };
+	pthread_t tid;
+	long pid;
+
+	if (*busy) return;
+	if ((pid = spawn_detached(argv, NULL, NULL)) < 0) {
+		fprintf(stderr, "quick controls: cannot run %s %s\n", argv[3], argv[4]);
+		return;
+	}
+	*busy = turn_on ? 1 : -1;
+	wait[is_bt] = (radio_wait){ busy, pid };
+	if (pthread_create(&tid, NULL, radio_wait_thread, &wait[is_bt]) == 0)
+		pthread_detach(tid);
+	else
+		*busy = 0;
+}
+
 static void start_radio_toggle(bool is_bt, bool turn_on)
 {
 	pthread_t tid;
 
+	if (g_port_menu) {
+		start_radio_detached(is_bt, turn_on);
+		return;
+	}
 	if (is_bt) {
 		if (g_bt_busy) return;
 		g_bt_busy = turn_on ? 1 : -1;
@@ -364,7 +413,9 @@ static void draw_quick_panel(SDL_Renderer *r, const menu_row *rows, const int *m
 	                gy + rows_n * th + (rows_n - 1) * card_gap + grid_gap_y + KEYHINTS_ROW / 2);
 }
 
-void quick_overlay_over(app *a, SDL_Texture *bg)
+/* The panel, on the shelf, or `over` a game with the `frame` it stopped on.
+ * True when POWER, Auto Off or the battery closed it. */
+static bool quick_run(app *a, bool over, SDL_Texture *frame)
 {
 	enum { QO_PERF = 0, QO_FAN = 1, QO_WIFI = 2, QO_BT = 3, QO_LEDS = 4, QO_VIB = 5, QO_N = 6 };
 	static const int marks[QO_N] = {
@@ -380,7 +431,7 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 	menu_row rows[QO_N];
 	int sel = 0, lv, open_settings = 0; /* 1 = wifi, 2 = bt */
 	bool wifi_on = false, bt_on = false, leds_on = false, vib_on = true, dirty = true;
-	bool hold_active = false;
+	bool hold_active = false, power = false;
 	Uint32 hold_start = 0, last_poll = 0;
 	rumble_level last_vib = RUMBLE_FULL;
 	int prev_sel = -1;
@@ -388,8 +439,13 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 
 	if (plat_has_rumble() && rumble_menu() != RUMBLE_OFF)
 		last_vib = rumble_menu();
+	/* None of what queued up before it (menu_run's rule): over a game that is
+	 * the very press of HOME that opened it, which this process hears on the
+	 * keys' node as Diatom does, and which would close it again at once */
+	plat_input_flush();
+	memset(&a->in, 0, sizeof a->in);
 	lv = panel_open();
-	while (a->running) {
+	while (a->running && !want_quit) {
 		Uint32 now = plat_now_ms();
 
 		if (dirty || now - last_poll >= 400) {
@@ -438,7 +494,7 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 		}
 
 		if (sel != prev_sel) {
-			if (sel == QO_WIFI || sel == QO_BT) {
+			if (!over && (sel == QO_WIFI || sel == QO_BT)) {
 				keyhints_pack((const key_hint[]){
 				                  { "A",                 T(S_QUICK_HINT_TOGGLE)   },
 				                  { T(S_QUICK_HINT_HOLD_A), T(S_QUICK_HINT_SETTINGS) },
@@ -455,11 +511,7 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 
 		plat_input_poll(&a->in);
 		if (a->in.quit_requested) { a->running = false; break; }
-		if (a->in.pressed[IN_POWER]) {
-			panel_close(a, lv, true);
-			power_off(a);
-			return;
-		}
+		if (a->in.pressed[IN_POWER] || idle_due(a)) { power = true; break; }
 		if (a->in.pressed[IN_BACK] || a->in.pressed[IN_HOME] || a->in.pressed[IN_MENU]) {
 			uisound_play(DS_SOUND_BACK);
 			break;
@@ -486,13 +538,14 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 		}
 
 		/* Wi-Fi & Bluetooth: short press A toggles non-blockingly; hold A
-		 * (~650 ms) jumps straight into the full Settings screen to scan/pair. */
+		 * (~650 ms) jumps straight into the full Settings screen to scan/pair,
+		 * which is the shelf's: over a game there is only the toggle. */
 		if (sel == QO_WIFI || sel == QO_BT) {
 			if (a->in.pressed[IN_ACCEPT]) {
 				hold_active = true;
 				hold_start = now;
 			}
-			if (hold_active && a->in.down[IN_ACCEPT] && now - hold_start >= 650) {
+			if (!over && hold_active && a->in.down[IN_ACCEPT] && now - hold_start >= 650) {
 				hold_active = false;
 				uisound_play(DS_SOUND_ACCEPT);
 				open_settings = (sel == QO_WIFI) ? 1 : 2;
@@ -579,28 +632,33 @@ void quick_overlay_over(app *a, SDL_Texture *bg)
 		if (!panel_frame(a, lv, &k)) continue;
 		tick_tint(a);
 		tick_theme(a);
-		if (bg) {
-			SDL_SetRenderDrawColor(a->r, 0, 0, 0, 255);
-			SDL_RenderClear(a->r);
-			SDL_RenderCopy(a->r, bg, NULL, NULL);
+		if (over) {
+			paused_backdrop(a, frame, k);
 		} else {
 			draw_shelf(a);
+			ui_scrim_k(a->r, 0, k);
 		}
-		ui_scrim_k(a->r, 0, k);
 		draw_quick_panel(a->r, rows, marks, QO_N, sel, legend);
 		plat_draw_osd(a->r);
 		plat_present();
 		ui_frame_rest(8);
 	}
-	panel_close(a, lv, !a->running);
+	/* Over a game nothing of this process's is drawn after it: no leaving */
+	panel_close(a, lv, over || power || !a->running);
 	plat_input_flush();
-	if (a->running) {
+	if (a->running && !power) {
 		if (open_settings == 1) wifi_screen(a);
 		else if (open_settings == 2) bt_screen(a);
 	}
+	return power;
+}
+
+bool quick_overlay_over(app *a, SDL_Texture *frame)
+{
+	return quick_run(a, true, frame);
 }
 
 void quick_overlay(app *a)
 {
-	quick_overlay_over(a, NULL);
+	if (quick_run(a, false, NULL)) power_off(a);
 }

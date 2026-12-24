@@ -7000,6 +7000,8 @@ static int port_menu_main(int argc, char **argv)
 		plat_power_on_music(eq_share_cut_on, NULL);
 		how = port_lock(&a);
 	}
+	else if (argc > 4 && !strcmp(argv[4], PORT_MENU_QUICK_ARG))
+		how = port_quick(&a);
 	else if (argc > 4 && !strcmp(argv[4], PORT_MENU_DISPLAY_ARG) && port_menu_display(s->tag))
 		how = port_display_next(&a);
 	else if (argc > 4 && !strcmp(argv[4], PORT_MENU_RESET_ARG) && port_resets(s->tag))

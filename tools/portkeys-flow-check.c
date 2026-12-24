@@ -173,6 +173,7 @@ static bool idle_input, idle_charging, idle_fired;
 static int shots_taken, lock_shows, lock_answer;
 static void shot_take(void) { shots_taken++; }
 static int lock_show(void) { lock_shows++; return lock_answer; }
+static int quick_show(void) { return 0; }
 /* The pad PICO-8 reads while portkeys holds the joypad (vpad_*, outside the
  * extracted code): the joypad's events handed to it, in order, and the
  * loop's asks */
@@ -518,6 +519,12 @@ static void menu_fb_checks(void)
 	 * is Keep Waiting's menu */
 	r = fb_run(false, PORT_MENU_RESET_ARG, PORT_MENU_CONTINUE << 8);
 	ck(r == 0 && !trail[0], "a hotkey's question over a port still starting: nothing stopped, no launcher");
+	/* Quick Controls the same way over a port that draws, and not before */
+	r = fb_run(true, PORT_MENU_QUICK_ARG, PORT_MENU_CONTINUE << 8);
+	ck(r == 1 && strstr(trail, "launcher " PORT_MENU_QUICK_ARG "|") && strstr(trail, "kill -900 CONT|"),
+	   "Quick Controls: the port stopped, the launcher's panel, then it goes on");
+	r = fb_run(false, PORT_MENU_QUICK_ARG, PORT_MENU_CONTINUE << 8);
+	ck(r == 0 && !trail[0], "Quick Controls over a port still starting: nothing stopped, no launcher");
 	r = fb_run(false, NULL, PORT_MENU_CONTINUE << 8);
 	ck(r == 1 && strstr(trail, "launcher " PORT_MENU_WAITING "|"), "MENU over a port still starting: Keep Waiting's menu");
 	/* The in-game menu goes the same way, Quit one USR2 after the port

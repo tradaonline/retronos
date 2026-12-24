@@ -1448,25 +1448,52 @@ bool diatom_port_input_lstick(int16_t *x, int16_t *y)
 	return true;
 }
 
-/* The pad's keys as they are right now, for a start or after the kernel
- * dropped events (SYN_DROPPED): the held-at-entry rule needs to know about a
- * key that was already down. */
-static void pad_resync(void)
+/* The table's buttons held down on `fd` right now, as the kernel says */
+static uint32_t held_on(int fd)
 {
 	unsigned long keys[NLONGS(KEY_MAX)];
+	uint32_t held = 0;
+	size_t i;
+
+	memset(keys, 0, sizeof keys);
+	if (fd < 0 || ioctl(fd, EVIOCGKEY(sizeof keys), keys) < 0) return 0;
+	keymap_ready();
+	for (i = 0; i < keymap_n; i++)
+		if (BIT_IS_SET(keys, keymap[i].code))
+			held |= DIATOM_BIT(keymap[i].btn);
+	return held;
+}
+
+/* The pad's keys, and a button on the volume keys' node, as they are right
+ * now, for a start or after the kernel dropped events (SYN_DROPPED): the
+ * held-at-entry rule needs to know about a key that was already down. */
+static void pad_resync(void)
+{
 	struct input_absinfo ai;
 	size_t i;
 
 	if (g_pad_fd < 0) return;
 	for (i = 0; g_sticks > 0 && i < 4; i++)
 		if (ioctl(g_pad_fd, EVIOCGABS(stick_codes[i]), &ai) == 0) stick_seen((int)i, ai.value);
-	memset(keys, 0, sizeof keys);
-	if (ioctl(g_pad_fd, EVIOCGKEY(sizeof keys), keys) < 0) return;
-	g_buttons = 0;
+	g_buttons = held_on(g_pad_fd) | held_on(g_keys_fd);
+}
+
+/* A key event as the table's button, down or up: nothing for a code that is
+ * no button of a game's or Diatom's */
+static void button_event(const struct input_event *e)
+{
+	size_t k;
+
 	keymap_ready();
-	for (i = 0; i < keymap_n; i++)
-		if (BIT_IS_SET(keys, keymap[i].code))
-			g_buttons |= DIATOM_BIT(keymap[i].btn);
+	for (k = 0; k < keymap_n; k++) {
+		if (keymap[k].code != e->code) continue;
+		if (e->value) {
+			g_buttons |= DIATOM_BIT(keymap[k].btn);
+			g_pressed |= DIATOM_BIT(keymap[k].btn);
+		} else {
+			g_buttons &= ~DIATOM_BIT(keymap[k].btn);
+		}
+	}
 }
 
 /* Normally found already, by jack_open's scan, which runs first. */
@@ -1534,34 +1561,33 @@ void diatom_port_input_poll(void)
 			if (ev[i].type != EV_KEY || ev[i].value == 2) continue;
 			if (g_input_debug)
 				port_logf(DIATOM_LOG_DEBUG, "key %d -> %d", ev[i].code, ev[i].value);
-			keymap_ready();
-			for (k = 0; k < keymap_n; k++) {
-				if (keymap[k].code != ev[i].code) continue;
-				if (ev[i].value) {
-					g_buttons |= DIATOM_BIT(keymap[k].btn);
-					g_pressed |= DIATOM_BIT(keymap[k].btn);
-				} else {
-					g_buttons &= ~DIATOM_BIT(keymap[k].btn);
-				}
-			}
+			button_event(&ev[i]);
 		}
 	}
-	/* And a key a resync found down whose press was in the events dropped */
-	g_pressed |= g_buttons & ~before;
 	sticks_log_reach();
 
 	/* The volume keys are level keys, never reported as buttons and never
 	 * sent to a core. With MENU held they are brightness instead, the
 	 * Pixel 2's only way to it; the host sees the level move and treats
-	 * MENU's release as the end of a chord. */
+	 * MENU's release as the end of a chord. Any other key of the table's on
+	 * their node is the button it is there: the Smart Pro S's HOME
+	 * (KEY_HOMEPAGE), which its volume keys' ADC reports and its pad does
+	 * not, so Quick Controls never opened over a game. */
 	while (g_keys_fd >= 0 && (n = read(g_keys_fd, ev, sizeof ev)) > 0) {
 		for (i = 0; i < (size_t)n / sizeof ev[0]; i++) {
 			int key;
 
+			if (ev[i].type == EV_SYN && ev[i].code == SYN_DROPPED) {
+				pad_resync();
+				continue;
+			}
 			if (ev[i].type != EV_KEY || ev[i].value == 2) continue;
 			if      (ev[i].code == KEY_VOLUMEUP)   key = 0;
 			else if (ev[i].code == KEY_VOLUMEDOWN) key = 1;
-			else continue;
+			else {
+				button_event(&ev[i]);
+				continue;
+			}
 			if (!ev[i].value) {
 				g_level_key[key].down = false;
 				continue;
@@ -1573,6 +1599,8 @@ void diatom_port_input_poll(void)
 			g_level_key[key].bright  = (g_buttons & DIATOM_BIT(DIATOM_BTN_MENU)) != 0;
 		}
 	}
+	/* And a key a resync found down whose press was in the events dropped */
+	g_pressed |= g_buttons & ~before;
 }
 
 uint32_t diatom_port_input_state(void) { return g_buttons; }

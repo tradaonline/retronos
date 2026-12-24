@@ -89,6 +89,10 @@ static int handle(pkkeys *k, const pk_key *e, int64_t now_ms, pk_step *out, int 
 		k->menu_held = e->value != 0;
 		return 0;
 	}
+	if (b == IN_HOME) {
+		if (e->value) k->home_pressed = true;
+		return 0;
+	}
 	if (b == IN_VOLUP) i = 0;
 	else if (b == IN_VOLDN) i = 1;
 	else if (b == IN_BRIGHTUP) i = 2;
@@ -116,7 +120,7 @@ bool pkkeys_relevant(const pkkeys *k, uint16_t code, int32_t value)
 	const in_button b = button_of(k, code);
 
 	return (value == 0 || value == 1) && b != IN_NONE &&
-	       (b == IN_MENU || b == IN_VOLUP || b == IN_VOLDN || b == IN_BRIGHTUP || b == IN_BRIGHTDN ||
+	       (b == IN_MENU || b == IN_HOME || b == IN_VOLUP || b == IN_VOLDN || b == IN_BRIGHTUP || b == IN_BRIGHTDN ||
 	        b == k->mk[0] || b == k->mk[1]);
 }
 
@@ -206,6 +210,14 @@ bool pkkeys_menu_tapped(pkkeys *k)
 
 	k->menu_tapped = false;
 	return t;
+}
+
+bool pkkeys_home_pressed(pkkeys *k)
+{
+	bool p = k->home_pressed;
+
+	k->home_pressed = false;
+	return p;
 }
 
 void pkkeys_menu_state(pkkeys *k, bool down)

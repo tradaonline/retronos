@@ -10,6 +10,7 @@
  *   VOL+ / VOL-          the volume, a position at a time
  *   MENU held + VOL      the backlight instead, a rung at a time
  *   MENU on its own      with --menu (OpenBOR, a port), the in-game menu (menu_show)
+ *   HOME (Smart Pro S)   with --menu, Quick Controls the same way (PORT_MENU_QUICK_ARG)
  *
  * And over any port, "Getting hot" when the chip passes the kernel's trip, as
  * over a game (heat_check), "Battery almost empty" before the battery runs
@@ -2623,7 +2624,7 @@ static int menu_show_fb(const char *extra)
 		/* A hotkey's question has no cart to be about yet; the lock
 		 * needs none */
 		if (extra && !lock) {
-			fprintf(stderr, "portkeys: a hotkey's question, but nothing on the display yet\n");
+			fprintf(stderr, "portkeys: %s, but nothing on the display yet\n", extra);
 			return 0;
 		}
 		if (!lock) arg = PORT_MENU_WAITING;
@@ -2720,7 +2721,7 @@ static int menu_show_as(const char *extra)
 		/* Still starting, under its loading screen: the menu over that;
 		 * a hotkey's question (`extra`) has no cart to be about yet */
 		if (extra && !lock) {
-			fprintf(stderr, "portkeys: a hotkey's question, but nothing on the display yet\n");
+			fprintf(stderr, "portkeys: %s, but nothing on the display yet\n", extra);
 			return 0;
 		}
 		if (menu_waiting(lock)) return 1;
@@ -3109,6 +3110,13 @@ static void mk_keys_load(void)
 static int lock_show(void)
 {
 	return menu_show_as(PORT_MENU_LOCK_ARG);
+}
+
+/* Quick Controls over the program (PORT_MENU_QUICK_ARG): 1 when it was up,
+ * and the keys here start again from what is down, as after the lock */
+static int quick_show(void)
+{
+	return menu_show_as(PORT_MENU_QUICK_ARG);
 }
 
 /* Next Shader over your PICO-8: the shader its library draws (src/p8fx.h)
@@ -4249,6 +4257,12 @@ int main(int argc, char **argv)
 		 * POWER and the volume keys too, so this side's keys start again
 		 * from what is down now. */
 		if (pkkeys_menu_tapped(&K) && !vpad_home && menu_show()) {
+			power_drain();
+			resync_devices(&plugged);
+		}
+		/* The Quick Controls button: the launcher's panel over the program
+		 * stopped, as the in-game menu is */
+		if (pkkeys_home_pressed(&K) && quick_show()) {
 			power_drain();
 			resync_devices(&plugged);
 		}

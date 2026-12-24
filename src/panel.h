@@ -796,7 +796,10 @@ int sysmenu_build(void *ctx, menu_row *rows, int max,
                   const char **heading);
 void album_art_screen(app *a);
 void quick_overlay(app *a);
-void quick_overlay_over(app *a, SDL_Texture *bg);
+/* Quick Controls over a game or a program of its own, stopped under it:
+ * `frame` the picture it stopped on (NULL for none). True when it closed on
+ * POWER, Auto Off or the battery run flat, for the caller to end the game. */
+bool quick_overlay_over(app *a, SDL_Texture *frame);
 
 /* ---- what src/ingame_screen.c calls of the launcher's; each is described where it
  * is defined ---- */

@@ -240,6 +240,14 @@ static inline bool port_resets(const char *tag)
  * still starting too: the lock needs no cart. */
 #define PORT_MENU_LOCK_ARG "--lock"
 
+/* After the tag and the game, in place of PORT_MENU_WAITING: the Quick
+ * Controls button over the program (IN_HOME, the Smart Pro S's HOME), with no
+ * menu: the panel the button opens on the shelf and over a Diatom game
+ * (src/quick_overlay.c), over the frame the program stopped on.
+ * PORT_MENU_CONTINUE as it closes, PORT_MENU_POWER for POWER or the battery
+ * run flat. Not over a program that has not drawn yet. */
+#define PORT_MENU_QUICK_ARG "--quick"
+
 /* "Screenshot saved" over a port, in both themes, for portkeys to show
  * with the shot itself in it (DESIGN.md 11.61's pop-up): the launcher cannot
  * draw while the port runs, so it renders the slab with the folder under the

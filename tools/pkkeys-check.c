@@ -24,6 +24,7 @@
  * Links tools/pkkeys.c, src/db.c and SQLite, and NOT SDL. */
 #include "../src/db.h"
 #include "../src/device/brick_input.h"
+#include "../src/device/tg5050_input.h"
 #include "../src/device/pixel2_levels.h"
 #include "../src/eqdsp.h"
 #include "../src/keyrepeat.h"
@@ -578,6 +579,30 @@ static void the_menu_tap(void)
 	e[0] = ev(r.now * 1000 + 1000, PK_BTN_MENU, 0);
 	pass(&r, e, 1, r.now * 1000 + 2000);
 	ck(!pkkeys_menu_tapped(&r.k), "MENU pressed, a resync, MENU let go: no tap");
+}
+
+/* The Smart Pro S's HOME (KEY_HOMEPAGE, on its volume keys' node): Quick
+ * Controls on its press, once, with no step and no menu; nothing on a
+ * handheld whose table has no such button */
+static const dev_input TG5050_IN = TG5050_INPUT;
+
+static void quick_controls(void)
+{
+	rig r;
+	pk_key e[1];
+
+	rig_init(&r, 4, 7);
+	pkkeys_use(&r.k, &TG5050_IN);
+	e[0] = ev(r.now * 1000, EVC_KEY_HOMEPAGE, 1);
+	pass(&r, e, 1, r.now * 1000 + 100);
+	ck(pkkeys_home_pressed(&r.k) && !pkkeys_home_pressed(&r.k), "tg5050: HOME down, Quick Controls, taken once");
+	e[0] = ev(r.now * 1000, EVC_KEY_HOMEPAGE, 0);
+	pass(&r, e, 1, r.now * 1000 + 100);
+	ck(!pkkeys_home_pressed(&r.k) && !pkkeys_menu_tapped(&r.k) && r.n == 0,
+	   "tg5050: HOME let go, nothing more, no menu and no step");
+	rig_init(&r, 4, 7);
+	tap(&r, EVC_KEY_HOMEPAGE, 80);
+	ck(!pkkeys_home_pressed(&r.k), "pixel2: no such button, nothing");
 }
 
 /* ---- the Brick's keys: its own table ---------------------------------------
@@ -1972,6 +1997,7 @@ int main(void)
 	the_clock();
 	the_resync();
 	the_menu_tap();
+	quick_controls();
 	the_brick();
 	the_log();
 	the_database(false);

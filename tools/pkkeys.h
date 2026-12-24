@@ -90,6 +90,7 @@ typedef struct {
 	 * and a tap when it is let go still armed. menu_tapped is that tap, for
 	 * pkkeys_menu_tapped to take. */
 	bool menu_armed, menu_tapped;
+	bool home_pressed;           /* IN_HOME went down, not yet taken (pkkeys_home_pressed) */
 	struct {
 		bool    down;
 		bool    bright;          /* went down under MENU: a brightness key until let go */
@@ -109,7 +110,7 @@ void pkkeys_reset(pkkeys *k);
 void pkkeys_use(pkkeys *k, const dev_input *in);
 void pkkeys_menu_keys(pkkeys *k, in_button shot, in_button lock);
 
-/* Filter before buffering: only MENU, the volume keys, the brightness keys
+/* Filter before buffering: only MENU, IN_HOME, the volume keys, the brightness keys
  * where the handheld has them and MENU's chords' buttons, their presses and
  * let-gos */
 bool pkkeys_relevant(const pkkeys *k, uint16_t code, int32_t value);
@@ -144,6 +145,11 @@ int pkkeys_wait(const pkkeys *k, int64_t now_ms);
  * never pressed here, so its release is no tap, as in Diatom a MENU still held
  * as the game resumes is not. */
 bool pkkeys_menu_tapped(pkkeys *k);
+
+/* The Quick Controls button (IN_HOME: the Smart Pro S's HOME) went down since
+ * the last call: on its press, as on the shelf and over a game. Never on a
+ * handheld whose table has none. Taken once. */
+bool pkkeys_home_pressed(pkkeys *k);
 
 /* MENU's chords made since the last call, 1 << MK_SHOT and 1 << MK_LOCK
  * (src/menukeys.h), as over every screen and a game: the button pressed

@@ -157,6 +157,10 @@ int port_reset_ask(app *a);
  * opened, PORT_MENU_POWER for Auto Off or the battery run flat while it was
  * locked */
 int port_lock(app *a);
+/* --quick (PORT_MENU_QUICK_ARG): Quick Controls over a program of its own,
+ * with no menu, then PORT_MENU_CONTINUE, or PORT_MENU_POWER for POWER or the
+ * battery run flat */
+int port_quick(app *a);
 /* PICO-8's 128 x 128 screen cut out of `frame` (the panel as the menu found
  * it) where Display mode `k` put it: the Display list's picture over it, and
  * its shot's. A texture to destroy, or NULL */
