@@ -106,6 +106,7 @@ define RETRONOS_TG5050_UI_INSTALL_TARGET_CMDS
 	cp $(@D)/res/bgm/*.mp3 "$$P/res/bgm/"; \
 	cp $(@D)/res/tour/*.png "$$P/res/tour/"; \
 	cp $(@D)/res/shaderdemo/1280x720/*.png "$$P/res/shaderdemo/1280x720/"; \
+	mkdir -p "$$P/res/shaders" && cp $(@D)/res/shaders/*.glsl "$$P/res/shaders/" || exit 1; \
 	cp -R $(@D)/res/web/* "$$P/res/web/" && \
 	rm -f "$$P/res/web/icon.svg" "$$P/res/web/mark"*.svg "$$P/res/web/zyper"*.svg && \
 	mkdir -p "$$P/pico8/bin" && \
