@@ -30,7 +30,7 @@ int main(void) {
     (w/'thermal_zone0').mkdir()
     (w/'pwm').write_text('255\n')
     (w/'test.c').write_text(code)
-    sp.run(['cc', str(w/'test.c'), '-o', str(w/'fan')], check=True)
+    sp.run(['cc', '-Itools', str(w/'test.c'), '-o', str(w/'fan')], check=True)
     sp.run(['./fan'], cwd=w, check=True)
 
 

@@ -2101,6 +2101,14 @@ check-datapart:
 check-tg5050-datapart:
 	@sh tools/tg5050-datapart-check.sh
 
+# The TG5050's GPU clocks changed only with the GPU awake (tg5050-fand's),
+# against a stand-in GPU that hangs as the real one does
+check-tg5050-gpuclock:
+	@mkdir -p build-native
+	@$(CC) -std=gnu11 -Wall -Wextra -Werror -O1 -g \
+	      -o build-native/tg5050-gpuclock-check tools/tg5050-gpuclock-check.c
+	@./build-native/tg5050-gpuclock-check
+
 # The card's check as the boot screen is told of it (the splash's
 # cardcheck.sh, which each datapart sources): the measure, the splash's
 # line, the total kept on the boot partition for the same card only

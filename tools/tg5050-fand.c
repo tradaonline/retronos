@@ -25,6 +25,8 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "tg5050-gpuclock.h"
+
 #define FAN_PWM        "/sys/class/hwmon/hwmon0/pwm1"
 #define FN_GPIO        "363"
 #define FN_VAL         "/sys/class/gpio/gpio363/value"
@@ -33,8 +35,6 @@
 #define FAN_MODE_FILE  "/mnt/SDCARD/.userdata/tg5050/fan_mode"
 #define FN_PERF_FLAG   "/tmp/tg5050_fn_perf"
 #define GAME_POWER_FILE "/tmp/tg5050_game_power"
-#define GPU_GOV        "/sys/class/devfreq/1800000.gpu/governor"
-#define GPU_MAX_FREQ   "/sys/class/devfreq/1800000.gpu/max_freq"
 /* TG5050 (A523/T527) proven hardware OPP ceilings (kHz for CPU, Hz for GPU):
  *   policy0 (4x little A55): 408000 .. 1416000 kHz
  *   policy4 (4x big A55):    408000 .. 2160000 kHz
@@ -126,11 +126,8 @@ static void set_cpu_profile(const char *gov, bool quiet_cap)
 
 static void set_gpu_profile(const char *gov, const char *max_freq)
 {
-	char val[32];
-
-	snprintf(val, sizeof val, "%s\n", gov);
-	write_str(GPU_GOV, val);
-	if (max_freq) write_str(GPU_MAX_FREQ, max_freq);
+	if (!gpu_clock_set(write_str, gov, max_freq))
+		fprintf(stderr, "tg5050-fand: the GPU clocks were not set\n");
 }
 
 static void wifi_rfkill(int state)
@@ -311,10 +308,10 @@ int main(void)
 			if (eff != cur_eff) {
 				if (eff == 2) {
 					set_cpu_profile("performance", false);
-					set_gpu_profile("performance", FULL_GPU_MAX);
+					set_gpu_profile("performance\n", FULL_GPU_MAX);
 				} else {
 					set_cpu_profile("schedutil", true);
-					set_gpu_profile("simple_ondemand", QUIET_GPU_MAX);
+					set_gpu_profile("simple_ondemand\n", QUIET_GPU_MAX);
 				}
 				cur_eff = eff;
 			}
