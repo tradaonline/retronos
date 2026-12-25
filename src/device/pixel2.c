@@ -717,6 +717,22 @@ static void charger_cold_reset_once(void)
 }
 #endif
 
+#if RK_TG5050_POWER
+/* tg5050-ui-start takes the card's read-ahead off until the first frame (its
+ * comment has the numbers) and puts it back then; a game resumed at the start
+ * is read before that, in order, so Linux's default is back for it here. A
+ * file keeps what was set when it was opened. */
+void plat_boot_read_done(void)
+{
+	static const char ra[] = "/sys/block/mmcblk0/queue/read_ahead_kb";
+	int fd = open(ra, O_WRONLY | O_CLOEXEC);
+
+	if (fd < 0 || write(fd, "128\n", 4) != 4)
+		fprintf(stderr, "boot: %s: %s\n", ra, strerror(errno));
+	if (fd >= 0) close(fd);
+}
+#endif
+
 bool plat_video_init(void)
 {
 	SDL_DisplayMode mode;

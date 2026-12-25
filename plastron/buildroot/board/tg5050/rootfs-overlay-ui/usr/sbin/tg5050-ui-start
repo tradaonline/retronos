@@ -29,8 +29,18 @@ for g in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do
 done
 [ -w /sys/kernel/rcu_expedited ] && printf '1\n' > /sys/kernel/rcu_expedited 2>/dev/null || true
 
-# Keep mmcblk0 read_ahead_kb at Linux's 128 KiB default (exact match to
-# SquashFS -b 128K).
+# No read-ahead on the card until the first UI frame. Nearly all the boot reads
+# is the root squashfs, by page faults in its programs and libraries, and
+# squashfs fills a whole 128K block for each. Linux's 128 KiB window around a
+# fault is not lined up with those blocks, so it took in the next one too, read
+# and unpacked for nothing. From cold caches, launcher start to first frame:
+# 1346 ms at 128 (35 MB read), 1091 at 32, 962 at 0 (24 MB); 1558 at 512 and
+# 1696 at 2048 (medians of 4 each, a DDR50 card at 40 MB/s,
+# 2026-12-25). Back to what it was for everything after, where games are read
+# in order: below at the first frame, and by the launcher before a game resumed
+# at the start (plat_boot_read_done, src/device/pixel2.c).
+CARD_RA=/sys/block/mmcblk0/queue/read_ahead_kb
+printf '0\n' > "$CARD_RA"
 
 # Select kernel modules when an experimental open-kernel build ships dual trees.
 if [ -d /lib/modules/5.15.147-retronos ]; then
@@ -81,6 +91,8 @@ mkfifo /tmp/zyperos_ready
 (
 	read -r _ < /tmp/zyperos_ready 2>/dev/null || true
 	rm -f /tmp/zyperos_ready
+	# The card's read-ahead back at Linux's default (see above)
+	printf '128\n' > "$CARD_RA"
 	# Enable Allwinner sun55iw3 audiocodec playback path.
 	# Leave 'DAC' ('DAC Volume', 0..63) alone: zyperos.elf owns it and already
 	# restored the saved level before opening /tmp/zyperos_ready.
