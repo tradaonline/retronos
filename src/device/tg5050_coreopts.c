@@ -6,8 +6,12 @@
 #include "profile.h"
 
 const dev_default dev_coreopts_tg5050[] = {
-	/* Dreamcast (flycast2021): native 640x480 VGA instead of RK3326's 320x240. */
+	/* Dreamcast (flycast2021): native 640x480 VGA instead of RK3326's 320x240,
+	 * fast per-strip alpha sorting, threaded rendering, and normal auto-skip. */
 	{ "coreopt..reicast_internal_resolution", "640x480" },
+	{ "coreopt.DC.reicast_alpha_sorting",     "per-strip (fast, least accurate)" },
+	{ "coreopt.DC.reicast_auto_skip_frame",   "some" },
+	{ "coreopt.DC.reicast_threaded_rendering","enabled" },
 	/* Nintendo 64 (Mupen64Plus-Next & ParallelN64): crisp 640x480 (2x native)
 	 * with HLE RSP, dynamic recompiler, and Rumble Pak enabled. */
 	{ "coreopt..mupen64plus-43screensize", "640x480" },
