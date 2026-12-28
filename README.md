@@ -61,7 +61,7 @@ Inherited from the ZyperOS base (see [the guide](docs/guide.md) for general usag
 
 | | |
 |---|---|
-| **Nintendo** | NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Virtual Boy, Pokémon Mini, Game & Watch |
+| **Nintendo** | NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, **Nintendo 3DS** *(optional, via Pocket Native)*, Virtual Boy, Pokémon Mini, Game & Watch |
 | **Sega** | SG-1000, Master System, Genesis, Game Gear, Sega CD, 32X, Saturn, Dreamcast |
 | **Sony** | PlayStation, PSP |
 | **Atari** | Atari 2600, Atari 5200, Atari 7800, Atari Lynx |
@@ -167,6 +167,39 @@ make check-rumble check-sidelights check-config
   make -C plastron tg5050-ota HOST=retronos.local
   ```
 - **Manual staging:** copy `tg5050-ui-rootfs.squashfs` to `RETRONOS/.dev/root-update.squashfs` and reboot. `p4 /init` verifies the `hsqs` magic, flashes `p5` atomically (amber LED for ~12–15 s), logs to `BOOTP4.LOG`, and boots the updated OS without touching ROMs or saves.
+
+---
+
+## Nintendo 3DS via Pocket Native (Optional)
+
+Retronos does not ship Nintendo 3DS emulator binaries or encryption keys, but includes native Home-screen integration for **[Pocket Native](https://github.com/whovian64/pocket-native)** (an open-source static recompiler that translates 3DS games into native ARM64 code). Once installed on your microSD card, a dedicated **Nintendo 3DS** console icon automatically appears on the Home screen, launches Pocket Native directly on `A`, displays your built game count, and hides the duplicate `Pocket Native` entry from `Ports`.
+
+### 1. Install Pocket Native
+
+1. Download the latest `pocket-native-handheld-*-aarch64.zip` from **[whovian64/pocket-native Releases](https://github.com/whovian64/pocket-native/releases)**.
+2. Extract both `Pocket Native.sh` and the `Pocket Native/` folder into `Roms/Ports/` on your `RETRONOS` partition (via Wi-Fi File Transfer or SD card reader):
+   ```text
+   RETRONOS/
+   └── Roms/
+       ├── Ports/
+       │   ├── Pocket Native.sh
+       │   └── Pocket Native/
+       │       └── engine/...
+       └── 3ds/
+           ├── <your-games>.3ds / .cia / .cci
+           └── aes_keys.txt          (optional, only for encrypted ROMs)
+   ```
+3. Reboot or run **Rescan** in Retronos. The **Nintendo 3DS** console icon will appear automatically on the Home screen.
+
+### 2. Add and Build 3DS ROMs
+
+1. Copy `.3ds`, `.cia`, or `.cci` game dumps (plus any update/DLC `.cia` files) into `Roms/3ds/`.
+   - **Decrypted ROMs** work right away with no key file needed.
+   - **Encrypted ROMs** (including encrypted `.cia` updates/DLC) require your console's `aes_keys.txt` placed at `Roms/3ds/aes_keys.txt`.
+2. Open **Nintendo 3DS** from the Home screen.
+3. On first launch, open **Settings → ROM folder** inside Pocket Native and set it to `/mnt/SDCARD/Roms/3ds`.
+4. Choose **Add games**, mark the games with `A` (or `X` for all), and press `START` to build them natively on-device.
+5. **Recommended single-screen settings (1280×720):** open **Settings → Display** (or press `L3 + R2` in-game), set **Layout** to **Top only** (press `L2` whenever you need to view the bottom screen) or **Overlay**, and set **Widescreen** to **Auto** for 3D games.
 
 ---
 

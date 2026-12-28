@@ -107,5 +107,38 @@ Hướng dẫn vận hành đầy đủ (cài đặt, bố cục thẻ, OTA, SSH
 
 ---
 
+## Chơi game Nintendo 3DS với Pocket Native (Tùy chọn)
+
+Retronos không đóng gói sẵn ứng dụng giả lập hay khóa giải mã 3DS, nhưng đã tích hợp sẵn **icon máy Nintendo 3DS** trên màn hình Home cho **[Pocket Native](https://github.com/whovian64/pocket-native)** (trình biên dịch tĩnh chuyển mã game 3DS sang ARM64 chạy native cực mượt). Khi bạn cài Pocket Native lên thẻ nhớ, hệ máy **Nintendo 3DS** sẽ tự hiện ở Home, bấm **A** mở thẳng ứng dụng, hiển thị số game đã build và tự ẩn mục `Pocket Native` trùng trong kệ **Ports**.
+
+### 1. Cài đặt Pocket Native lên thẻ nhớ
+
+1. Tải bản `pocket-native-handheld-*-aarch64.zip` mới nhất tại **[whovian64/pocket-native Releases](https://github.com/whovian64/pocket-native/releases)**.
+2. Giải nén file `Pocket Native.sh` và thư mục `Pocket Native/` vào đúng thư mục `Roms/Ports/` trên phân vùng `RETRONOS` (qua Web File Transfer hoặc cắm đầu đọc thẻ):
+   ```text
+   RETRONOS/
+   └── Roms/
+       ├── Ports/
+       │   ├── Pocket Native.sh
+       │   └── Pocket Native/
+       │       └── engine/...
+       └── 3ds/
+           ├── <ten-game>.3ds / .cia / .cci
+           └── aes_keys.txt          (chỉ cần nếu dùng ROM mã hóa)
+   ```
+3. Khởi động lại máy (hoặc **Quét lại thư viện**): icon **Nintendo 3DS** sẽ tự động xuất hiện trên màn hình chính.
+
+### 2. Cài và build ROM 3DS
+
+1. Chép các file ROM `.3ds`, `.cia` hoặc `.cci` (kèm file Update/DLC `.cia` nếu có) vào thư mục `Roms/3ds/`.
+   - **ROM đã giải mã (Decrypted):** dùng được ngay, không cần file khóa.
+   - **ROM còn mã hóa (Encrypted — gồm đa số bản Update/DLC `.cia`):** chép file khóa `aes_keys.txt` của bạn vào `Roms/3ds/aes_keys.txt`.
+2. Từ màn hình chính, chọn icon **Nintendo 3DS** để mở thẳng Pocket Native.
+3. Lần đầu mở, vào **Settings → ROM folder** và trỏ tới `/mnt/SDCARD/Roms/3ds`.
+4. Chọn **Add games**, bấm **A** chọn game (hoặc **X** chọn tất cả) rồi bấm **START** để máy tự biên dịch sang mã native.
+5. **Gợi ý hiển thị đẹp trên TrimUI Smart Pro S (16:9):** vào **Settings → Display** (hoặc bấm `L3 + R2` trong game), đặt **Layout** là **Top only** (khi cần xem màn dưới bấm **L2** để đảo nhanh) hoặc **Overlay**, và bật **Widescreen = Auto** cho game 3D.
+
+---
+
 ## Giấy phép (License)
 Retronos được phát hành theo [GNU General Public License v3.0](LICENSE) kèm [NOTICE](NOTICE) và [TRADEMARK.md](TRADEMARK.md), phát triển dựa trên mã nguồn mở ZyperOS của Tarik Caramanico.
