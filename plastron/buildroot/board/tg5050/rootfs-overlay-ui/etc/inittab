@@ -2,6 +2,11 @@
 # Loads Mali-G57, starts trimui_inputd and PWM fan control, mounts verified SD
 # FAT at /mnt/SDCARD, and launches the Retronos/ZyperOS UI on 1280x720 KMSDRM.
 
+# Hardware watchdog petter (sunxi_wdt /dev/watchdog, max 16 s; pets every 5 s,
+# watches /run/zyperos-heartbeat, disarms cleanly with magic close 'V' on SIGTERM
+# in tg5050-ui-start clean_halt — not respawned so clean_halt's poweroff -f
+# never races with a newly respawned hwdog reopening /dev/watchdog).
+::sysinit:/usr/sbin/hwdog -b
 ::sysinit:/usr/sbin/tg5050-ui-start
 
 # Interactive shell on the kernel console (UART 115200 8N1).

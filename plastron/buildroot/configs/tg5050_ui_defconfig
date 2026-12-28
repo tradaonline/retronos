@@ -25,9 +25,10 @@ BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_PX2_PATH)/board/zyperos/patches"
 BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_PX2_PATH)/board/tg5050/rootfs-overlay $(BR2_EXTERNAL_PX2_PATH)/board/tg5050/rootfs-overlay-ui"
 BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_PX2_PATH)/board/tg5050/post-build.sh"
 
-# Graphics: libdrm + Mali-G57 MC1 (GBM/EGL/GLES2) + SDL2 KMSDRM/OpenGLES
+# Graphics: libdrm + Mali-G57 MC1 (GBM/EGL/GLES2) + Desktop GL shim + SDL2 KMSDRM/OpenGLES
 BR2_PACKAGE_LIBDRM=y
 BR2_PACKAGE_MALI_TG5050=y
+BR2_PACKAGE_GL_NUUBOS_SHIM=y
 BR2_PACKAGE_SDL2=y
 BR2_PACKAGE_SDL2_KMSDRM=y
 BR2_PACKAGE_SDL2_OPENGLES=y
@@ -49,9 +50,10 @@ BR2_PACKAGE_FFMPEG_FILTERS="abuffer abuffersink atempo volume aresample aformat"
 # BR2_PACKAGE_FFMPEG_INDEVS is not set
 # BR2_PACKAGE_FFMPEG_OUTDEVS is not set
 
-# Retronos/ZyperOS launcher UI + Side Lights gauge for TG5050
+# Retronos/ZyperOS launcher UI + Side Lights gauge + hardware watchdog for TG5050
 BR2_PACKAGE_RETRONOS_TG5050_UI=y
 BR2_PACKAGE_GAUGE=y
+BR2_PACKAGE_HWDOG=y
 
 # Wi-Fi (AIC8800): wpa_supplicant + hostapd (File Transfer hotspot) + curl/OpenSSL
 BR2_PACKAGE_WPA_SUPPLICANT=y

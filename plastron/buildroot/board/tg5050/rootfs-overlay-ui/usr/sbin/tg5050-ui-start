@@ -145,10 +145,17 @@ mkfifo /tmp/zyperos_ready
 	[ -e /mnt/SDCARD/.metadata_never_index ] || { : > /mnt/SDCARD/.metadata_never_index; } 2>/dev/null || true
 	[ -e /mnt/SDCARD/.fseventsd/no_log ] || { mkdir -p /mnt/SDCARD/.fseventsd && : > /mnt/SDCARD/.fseventsd/no_log; } 2>/dev/null || true
 
-	# Populate PPSSPP assets into Bios/PPSSPP once
-	if [ -d /mnt/SDCARD/ZyperOS/ppsspp ] && [ ! -f /mnt/SDCARD/Bios/PPSSPP/compat.ini ]; then
-		mkdir -p /mnt/SDCARD/Bios/PPSSPP
-		cp -R /mnt/SDCARD/ZyperOS/ppsspp/* /mnt/SDCARD/Bios/PPSSPP/ 2>/dev/null || true
+	# Sync PPSSPP assets into Bios/PPSSPP whenever the build pin changes (matching launch.sh)
+	if [ -d /mnt/SDCARD/ZyperOS/ppsspp ]; then
+		pin_new=
+		pin_old=
+		[ -f /mnt/SDCARD/ZyperOS/ppsspp/.pin ] && read -r pin_new < /mnt/SDCARD/ZyperOS/ppsspp/.pin
+		[ -f /mnt/SDCARD/Bios/PPSSPP/.pin ] && read -r pin_old < /mnt/SDCARD/Bios/PPSSPP/.pin
+		if [ ! -f /mnt/SDCARD/Bios/PPSSPP/compat.ini ] || { [ -n "$pin_new" ] && [ "$pin_new" != "$pin_old" ]; }; then
+			mkdir -p /mnt/SDCARD/Bios/PPSSPP
+			cp -R /mnt/SDCARD/ZyperOS/ppsspp/* /mnt/SDCARD/Bios/PPSSPP/ 2>/dev/null || true
+			[ -f /mnt/SDCARD/ZyperOS/ppsspp/.pin ] && cp /mnt/SDCARD/ZyperOS/ppsspp/.pin /mnt/SDCARD/Bios/PPSSPP/.pin 2>/dev/null || true
+		fi
 	fi
 
 	# Bring up loopback + dropbear SSH only on dev images (/etc/init.d/S50dropbear
@@ -257,6 +264,8 @@ wait "$MALI_PID" 2>/dev/null || true
 	start_diatom
 	clean_halt() {
 		cmd=$1
+		rm -f /run/zyperos-heartbeat
+		killall -TERM hwdog 2>/dev/null || true
 		[ -x /etc/init.d/bluetooth ] && /etc/init.d/bluetooth stop 2>/dev/null || true
 		[ -x /etc/init.d/wpa_supplicant ] && /etc/init.d/wpa_supplicant stop 2>/dev/null || true
 		kill "$(cat /tmp/diatom.pid 2>/dev/null)" 2>/dev/null || true
@@ -518,6 +527,7 @@ $left" ;; esac
 		rm -f /tmp/zyperos_poweroff /tmp/zyperos_reboot /tmp/zyperos_restart
 		/usr/share/retronos/ZyperOS/zyperos.elf >> "$LOG" 2>&1
 		rc=$?
+		rm -f /run/zyperos-heartbeat
 		# Unblock deferred bring-up (e.g. SSH) if zyperos.elf exited before first frame
 		[ -p /tmp/zyperos_ready ] && : > /tmp/zyperos_ready &
 		printf '=== zyperos.elf exited rc=%s ===\n' "$rc" >> "$LOG"
