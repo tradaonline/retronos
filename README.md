@@ -26,6 +26,13 @@
 
 **Retronos** is an open-source fork of **[ZyperOS](https://github.com/tarikbc/ZyperOS)** (originally created by **Tarik Caramanico**), maintained here to support and optimize the **TrimUI Smart Pro S (`TG5050`)**. It runs 100% from a microSD card and never writes to the handheld's internal eMMC: remove the card and the device boots its stock firmware normally.
 
+## Other Retronos Handhelds
+
+Looking for Retronos on another device? All Retronos ports share the same launcher, built-in RomM client (with cross-device save & resume-point sync), and 9-language UI:
+
+- **Anbernic RG SP (`H700`)** — [tradaonline/retronos-rgsp](https://github.com/tradaonline/retronos-rgsp): 720×480 clamshell port with Bluetooth audio & gamepads, 720p60 HDMI out, USB Flash Drive mode, and Wi-Fi OTA updates.
+- **Anbernic RG353V (`RK3566`)** — [tradaonline/retronos-rg353v](https://github.com/tradaonline/retronos-rg353v): 640×480 vertical handheld with Mali-G52 Panfrost, dual microSD (`TF1`+`TF2`), touchscreen, Mini-HDMI out, and A/B Wi-Fi OTA updates.
+
 ## RomM, built in
 
 Retronos has a **[RomM](https://github.com/rommapp/romm) client inside the launcher itself**: two rows at the end of **MENU › Games › Downloads**. Nothing to install, no separate app with its own look and controls. On other handheld firmwares RomM comes as a separate add-on app; the stock TG5050 firmware has none.

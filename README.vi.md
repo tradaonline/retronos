@@ -13,6 +13,13 @@
 
 ---
 
+## Các dòng máy Retronos khác
+
+Bạn đang tìm Retronos cho dòng máy cầm tay khác? Tất cả các bản port đều dùng chung launcher, RomM tích hợp (đồng bộ save và điểm chơi tiếp giữa các máy), và giao diện 9 ngôn ngữ:
+
+- **Anbernic RG SP (`H700`)** — [tradaonline/retronos-rgsp](https://github.com/tradaonline/retronos-rgsp): máy gập màn 720×480, hỗ trợ loa/tay cầm Bluetooth song song, xuất HDMI 720p60, USB Flash Drive và cập nhật OTA qua Wi-Fi.
+- **Anbernic RG353V (`RK3566`)** — [tradaonline/retronos-rg353v](https://github.com/tradaonline/retronos-rg353v): máy dọc màn 640×480 cảm ứng, GPU Mali-G52 Panfrost, hỗ trợ 2 khe thẻ nhớ (`TF1`+`TF2`), Mini-HDMI và cập nhật A/B OTA qua Wi-Fi.
+
 ## RomM có sẵn trong launcher
 
 Retronos có **client [RomM](https://github.com/rommapp/romm) nằm ngay trong launcher**: hai hàng ở cuối **MENU › Games › Downloads**. Không phải cài thêm, không phải dùng một app riêng với giao diện và cách bấm khác. Ở các firmware khác cho máy cầm tay, RomM là một app cài thêm riêng; ROM gốc của TG5050 thì không có.
